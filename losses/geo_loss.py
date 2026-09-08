@@ -274,7 +274,12 @@ class GeoLoss(torch.nn.Module):
         P: torch.Tensor,
         step: int = 0,
         P_init: torch.Tensor = None,
-    ) -> Tuple[torch.Tensor, Dict[str, float]]:
+        return_terms: bool = False,
+    ) -> Union[
+        Tuple[torch.Tensor, Dict[str, float]],
+        Tuple[torch.Tensor, Dict[str, float], Dict[str, torch.Tensor]],
+    ]:
+        """Optionally append differentiable, unweighted terms to the return pair."""
         V = bezier_polyline(P, self.M)
         delta = V[:, 1:] - V[:, :-1]
         lengths = torch.linalg.vector_norm(delta, dim=-1)
@@ -334,6 +339,8 @@ class GeoLoss(torch.nn.Module):
             "anc": self._float(anc),
             "total": self._float(total),
         }
+        if return_terms:
+            return total, logs, {"pos": pos, "cov": cov, "tan": tan, "anc": anc}
         return total, logs
 
 

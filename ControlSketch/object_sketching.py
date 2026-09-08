@@ -41,6 +41,9 @@ from losses.geo_loss import (
 )
 from semantic_init import parse_semantic_weights
 from semantic_reference_cache import compute_reference_key
+from optimization_diagnostics import (
+    EXTRA_GRAD_LOG_FIELDS, DisplacementTracker, term_gradient_norms,
+)
 
 
 GRAD_LOG_FIELDS = [
@@ -62,7 +65,7 @@ GRAD_LOG_FIELDS = [
     "precision",
     "recall",
     "f",
-]
+] + EXTRA_GRAD_LOG_FIELDS
 
 
 def load_renderer(args, target_im=None, mask=None):
@@ -536,6 +539,9 @@ def main(args):
     grad_history = []
     g_sds_ema = None
     g_geo_ema = None
+    displacement_tracker = DisplacementTracker(
+        [path.points for path in renderer.shapes], renderer.canvas_width
+    ) if args.grad_log else None
     save_grad_meta(args, renderer, geo_crit, reference)
 
     inputs = inputs.detach()
@@ -552,15 +558,22 @@ def main(args):
 
         geo_loss_value = sds_loss_value.new_zeros(())
         geo_logs = None
+        geo_terms = None
+        record_terms = (args.grad_log and epoch < args.num_iter
+                        and epoch % args.grad_log_every == 0 and epoch % 100 == 0)
         if geo_crit is not None:
             control_points = torch.stack(
                 [path.points for path in renderer.shapes]
             )
-            geo_loss_value, geo_logs = geo_crit(
+            geo_result = geo_crit(
                 control_points,
                 step=epoch,
                 P_init=initial_control_points,
+                return_terms=record_terms,
             )
+            geo_loss_value, geo_logs = geo_result[:2]
+            if record_terms:
+                geo_terms = geo_result[2]
 
         configured_sdt_weight = getattr(
             args,
@@ -755,6 +768,18 @@ def main(args):
                 prf = {"precision": "", "recall": "", "f": ""}
                 if epoch % 100 == 0 and geo_crit is not None:
                     prf = contour_prf(control_points, reference, sigma=4.0)
+                extra_logs = {name: "" for name in EXTRA_GRAD_LOG_FIELDS}
+                if epoch % 100 == 0:
+                    extra_logs.update(displacement_tracker.record(
+                        [path.points for path in renderer.shapes]
+                    ))
+                    if geo_terms is not None:
+                        extra_logs.update(term_gradient_norms(
+                            renderer.get_points_parans(), geo_terms, geo_crit, geo_logs
+                        ))
+                    if epoch == 0 and reference is not None:
+                        extra_logs["edge_w_sum"] = float(reference["edge_w"].sum().cpu())
+                        extra_logs["edge_nnz"] = int(reference["edge_pts"].shape[0])
                 grad_history.append({
                     "step": epoch,
                     **grad_logs,
@@ -769,6 +794,7 @@ def main(args):
                     "anc": geo_logs["anc"],
                     "total": geo_logs["total"],
                     **prf,
+                    **extra_logs,
                 })
 
             if should_summarize_grad:
