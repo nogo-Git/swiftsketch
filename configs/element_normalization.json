@@ -1,0 +1,19 @@
+{
+  "_meta": {"version": 1, "note": "Explicit token inflections observed in the 50 outputs_cov A lists and the ten CommonSketch B lists. No suffix stemming or compound substring matching."},
+  "separators": ["_", "-"],
+  "articles": ["a", "an", "the"],
+  "strip_class_prefix": true,
+  "singular_forms": {
+    "wings": "wing", "engines": "engine", "stabilizers": "stabilizer",
+    "windows": "window", "wheels": "wheel", "handlebars": "handlebar",
+    "pedals": "pedal", "spokes": "spoke", "ears": "ear", "tusks": "tusk",
+    "legs": "leg", "toes": "toe", "eyes": "eye", "wrinkles": "wrinkle",
+    "fins": "fin", "gills": "gill", "scales": "scale", "markings": "marking",
+    "petals": "petal", "leaves": "leaf", "sepals": "sepal", "buds": "bud",
+    "stamens": "stamen", "strings": "string", "frets": "fret", "pegs": "peg",
+    "tuners": "tuner", "heads": "head", "nostrils": "nostril", "hooves": "hoof",
+    "chimneys": "chimney", "columns": "column", "gables": "gable",
+    "stairs": "stair", "steps": "step", "walls": "wall", "whiskers": "whisker",
+    "paws": "paw", "tires": "tire", "tyres": "tyre"
+  }
+}

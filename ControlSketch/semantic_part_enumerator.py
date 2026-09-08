@@ -124,6 +124,7 @@ def enumerate_semantic_parts(
     seed=0,
     temperature=0.3,
     use_caption=False,
+    candidate_parts=None,
     prompt_kind="new",
     runner=None,
 ):
@@ -134,6 +135,7 @@ def enumerate_semantic_parts(
         caption,
         max_parts,
         use_caption=use_caption,
+        candidate_parts=candidate_parts,
     )
     raw_text = ""
     last_error = None
@@ -185,13 +187,25 @@ def enumerate_semantic_parts(
     )
 
 
-def _build_prompt(object_name, caption, max_parts, use_caption=False):
+def _build_prompt(object_name, caption, max_parts, use_caption=False, candidate_parts=None):
     context_lines = []
     if object_name:
         context_lines.append(f"Object: {object_name}")
     if use_caption and caption:
         context_lines.append(f"Caption: {caption}")
     ctx = "\n" + "\n".join(context_lines) if context_lines else ""
+    candidate_block = ""
+    if candidate_parts is not None:
+        readable = ", ".join(part.replace("_", " ") for part in candidate_parts)
+        candidate_block = f"""
+Candidate parts commonly associated with this object category:
+  {readable}
+
+These are suggestions, not requirements. Include a candidate only if it
+is actually visible in this image and satisfies the granularity rule
+above. Ignore candidates that are too coarse, too fine, or absent.
+You may also add parts that are not in the list.
+"""
     return f"""You are labeling parts of an object so that a line drawing can be initialized.
 
 List the drawable parts of the main foreground object. Use as many or as few
@@ -209,7 +223,7 @@ Granularity rule - follow this strictly:
   a plural name and set count.
 
 Exclude: background, shadow, reflection, lighting, anything not visible.
-
+{candidate_block}
 Rank the parts from most to least important for recognizing the object in a
 minimal line drawing. Output them in that order, most important first.
 Assign each an integer weight so that the weights sum to EXACTLY 100.
@@ -219,8 +233,8 @@ Return only JSON, no prose:
 {ctx}"""
 
 
-def _build_old_prompt(object_name, caption, max_parts, use_caption=False):
-    del use_caption
+def _build_old_prompt(object_name, caption, max_parts, use_caption=False, candidate_parts=None):
+    del use_caption, candidate_parts
     context = ""
     if object_name:
         context += f"\nKnown object name: {object_name}"

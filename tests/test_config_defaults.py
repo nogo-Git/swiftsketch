@@ -18,6 +18,8 @@ class ConfigDefaultsTests(unittest.TestCase):
                 self.assertEqual(actual[name], value)
         self.assertFalse(actual["rebuild_geo_reference"])
         self.assertFalse(actual["use_caption"])
+        self.assertEqual(actual["element_candidates"], "none")
+        self.assertEqual(actual["candidate_filter"], "visible")
 
     def test_geometry_rebuild_does_not_request_semantic_rebuild(self):
         args = config.build_parser().parse_args(["--rebuild_geo_reference"])

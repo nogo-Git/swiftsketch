@@ -1,0 +1,13 @@
+{
+  "_meta": {"version": 1, "note": "Draft from outputs_cov A_raw and CommonSketch B for all ten classes. fish tail is tail_fin; guitar soundhole is sound_hole. Keep generic fins distinct from named fins, face distinct from head, and windows distinct from attic_window. Bicycle B contains BOTH seat and saddle: exact B matches take precedence over aliases, so A seat matches B seat only; the saddle/seat sensitivity must be reported separately. No guessed anatomical equivalences."},
+  "airplane": {},
+  "bicycle": {"wheel": ["wheels", "tires", "tyres"], "saddle": ["seat"]},
+  "elephant": {},
+  "fish": {"tail_fin": ["tail"]},
+  "flower": {},
+  "guitar": {"sound_hole": ["soundhole"], "strings": ["string"], "tuning_pegs": ["tuners", "machine_heads", "pegs"]},
+  "horse": {},
+  "house": {},
+  "rabbit": {},
+  "teapot": {}
+}

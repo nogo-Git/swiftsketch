@@ -121,6 +121,23 @@ def build_parser():
         help="include the input caption in the semantic-part VLM prompt",
     )
     parser.add_argument(
+        "--element_candidates", choices=["none", "commonsketch"],
+        default="none",
+    )
+    parser.add_argument(
+        "--candidate_filter", choices=["visible", "all"], default="visible",
+    )
+    parser.add_argument(
+        "--commonsketch_elements_path", default=os.path.expanduser(
+            "~/sketch/sea/data/CommonSketch/metadata/commonsense_elements.json"
+        ),
+    )
+    parser.add_argument(
+        "--reference_visibility_root", default=os.path.expanduser(
+            "~/sketch/eval/outputs_eval_20260825"
+        ),
+    )
+    parser.add_argument(
         "--rebuild_reference", type=parse_bool, nargs="?",
         const=True, default=False,
     )

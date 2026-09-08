@@ -362,6 +362,15 @@ def save_grad_meta(args, renderer, geo_crit, reference):
     semantic_metadata = {
         "vlm_model": getattr(args, "semantic_vlm_model", ""),
         "use_caption": bool(getattr(args, "use_caption", False)),
+        "image_id": Path(args.target).stem,
+        "class": getattr(args, "object_name", ""),
+        "condition": {
+            "element_candidates": getattr(args, "element_candidates", "none"),
+            "candidate_filter": getattr(args, "candidate_filter", "visible"),
+            "use_caption": bool(getattr(args, "use_caption", False)),
+        },
+        "candidates_offered": [],
+        "sam_retained_parts": [],
         "max_parts": int(getattr(args, "max_parts", 8)),
         "vlm_seed": int(getattr(args, "vlm_seed", 0)),
         "vlm_temperature": float(getattr(args, "vlm_temperature", 0.3)),
@@ -372,6 +381,17 @@ def save_grad_meta(args, renderer, geo_crit, reference):
         "vlm_fallback": False,
     }
     semantic_metadata.update(getattr(renderer, "semantic_cache_info", {}))
+    semantic_metadata["image_id"] = (
+        semantic_metadata.get("image_id") or Path(args.target).stem
+    )
+    semantic_metadata["class"] = (
+        semantic_metadata.get("class") or getattr(args, "object_name", "")
+    )
+    semantic_metadata["condition"] = semantic_metadata.get("condition") or {
+        "element_candidates": getattr(args, "element_candidates", "none"),
+        "candidate_filter": getattr(args, "candidate_filter", "visible"),
+        "use_caption": bool(getattr(args, "use_caption", False)),
+    }
     semantic_metadata["Q"] = reference_count
     metadata = {
         "canvas_width": int(renderer.canvas_width),

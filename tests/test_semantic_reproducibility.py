@@ -42,6 +42,19 @@ class SemanticSchemaTests(unittest.TestCase):
             )
             self.assertIn(f"\nObject: object\nCaption: {caption}", prompted)
 
+    def test_candidate_block_follows_rules_and_precedes_ranking(self):
+        prompt = _build_prompt(
+            "house", "", 8, candidate_parts=["attic_window", "door"]
+        )
+        granularity = prompt.index("Granularity rule")
+        excluded = prompt.index("Exclude:")
+        candidates = prompt.index("Candidate parts commonly associated")
+        ranking = prompt.index("Rank the parts")
+        self.assertLess(granularity, candidates)
+        self.assertLess(excluded, candidates)
+        self.assertLess(candidates, ranking)
+        self.assertIn("attic window, door", prompt)
+
     def test_weights_are_normalized_even_when_not_100(self):
         parts = parse_components(json.dumps({"parts": [
             {"name": "wheels", "phrase": "wheel", "count": 2, "weight": 20},
@@ -197,7 +210,13 @@ class ReferenceCacheTests(unittest.TestCase):
                 self.assertTrue(second[3]["cache_hit"])
                 self.assertEqual(first[3]["sam_dropped_parts"], ["tail"])
                 self.assertEqual(first[3]["n_parts_returned"], 2)
-                self.assertEqual(first[3]["parts"][0]["weight"], 1.0)
+                self.assertEqual(first[3]["parts"][0]["weight"], 0.6)
+                self.assertEqual(first[3]["sam_retained_parts"][0]["weight"], 1.0)
+                self.assertEqual(first[3]["condition"], {
+                    "element_candidates": "none", "candidate_filter": "visible",
+                    "use_caption": False,
+                })
+                self.assertFalse(first[3]["parts"][0]["from_candidate"])
 
                 args.rebuild_reference = True
                 semantic_pipeline.prepare_auto_semantic_data(

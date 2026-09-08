@@ -2,6 +2,11 @@ import os
 import sys
 from pathlib import Path
 
+from element_candidates import (
+    annotate_parts,
+    resolve_candidate_parts,
+)
+
 from semantic_part_enumerator import (
     DEFAULT_QWEN25_VL_MODEL,
     SemanticPartEnumeration,
@@ -17,11 +22,32 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
     seed = int(getattr(args, "vlm_seed", 0))
     temperature = float(getattr(args, "vlm_temperature", 0.3))
     use_caption = bool(getattr(args, "use_caption", False))
+    class_name = getattr(args, "object_name", "")
+    candidate_mode = getattr(args, "element_candidates", "none")
+    candidate_filter = getattr(args, "candidate_filter", "visible")
+    candidate_parts = resolve_candidate_parts(
+        candidate_mode,
+        candidate_filter,
+        class_name,
+        args.target,
+        commonsketch_elements_path=getattr(
+            args, "commonsketch_elements_path", None
+        ),
+        reference_visibility_root=getattr(
+            args, "reference_visibility_root", None
+        ),
+    )
+    condition = {
+        "element_candidates": candidate_mode,
+        "candidate_filter": candidate_filter,
+        "use_caption": use_caption,
+    }
     prompt = _build_prompt(
-        getattr(args, "object_name", ""),
+        class_name,
         getattr(args, "caption", ""),
         max_parts,
         use_caption=use_caption,
+        candidate_parts=candidate_parts,
     )
     cache_hash = compute_cache_hash(
         args.target,
@@ -45,7 +71,7 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
 
     enumeration = enumerate_semantic_parts(
         image=image,
-        object_name=getattr(args, "object_name", ""),
+        object_name=class_name,
         caption=getattr(args, "caption", ""),
         model_id=model_id,
         device=device,
@@ -53,6 +79,7 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         seed=seed,
         temperature=temperature,
         use_caption=use_caption,
+        candidate_parts=candidate_parts,
     )
     original_components = list(enumeration.components)
     requested_parts = [component.name for component in original_components]
@@ -89,12 +116,24 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
             f"[semantic_segmenter] dropped parts: {','.join(dropped)}",
             flush=True,
         )
+    annotated_vlm_parts = annotate_parts(
+        [component.public_dict() for component in original_components],
+        candidate_parts, class_name,
+    )
+    annotated_retained_parts = annotate_parts(
+        [component.public_dict() for component in enumeration.components],
+        candidate_parts, class_name,
+    )
 
     payload = {
-        "schema_version": 2,
+        "schema_version": 3,
+        "image_id": Path(args.target).stem,
+        "class": class_name,
+        "condition": condition,
+        "candidates_offered": list(candidate_parts or []),
         "raw_output": enumeration.raw_text,
-        "vlm_parts": [component.public_dict() for component in original_components],
-        "parts": [component.public_dict() for component in enumeration.components],
+        "vlm_parts": annotated_vlm_parts,
+        "parts": annotated_retained_parts,
         "sam_dropped_parts": dropped,
         "vlm_fallback": bool(enumeration.fallback),
         "parse_failed": bool(enumeration.parse_failed),
@@ -152,9 +191,26 @@ def _make_segmenter(args, device):
     raise ValueError(f"Unknown semantic segmenter: {name}")
 
 
+def _metadata_parts(items):
+    parts = [dict(item) for item in items]
+    for part in parts:
+        part.setdefault("from_candidate", False)
+        part.setdefault("matched_candidate", None)
+    return parts
+
+
 def _cache_info(payload, cache, enumeration, cache_hit):
+    raw_parts = _metadata_parts(payload.get("vlm_parts", payload.get("parts", [])))
+    retained_parts = _metadata_parts(payload.get("parts", []))
+    candidates = list(payload.get("candidates_offered", []))
+    condition = dict(payload.get("condition", {}))
     return {
         "vlm_model": payload.get("model_id", DEFAULT_QWEN25_VL_MODEL),
+        "image_id": payload.get("image_id", ""),
+        "class": payload.get("class", ""),
+        "condition": condition,
+        "candidates_offered": candidates,
+        "sam_retained_parts": retained_parts,
         "max_parts": int(payload.get("max_parts", 8)),
         "vlm_seed": int(payload.get("vlm_seed", 0)),
         "vlm_temperature": float(payload.get("vlm_temperature", 0.3)),
@@ -163,7 +219,7 @@ def _cache_info(payload, cache, enumeration, cache_hit):
             payload.get("vlm_parts", payload.get("parts", []))
         ),
         "cache_hash": cache.cache_hash,
-        "parts": [component.public_dict() for component in enumeration.components],
+        "parts": raw_parts,
         "sam_dropped_parts": list(payload.get("sam_dropped_parts", [])),
         "vlm_fallback": bool(payload.get("vlm_fallback", False)),
         "cache_hit": bool(cache_hit),
