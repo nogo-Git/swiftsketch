@@ -1,0 +1,63 @@
+{
+  "cpu_tests": 79,
+  "cpu_result": "OK (skipped=1; GPU opt-in)",
+  "gpu_strict_smoke": "FAILED: prechange repeated runs also exceed specified tolerance",
+  "gpu_atol": 0.001,
+  "gpu_rtol": 0.0001,
+  "baseline_repeat_matched_control_max_px": 2.4276123046875,
+  "before_after_matched_control_max_px": 2.8052978515625,
+  "before_after_loss_max_abs": {
+    "pos": 0.04619264602661133,
+    "cov": 0.01451873779296875,
+    "total": 0.0005505084991455078
+  },
+  "baseline_repeat_loss_max_abs": {
+    "pos": 0.03234672546386719,
+    "cov": 0.04959869384765625,
+    "total": 0.0007683038711547852
+  },
+  "reference_Q": 4387,
+  "reference_equal_fields": [
+    "edge_pts",
+    "edge_w",
+    "D_E",
+    "edge_mask",
+    "size"
+  ],
+  "reference_e_hat_max_abs": 1.1920928955078125e-07,
+  "diagnostic_num_iter": 101,
+  "diagnostic_rows": 101,
+  "diagnostic_step_100": {
+    "step": "100",
+    "g_sds": "0.0013443543575704098",
+    "g_geo": "0.002290907548740506",
+    "ratio": "1.7040950059890747",
+    "cos": "0.4503781497478485",
+    "g_sds_ema": "0.00796975781051461",
+    "g_geo_ema": "0.00376645921540811",
+    "tau": "4.66652313580087",
+    "w_geo": "0.10022576045508787",
+    "w_anc": "0.0",
+    "pos": "2.9047985076904297",
+    "cov": "10.243575096130371",
+    "tan": "0.0",
+    "anc": "0.0",
+    "total": "0.13178057968616486",
+    "precision": "0.8499059081077576",
+    "recall": "0.6952689290046692",
+    "f": "0.7648496031761169",
+    "disp_all": "41.69455337524414",
+    "disp_surface": "41.69455337524414",
+    "disp_interior": "",
+    "g_pos": "0.001178692327812314",
+    "g_cov": "0.0013200402026996017",
+    "g_tan": "0.0",
+    "g_anc": "0.0",
+    "g_tpl": "0.0",
+    "g_pos_surface": "0.001178692327812314",
+    "g_cov_surface": "0.0013200402026996017",
+    "g_tpl_interior": "",
+    "edge_w_sum": "",
+    "edge_nnz": ""
+  }
+}
