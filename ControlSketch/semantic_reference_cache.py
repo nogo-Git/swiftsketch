@@ -16,6 +16,23 @@ class ReferenceCache:
         self.parts_path = self.entry_dir / "parts.json"
         self.masks_path = self.entry_dir / "masks.npz"
         self.reference_path = self.entry_dir / "reference.npz"
+        self.reference_key = None
+
+    def set_reference_key(self, reference_key):
+        """Select a geometry variant without invalidating VLM/SAM data."""
+        valid = reference_key and all(
+            char in "0123456789abcdef" for char in reference_key
+        )
+        if not valid:
+            raise ValueError("reference_key must be a nonempty lowercase hex digest")
+        self.reference_key = reference_key
+        self.reference_path = self.entry_dir / f"reference_{reference_key}.npz"
+        legacy_exists = (self.entry_dir / "reference.npz").is_file()
+        if not self.reference_ready and legacy_exists:
+            print(
+                "[semantic_cache] ignoring legacy reference.npz; rebuilding geometry",
+                flush=True,
+            )
 
     @property
     def semantic_ready(self):
@@ -74,6 +91,28 @@ class ReferenceCache:
             "size": np.asarray(reference["size"], dtype=np.int64),
         }
         _atomic_npz(self.reference_path, arrays)
+
+
+def compute_reference_key(layers, size, min_len=15, blur=1.0, rho=2.0,
+                          layer_types=None):
+    """Hash geometry settings and actual layers, including mask/transform changes."""
+    layers = list(layers)
+    kinds = (
+        list(layer_types) if layer_types is not None
+        else ["mask_or_edge"] * len(layers)
+    )
+    if len(kinds) != len(layers):
+        raise ValueError("Each reference layer must have a layer type")
+    descriptions = []
+    for kind, (mask, weight) in zip(kinds, layers):
+        array = np.ascontiguousarray(_tensor_numpy(mask), dtype=bool)
+        descriptions.append({"type": kind, "weight": float(weight),
+                             "shape": list(array.shape),
+                             "mask_hash": hashlib.sha256(array.tobytes()).hexdigest()})
+    settings = {"version": 1, "min_len": int(min_len), "blur": float(blur),
+                "rho": float(rho), "size": list(size), "layers": descriptions}
+    encoded = json.dumps(settings, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()[:24]
 
 
 def compute_cache_hash(

@@ -40,6 +40,7 @@ from losses.geo_loss import (
     grad_norm_ratio,
 )
 from semantic_init import parse_semantic_weights
+from semantic_reference_cache import compute_reference_key
 
 
 GRAD_LOG_FIELDS = [
@@ -387,6 +388,8 @@ def save_grad_meta(args, renderer, geo_crit, reference):
         "input_image_path": str(Path(args.target).resolve()),
     }
     metadata.update(semantic_metadata)
+    reference_cache = getattr(renderer, "semantic_reference_cache", None)
+    metadata["reference_key"] = getattr(reference_cache, "reference_key", None)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     with open(output_dir / "meta.json", "w", encoding="utf-8") as meta_file:
@@ -431,10 +434,35 @@ def main(args):
                 "per stroke."
             )
         reference_cache = getattr(renderer, "semantic_reference_cache", None)
+        reference_layers = []
+        if renderer.semantic_part_masks:
+            parts = list(renderer.semantic_part_masks)
+            weights_text = getattr(
+                renderer, "semantic_weights_text", args.semantic_weights
+            )
+            importance = parse_semantic_weights(weights_text, parts)
+            reference_layers.extend(
+                (renderer.semantic_part_masks[part], 3.0 * importance[part])
+                for part in parts
+            )
+        else:
+            reference_layers.append(
+                (renderer.mask.detach().cpu().numpy(), 3.0)
+            )
+        reference_layers.sort(key=lambda item: item[1])
+        if reference_cache is not None:
+            reference_cache.set_reference_key(compute_reference_key(
+                reference_layers,
+                size=(renderer.canvas_height, renderer.canvas_width),
+                min_len=args.geo_min_component_len,
+                blur=args.geo_blur,
+                rho=args.geo_structure_rho,
+            ))
         use_cached_reference = (
             reference_cache is not None
             and reference_cache.reference_ready
             and not args.rebuild_reference
+            and not args.rebuild_geo_reference
         )
         if use_cached_reference:
             reference = reference_cache.load_reference(args.device)
@@ -446,24 +474,11 @@ def main(args):
                     flush=True,
                 )
         if use_cached_reference:
-            print("[semantic_cache] loaded reference.npz", flush=True)
+            print(
+                f"[semantic_cache] loaded {reference_cache.reference_path.name}",
+                flush=True,
+            )
         else:
-            reference_layers = []
-            if renderer.semantic_part_masks:
-                parts = list(renderer.semantic_part_masks)
-                weights_text = getattr(
-                    renderer, "semantic_weights_text", args.semantic_weights
-                )
-                importance = parse_semantic_weights(weights_text, parts)
-                reference_layers.extend(
-                    (renderer.semantic_part_masks[part], 3.0 * importance[part])
-                    for part in parts
-                )
-            else:
-                reference_layers.append(
-                    (renderer.mask.detach().cpu().numpy(), 3.0)
-                )
-            reference_layers.sort(key=lambda item: item[1])
             reference = build_reference(
                 reference_layers,
                 size=(renderer.canvas_height, renderer.canvas_width),

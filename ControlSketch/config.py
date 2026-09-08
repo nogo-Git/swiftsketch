@@ -2,9 +2,7 @@ import argparse
 import os
 import random
 import numpy as np
-import pydiffvg
 import torch
-import wandb
 
 
 
@@ -46,7 +44,7 @@ def set_seed(seed):
     torch.backends.cudnn.benchmark = False
 
 
-def parse_arguments():
+def build_parser():
     parser = argparse.ArgumentParser()
 
     # =================================
@@ -123,6 +121,11 @@ def parse_arguments():
         const=True, default=False,
     )
     parser.add_argument("--cache_dir", type=str, default="")
+    parser.add_argument(
+        "--rebuild_geo_reference", type=parse_bool, nargs="?",
+        const=True, default=False,
+        help="rebuild only geometry fields, retaining cached VLM/SAM results",
+    )
     parser.add_argument("--semantic_vlm_weight_min", type=float, default=0.5)
     parser.add_argument("--semantic_vlm_weight_max", type=float, default=4.0)
     parser.add_argument("--semantic_fallback", type=str, default="kmeans",
@@ -216,6 +219,14 @@ def parse_arguments():
                         help="Choose between depth, hed, scribble, seg, canny, normal")
    
 
+    return parser
+
+
+def parse_arguments():
+    import pydiffvg
+    import wandb
+
+    parser = build_parser()
     args = parser.parse_args()
     if args.grad_log_every < 1:
         parser.error("--grad_log_every must be at least 1")
