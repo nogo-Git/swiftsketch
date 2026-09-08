@@ -16,10 +16,12 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
     max_parts = int(getattr(args, "max_parts", 8))
     seed = int(getattr(args, "vlm_seed", 0))
     temperature = float(getattr(args, "vlm_temperature", 0.3))
+    use_caption = bool(getattr(args, "use_caption", False))
     prompt = _build_prompt(
         getattr(args, "object_name", ""),
         getattr(args, "caption", ""),
         max_parts,
+        use_caption=use_caption,
     )
     cache_hash = compute_cache_hash(
         args.target,
@@ -50,6 +52,7 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         max_parts=max_parts,
         seed=seed,
         temperature=temperature,
+        use_caption=use_caption,
     )
     original_components = list(enumeration.components)
     requested_parts = [component.name for component in original_components]
@@ -100,6 +103,7 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         "max_parts": max_parts,
         "vlm_seed": seed,
         "vlm_temperature": temperature,
+        "use_caption": use_caption,
     }
     cache.save_parts(payload)
     cache.save_masks(masks)
@@ -154,6 +158,7 @@ def _cache_info(payload, cache, enumeration, cache_hit):
         "max_parts": int(payload.get("max_parts", 8)),
         "vlm_seed": int(payload.get("vlm_seed", 0)),
         "vlm_temperature": float(payload.get("vlm_temperature", 0.3)),
+        "use_caption": bool(payload.get("use_caption", False)),
         "n_parts_returned": len(
             payload.get("vlm_parts", payload.get("parts", []))
         ),

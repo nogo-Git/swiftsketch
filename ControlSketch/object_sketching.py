@@ -361,6 +361,7 @@ def save_grad_meta(args, renderer, geo_crit, reference):
     )
     semantic_metadata = {
         "vlm_model": getattr(args, "semantic_vlm_model", ""),
+        "use_caption": bool(getattr(args, "use_caption", False)),
         "max_parts": int(getattr(args, "max_parts", 8)),
         "vlm_seed": int(getattr(args, "vlm_seed", 0)),
         "vlm_temperature": float(getattr(args, "vlm_temperature", 0.3)),

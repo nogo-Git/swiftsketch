@@ -123,12 +123,18 @@ def enumerate_semantic_parts(
     weight_max=None,
     seed=0,
     temperature=0.3,
+    use_caption=False,
     prompt_kind="new",
     runner=None,
 ):
     del weight_min, weight_max  # Legacy arguments; weights are now normalized.
     prompt_builder = _build_prompt if prompt_kind == "new" else _build_old_prompt
-    prompt = prompt_builder(object_name, caption, max_parts)
+    prompt = prompt_builder(
+        object_name,
+        caption,
+        max_parts,
+        use_caption=use_caption,
+    )
     raw_text = ""
     last_error = None
     parse_failed = False
@@ -179,9 +185,13 @@ def enumerate_semantic_parts(
     )
 
 
-def _build_prompt(object_name, caption, max_parts):
-    del caption  # The requested schema includes only the object-name context.
-    ctx = f"\nObject: {object_name}" if object_name else ""
+def _build_prompt(object_name, caption, max_parts, use_caption=False):
+    context_lines = []
+    if object_name:
+        context_lines.append(f"Object: {object_name}")
+    if use_caption and caption:
+        context_lines.append(f"Caption: {caption}")
+    ctx = "\n" + "\n".join(context_lines) if context_lines else ""
     return f"""You are labeling parts of an object so that a line drawing can be initialized.
 
 List the drawable parts of the main foreground object. Use as many or as few
@@ -209,7 +219,8 @@ Return only JSON, no prose:
 {ctx}"""
 
 
-def _build_old_prompt(object_name, caption, max_parts):
+def _build_old_prompt(object_name, caption, max_parts, use_caption=False):
+    del use_caption
     context = ""
     if object_name:
         context += f"\nKnown object name: {object_name}"

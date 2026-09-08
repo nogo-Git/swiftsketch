@@ -117,6 +117,10 @@ def build_parser():
     parser.add_argument("--vlm_seed", type=int, default=0)
     parser.add_argument("--vlm_temperature", type=float, default=0.3)
     parser.add_argument(
+        "--use_caption", type=parse_bool, nargs="?", const=True, default=False,
+        help="include the input caption in the semantic-part VLM prompt",
+    )
+    parser.add_argument(
         "--rebuild_reference", type=parse_bool, nargs="?",
         const=True, default=False,
     )

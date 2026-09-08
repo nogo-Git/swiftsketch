@@ -18,6 +18,7 @@ sys.path.insert(0, str(CONTROL_SKETCH))
 import semantic_pipeline
 from semantic_init import allocate
 from semantic_part_enumerator import (
+    _build_prompt,
     SemanticComponent,
     SemanticPartEnumeration,
     enumerate_semantic_parts,
@@ -27,6 +28,20 @@ from semantic_reference_cache import ReferenceCache, compute_cache_hash
 
 
 class SemanticSchemaTests(unittest.TestCase):
+    def test_caption_is_opt_in_and_default_prompt_is_unchanged(self):
+        captions = [
+            "a silver airplane flying on a white background",
+            "a rabbit sitting in profile",
+            "a house with an attic window",
+        ]
+        baseline = _build_prompt("object", "", 8)
+        for caption in captions:
+            self.assertEqual(_build_prompt("object", caption, 8), baseline)
+            prompted = _build_prompt(
+                "object", caption, 8, use_caption=True
+            )
+            self.assertIn(f"\nObject: object\nCaption: {caption}", prompted)
+
     def test_weights_are_normalized_even_when_not_100(self):
         parts = parse_components(json.dumps({"parts": [
             {"name": "wheels", "phrase": "wheel", "count": 2, "weight": 20},
