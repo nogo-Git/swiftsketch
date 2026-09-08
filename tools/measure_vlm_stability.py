@@ -13,6 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL_SKETCH = ROOT / "ControlSketch"
 sys.path.insert(0, str(CONTROL_SKETCH))
+from element_candidates import resolve_candidate_parts  # noqa: E402
 
 from semantic_part_enumerator import (  # noqa: E402
     DEFAULT_QWEN25_VL_MODEL,
@@ -67,10 +68,17 @@ def _pair_metrics(runs):
     return float(np.mean(jaccards)), float(np.mean(l1_distances))
 
 
-def _measure(image, runner, repeat, prompt_kind, max_parts, temperature):
+def _measure(
+    image, runner, repeat, prompt_kind, max_parts, temperature,
+    object_name, caption, use_caption, candidate_parts,
+):
     runs = [
         enumerate_semantic_parts(
             image=image,
+            object_name=object_name,
+            caption=caption,
+            use_caption=use_caption,
+            candidate_parts=candidate_parts,
             model_id=runner.model_id,
             device=runner.device,
             max_parts=max_parts,
@@ -110,6 +118,18 @@ def main():
     parser.add_argument("--max_parts", type=int, default=8)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--output", default="stability.csv")
+    parser.add_argument("--object-name", default="")
+    parser.add_argument("--caption", default="")
+    parser.add_argument("--use-caption", action="store_true")
+    parser.add_argument(
+        "--element-candidates", choices=["none", "commonsketch"],
+        default="none",
+    )
+    parser.add_argument(
+        "--candidate-filter", choices=["visible", "all"], default="visible",
+    )
+    parser.add_argument("--commonsketch-elements-path")
+    parser.add_argument("--reference-visibility-root")
     args = parser.parse_args()
     if args.repeat < 2:
         parser.error("--repeat must be at least 2")
@@ -122,10 +142,25 @@ def main():
     rows = []
     for path in paths:
         image = Image.open(path).convert("RGB")
-        row = {"image": str(path), "prompt": args.prompt}
+        row = {
+            "image": str(path), "prompt": args.prompt,
+            "element_candidates": args.element_candidates,
+            "use_caption": args.use_caption,
+        }
+        class_name = args.object_name or path.parent.name
+        candidates = resolve_candidate_parts(
+            args.element_candidates,
+            args.candidate_filter,
+            class_name,
+            path,
+            commonsketch_elements_path=args.commonsketch_elements_path,
+            reference_visibility_root=args.reference_visibility_root,
+        )
         for label, temperature in temperatures:
             metrics = _measure(
-                image, runner, args.repeat, args.prompt, args.max_parts, temperature
+                image, runner, args.repeat, args.prompt, args.max_parts,
+                temperature, class_name, args.caption,
+                args.use_caption, candidates,
             )
             row[f"temperature_{label}"] = temperature
             for name, value in metrics.items():

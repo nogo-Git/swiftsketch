@@ -49,7 +49,11 @@ def _detail_image_id(detail, detail_path=None):
     class_name = normalize_class_name(detail.get("class_name", ""))
     class_token = class_name.replace(" ", "_") + "_"
     pattern = re.compile(rf"^{re.escape(class_token)}(\d+)(?:_|$)")
-    sources = [detail.get("reference_image", ""), detail.get("sketch_image", ""), detail_path or ""]
+    sources = [
+        detail.get("reference_image", ""),
+        detail.get("sketch_image", ""),
+        detail_path or "",
+    ]
     for source in sources:
         for part in reversed(Path(source).parts):
             match = pattern.match(Path(part).stem)
