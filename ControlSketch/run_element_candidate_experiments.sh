@@ -13,7 +13,7 @@ commonsketch_json="${COMMONSKETCH_JSON:-$HOME/sketch/sea/data/CommonSketch/metad
 visibility_root="${REFERENCE_VISIBILITY_ROOT:-$HOME/sketch/eval/outputs_eval_20260825}"
 candidate_filter="${CANDIDATE_FILTER:-visible}"
 vlm_seed="${VLM_SEED:-0}"
-read -r -a conditions <<< "${CONDITIONS:-C0 C1 C2}"
+read -r -a conditions <<< "${CONDITIONS:-C0 C1 C2 C3}"
 read -r -a seeds <<< "${SEEDS:-0 1 2}"
 stroke_counts=(16 24 32)
 
@@ -38,7 +38,8 @@ for condition in "${conditions[@]}"; do
         C0) element_candidates=none; use_caption=false ;;
         C1) element_candidates=none; use_caption=true ;;
         C2) element_candidates=commonsketch; use_caption=false ;;
-        *) echo "Unsupported condition before C3 commit: $condition" >&2; exit 1 ;;
+        C3) element_candidates=commonsketch; use_caption=true ;;
+        *) echo "Unsupported condition: $condition" >&2; exit 1 ;;
     esac
     condition_root="$output_root/$condition"
     cache_dir="$condition_root/cache"
