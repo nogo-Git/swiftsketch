@@ -16,7 +16,23 @@ def main():
     parser.add_argument("--parts_json", required=True)
     parser.add_argument("--checkpoint_path", default="")
     parser.add_argument("--confidence_threshold", type=float, default=0.5)
+    parser.add_argument(
+        "--record_threshold", type=float, default=None,
+        help="keep detections down to this score so a present=false element "
+             "still carries a number. Defaults to the confidence threshold, "
+             "which reproduces the historical output exactly.",
+    )
+    parser.add_argument(
+        "--max_record_masks", type=int, default=8,
+        help="masks stored per prompt, highest scoring first. Scores are stored "
+             "for every detection above the record threshold regardless.",
+    )
     args = parser.parse_args()
+
+    record_threshold = (
+        args.confidence_threshold if args.record_threshold is None
+        else min(args.record_threshold, args.confidence_threshold)
+    )
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
     local_sam3_repo = os.path.join(script_dir, "sam3")
@@ -47,15 +63,20 @@ def main():
     processor = Sam3Processor(
         model,
         device=device,
-        confidence_threshold=args.confidence_threshold,
+        confidence_threshold=record_threshold,
     )
 
     image = Image.open(args.image).convert("RGB")
+    # The image is encoded once and reused for every prompt.
     with inference_context():
         state = processor.set_image(image)
 
     save_dict = {}
-    meta = {}
+    meta = {
+        "confidence_threshold": float(args.confidence_threshold),
+        "record_threshold": float(record_threshold),
+        "parts": {},
+    }
 
     for item in parts:
         part = item["part"]
@@ -69,27 +90,40 @@ def main():
         scores = output.get("scores")
 
         if masks is None or len(masks) == 0:
-            meta[part] = {"prompt": prompt, "num_masks": 0}
+            meta["parts"][part] = {
+                "prompt": prompt, "num_detections": 0, "scores": [],
+                "max_score": 0.0,
+            }
             continue
 
         masks = masks.detach().cpu()
         if masks.ndim == 4 and masks.shape[1] == 1:
             masks = masks[:, 0]
-
-        if torch.is_floating_point(masks):
-            masks_np = masks.to(torch.float32).numpy()
-        else:
-            masks_np = masks.numpy()
-        boxes_np = boxes.detach().to(torch.float32).cpu().numpy()
         scores_cpu = scores.detach().to(torch.float32).cpu()
-        save_dict[f"{part}__masks"] = (masks_np > 0).astype(np.uint8)
-        save_dict[f"{part}__boxes"] = boxes_np
-        save_dict[f"{part}__scores"] = scores_cpu.numpy()
+        boxes_np = boxes.detach().to(torch.float32).cpu().numpy()
 
-        meta[part] = {
+        # Detections keep their query order, which is what the production
+        # selection walks. Store the highest scoring ones and the index each
+        # came from so that order can be rebuilt.
+        order = torch.argsort(scores_cpu, descending=True)[:args.max_record_masks]
+        kept = masks[order]
+        if torch.is_floating_point(kept):
+            kept_np = kept.to(torch.float32).numpy()
+        else:
+            kept_np = kept.numpy()
+
+        save_dict[f"{part}__masks"] = (kept_np > 0).astype(np.uint8)
+        save_dict[f"{part}__boxes"] = boxes_np[order.numpy()]
+        save_dict[f"{part}__scores"] = scores_cpu[order].numpy()
+        save_dict[f"{part}__indices"] = order.numpy().astype(np.int32)
+        save_dict[f"{part}__all_scores"] = scores_cpu.numpy()
+
+        meta["parts"][part] = {
             "prompt": prompt,
-            "num_masks": int(masks.shape[0]),
-            "scores": [float(s) for s in scores_cpu],
+            "num_detections": int(scores_cpu.numel()),
+            "num_stored_masks": int(len(order)),
+            "scores": [float(value) for value in scores_cpu[order]],
+            "max_score": float(scores_cpu.max()),
         }
 
     save_dict["__meta__"] = np.array(json.dumps(meta), dtype=object)

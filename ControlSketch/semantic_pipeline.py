@@ -7,10 +7,17 @@ from element_candidates import (
     resolve_candidate_parts,
 )
 
+from element_targets import (
+    load_noun_phrase_rules,
+    resolve_targets,
+)
+
 from semantic_part_enumerator import (
     DEFAULT_QWEN25_VL_MODEL,
+    SemanticComponent,
     SemanticPartEnumeration,
     _build_prompt,
+    _renormalize,
     enumerate_semantic_parts,
 )
 from semantic_reference_cache import ReferenceCache, compute_cache_hash
@@ -37,10 +44,14 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
             args, "reference_visibility_root", None
         ),
     )
+    element_source = getattr(args, "element_source", "vlm_filtered")
+    weight_source = getattr(args, "weight_source", "vlm")
     condition = {
         "element_candidates": candidate_mode,
         "candidate_filter": candidate_filter,
         "use_caption": use_caption,
+        "element_source": element_source,
+        "weight_source": weight_source,
     }
     prompt = _build_prompt(
         class_name,
@@ -49,9 +60,17 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         use_caption=use_caption,
         candidate_parts=candidate_parts,
     )
+    # The default condition keeps the historical hash, so existing caches stay
+    # valid; anything else gets its own entry.
+    cache_prompt = prompt
+    if (element_source, weight_source) != ("vlm_filtered", "vlm"):
+        cache_prompt = (
+            f"{prompt}\n[element_source={element_source}"
+            f" weight_source={weight_source}]"
+        )
     cache_hash = compute_cache_hash(
         args.target,
-        prompt,
+        cache_prompt,
         model_id,
         max_parts,
         seed,
@@ -82,19 +101,43 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         candidate_parts=candidate_parts,
     )
     original_components = list(enumeration.components)
-    requested_parts = [component.name for component in original_components]
-    masks = {}
+    targets = None
+    if element_source == "vlm_filtered":
+        requested_parts = [component.name for component in original_components]
+        part_queries = enumeration.part_queries
+        segmenter_object_name = getattr(args, "object_name", "")
+        skip_segmentation = enumeration.fallback
+    else:
+        targets = resolve_targets(
+            class_name,
+            element_source,
+            qwen_components=original_components,
+            rules=load_noun_phrase_rules(
+                getattr(args, "noun_phrase_rules", None) or None
+            ),
+            weight_root=getattr(args, "element_weight_root", None) or None,
+        )
+        requested_parts = [target["element_id"] for target in targets]
+        part_queries = {
+            target["element_id"]: target["noun_phrase"] for target in targets
+        }
+        # The noun phrases already decide whether the class name is present.
+        segmenter_object_name = ""
+        skip_segmentation = False
 
-    if requested_parts and not enumeration.fallback:
+    masks = {}
+    records = {}
+
+    if requested_parts and not skip_segmentation:
         try:
             segmenter = _make_segmenter(args, device)
             if segmenter is not None:
-                masks = segmenter.segment_parts(
+                masks, records = segmenter.segment_parts_detailed(
                     image=image,
                     parts=requested_parts,
                     foreground_mask=foreground_mask,
-                    object_name=getattr(args, "object_name", ""),
-                    part_queries=enumeration.part_queries,
+                    object_name=segmenter_object_name,
+                    part_queries=part_queries,
                 )
         except Exception as error:
             print(
@@ -103,6 +146,7 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
                 flush=True,
             )
             masks = {}
+            records = {}
 
     retained = [
         name for name in requested_parts
@@ -110,12 +154,21 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
     ]
     dropped = [name for name in requested_parts if name not in retained]
     masks = {name: masks[name] for name in retained}
-    enumeration = enumeration.filtered(retained)
+    if targets is None:
+        enumeration = enumeration.filtered(retained)
+    else:
+        enumeration = _enumeration_from_targets(
+            targets, retained, weight_source, original_components
+        )
     if dropped:
         print(
             f"[semantic_segmenter] dropped parts: {','.join(dropped)}",
             flush=True,
         )
+    element_records = _element_metadata(
+        targets, original_components, requested_parts, part_queries,
+        records, retained, class_name,
+    )
     annotated_vlm_parts = annotate_parts(
         [component.public_dict() for component in original_components],
         candidate_parts, class_name,
@@ -135,6 +188,9 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         "vlm_parts": annotated_vlm_parts,
         "parts": annotated_retained_parts,
         "sam_dropped_parts": dropped,
+        "element_source": element_source,
+        "weight_source": weight_source,
+        "elements": element_records,
         "vlm_fallback": bool(enumeration.fallback),
         "parse_failed": bool(enumeration.parse_failed),
         "attempts": int(enumeration.attempts),
@@ -150,6 +206,69 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
     _write_run_debug(args, enumeration)
     print(f"[semantic_cache] wrote={cache_hash}", flush=True)
     return enumeration, masks, cache, info
+
+
+def _enumeration_from_targets(targets, retained, weight_source, qwen_components):
+    """Rebuild the enumeration from the retained targets and the chosen weights."""
+    qwen_weights = {
+        component.name: float(component.weight) for component in qwen_components
+    }
+    kept = [target for target in targets if target["element_id"] in set(retained)]
+    components = []
+    for target in kept:
+        if weight_source == "table":
+            weight = float(target["weight"])
+        else:
+            weight = qwen_weights.get(target["element_id"], 0.0)
+        components.append(SemanticComponent(
+            name=target["element_id"],
+            phrase=target["noun_phrase"],
+            count=1,
+            weight=weight,
+        ))
+    if components and all(component.weight <= 0 for component in components):
+        # Nothing to rank by; fall back to an even split rather than dropping all.
+        for component in components:
+            component.weight = 1.0
+    # Table weights are on a 0-100 scale. Downstream expects the element weights
+    # to sum to one, because the outline layer enters w(p) at weight 1.0.
+    return SemanticPartEnumeration.from_components(_renormalize(components))
+
+
+def _element_metadata(
+    targets, qwen_components, requested_parts, part_queries, records, retained,
+    class_name,
+):
+    """One row per element sent to the segmenter, present or not."""
+    retained = set(retained)
+    by_id = {target["element_id"]: target for target in (targets or [])}
+    qwen_names = {component.name for component in qwen_components}
+    rows = []
+    for name in requested_parts:
+        target = by_id.get(name)
+        record = records.get(name, {})
+        source = target["source"] if target else "qwen"
+        rows.append({
+            "element_id": name,
+            "source": source,
+            "noun_phrase": part_queries.get(name, name),
+            "category": target["category"] if target else None,
+            "weight": target["weight"] if target else None,
+            "thin": bool(target["thin"]) if target else None,
+            "in_qwen_enumeration": name in qwen_names,
+            "sam3_present": bool(record.get("sam3_present", name in retained)),
+            "sam3_detected": bool(record.get("sam3_detected", name in retained)),
+            "sam3_score": float(record.get("sam3_score", 0.0)),
+            "n_detections": int(record.get("n_detections", 0)),
+            "n_instances": int(record.get("n_instances", 0)),
+            "mask_area": int(record.get("mask_area", 0)),
+            "fg_area": int(record.get("fg_area", 0)),
+            "area_ratio": float(record.get("area_ratio", 0.0)),
+            "instance_area_ratios": list(record.get("instance_area_ratios", [])),
+            "rejected": list(record.get("rejected", [])),
+            "retained": name in retained,
+        })
+    return rows
 
 
 def _make_segmenter(args, device):
@@ -171,6 +290,8 @@ def _make_segmenter(args, device):
             max_masks_per_part=getattr(args, "semantic_max_masks_per_part", 4),
             debug_dir=debug_dir,
             max_part_area_ratio=getattr(args, "semantic_max_part_area_ratio", 0.90),
+            record_threshold=getattr(args, "sam3_record_threshold", None),
+            max_record_masks=getattr(args, "sam3_max_record_masks", 8),
         )
     if name == "grounded_sam":
         return semantic_segmenter.GroundedSAMSegmenter(

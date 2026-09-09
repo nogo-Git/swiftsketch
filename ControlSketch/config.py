@@ -128,6 +128,37 @@ def build_parser():
         "--candidate_filter", choices=["visible", "all"], default="visible",
     )
     parser.add_argument(
+        "--element_source", choices=["vlm_filtered", "all", "commonsense"],
+        default="vlm_filtered",
+        help="which elements reach the segmenter. vlm_filtered is the current "
+             "behaviour: only what the VLM listed. commonsense sends the whole "
+             "included class table. all sends that plus any image-specific part "
+             "the VLM named. The VLM never removes an element outside "
+             "vlm_filtered; presence is decided by SAM3.",
+    )
+    parser.add_argument(
+        "--weight_source", choices=["vlm", "table"], default="vlm",
+        help="where element weights come from. vlm is the current per-image "
+             "enumeration; table is the reviewed class weight table, which is "
+             "the same for every image of a class.",
+    )
+    parser.add_argument(
+        "--element_weight_root", type=str, default="",
+        help="directory of class weight tables; defaults to configs/element_weights",
+    )
+    parser.add_argument(
+        "--noun_phrase_rules", type=str, default="",
+        help="rules mapping element ids to segmenter noun phrases; defaults to "
+             "configs/noun_phrase_rules.json",
+    )
+    parser.add_argument(
+        "--sam3_record_threshold", type=float, default=None,
+        help="keep SAM3 detections down to this score so an absent element "
+             "still carries a number. Defaults to the confidence threshold, "
+             "which reproduces the historical output.",
+    )
+    parser.add_argument("--sam3_max_record_masks", type=int, default=8)
+    parser.add_argument(
         "--commonsketch_elements_path", default=os.path.expanduser(
             "~/sketch/sea/data/CommonSketch/metadata/commonsense_elements.json"
         ),

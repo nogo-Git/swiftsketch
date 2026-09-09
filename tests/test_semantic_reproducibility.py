@@ -188,9 +188,11 @@ class ReferenceCacheTests(unittest.TestCase):
                 SemanticComponent("tail", "cat tail", 1, 0.4),
             ], raw_text='{"parts":[]}')
             segmenter = mock.Mock()
-            segmenter.segment_parts.return_value = {
-                "ears": np.ones((8, 8), dtype=np.uint8)
-            }
+            segmenter.segment_parts_detailed.return_value = (
+                {"ears": np.ones((8, 8), dtype=np.uint8)},
+                {"ears": {"sam3_present": True, "sam3_score": 0.9,
+                          "n_instances": 1}},
+            )
             with mock.patch.object(
                 semantic_pipeline, "enumerate_semantic_parts",
                 return_value=enumeration,
@@ -205,7 +207,7 @@ class ReferenceCacheTests(unittest.TestCase):
                 )
                 self.assertEqual(vlm_call.call_count, 1)
                 self.assertEqual(sam_factory.call_count, 1)
-                self.assertEqual(segmenter.segment_parts.call_count, 1)
+                self.assertEqual(segmenter.segment_parts_detailed.call_count, 1)
                 self.assertFalse(first[3]["cache_hit"])
                 self.assertTrue(second[3]["cache_hit"])
                 self.assertEqual(first[3]["sam_dropped_parts"], ["tail"])
@@ -215,6 +217,7 @@ class ReferenceCacheTests(unittest.TestCase):
                 self.assertEqual(first[3]["condition"], {
                     "element_candidates": "none", "candidate_filter": "visible",
                     "use_caption": False,
+                    "element_source": "vlm_filtered", "weight_source": "vlm",
                 })
                 self.assertFalse(first[3]["parts"][0]["from_candidate"])
 
@@ -223,7 +226,7 @@ class ReferenceCacheTests(unittest.TestCase):
                     args, image, np.ones((8, 8)), "cpu"
                 )
                 self.assertEqual(vlm_call.call_count, 2)
-                self.assertEqual(segmenter.segment_parts.call_count, 2)
+                self.assertEqual(segmenter.segment_parts_detailed.call_count, 2)
 
     def test_reference_roundtrip_is_bitwise_identical(self):
         with tempfile.TemporaryDirectory() as temp_dir:

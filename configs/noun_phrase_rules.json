@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "version": 1,
+    "note": "Element ids are identifiers; SAM3 wants a short noun phrase. The default rule turns underscores into spaces and optionally prepends the class name. Overrides exist only where the identifier does not read as a phrase. Keep every phrase at or under max_words: longer prompts drift away from the part and towards the whole object."
+  },
+  "prepend_class": true,
+  "max_words": 4,
+  "class_phrase": {
+    "airplane": "airplane",
+    "bicycle": "bicycle",
+    "elephant": "elephant",
+    "fish": "fish",
+    "flower": "flower",
+    "guitar": "guitar",
+    "horse": "horse",
+    "house": "house",
+    "rabbit": "rabbit",
+    "teapot": "teapot"
+  },
+  "overrides": {
+    "airplane": {
+      "horizontal_stabilizers": "tailplane",
+      "landing_gear": "landing gear"
+    },
+    "bicycle": {
+      "chainring": "chainring",
+      "fork": "front fork"
+    },
+    "elephant": {
+      "belly": "belly"
+    },
+    "fish": {
+      "water_environment": "water"
+    },
+    "flower": {
+      "center": "flower center",
+      "ground": "ground"
+    },
+    "guitar": {
+      "sound_hole": "sound hole",
+      "tuning_pegs": "tuning pegs"
+    },
+    "horse": {
+      "mane": "mane"
+    },
+    "house": {
+      "attic_window": "attic window",
+      "door_knob": "door knob"
+    },
+    "rabbit": {
+      "hopping_motion": "motion lines",
+      "carrot": "carrot"
+    },
+    "teapot": {
+      "lid_knob": "lid knob",
+      "spout_tip": "spout tip",
+      "decorative_pattern": "decorative pattern"
+    }
+  },
+  "no_class_prefix": {
+    "flower": ["ground"],
+    "fish": ["water_environment"],
+    "rabbit": ["carrot"]
+  }
+}

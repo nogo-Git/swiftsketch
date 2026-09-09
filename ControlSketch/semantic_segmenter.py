@@ -9,6 +9,17 @@ from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor, Sam
 import os
 
 
+def _load_worker_meta(data):
+    import json
+    if "__meta__" not in data:
+        return {}
+    raw = data["__meta__"]
+    try:
+        return json.loads(str(raw.item() if hasattr(raw, "item") else raw))
+    except (ValueError, TypeError):
+        return {}
+
+
 def _to_binary_mask(mask, target_size):
     if isinstance(mask, torch.Tensor):
         tensor = mask.detach().float().cpu()
@@ -336,6 +347,8 @@ class SAM3SubprocessSegmenter:
         max_masks_per_part=4,
         debug_dir=None,
         max_part_area_ratio=0.90,
+        record_threshold=None,
+        max_record_masks=8,
     ):
         self.sam3_python = sam3_python
         self.checkpoint_path = checkpoint_path
@@ -344,11 +357,29 @@ class SAM3SubprocessSegmenter:
         self.max_masks_per_part = max_masks_per_part
         self.debug_dir = debug_dir
         self.max_part_area_ratio = max_part_area_ratio
+        # Detections below the presence threshold are still recorded, so a later
+        # experiment can move the threshold without invoking SAM3 again.
+        self.record_threshold = record_threshold
+        self.max_record_masks = max(int(max_record_masks), int(max_masks_per_part))
 
         if self.debug_dir is not None:
             os.makedirs(self.debug_dir, exist_ok=True)
 
     def segment_parts(self, image, parts, foreground_mask=None, object_name="", part_queries=None):
+        masks, _ = self.segment_parts_detailed(
+            image, parts, foreground_mask, object_name, part_queries
+        )
+        return masks
+
+    def segment_parts_detailed(
+        self, image, parts, foreground_mask=None, object_name="", part_queries=None
+    ):
+        """Return ``(masks, records)``.
+
+        ``records`` carries one entry per requested element whether or not a
+        mask survived: the score, how many detections there were, how many
+        instances came back, and which filter removed the ones that did not.
+        """
         import json
         import subprocess
         import tempfile
@@ -384,7 +415,10 @@ class SAM3SubprocessSegmenter:
                 "--parts_json", parts_path,
                 "--output", output_path,
                 "--confidence_threshold", str(self.confidence_threshold),
+                "--max_record_masks", str(self.max_record_masks),
             ]
+            if self.record_threshold is not None:
+                cmd.extend(["--record_threshold", str(self.record_threshold)])
 
             if self.checkpoint_path:
                 cmd.extend(["--checkpoint_path", self.checkpoint_path])
@@ -392,31 +426,92 @@ class SAM3SubprocessSegmenter:
             subprocess.run(cmd, check=True)
 
             data = np.load(output_path, allow_pickle=True)
+            meta = _load_worker_meta(data)
             part_masks = {}
+            records = {}
 
             min_area = int(h * w * self.min_area_ratio)
             fg_area = max(int(fg.sum()), 1)
 
             for part in parts:
+                record = {
+                    "sam3_score": float(
+                        meta.get("parts", {}).get(part, {}).get("max_score", 0.0)
+                    ),
+                    "sam3_present": False,
+                    "sam3_detected": False,
+                    "n_detections": 0,
+                    "n_instances": 0,
+                    "mask_area": 0,
+                    "fg_area": fg_area,
+                    "area_ratio": 0.0,
+                    "instance_area_ratios": [],
+                    "rejected": [],
+                }
+                records[part] = record
+
                 key = f"{part}__masks"
                 if key not in data:
                     continue
 
-                merged = np.zeros((h, w), dtype=np.uint8)
+                selected = self._production_masks(data, part)
+                record["n_detections"] = len(selected)
+                record["sam3_detected"] = bool(selected)
 
-                for mask in data[key][:self.max_masks_per_part]:
+                merged = np.zeros((h, w), dtype=np.uint8)
+                kept = 0
+                for mask, score in selected:
                     mask_np = _to_binary_mask(mask, (h, w))
                     mask_np = np.logical_and(mask_np > 0, fg > 0).astype(np.uint8)
 
                     area = int(mask_np.sum())
+                    ratio = area / float(fg_area)
+                    record["instance_area_ratios"].append(round(ratio, 6))
                     if area < min_area:
+                        record["rejected"].append({
+                            "reason": "min_area", "score": score,
+                            "area": area, "area_ratio": round(ratio, 6),
+                        })
                         continue
-                    if area / float(fg_area) > self.max_part_area_ratio:
+                    if ratio > self.max_part_area_ratio:
+                        record["rejected"].append({
+                            "reason": "max_part_area_ratio", "score": score,
+                            "area": area, "area_ratio": round(ratio, 6),
+                        })
                         continue
 
+                    kept += 1
                     merged = np.logical_or(merged > 0, mask_np > 0).astype(np.uint8)
 
-                if merged.sum() > 0:
+                record["n_instances"] = kept
+                merged_area = int(merged.sum())
+                record["mask_area"] = merged_area
+                record["area_ratio"] = round(merged_area / float(fg_area), 6)
+                if merged_area > 0:
                     part_masks[part] = torch.from_numpy(merged).float()
+                    record["sam3_present"] = True
 
-            return part_masks
+            return part_masks, records
+
+    def _production_masks(self, data, part):
+        """Detections above the presence threshold, in the model's own order.
+
+        The stored arrays are ranked by score so that low scores survive for
+        later analysis; ``__indices`` restores the query order the historical
+        selection walked, which keeps the merged mask identical.
+        """
+        masks = data[f"{part}__masks"]
+        scores = data[f"{part}__scores"] if f"{part}__scores" in data else None
+        indices = data[f"{part}__indices"] if f"{part}__indices" in data else None
+        entries = []
+        for position, mask in enumerate(masks):
+            score = float(scores[position]) if scores is not None else None
+            if score is not None and score <= self.confidence_threshold:
+                continue
+            order = int(indices[position]) if indices is not None else position
+            entries.append((order, position, mask, score))
+        entries.sort(key=lambda entry: (entry[0], entry[1]))
+        return [
+            (mask, score)
+            for _, _, mask, score in entries[:self.max_masks_per_part]
+        ]
