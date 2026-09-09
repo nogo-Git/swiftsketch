@@ -159,6 +159,24 @@ def build_parser():
              "the historical split exactly. With a manual --semantic_parts list "
              "the split keeps following --semantic_weights instead.",
     )
+    parser.add_argument(
+        "--instance_floor", choices=["per_instance", "per_element", "none"],
+        default="per_element",
+        help="lower bound each element gets before the remainder is shared. "
+             "per_element is the historical behaviour and the default. none "
+             "removes the floor entirely, so low-weight elements reach zero "
+             "strokes and the weights select what gets drawn. per_instance "
+             "reserves one stroke per segmented instance and sheds the "
+             "lowest-weight elements when those floors overrun the budget.",
+    )
+    parser.add_argument(
+        "--instance_placement", choices=["proportional", "top_k"],
+        default="proportional",
+        help="how one element's strokes spread over the contours of its mask. "
+             "proportional follows contour length and is the historical "
+             "behaviour. top_k puts one stroke on each of the largest contours "
+             "and leaves the smallest uncovered when strokes run out.",
+    )
     parser.add_argument("--semantic_min_perimeter", type=float, default=8.0,
                         help="minimum contour perimeter used for semantic initialization")
     parser.add_argument("--semantic_outline_overlap_tolerance", type=float, default=4.0,

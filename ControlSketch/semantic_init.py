@@ -180,6 +180,35 @@ def allocate_elements(
     return allocation
 
 
+INSTANCE_PLACEMENT_MODES = ("proportional", "top_k")
+DEFAULT_INSTANCE_PLACEMENT = "proportional"
+
+
+def allocate_instances(sizes, total_points: int, instance_placement: str):
+    """Spread one element's strokes over the contours its mask breaks into.
+
+    ``proportional``  strokes in proportion to contour length. Historical.
+    ``top_k``         one stroke each to the largest contours, largest first,
+                      leaving the smallest uncovered when there are not enough
+                      strokes to go round. Only once every contour holds a
+                      stroke does the remainder spread by length.
+
+    Contours are ranked by length rather than area: removing the stretch that
+    overlaps the object outline leaves open runs, for which area is undefined.
+    """
+    if instance_placement not in INSTANCE_PLACEMENT_MODES:
+        raise ValueError(f"unknown instance_placement: {instance_placement}")
+    if instance_placement == "top_k":
+        return allocate(sizes, total_points, min_per_part=1, w_thresh=0.0)
+    return allocate(sizes, total_points, min_per_part=0, w_thresh=np.inf)
+
+
+def _instance_count_array(names, instance_counts):
+    if instance_counts is None:
+        return None
+    return [max(int(instance_counts.get(name, 1)), 1) for name in names]
+
+
 def allocate_points_by_score(scores: np.ndarray, total_points: int) -> np.ndarray:
     """Backward-compatible unconstrained largest-remainder allocation."""
     return allocate(scores, total_points, min_per_part=0, w_thresh=np.inf)
@@ -459,6 +488,9 @@ def build_semantic_initial_points(
     return_metadata: bool = False,
     return_analysis_contours: bool = False,
     outline_budget_ratio: Optional[float] = None,
+    instance_floor: str = DEFAULT_INSTANCE_FLOOR,
+    instance_counts: Optional[Dict[str, int]] = None,
+    instance_placement: str = DEFAULT_INSTANCE_PLACEMENT,
 ) -> Optional[Tuple[np.ndarray, np.ndarray]]:
     target_size = (canvas_height, canvas_width)
     foreground_mask = _mask_to_numpy(mask, target_size)
@@ -563,13 +595,19 @@ def build_semantic_initial_points(
             )
         part_allocations = np.zeros(len(part_order), dtype=np.int32)
         part_allocations[outline_index] = outline_points
-        part_allocations[semantic_indices] = allocate(
+        part_allocations[semantic_indices] = allocate_elements(
             part_weights[semantic_indices], element_points,
-            min_per_part=1, w_thresh=0.05,
+            instance_floor=instance_floor,
+            instance_counts=_instance_count_array(
+                [part_order[index] for index in semantic_indices],
+                instance_counts,
+            ),
         )
     else:
-        part_allocations = allocate(
-            part_weights, total_points, min_per_part=1, w_thresh=0.05
+        part_allocations = allocate_elements(
+            part_weights, total_points,
+            instance_floor=instance_floor,
+            instance_counts=_instance_count_array(part_order, instance_counts),
         )
     allocations = np.zeros(len(regions), dtype=np.int32)
     for part, part_count in zip(part_order, part_allocations):
@@ -580,10 +618,9 @@ def build_semantic_initial_points(
         perimeters = np.array([
             regions[index]["perimeter"] for index in region_indices
         ], dtype=np.float64)
-        instance_allocations = allocate(
-            perimeters, int(part_count), min_per_part=0, w_thresh=np.inf
+        allocations[region_indices] = allocate_instances(
+            perimeters, int(part_count), instance_placement
         )
-        allocations[region_indices] = instance_allocations
     assert int(allocations.sum()) == total_points
 
     sampled_points = []

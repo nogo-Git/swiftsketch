@@ -531,6 +531,9 @@ class Painter(torch.nn.Module):
 
             self.semantic_parts_text = parts_text
             self.semantic_weights_text = weights_text
+            # Filled by the segmenter in Task 2; until then every element counts
+            # as one instance, which makes per_instance match per_element.
+            part_instance_counts = getattr(self, "semantic_instance_counts", None)
             parts = semantic_init.parse_semantic_parts(parts_text)
             non_outline_parts = [part for part in parts if part != "outline"]
 
@@ -616,6 +619,15 @@ class Painter(torch.nn.Module):
                 outline_budget_ratio=(
                     float(getattr(self.args, "outline_budget_ratio", 0.5))
                     if semantic_prepared else None
+                ),
+                instance_floor=getattr(
+                    self.args, "instance_floor",
+                    semantic_init.DEFAULT_INSTANCE_FLOOR,
+                ),
+                instance_counts=part_instance_counts,
+                instance_placement=getattr(
+                    self.args, "instance_placement",
+                    semantic_init.DEFAULT_INSTANCE_PLACEMENT,
                 ),
             )
 
