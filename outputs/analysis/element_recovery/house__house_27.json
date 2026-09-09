@@ -505,5 +505,16 @@
         }
       ]
     }
-  ]
+  ],
+  "host": {
+    "label": "host_B",
+    "gpus_used": [
+      "NVIDIA RTX A4000"
+    ],
+    "kernel": "6.8.0-138-generic",
+    "note": "confidence threshold 0.3, union area check on, verification filter on",
+    "hostname": null,
+    "recorded": "retrospective",
+    "caveat": "hostname and driver were not captured at run time; the GPU model and kernel are what nvidia-smi reported then"
+  }
 }

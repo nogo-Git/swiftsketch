@@ -1,0 +1,219 @@
+# 要素取りこぼし：Task 0 / Task 1 の実装・実測報告
+
+2026-09-08、`exp-controlsketch-cov`。プラン§8の停止点まで実装した。
+**Task 2 / Task 3 とも実測上の着手条件を満たす。ここで停止し、以降の損失・列挙変更は入れていない。**
+Task 0-c のGPU厳密照合は未達であり、測定基盤の全受け入れ条件を満たしたとは扱わない。
+
+## 実装内容
+
+- 幾何設定・層の重み/種類/実マスク・キャンバスサイズを含む参照場キー。
+  VLM/SAMキャッシュは維持し、`reference_<24桁hash>.npz` に保存する。
+  旧 `reference.npz` は警告表示して無視し、削除しない。
+- `grad_log.csv` の既存18列を維持し、変位・損失項別勾配など13列を末尾追加。
+  新列は100反復ごと、edge_w_sum/edge_nnzはstep 0だけ記録。
+  変位は前回記録からの制御点移動量（512 px換算）。現在は全ストロークが輪郭群。
+  項別勾配はスケジュールを含む重み付き項の実際の計算グラフで測定する。
+  g_tplは0、内部群の値は空欄。`return_terms=True` 以外のGeoLoss戻り値は従来どおり。
+- `build_parser()` と95個の既存CLI既定値スナップショット。
+- `tools/compare_element_sets.py`、`tools/measure_edge_coverage.py`、共有の語彙正規化とjoin処理。
+  正規化・同義語規則は `configs/element_normalization.json` / `element_synonyms.json`。
+- CPU回帰テストとopt-in GPUテスト、変更前GPU生成に由来する640 BのNPYゴールデン。
+  詳細なコード確認は [codebase_survey.md](codebase_survey.md)。
+
+新しい生成CLIフラグは **`--rebuild_geo_reference`、既定false** のみ。
+既存の `--rebuild_reference` はVLM/SAMも再実行する従来の意味を保つ。
+今回の新機能には列挙・初期配置・損失の変更は含まれず、既存のdefault値も変更していない。
+
+## Task 1：B_vis と A の差
+
+50画像・150 runを画像単位に重複排除。
+可視性detailは444件から50画像へ重複排除し、method/ストローク数間の不一致は**0件**。
+可視性は `score > 0`（0.5を含む）。`--visibility-threshold 1.0` なら1.0だけを含む。
+
+**B_visは417件、B_visにあってA_rawにない要素は269件（64.51%）。**
+そのうち表現率50%未満の行は112件。
+A_rawは175件、A_keptは129件、SAMで落ちた列挙要素は46件。
+CSVは要素レベル535行、クラス別サマリ10行（いずれもヘッダーを除く）。
+
+| クラス | B_vis | B_vis − A_raw | 欠落率 | SAM脱落 |
+|---|---:|---:|---:|---:|
+| airplane | 50 | 31 | 62.00% | 7 |
+| bicycle | 43 | 26 | 60.47% | 9 |
+| elephant | 54 | 38 | 70.37% | 1 |
+| fish | 54 | 44 | 81.48% | 0 |
+| flower | 15 | 2 | 13.33% | 2 |
+| guitar | 45 | 32 | 71.11% | 13 |
+| horse | 52 | 32 | 61.54% | 5 |
+| house | 24 | 8 | 33.33% | 8 |
+| rabbit | 45 | 36 | 80.00% | 1 |
+| teapot | 35 | 20 | 57.14% | 0 |
+
+表現率は全35個の `outputs_eval_*` 配下から、実際に `sketch_representation` を持つ
+**2,584件のJSON**を抽出して再集計した。クラス/要素ごとに `score > 0` の比率を計算し、
+CSVの `representation_n` / `representation_positive` に母数・分子を保存した。
+異なる出力形式があるため、ディレクトリ名を `details` に限定していない。
+反復実験・再評価・画像選択条件の異なる出力も含む記述統計であり、独立試行の成功確率とは解釈しない。
+
+### 指定された失敗例
+
+`house/attic_window` はhouse_15とhouse_27で **Bvis_not_A、sam_dropped=0**。
+残る3画像では B_not_visible。表現率は **1/190 = 0.53%**。
+一般の `window` を部分一致で `attic_window` に読み替えていない。
+
+`bicycle/saddle` はbicycle_10 / bicycle_4 / bicycle_7で **Bvis_not_A、sam_dropped=0**。
+bicycle_1 / bicycle_2では B_not_visible。表現率は **13/295 = 4.41%**。
+ただし、Bが `seat` と `saddle` を別IDとして同時に持つ点には注意が必要。
+主集計では厳密一致を優先し、AのseatはBのseatに対応させている。
+seat自体の表現率は285/295 = 96.61%で、saddleとの差には評価語彙の影響も含まれ得る。
+
+seatをsaddleにも対応させる感度分析では、可視なsaddleのうちbicycle_4とbicycle_7は
+A_rawに存在する扱いになる。前者のseatはSAMで脱落、後者は保持されている。
+bicycle_10にはseat自体がない。この別解でも欠落は267/417 = **64.03%**で、Task 2の判定は変わらない。
+BのIDや評価データそのものは変更していない。
+
+**判定：欠落率10%以上かつ低表現率要素を含むためTask 2はgo。**
+ただし語彙の粒度差・同義語の評価上の扱いと、SAM脱落を分離して効果を読む必要がある。
+
+## Task 0-b：参照エッジ被覆率
+
+実際の損失集合である各cacheの旧 `reference.npz:edge_mask` をそのまま使用。
+TEED連続画像を白背景から確率へ反転し、256→512へbilinearでリサイズ。
+保存された `config.npy` のobj_bb / new_width / new_heightで39画像にreframeを適用した。
+前景は部位の和集合に置き換えず、明示outlineがなければrunの `mask.png` を使用。
+σ=4 pxのユークリッド距離帯、閾値0.25で測定した。
+Task 0-bは連続画像の閾値化の測定であり、新たな細線化は行っていない。
+
+50画像すべてで有効なエッジがあり、**画像平均被覆率47.47%**。
+CUDA_VISIBLE_DEVICESを空にした再実行でも、同一の50画像の結果を確認した。
+CSVは50行、クラス別サマリ10行。サマリには画像平均と画素数加重平均の両方を保存。
+
+| クラス | 画像平均被覆率 |
+|---|---:|
+| airplane | 66.31% |
+| bicycle | 88.08% |
+| elephant | 46.39% |
+| fish | 33.06% |
+| flower | 39.13% |
+| guitar | 27.15% |
+| horse | 58.49% |
+| house | 38.68% |
+| rabbit | 40.15% |
+| teapot | 37.30% |
+
+bicycle / guitar / houseの平均は**51.30%**、elephant / rabbitは**43.27%**。
+線的クラス内でもbicycleとguitar/houseに大きな差がある。
+**平均が70%未満なのでTask 3もgo。** 特にguitar / houseで層2の効果を検証する余地がある。
+bicycleは88.08%と高く、層2欠落だけで説明するのは難しい。
+
+TEED元画像はSDXL_normalの1024 px出力で、現在の512 px入力と完全な画素一致ではない。
+512 pxに縮小して比較した平均絶対差は全50画像平均1.76/255。
+reframe済み画像より元座標のinput.pngに近いことを確認してから変換を適用した。
+この解像度差・前処理差を含む既存TEEDによる測定である。
+
+## 検証結果と未達事項
+
+変更前のルートテストは59件成功。変更後は **79件、OK（GPU opt-inの1件をskip）**。
+既存95引数の既定値、maxによる層合成、ゼロ重み層の無作用、キャッシュの設定依存性、
+GeoLossの戻り値・勾配・RNG状態、ログ有無によるCPU Adam更新のビット一致を検証した。
+
+GPUはelephant_2 × 16 strokes × 20反復で変更前・変更後・変更前の再実行を比較。
+生成そのものは完了し、新列とQ=4,387を確認したが、
+**要求されたatol=1e-3 / rtol=1e-4でのゴールデン照合は失敗した。**
+テストを通すための閾値拡大、ゴールデンの差し替え、既定設定変更はしていない。
+
+| 比較 | 対応ストロークの最大制御点差 | pos最大差 | cov最大差 | total最大差 |
+|---|---:|---:|---:|---:|
+| 変更前→変更後 | 2.8053 px | 0.046193 | 0.014519 | 0.000551 |
+| 変更前→変更前再実行 | 2.4276 px | 0.032347 | 0.049599 | 0.000768 |
+
+最終SVGのソート順も変動するため、表の制御点差は最小二乗のストローク対応付け後の値。
+厳密テスト自体はゴールデン配列と直接比較して失敗する。
+既存コードでも生じるGPU非決定性が確認できたが、変更の影響が完全にゼロとは証明できていない。
+
+再構築した参照場はedge_pts / edge_w / D_E / edge_mask / sizeが旧場とビット一致。
+e_hatだけ最大1.19e-7の差があった。検証条件はgeo_tan_weight=0で、この場は損失に寄与しない。
+不一致を隠すために旧参照場を流用する処理は入れていない。
+
+別途101反復を実行し、101行のgrad_logについて、新列がstep 0 / 100だけに入り、
+edge定数がstep 0だけに入ることを検証した。
+step 100のdisp_all = disp_surfaceは **41.6946 px**、
+g_pos = 0.00117869、g_cov = 0.00132004。内部群列は空欄。
+
+全2,000反復のTaskごとの前後比較は未実行。
+GPU厳密照合が成立しない点はプランの前提との不一致として残し、Task 2以降を進める前に
+決定的な検証条件または許容する統計的回帰基準を決める必要がある。
+
+## 再実行コマンド
+
+リポジトリルートから実行する。
+
+```bash
+/mnt/cggfs01disk/takei/miniconda3/envs/mysketch_env/bin/python -m unittest discover -s tests -p 'test_*.py'
+/mnt/cggfs01disk/takei/miniconda3/envs/mysketch_env/bin/python tools/compare_element_sets.py
+/mnt/cggfs01disk/takei/miniconda3/envs/mysketch_env/bin/python tools/measure_edge_coverage.py
+
+# opt-inの厳密GPUテスト。現ホストでは前述の理由でFAILする。
+CUDA_VISIBLE_DEVICES=GPU-5f6db825-0153-9223-5455-95f53dff4be8 \
+SWIFTSKETCH_GPU_TESTS=1 OMP_NUM_THREADS=4 \
+/mnt/cggfs01disk/takei/miniconda3/envs/mysketch_env/bin/python -m unittest discover -s tests -p test_optimization_smoke.py
+```
+
+GPU生成には同環境のbinをPATHに追加し、HF_HUB_OFFLINE=1 / TRANSFORMERS_OFFLINE=1で
+既存モデルを使用した。スモークテストはこれをサブプロセス環境に設定し、
+semantic cacheを一時ディレクトリへコピーして実行する。
+生成入力の書き換えを避けるため `--save_svg_in_dict 0` を指定した。
+
+測定CLIの既定値は、runs-root = `ControlSketch/output_sketches/outputs_cov`、
+cache-dir = runs-root/cache、output-dir = `scores`。
+要素差分のvisibility-thresholdは0.0、visibility-rootは評価側outputs_eval_20260825。
+エッジ測定のedge-sourceはprecomputed、edge-dirは評価側teed_images、sigmaは4.0、thresholdは0.25。
+teedモードのみdevice=cudaが使用され、既定のprecomputed測定はGPUを必要としない。
+
+## 未検証のまま残した低 present 率要素（記録）
+
+閾値 0.5 → 0.3 で presence が変わらなかったため、閾値をどう動かしても取れない
+8要素。マスクの目視検証は行っていない。合計重み40が flower と house の2クラスに
+集中している。
+
+| クラス/要素 | 重み | present率 | 最大スコア |
+|---|---:|---:|---:|
+| flower/leaf | 12 | 20% | 0.816 |
+| flower/sepal | 6 | 20% | 0.523 |
+| flower/bud | 5 | 0% | 0.055 |
+| rabbit/tail | 5 | 0% | 0.158 |
+| fish/gills | 4 | 0% | 0.148 |
+| house/attic_window | 4 | 20% | 0.395 |
+| house/garage | 3 | 0% | 0.000 |
+| house/door_knob | 1 | 0% | 0.076 |
+
+**flower と house の回復量が全10クラス中で最低（画像平均 10.4 / 11.0、全体平均は
+37.3）なのは、この8要素で説明される。** flower は leaf(12) + sepal(6) + bud(5) = 23、
+house は attic_window(4) + garage(3) + door_knob(1) = 8 に加え、`unreliable` として
+除外した walls(26) がある。
+
+本走で flower と house が伸びない場合の原因はここにある。逆に flower/leaf(12) に
+手を付ける場合の出発点でもある。
+
+## 実行ホストと測定の対応
+
+SAM3 のスコアは bf16 のため GPU 型番が変わると数千分の一動き、フィルタ境界上の
+検出が反転しうる。**検出単位の厳密比較は同一ホストの測定間でのみ成立する。**
+
+| 測定 | ホスト | GPU | 閾値 | 備考 |
+|---|---|---|---|---|
+| `element_recovery_t050` | host_A | RTX 6000 Ada | 0.5 | union検査なし、検証除外なし |
+| `element_recovery_t020` | host_A | RTX 6000 Ada | 0.2 | 同上。閾値掃引の元データ |
+| `element_recovery` | host_B | RTX A4000 | 0.3 | union検査あり、検証除外あり |
+
+実測したホスト差:
+
+- 閾値 0.5 での再現比較: 450件中7件が不一致（うち presence の差は2件、0.4%）
+- **閾値 0.3 での再現比較: 449件中 presence の不一致は 0件**、n_instances のみ8件（1.78%）
+- スコア差の絶対値: 中央値 0.00000、p95 0.0078、最大 0.0195
+
+閾値 0.3 では presence にホスト差が出ない。0.5 付近にスコアが密集するため、
+0.5 でのみ境界越えが起きる。
+
+同一ホスト（host_A の t020 を再現）での閾値比較:
+**0.5 で 6.22要素/画像、0.3 で 7.56要素/画像。** host_B での実測 7.16 との差は
+検証除外35件と union 検査によるもので、ホスト差ではない。

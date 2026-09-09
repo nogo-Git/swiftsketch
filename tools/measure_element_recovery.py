@@ -72,6 +72,7 @@ def _make_args(target, class_name, work_dir):
 
 def measure_image(target, class_name, image_id, enumeration, args_cli, work_dir):
     import object_sketching
+    import run_environment
     import semantic_segmenter
     from element_targets import load_noun_phrase_rules, resolve_targets
 
@@ -139,6 +140,7 @@ def measure_image(target, class_name, image_id, enumeration, args_cli, work_dir)
     return {
         "class": class_name,
         "image_id": image_id,
+        "host": run_environment.describe(),
         "element_source": args_cli.element_source,
         "confidence_threshold": args_cli.confidence_threshold,
         "record_threshold": args_cli.record_threshold,

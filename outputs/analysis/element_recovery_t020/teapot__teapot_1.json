@@ -587,5 +587,16 @@
         }
       ]
     }
-  ]
+  ],
+  "host": {
+    "label": "host_A",
+    "gpus_used": [
+      "NVIDIA RTX 6000 Ada Generation"
+    ],
+    "kernel": "6.8.0-136-generic",
+    "note": "confidence threshold 0.2, no union area check, no verification filter",
+    "hostname": null,
+    "recorded": "retrospective",
+    "caveat": "hostname and driver were not captured at run time; the GPU model and kernel are what nvidia-smi reported then"
+  }
 }
