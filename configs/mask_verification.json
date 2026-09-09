@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "version": 1,
+    "verified_by": "visual_inspection",
+    "verified_at": "2026-09-11",
+    "threshold": 0.3,
+    "images_per_class": 5,
+    "overlays": "outputs/analysis/mask_overlays/<class>_<element>_t030.png",
+    "scope": "every element whose SAM3 presence rate rises between threshold 0.5 and 0.3 (36 elements). Elements outside that set were not inspected.",
+    "verdicts": {
+      "correct": "the mask is the named part",
+      "incorrect": "the mask is something else: another element, the whole object, or scattered fragments",
+      "borderline": "the mask sits on the named part but overlaps another element enough to duplicate it"
+    },
+    "note": "correct is about identity, not usefulness. guitar/strings and bicycle/spokes return accurate masks of structures a sixteen-stroke drawing should not spend strokes on; they keep their thin flag."
+  },
+  "incorrect": {
+    "house/walls": {
+      "weight": 26,
+      "observed": "gable faces, dormer fronts and patches of siding; house_27 includes a wide band of the lawn in front of the house",
+      "area_ratio_range": [0.020, 0.083],
+      "images": ["house_15", "house_21", "house_24", "house_27"],
+      "reason": "the walls are never located; the area ratio is far below what a dominant surface would occupy"
+    },
+    "airplane/horizontal_stabilizers": {
+      "weight": 6,
+      "observed": "the vertical fin, the same region airplane/vertical_stabilizer returns",
+      "area_ratio_range": [0.02, 0.06],
+      "images": ["airplane_3", "airplane_5", "airplane_7"],
+      "reason": "duplicates another element rather than segmenting the tailplane"
+    },
+    "flower/stamen": {
+      "weight": 5,
+      "observed": "the flower centre disc, the same region flower/center returns",
+      "area_ratio_range": [0.06, 0.18],
+      "images": ["flower_5", "flower_7", "flower_9"],
+      "reason": "duplicates flower/center"
+    },
+    "guitar/tuning_pegs": {
+      "weight": 5,
+      "observed": "control knobs on the guitar body, not pegs on the headstock",
+      "area_ratio_range": [0.0, 0.02],
+      "images": ["guitar_12", "guitar_3"],
+      "reason": "wrong location; the surviving masks are also below the minimum area"
+    },
+    "guitar/pickguard": {
+      "weight": 3,
+      "observed": "the whole guitar body",
+      "area_ratio_range": [0.60, 0.60],
+      "images": ["guitar_3"],
+      "reason": "returns the object instead of the part"
+    },
+    "fish/scales": {
+      "weight": 3,
+      "observed": "the fish trunk, the same region fish/body returns",
+      "area_ratio_range": [0.26, 0.29],
+      "images": ["fish_10", "fish_12", "fish_13", "fish_5", "fish_9"],
+      "reason": "duplicates fish/body; there is no separate scales region to segment"
+    },
+    "teapot/decorative_pattern": {
+      "weight": 3,
+      "observed": "the teapot body in teapot_0; the whole teapot in the other four, which the area filter then removes",
+      "area_ratio_range": [0.56, 0.56],
+      "images": ["teapot_0"],
+      "reason": "returns the object or its body instead of the pattern"
+    }
+  },
+  "borderline": {
+    "elephant/belly": {
+      "weight": 3,
+      "observed": "the correct flank region, but in elephant_3 it covers the whole torso side at area ratio 0.33, overlapping elephant/body",
+      "images": ["elephant_0", "elephant_3", "elephant_5"],
+      "reason": "on the named part but large enough to duplicate body in some views"
+    }
+  },
+  "correct": [
+    "flower/petal", "house/roof", "fish/body", "flower/center", "guitar/neck",
+    "rabbit/body", "horse/head", "bicycle/handlebars", "elephant/body",
+    "horse/body", "guitar/strings", "airplane/vertical_stabilizer",
+    "airplane/cockpit", "house/chimney", "rabbit/legs", "bicycle/fork",
+    "bicycle/spokes", "horse/muzzle", "rabbit/paws", "airplane/nose",
+    "bicycle/chainring", "guitar/bridge", "house/attic_window",
+    "horse/hooves", "rabbit/mouth", "teapot/spout_tip", "horse/nostrils",
+    "horse/mouth"
+  ]
+}
