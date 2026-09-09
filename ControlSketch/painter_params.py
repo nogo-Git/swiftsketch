@@ -611,6 +611,12 @@ class Painter(torch.nn.Module):
                 min_sampling_density=getattr(self.args, "semantic_min_sampling_density", 0.20),
                 return_metadata=True,
                 return_analysis_contours=True,
+                # A manual part list budgets the outline through
+                # --semantic_weights, so beta only steers the auto path.
+                outline_budget_ratio=(
+                    float(getattr(self.args, "outline_budget_ratio", 0.5))
+                    if semantic_prepared else None
+                ),
             )
 
             if result is not None:

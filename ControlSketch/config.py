@@ -152,6 +152,13 @@ def build_parser():
     parser.add_argument("--semantic_fallback", type=str, default="kmeans",
                         choices=["kmeans", "error"],
                         help="fallback behavior if semantic initialization fails")
+    parser.add_argument(
+        "--outline_budget_ratio", type=float, default=0.5,
+        help="beta: share of the stroke budget reserved for the object outline. "
+             "Applies to --semantic_parts auto, where the default 0.5 reproduces "
+             "the historical split exactly. With a manual --semantic_parts list "
+             "the split keeps following --semantic_weights instead.",
+    )
     parser.add_argument("--semantic_min_perimeter", type=float, default=8.0,
                         help="minimum contour perimeter used for semantic initialization")
     parser.add_argument("--semantic_outline_overlap_tolerance", type=float, default=4.0,

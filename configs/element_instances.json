@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "version": 1,
+    "estimated": true,
+    "note": "CommonSketch carries no instance counts: every element record holds only id, name and optional (checked across all 365 classes). These are anatomically typical counts written by hand for the ten study classes, used only to estimate floor_k = n_instances in the budget-pressure table. They are an estimate, not measured data; the measured value is the number of masks SAM3 returns per noun phrase, which Task 2 records as n_instances.",
+    "high_uncertainty": [
+      "airplane/windows", "guitar/strings", "guitar/frets", "guitar/tuning_pegs",
+      "flower/petal", "flower/sepal", "flower/stamen", "bicycle/spokes",
+      "elephant/toes", "rabbit/whiskers"
+    ]
+  },
+  "airplane": {
+    "fuselage": 1, "wings": 2, "tail": 1, "vertical_stabilizer": 1,
+    "horizontal_stabilizers": 2, "engines": 2, "cockpit": 1,
+    "landing_gear": 3, "windows": 8, "nose": 1
+  },
+  "bicycle": {
+    "frame": 1, "wheel": 2, "handlebars": 1, "seat": 1, "pedals": 2,
+    "chain": 1, "saddle": 1, "spokes": 2, "chainring": 1, "fork": 1
+  },
+  "elephant": {
+    "head": 1, "trunk": 1, "ears": 2, "tusks": 2, "body": 1, "legs": 4,
+    "tail": 1, "toes": 4, "eye": 1, "mouth": 1, "wrinkles": 1, "belly": 1
+  },
+  "fish": {
+    "body": 1, "head": 1, "tail_fin": 1, "dorsal_fin": 1, "pectoral_fins": 2,
+    "pelvic_fins": 2, "anal_fin": 1, "gills": 1, "eyes": 2, "mouth": 1,
+    "scales": 1, "water_environment": 1, "markings": 1
+  },
+  "flower": {
+    "petal": 5, "stem": 1, "center": 1, "leaf": 2, "sepal": 3, "bud": 1,
+    "stamen": 3, "ground": 1
+  },
+  "guitar": {
+    "body": 1, "neck": 1, "headstock": 1, "strings": 6, "fretboard": 1,
+    "frets": 12, "sound_hole": 1, "bridge": 1, "tuning_pegs": 6, "pickguard": 1
+  },
+  "horse": {
+    "head": 1, "ears": 2, "eyes": 2, "muzzle": 1, "nostrils": 2, "neck": 1,
+    "body": 1, "legs": 4, "hooves": 4, "tail": 1, "mane": 1, "mouth": 1
+  },
+  "house": {
+    "roof": 1, "walls": 1, "door": 1, "window": 3, "chimney": 1, "garage": 1,
+    "door_knob": 1, "attic_window": 1
+  },
+  "rabbit": {
+    "head": 1, "ears": 2, "eyes": 2, "nose": 1, "mouth": 1, "body": 1,
+    "legs": 4, "tail": 1, "whiskers": 6, "paws": 4, "fur": 1,
+    "hopping_motion": 1, "carrot": 1
+  },
+  "teapot": {
+    "body": 1, "spout": 1, "handle": 1, "lid": 1, "lid_knob": 1,
+    "spout_tip": 1, "decorative_pattern": 1
+  }
+}

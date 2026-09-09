@@ -96,6 +96,21 @@ def allocate(
     return allocation
 
 
+def outline_split(total_points: int, outline_budget_ratio: float):
+    """Split a stroke budget between the object outline and the element contours.
+
+    ``outline_budget_ratio`` is beta: the share reserved for the outline. The
+    remainder goes to the semantic elements. Returns ``(outline, elements)``.
+    """
+    if not 0.0 <= float(outline_budget_ratio) <= 1.0:
+        raise ValueError("outline_budget_ratio must lie in [0, 1]")
+    beta = float(outline_budget_ratio)
+    grouped = allocate(
+        [beta, 1.0 - beta], total_points, min_per_part=0, w_thresh=np.inf
+    )
+    return int(grouped[0]), int(grouped[1])
+
+
 def allocate_points_by_score(scores: np.ndarray, total_points: int) -> np.ndarray:
     """Backward-compatible unconstrained largest-remainder allocation."""
     return allocate(scores, total_points, min_per_part=0, w_thresh=np.inf)
@@ -374,6 +389,7 @@ def build_semantic_initial_points(
     min_sampling_density: float = 0.20,
     return_metadata: bool = False,
     return_analysis_contours: bool = False,
+    outline_budget_ratio: Optional[float] = None,
 ) -> Optional[Tuple[np.ndarray, np.ndarray]]:
     target_size = (canvas_height, canvas_width)
     foreground_mask = _mask_to_numpy(mask, target_size)
@@ -465,14 +481,21 @@ def build_semantic_initial_points(
             index for index in range(len(part_order))
             if index != outline_index
         ]
-        grouped = allocate(
-            [part_weights[outline_index], part_weights[semantic_indices].sum()],
-            total_points, min_per_part=0, w_thresh=np.inf,
-        )
+        if outline_budget_ratio is None:
+            # Historical split: the outline competes on its own weight.
+            grouped = allocate(
+                [part_weights[outline_index], part_weights[semantic_indices].sum()],
+                total_points, min_per_part=0, w_thresh=np.inf,
+            )
+            outline_points, element_points = int(grouped[0]), int(grouped[1])
+        else:
+            outline_points, element_points = outline_split(
+                total_points, outline_budget_ratio
+            )
         part_allocations = np.zeros(len(part_order), dtype=np.int32)
-        part_allocations[outline_index] = grouped[0]
+        part_allocations[outline_index] = outline_points
         part_allocations[semantic_indices] = allocate(
-            part_weights[semantic_indices], int(grouped[1]),
+            part_weights[semantic_indices], element_points,
             min_per_part=1, w_thresh=0.05,
         )
     else:

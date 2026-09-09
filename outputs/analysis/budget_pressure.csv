@@ -1,0 +1,11 @@
+class_name,n_elements_total,n_elements_included,sum_instances,sum_instances_capped,budget_16,deficit_16,deficit_capped_16,deficit_elements_16,budget_24,deficit_24,deficit_capped_24,deficit_elements_24,budget_32,deficit_32,deficit_capped_32,deficit_elements_32,dropped_at_16,n_dropped_at_16,dropped_capped_at_16,n_dropped_capped_at_16,dropped_weight_sum
+airplane,10,10,22,18,8,14,10,2,12,10,6,-2,16,6,2,-6,windows|nose|horizontal_stabilizers|landing_gear,4,windows|nose|horizontal_stabilizers|landing_gear,4,19
+bicycle,10,10,13,13,8,5,5,2,12,1,1,-2,16,-3,-3,-6,chain|chainring|saddle|fork|spokes,5,chain|chainring|saddle|fork|spokes,5,22
+elephant,12,12,20,20,8,12,12,4,12,8,8,0,16,4,4,-4,eye|mouth|toes|wrinkles|belly|tail|tusks|legs,8,eye|mouth|toes|wrinkles|belly|tail|tusks|legs,8,32
+fish,13,12,15,15,8,7,7,4,12,3,3,0,16,-1,-1,-4,markings|scales|anal_fin|gills|mouth|pelvic_fins,6,markings|scales|anal_fin|gills|mouth|pelvic_fins,6,22
+flower,8,7,16,15,8,8,7,-1,12,4,3,-5,16,0,-1,-9,bud|stamen|sepal|leaf,4,bud|stamen|sepal,3,28
+guitar,10,10,31,19,8,23,11,2,12,19,7,-2,16,15,3,-6,pickguard|bridge|frets|tuning_pegs|fretboard|headstock|strings,7,pickguard|bridge|frets|tuning_pegs|fretboard,5,44
+horse,12,12,21,21,8,13,13,4,12,9,9,0,16,5,5,-4,mouth|nostrils|hooves|mane|tail|muzzle|ears|neck,8,mouth|nostrils|hooves|mane|tail|muzzle|ears|neck,8,35
+house,8,8,10,10,8,2,2,0,12,-2,-2,-4,16,-6,-6,-8,door_knob|garage,2,door_knob|garage,2,4
+rabbit,13,9,17,17,8,9,9,1,12,5,5,-3,16,1,1,-7,mouth|nose|paws|tail|legs,5,mouth|nose|paws|tail|legs,5,23
+teapot,7,7,7,7,8,-1,-1,-1,12,-5,-5,-5,16,-9,-9,-9,,0,,0,0
