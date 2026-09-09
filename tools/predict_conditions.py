@@ -22,6 +22,8 @@ from collections import defaultdict
 from pathlib import Path
 import sys
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ControlSketch"))
 sys.path.insert(0, str(ROOT / "tools"))
@@ -38,6 +40,10 @@ DEFAULT_OUTPUT = ROOT / "outputs/analysis/condition_prediction.csv"
 STROKE_COUNTS = (16, 24, 32)
 ELEMENT_SETS = ("vlm_kept", "vlm_raw", "all")
 INSTANCE_FLOORS = ("per_element", "none")
+# The class table is the yardstick everywhere. weight_source only decides which
+# weights DRIVE the allocation; the score is always the table weight the budget
+# touched, so the two sources stay comparable.
+WEIGHT_SOURCES = ("table", "vlm")
 CONDITIONS = {
     ("vlm_kept", "per_element"): "D0",
     ("vlm_kept", "none"): "D0a",
@@ -71,15 +77,20 @@ def load_enumerations(cache_root):
         if key in enumerations:
             raise ValueError(f"duplicate cached enumeration for {key}")
         matched = {}
+        weights = defaultdict(float)
         for field, name in (("vlm_parts", "vlm_raw"), ("parts", "vlm_kept")):
             ids = set()
             for item in payload.get(field, []):
                 candidate = item.get("matched_candidate")
-                if candidate:
-                    ids.add(candidate)
-                else:
+                if not candidate:
                     unmatched[payload["class"]].add(item["name"])
+                    continue
+                ids.add(candidate)
+                if field == "parts":
+                    # Two VLM names can normalise onto one element.
+                    weights[candidate] += float(item["weight"])
             matched[name] = ids
+        matched["vlm_weights"] = dict(weights)
         enumerations[key] = matched
     return enumerations, unmatched
 
@@ -97,8 +108,13 @@ def class_elements(class_name):
 
 
 def measure_set(all_elements, subset, total_points, beta, instance_floor,
-                weight_threshold):
-    """Allocate over ``subset`` but score against the whole class."""
+                weight_threshold, driving_weights=None):
+    """Allocate over ``subset`` but score against the whole class.
+
+    ``driving_weights`` optionally replaces the weights that steer the
+    allocation, e.g. the per-image VLM weights. Scoring always uses the class
+    table, so the two weight sources land on one yardstick.
+    """
     budget = element_budget(total_points, beta)
     chosen = [item for item in all_elements if item["element"] in subset]
     reachable = sum(
@@ -111,8 +127,16 @@ def measure_set(all_elements, subset, total_points, beta, instance_floor,
             "allocated_of_reachable": 0.0,
             "set_weight_fraction": 0.0, "unallocated_elements": "",
         }
+    if driving_weights is None:
+        driver = [item["weight"] for item in chosen]
+    else:
+        driver = [
+            float(driving_weights.get(item["element"], 0.0)) for item in chosen
+        ]
+        if sum(driver) <= 0:
+            driver = [item["weight"] for item in chosen]
     allocation = allocate_elements(
-        [item["weight"] for item in chosen], budget,
+        driver, budget,
         instance_floor=instance_floor, weight_threshold=weight_threshold,
     )
     reached = [item for item, k in zip(chosen, allocation) if int(k) >= 1]
@@ -136,6 +160,62 @@ def measure_set(all_elements, subset, total_points, beta, instance_floor,
     }
 
 
+def report_weight_agreement(classes, enumerations):
+    """How far the per-image VLM weights sit from the class table weights."""
+    from scipy.stats import spearmanr
+
+    lines = [
+        "\nagreement between the two weight vectors over the kept elements",
+        f"{'class':10s} {'imgs':>4s} {'L1':>6s} {'rho':>6s} {'top1':>5s}",
+    ]
+    totals = []
+    for class_name in classes:
+        table = load_weight_table(class_name)["elements"]
+        distances, rhos, top1 = [], [], []
+        images = [key for key in enumerations if key[0] == class_name]
+        for key in sorted(images):
+            weights = enumerations[key]["vlm_weights"]
+            names = [name for name in weights if name in table]
+            if len(names) < 2:
+                continue
+            vlm = np.array([weights[name] for name in names], dtype=float)
+            ref = np.array([table[name]["weight"] for name in names], dtype=float)
+            if vlm.sum() <= 0 or ref.sum() <= 0:
+                continue
+            vlm = vlm / vlm.sum()
+            ref = ref / ref.sum()
+            distances.append(float(np.abs(vlm - ref).sum()))
+            if len(set(vlm)) > 1 and len(set(ref)) > 1:
+                rhos.append(float(spearmanr(vlm, ref)[0]))
+            top1.append(int(np.argmax(vlm) == np.argmax(ref)))
+        if not distances:
+            continue
+        row = (
+            sum(distances) / len(distances),
+            sum(rhos) / len(rhos) if rhos else float("nan"),
+            sum(top1) / len(top1),
+        )
+        totals.append(row)
+        lines.append(
+            f"{class_name:10s} {len(distances):4d} {row[0]:6.3f} "
+            f"{row[1]:6.3f} {row[2]:5.2f}"
+        )
+    if totals:
+        lines.append(
+            f"{'mean':10s} {'':>4s} "
+            + f"{sum(r[0] for r in totals) / len(totals):6.3f} "
+            + f"{sum(r[1] for r in totals) / len(totals):6.3f} "
+            + f"{sum(r[2] for r in totals) / len(totals):5.2f}"
+        )
+    lines.append(
+        "L1 is the total absolute difference between the two vectors after "
+        "each is normalised over the kept elements; 0 means identical, 2 means "
+        "disjoint. rho is Spearman rank correlation. top1 is how often the two "
+        "agree on the heaviest element."
+    )
+    return "\n".join(lines)
+
+
 def main(argv=None):
     args = build_arg_parser().parse_args(argv)
     enumerations, unmatched = load_enumerations(args.cache)
@@ -156,26 +236,34 @@ def main(argv=None):
             sets["all"] = every
             for element_set in ELEMENT_SETS:
                 subset = sets[element_set] & every
-                for instance_floor in INSTANCE_FLOORS:
-                    for total_points in args.stroke_counts:
-                        result = measure_set(
-                            elements, subset, total_points, args.beta,
-                            instance_floor, args.weight_threshold,
-                        )
-                        rows.append({
-                            "condition": CONDITIONS[
-                                (element_set, instance_floor)
-                            ],
-                            "class_name": class_name,
-                            "image_id": image_id,
-                            "element_set": element_set,
-                            "is_upper_bound": element_set != "vlm_kept",
-                            "instance_floor": instance_floor,
-                            "n": total_points,
-                            "beta": args.beta,
-                            "n_elements_included": len(elements),
-                            **result,
-                        })
+                for weight_source in WEIGHT_SOURCES:
+                    if weight_source == "vlm" and element_set != "vlm_kept":
+                        continue  # Only the current pipeline has VLM weights.
+                    driving = (
+                        sets["vlm_weights"] if weight_source == "vlm" else None
+                    )
+                    for instance_floor in INSTANCE_FLOORS:
+                        for total_points in args.stroke_counts:
+                            result = measure_set(
+                                elements, subset, total_points, args.beta,
+                                instance_floor, args.weight_threshold,
+                                driving_weights=driving,
+                            )
+                            rows.append({
+                                "condition": CONDITIONS[
+                                    (element_set, instance_floor)
+                                ],
+                                "class_name": class_name,
+                                "image_id": image_id,
+                                "element_set": element_set,
+                                "weight_source": weight_source,
+                                "is_upper_bound": element_set != "vlm_kept",
+                                "instance_floor": instance_floor,
+                                "n": total_points,
+                                "beta": args.beta,
+                                "n_elements_included": len(elements),
+                                **result,
+                            })
     write_csv(args.output, rows)
     print(f"wrote {args.output}")
 
@@ -193,6 +281,7 @@ def main(argv=None):
                     subset = [
                         row[metric] for row in rows
                         if row["condition"] == condition
+                        and row["weight_source"] == "table"
                         and row["class_name"] == class_name
                         and row["n"] == total_points
                     ]
@@ -211,6 +300,7 @@ def main(argv=None):
             subset = [
                 row["set_weight_fraction"] for row in rows
                 if row["element_set"] == element_set
+                and row["weight_source"] == "table"
                 and row["class_name"] == class_name
                 and row["n"] == args.stroke_counts[0]
                 and row["instance_floor"] == "none"
@@ -219,6 +309,34 @@ def main(argv=None):
         cells = " ".join(f"{per_class[name]:8.3f}" for name in args.classes)
         mean = sum(per_class.values()) / len(per_class)
         print(f"{element_set:10s}     {cells} {mean:6.3f}")
+
+    print(
+        "\nleft column baseline shift: same elements and floor, "
+        "the allocation driven by VLM weights versus the class table"
+    )
+    header = f"{'driver':8s} {'n':>3s} " + " ".join(
+        f"{name[:8]:>8s}" for name in args.classes
+    ) + f" {'mean':>6s}"
+    print(header)
+    for weight_source in ("vlm", "table"):
+        for total_points in args.stroke_counts:
+            per_class = {}
+            for class_name in args.classes:
+                subset = [
+                    row["allocated_weight_fraction"] for row in rows
+                    if row["element_set"] == "vlm_kept"
+                    and row["instance_floor"] == "per_element"
+                    and row["weight_source"] == weight_source
+                    and row["class_name"] == class_name
+                    and row["n"] == total_points
+                ]
+                per_class[class_name] = sum(subset) / len(subset)
+            cells = " ".join(f"{per_class[name]:8.3f}" for name in args.classes)
+            mean = sum(per_class.values()) / len(per_class)
+            print(f"{weight_source:8s} {total_points:3d} {cells} {mean:6.3f}")
+        print()
+
+    print(report_weight_agreement(args.classes, enumerations))
 
     if unmatched:
         print("\nVLM names with no CommonSketch element (dropped from the sets)")
