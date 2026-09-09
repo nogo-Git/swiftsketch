@@ -17,7 +17,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from element_analysis_common import write_csv  # noqa: E402
 from element_weight_table import WEIGHT_TOTAL, load_weight_table  # noqa: E402
-from predict_conditions import class_elements, measure_set  # noqa: E402
+from predict_conditions import (  # noqa: E402
+    DEFAULT_CACHE, class_elements, load_enumerations, measure_set,
+)
 
 DEFAULT_INPUT = ROOT / "outputs/analysis/element_recovery"
 DEFAULT_OUTPUT = ROOT / "outputs/analysis"
@@ -210,8 +212,40 @@ def main(argv=None):
     print(f"  survives the area filters                   {stages['present']:6.1f}"
           f"   (area filter removed {stages['area_rejected']:.1f})")
 
+    # ---- 6. the two contrasting failure modes ---------------------------
+    print("\n6. fish and guitar: the two kinds of loss")
+    for class_name in ("fish", "guitar"):
+        subset = [r for r in results if r["class"] == class_name]
+        rows = [r for r in element_rows if r["class_name"] == class_name]
+        images = len(subset)
+        thin_weight = sum(
+            entry["weight"] for entry in
+            load_weight_table(class_name)["elements"].values()
+            if entry["include"]
+        ) and sum(
+            row["weight"] for row in rows[:len(rows) // images]
+            if row["thin"]
+        )
+        print(
+            f"   {class_name}: static upper bound 1.00, "
+            f"reachable ceiling {1 - thin_weight / WEIGHT_TOTAL:.2f} "
+            f"(thin weight {thin_weight}), "
+            f"measured present {sum(r['sam3_present'] for r in rows) / images:.1f}"
+            f"/{len(rows) / images:.0f} elements, "
+            f"weight {sum(r['weight'] for r in rows if r['sam3_present']) / images:.1f}"
+            f"/100"
+        )
+        missing = defaultdict(int)
+        for row in rows:
+            if not row["sam3_present"]:
+                missing[row["element_id"]] += row["weight"]
+        top = sorted(missing.items(), key=lambda kv: -kv[1])[:5]
+        print("     largest unreached weight: " + ", ".join(
+            f"{name}={value / images:.1f}" for name, value in top))
+
     # ---- 8/9. allocation on the measured sets ---------------------------
     print("\n8/9. allocated_weight_fraction on the measured present sets")
+    enumerations, _ = load_enumerations(DEFAULT_CACHE)
     alloc_rows = []
     for weight_source in ("table", "vlm"):
         for instance_floor in ("per_element", "none"):
@@ -225,10 +259,9 @@ def main(argv=None):
                     }
                     driving = None
                     if weight_source == "vlm":
-                        driving = {
-                            row["element_id"]: 1.0 if row["in_vlm_kept"] else 0.5
-                            for row in result["elements"]
-                        }
+                        driving = enumerations[
+                            (result["class"], result["image_id"])
+                        ]["vlm_weights"]
                     measured = measure_set(
                         elements, present, total_points, args.beta,
                         instance_floor, 0.05, driving_weights=driving,

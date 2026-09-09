@@ -1,0 +1,486 @@
+class_name,image_id,element_id,noun_phrase,source,category,weight,thin,in_vlm_raw,in_vlm_kept,sam3_present,sam3_detected,sam3_score,n_detections,n_instances,mask_area,fg_area,area_ratio,area_rejected,n_rejected
+airplane,airplane_0,fuselage,airplane fuselage,both,region,24,False,True,False,True,True,0.7265625,1,1,7007,16395,0.427386,False,0
+airplane,airplane_0,wings,airplane wings,both,part,24,False,True,True,True,True,0.640625,3,3,6095,16395,0.37176,False,0
+airplane,airplane_0,tail,airplane tail,commonsense,part,10,False,False,False,False,False,0.1162109375,0,0,0,16395,0.0,False,0
+airplane,airplane_0,vertical_stabilizer,airplane vertical stabilizer,commonsense,part,8,False,False,False,False,False,0.0,0,0,0,16395,0.0,False,0
+airplane,airplane_0,horizontal_stabilizers,airplane tailplane,commonsense,part,6,False,False,False,False,False,0.0556640625,0,0,0,16395,0.0,False,0
+airplane,airplane_0,engines,airplane engines,both,part,8,False,True,False,True,True,0.890625,2,2,1883,16395,0.114852,False,0
+airplane,airplane_0,cockpit,airplane cockpit,both,part,7,False,True,False,False,False,0.23046875,0,0,0,16395,0.0,False,0
+airplane,airplane_0,landing_gear,airplane landing gear,both,part,6,False,True,True,True,True,0.69921875,2,2,837,16395,0.051052,False,0
+airplane,airplane_0,windows,airplane windows,commonsense,part,3,False,False,False,True,True,0.62109375,3,3,165,16395,0.010064,False,0
+airplane,airplane_0,nose,airplane nose,commonsense,part,4,False,False,False,False,False,0.296875,0,0,0,16395,0.0,False,0
+airplane,airplane_3,fuselage,airplane fuselage,both,region,24,False,True,False,True,True,0.640625,1,1,18315,30412,0.602229,False,0
+airplane,airplane_3,wings,airplane wings,both,part,24,False,True,True,True,True,0.71484375,2,2,2756,30412,0.090622,False,0
+airplane,airplane_3,tail,airplane tail,both,part,10,False,True,True,True,True,0.8125,1,1,581,30412,0.019104,False,0
+airplane,airplane_3,vertical_stabilizer,airplane vertical stabilizer,commonsense,part,8,False,False,False,True,True,0.63671875,1,1,575,30412,0.018907,False,0
+airplane,airplane_3,horizontal_stabilizers,airplane tailplane,commonsense,part,6,False,False,False,True,True,0.57421875,1,1,578,30412,0.019006,False,0
+airplane,airplane_3,engines,airplane engines,both,part,8,False,True,False,True,True,0.83984375,3,3,4398,30412,0.144614,False,0
+airplane,airplane_3,cockpit,airplane cockpit,both,part,7,False,True,False,False,False,0.357421875,0,0,0,30412,0.0,False,0
+airplane,airplane_3,landing_gear,airplane landing gear,both,part,6,False,True,True,True,True,0.69140625,2,2,1249,30412,0.041069,False,0
+airplane,airplane_3,windows,airplane windows,both,part,3,False,True,True,True,True,0.66796875,4,4,692,30412,0.022754,False,0
+airplane,airplane_3,nose,airplane nose,both,part,4,False,True,True,True,True,0.62890625,1,1,1794,30412,0.05899,False,0
+airplane,airplane_4,fuselage,airplane fuselage,both,region,24,False,True,False,True,True,0.51171875,1,1,17981,34333,0.523724,False,0
+airplane,airplane_4,wings,airplane wings,both,part,24,False,True,True,True,True,0.703125,2,2,1590,34333,0.046311,False,0
+airplane,airplane_4,tail,airplane tail,commonsense,part,10,False,False,False,False,False,0.173828125,0,0,0,34333,0.0,False,0
+airplane,airplane_4,vertical_stabilizer,airplane vertical stabilizer,commonsense,part,8,False,False,False,False,False,0.095703125,0,0,0,34333,0.0,False,0
+airplane,airplane_4,horizontal_stabilizers,airplane tailplane,commonsense,part,6,False,False,False,False,False,0.1025390625,0,0,0,34333,0.0,False,0
+airplane,airplane_4,engines,airplane engines,both,part,8,False,True,True,True,True,0.8984375,2,2,7550,34333,0.219905,False,0
+airplane,airplane_4,cockpit,airplane cockpit,both,part,7,False,True,True,False,False,0.373046875,0,0,0,34333,0.0,False,0
+airplane,airplane_4,landing_gear,airplane landing gear,both,part,6,False,True,True,True,True,0.8046875,2,2,2830,34333,0.082428,False,0
+airplane,airplane_4,windows,airplane windows,both,part,3,False,True,True,True,True,0.82421875,4,4,706,34333,0.020563,False,0
+airplane,airplane_4,nose,airplane nose,commonsense,part,4,False,False,False,True,True,0.63671875,2,2,1416,34333,0.041243,False,0
+airplane,airplane_5,fuselage,airplane fuselage,both,region,24,False,True,False,True,True,0.6875,1,1,4969,11275,0.44071,False,0
+airplane,airplane_5,wings,airplane wings,both,part,24,False,True,True,True,True,0.7421875,2,2,2096,11275,0.185898,False,0
+airplane,airplane_5,tail,airplane tail,both,part,10,False,True,True,True,True,0.8515625,1,1,689,11275,0.061109,False,0
+airplane,airplane_5,vertical_stabilizer,airplane vertical stabilizer,commonsense,part,8,False,False,False,True,True,0.75,1,1,687,11275,0.060931,False,0
+airplane,airplane_5,horizontal_stabilizers,airplane tailplane,commonsense,part,6,False,False,False,True,True,0.63671875,1,1,688,11275,0.06102,False,0
+airplane,airplane_5,engines,airplane engines,both,part,8,False,True,False,True,True,0.87109375,4,4,2438,11275,0.216231,False,0
+airplane,airplane_5,cockpit,airplane cockpit,both,part,7,False,True,False,False,False,0.177734375,0,0,0,11275,0.0,False,0
+airplane,airplane_5,landing_gear,airplane landing gear,commonsense,part,6,False,False,False,True,True,0.7421875,2,2,427,11275,0.037871,False,0
+airplane,airplane_5,windows,airplane windows,commonsense,part,3,False,False,False,True,True,0.5546875,1,1,125,11275,0.011086,False,0
+airplane,airplane_5,nose,airplane nose,commonsense,part,4,False,False,False,True,True,0.546875,1,1,83,11275,0.007361,False,0
+airplane,airplane_7,fuselage,airplane fuselage,both,region,24,False,True,False,True,True,0.609375,1,1,3023,7589,0.39834,False,0
+airplane,airplane_7,wings,airplane wings,both,part,24,False,True,True,True,True,0.87890625,2,2,1571,7589,0.20701,False,0
+airplane,airplane_7,tail,airplane tail,both,part,10,False,True,True,True,True,0.69921875,1,1,225,7589,0.029648,False,0
+airplane,airplane_7,vertical_stabilizer,airplane vertical stabilizer,commonsense,part,8,False,False,False,False,False,0.455078125,0,0,0,7589,0.0,False,0
+airplane,airplane_7,horizontal_stabilizers,airplane tailplane,commonsense,part,6,False,False,False,False,False,0.408203125,0,0,0,7589,0.0,False,0
+airplane,airplane_7,engines,airplane engines,both,part,8,False,True,True,True,True,0.88671875,2,2,1066,7589,0.140466,False,0
+airplane,airplane_7,cockpit,airplane cockpit,commonsense,part,7,False,False,False,False,False,0.328125,0,0,0,7589,0.0,False,0
+airplane,airplane_7,landing_gear,airplane landing gear,both,part,6,False,True,True,True,True,0.75,2,2,610,7589,0.080379,False,0
+airplane,airplane_7,windows,airplane windows,commonsense,part,3,False,False,False,True,True,0.66015625,4,2,121,7589,0.015944,False,2
+airplane,airplane_7,nose,airplane nose,commonsense,part,4,False,False,False,False,False,0.384765625,0,0,0,7589,0.0,False,0
+bicycle,bicycle_1,frame,bicycle frame,both,part,24,False,True,False,True,True,0.6171875,1,1,11291,41267,0.273608,False,0
+bicycle,bicycle_1,wheel,bicycle wheel,both,part,26,False,True,True,True,True,0.93359375,2,2,17865,41267,0.432912,False,0
+bicycle,bicycle_1,handlebars,bicycle handlebars,both,part,13,False,True,True,True,True,0.62109375,1,1,1316,41267,0.03189,False,0
+bicycle,bicycle_1,seat,bicycle seat,commonsense,part,8,False,False,False,True,True,0.93359375,1,1,1448,41267,0.035089,False,0
+bicycle,bicycle_1,pedals,bicycle pedals,commonsense,part,7,False,False,False,True,True,0.625,1,1,347,41267,0.008409,False,0
+bicycle,bicycle_1,chain,bicycle chain,commonsense,part,4,True,False,False,False,False,0.0693359375,0,0,0,41267,0.0,False,0
+bicycle,bicycle_1,saddle,bicycle saddle,commonsense,part,4,False,False,False,True,True,0.890625,1,1,1448,41267,0.035089,False,0
+bicycle,bicycle_1,spokes,bicycle spokes,commonsense,part,5,True,False,False,False,False,0.30859375,0,0,0,41267,0.0,False,0
+bicycle,bicycle_1,chainring,bicycle chainring,commonsense,part,4,False,False,False,False,False,0.212890625,0,0,0,41267,0.0,False,0
+bicycle,bicycle_1,fork,bicycle front fork,commonsense,part,5,False,False,False,False,False,0.1884765625,0,0,0,41267,0.0,False,0
+bicycle,bicycle_10,frame,bicycle frame,both,part,24,False,True,False,True,True,0.5390625,3,3,6696,40845,0.163937,False,0
+bicycle,bicycle_10,wheel,bicycle wheel,both,part,26,False,True,True,True,True,0.9375,2,2,20584,40845,0.503954,False,0
+bicycle,bicycle_10,handlebars,bicycle handlebars,both,part,13,False,True,True,True,True,0.6640625,1,1,1468,40845,0.035941,False,0
+bicycle,bicycle_10,seat,bicycle seat,commonsense,part,8,False,False,False,True,True,0.93359375,1,1,1173,40845,0.028718,False,0
+bicycle,bicycle_10,pedals,bicycle pedals,commonsense,part,7,False,False,False,True,True,0.62890625,1,1,1095,40845,0.026809,False,0
+bicycle,bicycle_10,chain,bicycle chain,commonsense,part,4,True,False,False,False,False,0.11767578125,0,0,0,40845,0.0,False,0
+bicycle,bicycle_10,saddle,bicycle saddle,commonsense,part,4,False,False,False,True,True,0.84375,1,1,1174,40845,0.028743,False,0
+bicycle,bicycle_10,spokes,bicycle spokes,commonsense,part,5,True,False,False,False,False,0.375,0,0,0,40845,0.0,False,0
+bicycle,bicycle_10,chainring,bicycle chainring,commonsense,part,4,False,False,False,True,True,0.62109375,1,1,2109,40845,0.051634,False,0
+bicycle,bicycle_10,fork,bicycle front fork,commonsense,part,5,False,False,False,True,True,0.51953125,1,1,1900,40845,0.046517,False,0
+bicycle,bicycle_2,frame,bicycle frame,both,part,24,False,True,False,True,True,0.609375,2,2,4722,20028,0.23577,False,0
+bicycle,bicycle_2,wheel,bicycle wheel,both,part,26,False,True,True,True,True,0.9609375,2,2,9096,20028,0.454164,False,0
+bicycle,bicycle_2,handlebars,bicycle handlebars,both,part,13,False,True,True,True,True,0.5078125,1,1,828,20028,0.041342,False,0
+bicycle,bicycle_2,seat,bicycle seat,both,part,8,False,True,False,True,True,0.79296875,1,1,735,20028,0.036699,False,0
+bicycle,bicycle_2,pedals,bicycle pedals,commonsense,part,7,False,False,False,True,True,0.7109375,1,1,176,20028,0.008788,False,0
+bicycle,bicycle_2,chain,bicycle chain,commonsense,part,4,True,False,False,False,False,0.1015625,0,0,0,20028,0.0,False,0
+bicycle,bicycle_2,saddle,bicycle saddle,commonsense,part,4,False,False,False,True,True,0.51171875,1,1,736,20028,0.036749,False,0
+bicycle,bicycle_2,spokes,bicycle spokes,commonsense,part,5,True,False,False,False,False,0.314453125,0,0,0,20028,0.0,False,0
+bicycle,bicycle_2,chainring,bicycle chainring,commonsense,part,4,False,False,False,False,False,0.427734375,0,0,0,20028,0.0,False,0
+bicycle,bicycle_2,fork,bicycle front fork,commonsense,part,5,False,False,False,False,False,0.232421875,0,0,0,20028,0.0,False,0
+bicycle,bicycle_4,frame,bicycle frame,both,part,24,False,True,True,True,True,0.76171875,1,1,3783,21481,0.176109,False,0
+bicycle,bicycle_4,wheel,bicycle wheel,both,part,26,False,True,True,True,True,0.94921875,2,2,9821,21481,0.457195,False,0
+bicycle,bicycle_4,handlebars,bicycle handlebars,both,part,13,False,True,False,False,False,0.365234375,0,0,0,21481,0.0,False,0
+bicycle,bicycle_4,seat,bicycle seat,commonsense,part,8,False,False,False,True,True,0.87109375,2,2,899,21481,0.041851,False,0
+bicycle,bicycle_4,pedals,bicycle pedals,commonsense,part,7,False,False,False,True,True,0.5234375,1,1,629,21481,0.029282,False,0
+bicycle,bicycle_4,chain,bicycle chain,commonsense,part,4,True,False,False,False,False,0.173828125,0,0,0,21481,0.0,False,0
+bicycle,bicycle_4,saddle,bicycle saddle,commonsense,part,4,False,False,False,True,True,0.71875,1,1,515,21481,0.023975,False,0
+bicycle,bicycle_4,spokes,bicycle spokes,commonsense,part,5,True,False,False,False,False,0.4375,0,0,0,21481,0.0,False,0
+bicycle,bicycle_4,chainring,bicycle chainring,commonsense,part,4,False,False,False,False,False,0.33984375,0,0,0,21481,0.0,False,0
+bicycle,bicycle_4,fork,bicycle front fork,commonsense,part,5,False,False,False,False,False,0.42578125,0,0,0,21481,0.0,False,0
+bicycle,bicycle_7,frame,bicycle frame,both,part,24,False,True,False,True,True,0.74609375,1,1,3799,23247,0.163419,False,0
+bicycle,bicycle_7,wheel,bicycle wheel,both,part,26,False,True,True,True,True,0.91015625,2,2,14001,23247,0.602271,False,0
+bicycle,bicycle_7,handlebars,bicycle handlebars,both,part,13,False,True,True,True,True,0.6328125,2,2,408,23247,0.017551,False,0
+bicycle,bicycle_7,seat,bicycle seat,commonsense,part,8,False,False,False,True,True,0.93359375,1,1,747,23247,0.032133,False,0
+bicycle,bicycle_7,pedals,bicycle pedals,commonsense,part,7,False,False,False,True,True,0.5546875,2,2,228,23247,0.009808,False,0
+bicycle,bicycle_7,chain,bicycle chain,commonsense,part,4,True,False,False,False,False,0.07958984375,0,0,0,23247,0.0,False,0
+bicycle,bicycle_7,saddle,bicycle saddle,commonsense,part,4,False,False,False,True,True,0.8359375,1,1,743,23247,0.031961,False,0
+bicycle,bicycle_7,spokes,bicycle spokes,commonsense,part,5,True,False,False,False,False,0.2216796875,0,0,0,23247,0.0,False,0
+bicycle,bicycle_7,chainring,bicycle chainring,commonsense,part,4,False,False,False,True,True,0.5078125,1,1,812,23247,0.034929,False,0
+bicycle,bicycle_7,fork,bicycle front fork,commonsense,part,5,False,False,False,False,False,0.43359375,0,0,0,23247,0.0,False,0
+elephant,elephant_0,head,elephant head,both,region,13,False,True,True,True,True,0.94140625,1,1,35338,88994,0.397083,False,0
+elephant,elephant_0,trunk,elephant trunk,both,part,21,False,True,True,True,True,0.77734375,1,1,9376,88994,0.105355,False,0
+elephant,elephant_0,ears,elephant ears,both,part,19,False,True,True,True,True,0.890625,1,1,11313,88994,0.127121,False,0
+elephant,elephant_0,tusks,elephant tusks,both,part,8,False,True,True,True,True,0.90234375,3,3,1349,88994,0.015158,False,0
+elephant,elephant_0,body,elephant body,commonsense,region,12,False,False,False,False,True,0.8125,1,0,0,88994,0.0,True,1
+elephant,elephant_0,legs,elephant legs,commonsense,part,10,False,False,False,True,True,0.72265625,4,4,29074,88994,0.326696,False,0
+elephant,elephant_0,tail,elephant tail,commonsense,part,3,False,False,False,True,True,0.86328125,1,1,623,88994,0.007,False,0
+elephant,elephant_0,toes,elephant toes,commonsense,part,2,False,False,False,True,True,0.8125,4,4,4421,88994,0.049678,False,0
+elephant,elephant_0,eye,elephant eye,commonsense,part,5,False,False,False,True,True,0.6953125,1,1,189,88994,0.002124,False,0
+elephant,elephant_0,mouth,elephant mouth,commonsense,part,2,False,False,False,True,True,0.61328125,1,1,1157,88994,0.013001,False,0
+elephant,elephant_0,wrinkles,elephant wrinkles,commonsense,pattern,2,True,False,False,False,False,0.14453125,0,0,0,88994,0.0,False,0
+elephant,elephant_0,belly,elephant belly,commonsense,region,3,False,False,False,False,False,0.458984375,0,0,0,88994,0.0,False,0
+elephant,elephant_2,head,elephant head,both,region,13,False,True,True,True,True,0.9296875,1,1,44349,63836,0.694733,False,0
+elephant,elephant_2,trunk,elephant trunk,both,part,21,False,True,True,True,True,0.578125,2,2,12482,63836,0.195532,False,0
+elephant,elephant_2,ears,elephant ears,both,part,19,False,True,True,True,True,0.91015625,2,2,20496,63836,0.321073,False,0
+elephant,elephant_2,tusks,elephant tusks,both,part,8,False,True,True,True,True,0.9453125,2,2,1972,63836,0.030892,False,0
+elephant,elephant_2,body,elephant body,commonsense,region,12,False,False,False,True,True,0.78515625,2,1,16341,63836,0.255984,True,1
+elephant,elephant_2,legs,elephant legs,both,part,10,False,True,True,True,True,0.65625,4,4,12728,63836,0.199386,False,0
+elephant,elephant_2,tail,elephant tail,commonsense,part,3,False,False,False,False,False,0.0,0,0,0,63836,0.0,False,0
+elephant,elephant_2,toes,elephant toes,commonsense,part,2,False,False,False,True,True,0.75,2,2,1590,63836,0.024908,False,0
+elephant,elephant_2,eye,elephant eye,commonsense,part,5,False,False,False,True,True,0.74609375,2,2,370,63836,0.005796,False,0
+elephant,elephant_2,mouth,elephant mouth,commonsense,part,2,False,False,False,True,True,0.6015625,1,1,1994,63836,0.031236,False,0
+elephant,elephant_2,wrinkles,elephant wrinkles,commonsense,pattern,2,True,False,False,False,False,0.1259765625,0,0,0,63836,0.0,False,0
+elephant,elephant_2,belly,elephant belly,commonsense,region,3,False,False,False,False,False,0.15625,0,0,0,63836,0.0,False,0
+elephant,elephant_3,head,elephant head,commonsense,region,13,False,False,False,True,True,0.875,1,1,12096,47438,0.254985,False,0
+elephant,elephant_3,trunk,elephant trunk,both,part,21,False,True,True,True,True,0.71875,1,1,1849,47438,0.038977,False,0
+elephant,elephant_3,ears,elephant ears,both,part,19,False,True,True,True,True,0.86328125,1,1,4110,47438,0.086639,False,0
+elephant,elephant_3,tusks,elephant tusks,commonsense,part,8,False,False,False,True,True,0.83203125,2,2,369,47438,0.007779,False,0
+elephant,elephant_3,body,elephant body,commonsense,region,12,False,False,False,False,True,0.75,1,0,0,47438,0.0,True,1
+elephant,elephant_3,legs,elephant legs,both,part,10,False,True,True,True,True,0.85546875,4,4,10109,47438,0.213099,False,0
+elephant,elephant_3,tail,elephant tail,both,part,3,False,True,True,True,True,0.90625,1,1,624,47438,0.013154,False,0
+elephant,elephant_3,toes,elephant toes,both,part,2,False,True,True,True,True,0.8515625,4,4,2025,47438,0.042687,False,0
+elephant,elephant_3,eye,elephant eye,commonsense,part,5,False,False,False,True,True,0.65625,1,1,142,47438,0.002993,False,0
+elephant,elephant_3,mouth,elephant mouth,commonsense,part,2,False,False,False,True,True,0.6953125,2,2,654,47438,0.013786,False,0
+elephant,elephant_3,wrinkles,elephant wrinkles,commonsense,pattern,2,True,False,False,False,False,0.107421875,0,0,0,47438,0.0,False,0
+elephant,elephant_3,belly,elephant belly,commonsense,region,3,False,False,False,False,False,0.447265625,0,0,0,47438,0.0,False,0
+elephant,elephant_4,head,elephant head,both,region,13,False,True,True,True,True,0.86328125,1,1,49155,71020,0.692129,False,0
+elephant,elephant_4,trunk,elephant trunk,both,part,21,False,True,True,True,True,0.6640625,1,1,10923,71020,0.153802,False,0
+elephant,elephant_4,ears,elephant ears,both,part,19,False,True,True,True,True,0.95703125,2,2,27578,71020,0.388313,False,0
+elephant,elephant_4,tusks,elephant tusks,both,part,8,False,True,True,True,True,0.92578125,2,2,2763,71020,0.038905,False,0
+elephant,elephant_4,body,elephant body,commonsense,region,12,False,False,False,False,True,0.80078125,1,0,0,71020,0.0,True,1
+elephant,elephant_4,legs,elephant legs,both,part,10,False,True,True,True,True,0.76171875,4,4,19042,71020,0.268122,False,0
+elephant,elephant_4,tail,elephant tail,commonsense,part,3,False,False,False,False,False,0.0,0,0,0,71020,0.0,False,0
+elephant,elephant_4,toes,elephant toes,commonsense,part,2,False,False,False,True,True,0.828125,3,3,2201,71020,0.030991,False,0
+elephant,elephant_4,eye,elephant eye,commonsense,part,5,False,False,False,True,True,0.6875,2,2,206,71020,0.002901,False,0
+elephant,elephant_4,mouth,elephant mouth,commonsense,part,2,False,False,False,True,True,0.66015625,1,1,2883,71020,0.040594,False,0
+elephant,elephant_4,wrinkles,elephant wrinkles,commonsense,pattern,2,True,False,False,False,False,0.10205078125,0,0,0,71020,0.0,False,0
+elephant,elephant_4,belly,elephant belly,commonsense,region,3,False,False,False,False,False,0.09228515625,0,0,0,71020,0.0,False,0
+elephant,elephant_5,head,elephant head,both,region,13,False,True,True,True,True,0.86328125,1,1,53504,78355,0.682841,False,0
+elephant,elephant_5,trunk,elephant trunk,both,part,21,False,True,True,True,True,0.55078125,2,2,10295,78355,0.131389,False,0
+elephant,elephant_5,ears,elephant ears,both,part,19,False,True,True,True,True,0.87890625,2,2,29975,78355,0.382554,False,0
+elephant,elephant_5,tusks,elephant tusks,both,part,8,False,True,True,True,True,0.94140625,2,2,1183,78355,0.015098,False,0
+elephant,elephant_5,body,elephant body,commonsense,region,12,False,False,False,True,True,0.76171875,2,1,20763,78355,0.264986,True,1
+elephant,elephant_5,legs,elephant legs,commonsense,part,10,False,False,False,True,True,0.71484375,4,4,17471,78355,0.222972,False,0
+elephant,elephant_5,tail,elephant tail,commonsense,part,3,False,False,False,False,False,0.07568359375,0,0,0,78355,0.0,False,0
+elephant,elephant_5,toes,elephant toes,commonsense,part,2,False,False,False,True,True,0.5859375,2,2,1068,78355,0.01363,False,0
+elephant,elephant_5,eye,elephant eye,commonsense,part,5,False,False,False,True,True,0.75,2,2,328,78355,0.004186,False,0
+elephant,elephant_5,mouth,elephant mouth,commonsense,part,2,False,False,False,True,True,0.66015625,1,1,1221,78355,0.015583,False,0
+elephant,elephant_5,wrinkles,elephant wrinkles,commonsense,pattern,2,True,False,False,False,False,0.1201171875,0,0,0,78355,0.0,False,0
+elephant,elephant_5,belly,elephant belly,commonsense,region,3,False,False,False,False,False,0.322265625,0,0,0,78355,0.0,False,0
+fish,fish_10,body,fish body,commonsense,region,21,False,False,False,False,True,0.81640625,1,0,0,70164,0.0,True,1
+fish,fish_10,head,fish head,both,region,9,False,True,True,True,True,0.8046875,1,1,14726,70164,0.20988,False,0
+fish,fish_10,tail_fin,fish tail fin,both,part,19,False,True,True,True,True,0.93359375,1,1,5767,70164,0.082193,False,0
+fish,fish_10,dorsal_fin,fish dorsal fin,commonsense,part,11,False,False,False,True,True,0.94921875,1,1,11807,70164,0.168277,False,0
+fish,fish_10,pectoral_fins,fish pectoral fins,commonsense,part,8,False,False,False,True,True,0.8984375,4,4,13293,70164,0.189456,False,0
+fish,fish_10,pelvic_fins,fish pelvic fins,commonsense,part,4,False,False,False,True,True,0.92578125,4,4,15746,70164,0.224417,False,0
+fish,fish_10,anal_fin,fish anal fin,commonsense,part,4,False,False,False,True,True,0.6171875,2,2,8781,70164,0.12515,False,0
+fish,fish_10,gills,fish gills,commonsense,part,4,False,False,False,False,False,0.16015625,0,0,0,70164,0.0,False,0
+fish,fish_10,eyes,fish eyes,commonsense,part,10,False,False,False,True,True,0.89453125,1,1,810,70164,0.011544,False,0
+fish,fish_10,mouth,fish mouth,commonsense,part,4,False,False,False,True,True,0.6640625,2,2,1790,70164,0.025512,False,0
+fish,fish_10,scales,fish scales,commonsense,pattern,3,True,False,False,False,True,0.5625,1,0,0,70164,0.0,True,1
+fish,fish_10,markings,fish markings,commonsense,pattern,3,True,False,False,False,False,0.087890625,0,0,0,70164,0.0,False,0
+fish,fish_12,body,fish body,commonsense,region,21,False,False,False,True,True,0.81640625,2,1,19165,62540,0.306444,True,1
+fish,fish_12,head,fish head,both,region,9,False,True,True,True,True,0.83984375,1,1,10442,62540,0.166965,False,0
+fish,fish_12,tail_fin,fish tail fin,both,part,19,False,True,True,True,True,0.91015625,1,1,8372,62540,0.133866,False,0
+fish,fish_12,dorsal_fin,fish dorsal fin,commonsense,part,11,False,False,False,True,True,0.92578125,4,4,21091,62540,0.33724,False,0
+fish,fish_12,pectoral_fins,fish pectoral fins,commonsense,part,8,False,False,False,True,True,0.921875,3,3,9293,62540,0.148593,False,0
+fish,fish_12,pelvic_fins,fish pelvic fins,commonsense,part,4,False,False,False,True,True,0.8984375,4,4,27206,62540,0.435018,False,0
+fish,fish_12,anal_fin,fish anal fin,commonsense,part,4,False,False,False,True,True,0.74609375,4,4,21007,62540,0.335897,False,0
+fish,fish_12,gills,fish gills,commonsense,part,4,False,False,False,False,False,0.052734375,0,0,0,62540,0.0,False,0
+fish,fish_12,eyes,fish eyes,commonsense,part,10,False,False,False,True,True,0.86328125,1,1,646,62540,0.010329,False,0
+fish,fish_12,mouth,fish mouth,commonsense,part,4,False,False,False,True,True,0.70703125,1,1,616,62540,0.00985,False,0
+fish,fish_12,scales,fish scales,commonsense,pattern,3,True,False,False,False,False,0.4609375,0,0,0,62540,0.0,False,0
+fish,fish_12,markings,fish markings,commonsense,pattern,3,True,False,False,False,False,0.0,0,0,0,62540,0.0,False,0
+fish,fish_13,body,fish body,commonsense,region,21,False,False,False,True,True,0.78125,2,1,23807,67441,0.353005,True,1
+fish,fish_13,head,fish head,both,region,9,False,True,True,True,True,0.78515625,1,1,11137,67441,0.165137,False,0
+fish,fish_13,tail_fin,fish tail fin,both,part,19,False,True,True,True,True,0.8828125,1,1,7582,67441,0.112424,False,0
+fish,fish_13,dorsal_fin,fish dorsal fin,commonsense,part,11,False,False,False,True,True,0.9296875,4,4,21696,67441,0.321703,False,0
+fish,fish_13,pectoral_fins,fish pectoral fins,commonsense,part,8,False,False,False,True,True,0.9296875,3,3,12931,67441,0.191738,False,0
+fish,fish_13,pelvic_fins,fish pelvic fins,commonsense,part,4,False,False,False,True,True,0.9453125,4,4,26895,67441,0.398793,False,0
+fish,fish_13,anal_fin,fish anal fin,commonsense,part,4,False,False,False,True,True,0.65234375,4,4,21762,67441,0.322682,False,0
+fish,fish_13,gills,fish gills,commonsense,part,4,False,False,False,False,False,0.0,0,0,0,67441,0.0,False,0
+fish,fish_13,eyes,fish eyes,commonsense,part,10,False,False,False,True,True,0.89453125,1,1,663,67441,0.009831,False,0
+fish,fish_13,mouth,fish mouth,commonsense,part,4,False,False,False,True,True,0.84375,1,1,1692,67441,0.025089,False,0
+fish,fish_13,scales,fish scales,commonsense,pattern,3,True,False,False,False,False,0.427734375,0,0,0,67441,0.0,False,0
+fish,fish_13,markings,fish markings,commonsense,pattern,3,True,False,False,False,False,0.0,0,0,0,67441,0.0,False,0
+fish,fish_5,body,fish body,commonsense,region,21,False,False,False,True,True,0.8203125,2,1,16796,56683,0.296315,True,1
+fish,fish_5,head,fish head,both,region,9,False,True,True,True,True,0.859375,1,1,10688,56683,0.188557,False,0
+fish,fish_5,tail_fin,fish tail fin,both,part,19,False,True,True,True,True,0.92578125,1,1,12770,56683,0.225288,False,0
+fish,fish_5,dorsal_fin,fish dorsal fin,both,part,11,False,True,True,True,True,0.9453125,4,4,14775,56683,0.26066,False,0
+fish,fish_5,pectoral_fins,fish pectoral fins,both,part,8,False,True,True,True,True,0.94140625,4,4,14756,56683,0.260325,False,0
+fish,fish_5,pelvic_fins,fish pelvic fins,commonsense,part,4,False,False,False,True,True,0.953125,3,3,19607,56683,0.345906,False,0
+fish,fish_5,anal_fin,fish anal fin,commonsense,part,4,False,False,False,True,True,0.5859375,3,3,9132,56683,0.161107,False,0
+fish,fish_5,gills,fish gills,commonsense,part,4,False,False,False,False,False,0.0,0,0,0,56683,0.0,False,0
+fish,fish_5,eyes,fish eyes,commonsense,part,10,False,False,False,True,True,0.8828125,1,1,470,56683,0.008292,False,0
+fish,fish_5,mouth,fish mouth,commonsense,part,4,False,False,False,True,True,0.77734375,1,1,1008,56683,0.017783,False,0
+fish,fish_5,scales,fish scales,commonsense,pattern,3,True,False,False,False,True,0.5078125,1,0,0,56683,0.0,True,1
+fish,fish_5,markings,fish markings,commonsense,pattern,3,True,False,False,False,False,0.09375,0,0,0,56683,0.0,False,0
+fish,fish_9,body,fish body,commonsense,region,21,False,False,False,False,True,0.80859375,1,0,0,54406,0.0,True,1
+fish,fish_9,head,fish head,both,region,9,False,True,True,True,True,0.828125,1,1,9726,54406,0.178767,False,0
+fish,fish_9,tail_fin,fish tail fin,both,part,19,False,True,True,True,True,0.94140625,1,1,10616,54406,0.195126,False,0
+fish,fish_9,dorsal_fin,fish dorsal fin,commonsense,part,11,False,False,False,True,True,0.9609375,4,4,13408,54406,0.246443,False,0
+fish,fish_9,pectoral_fins,fish pectoral fins,commonsense,part,8,False,False,False,True,True,0.92578125,3,3,8125,54406,0.14934,False,0
+fish,fish_9,pelvic_fins,fish pelvic fins,commonsense,part,4,False,False,False,True,True,0.94921875,2,2,13351,54406,0.245396,False,0
+fish,fish_9,anal_fin,fish anal fin,commonsense,part,4,False,False,False,True,True,0.72265625,4,4,13393,54406,0.246168,False,0
+fish,fish_9,gills,fish gills,commonsense,part,4,False,False,False,False,False,0.078125,0,0,0,54406,0.0,False,0
+fish,fish_9,eyes,fish eyes,commonsense,part,10,False,False,False,True,True,0.87890625,1,1,624,54406,0.011469,False,0
+fish,fish_9,mouth,fish mouth,commonsense,part,4,False,False,False,True,True,0.875,1,1,1278,54406,0.02349,False,0
+fish,fish_9,scales,fish scales,commonsense,pattern,3,True,False,False,True,True,0.58203125,2,1,16063,54406,0.295243,True,1
+fish,fish_9,markings,fish markings,commonsense,pattern,3,True,False,False,False,False,0.12451171875,0,0,0,54406,0.0,False,0
+flower,flower_0,petal,flower petal,both,part,34,False,True,False,False,False,0.2890625,0,0,0,91172,0.0,False,0
+flower,flower_0,stem,flower stem,both,part,20,False,True,True,True,True,0.9140625,1,1,1132,91172,0.012416,False,0
+flower,flower_0,center,flower center,both,part,18,False,True,True,True,True,0.7421875,1,1,6787,91172,0.074442,False,0
+flower,flower_0,leaf,flower leaf,commonsense,part,12,False,False,False,False,False,0.0,0,0,0,91172,0.0,False,0
+flower,flower_0,sepal,flower sepal,commonsense,part,6,False,False,False,False,False,0.0,0,0,0,91172,0.0,False,0
+flower,flower_0,bud,flower bud,commonsense,part,5,False,False,False,False,False,0.0,0,0,0,91172,0.0,False,0
+flower,flower_0,stamen,flower stamen,commonsense,part,5,False,False,False,False,False,0.2451171875,0,0,0,91172,0.0,False,0
+flower,flower_1,petal,flower petal,both,part,34,False,True,False,False,False,0.32421875,0,0,0,70304,0.0,False,0
+flower,flower_1,stem,flower stem,both,part,20,False,True,True,True,True,0.88671875,1,1,1271,70304,0.018079,False,0
+flower,flower_1,center,flower center,both,part,18,False,True,True,False,False,0.419921875,0,0,0,70304,0.0,False,0
+flower,flower_1,leaf,flower leaf,commonsense,part,12,False,False,False,False,False,0.0,0,0,0,70304,0.0,False,0
+flower,flower_1,sepal,flower sepal,commonsense,part,6,False,False,False,False,False,0.0,0,0,0,70304,0.0,False,0
+flower,flower_1,bud,flower bud,commonsense,part,5,False,False,False,False,False,0.0,0,0,0,70304,0.0,False,0
+flower,flower_1,stamen,flower stamen,commonsense,part,5,False,False,False,False,False,0.0927734375,0,0,0,70304,0.0,False,0
+flower,flower_5,petal,flower petal,both,part,34,False,True,True,True,True,0.83984375,4,4,23773,103328,0.230073,False,0
+flower,flower_5,stem,flower stem,commonsense,part,20,False,False,False,False,False,0.0,0,0,0,103328,0.0,False,0
+flower,flower_5,center,flower center,both,part,18,False,True,True,True,True,0.94140625,1,1,14245,103328,0.137862,False,0
+flower,flower_5,leaf,flower leaf,commonsense,part,12,False,False,False,False,False,0.0,0,0,0,103328,0.0,False,0
+flower,flower_5,sepal,flower sepal,commonsense,part,6,False,False,False,False,False,0.0,0,0,0,103328,0.0,False,0
+flower,flower_5,bud,flower bud,commonsense,part,5,False,False,False,False,False,0.0,0,0,0,103328,0.0,False,0
+flower,flower_5,stamen,flower stamen,commonsense,part,5,False,False,False,True,True,0.51171875,1,1,14159,103328,0.13703,False,0
+flower,flower_7,petal,flower petal,both,part,34,False,True,True,True,True,0.75390625,4,4,4731,36328,0.13023,False,0
+flower,flower_7,stem,flower stem,both,part,20,False,True,True,True,True,0.89453125,1,1,1623,36328,0.044676,False,0
+flower,flower_7,center,flower center,both,part,18,False,True,True,True,True,0.78515625,1,1,6476,36328,0.178265,False,0
+flower,flower_7,leaf,flower leaf,commonsense,part,12,False,False,False,True,True,0.81640625,2,2,4106,36328,0.113026,False,0
+flower,flower_7,sepal,flower sepal,commonsense,part,6,False,False,False,True,True,0.5234375,2,2,2832,36328,0.077956,False,0
+flower,flower_7,bud,flower bud,commonsense,part,5,False,False,False,False,False,0.055908203125,0,0,0,36328,0.0,False,0
+flower,flower_7,stamen,flower stamen,commonsense,part,5,False,False,False,False,False,0.3046875,0,0,0,36328,0.0,False,0
+flower,flower_9,petal,flower petal,both,part,34,False,True,True,True,True,0.58203125,4,4,7047,88943,0.079231,False,0
+flower,flower_9,stem,flower stem,both,part,20,False,True,True,True,True,0.87890625,1,1,400,88943,0.004497,False,0
+flower,flower_9,center,flower center,both,part,18,False,True,True,True,True,0.78125,1,1,5246,88943,0.058982,False,0
+flower,flower_9,leaf,flower leaf,commonsense,part,12,False,False,False,False,False,0.0,0,0,0,88943,0.0,False,0
+flower,flower_9,sepal,flower sepal,commonsense,part,6,False,False,False,False,False,0.0,0,0,0,88943,0.0,False,0
+flower,flower_9,bud,flower bud,commonsense,part,5,False,False,False,False,False,0.0,0,0,0,88943,0.0,False,0
+flower,flower_9,stamen,flower stamen,commonsense,part,5,False,False,False,False,False,0.390625,0,0,0,88943,0.0,False,0
+guitar,guitar_0,body,guitar body,commonsense,region,26,False,False,False,True,True,0.859375,1,1,39855,51748,0.770175,False,0
+guitar,guitar_0,neck,guitar neck,both,part,18,False,True,False,False,False,0.498046875,0,0,0,51748,0.0,False,0
+guitar,guitar_0,headstock,guitar headstock,both,part,10,False,True,False,False,False,0.0,0,0,0,51748,0.0,False,0
+guitar,guitar_0,strings,guitar strings,both,part,10,True,True,False,False,False,0.1982421875,0,0,0,51748,0.0,False,0
+guitar,guitar_0,fretboard,guitar fretboard,commonsense,part,8,False,False,False,True,True,0.51171875,1,1,4494,51748,0.086844,False,0
+guitar,guitar_0,frets,guitar frets,both,part,4,True,True,False,False,False,0.0,0,0,0,51748,0.0,False,0
+guitar,guitar_0,sound_hole,guitar sound hole,commonsense,part,12,False,False,False,False,False,0.0,0,0,0,51748,0.0,False,0
+guitar,guitar_0,bridge,guitar bridge,commonsense,part,4,False,False,False,True,True,0.61328125,1,1,1188,51748,0.022957,False,0
+guitar,guitar_0,tuning_pegs,guitar tuning pegs,commonsense,part,5,False,False,False,False,False,0.09130859375,0,0,0,51748,0.0,False,0
+guitar,guitar_0,pickguard,guitar pickguard,commonsense,part,3,False,False,False,False,False,0.27734375,0,0,0,51748,0.0,False,0
+guitar,guitar_10,body,guitar body,commonsense,region,26,False,False,False,True,True,0.8515625,2,2,23381,34471,0.67828,False,0
+guitar,guitar_10,neck,guitar neck,both,part,18,False,True,True,True,True,0.73046875,3,3,4019,34471,0.116591,False,0
+guitar,guitar_10,headstock,guitar headstock,both,part,10,False,True,True,True,True,0.87890625,2,2,1590,34471,0.046126,False,0
+guitar,guitar_10,strings,guitar strings,both,part,10,True,True,False,False,False,0.310546875,0,0,0,34471,0.0,False,0
+guitar,guitar_10,fretboard,guitar fretboard,both,part,8,False,True,True,True,True,0.56640625,1,1,2138,34471,0.062023,False,0
+guitar,guitar_10,frets,guitar frets,commonsense,part,4,True,False,False,False,False,0.0,0,0,0,34471,0.0,False,0
+guitar,guitar_10,sound_hole,guitar sound hole,commonsense,part,12,False,False,False,True,True,0.78515625,1,1,630,34471,0.018276,False,0
+guitar,guitar_10,bridge,guitar bridge,commonsense,part,4,False,False,False,False,False,0.494140625,0,0,0,34471,0.0,False,0
+guitar,guitar_10,tuning_pegs,guitar tuning pegs,both,part,5,False,True,False,False,True,0.66015625,4,0,0,34471,0.0,False,4
+guitar,guitar_10,pickguard,guitar pickguard,commonsense,part,3,False,False,False,False,False,0.287109375,0,0,0,34471,0.0,False,0
+guitar,guitar_12,body,guitar body,commonsense,region,26,False,False,False,True,True,0.890625,1,1,41992,68122,0.616423,False,0
+guitar,guitar_12,neck,guitar neck,both,part,18,False,True,False,True,True,0.60546875,1,1,5910,68122,0.086756,False,0
+guitar,guitar_12,headstock,guitar headstock,commonsense,part,10,False,False,False,False,False,0.060791015625,0,0,0,68122,0.0,False,0
+guitar,guitar_12,strings,guitar strings,both,part,10,True,True,False,False,False,0.33203125,0,0,0,68122,0.0,False,0
+guitar,guitar_12,fretboard,guitar fretboard,both,part,8,False,True,False,True,True,0.80078125,1,1,5835,68122,0.085655,False,0
+guitar,guitar_12,frets,guitar frets,commonsense,part,4,True,False,False,False,False,0.0,0,0,0,68122,0.0,False,0
+guitar,guitar_12,sound_hole,guitar sound hole,commonsense,part,12,False,False,False,False,False,0.07421875,0,0,0,68122,0.0,False,0
+guitar,guitar_12,bridge,guitar bridge,commonsense,part,4,False,False,False,False,False,0.3984375,0,0,0,68122,0.0,False,0
+guitar,guitar_12,tuning_pegs,guitar tuning pegs,commonsense,part,5,False,False,False,False,False,0.416015625,0,0,0,68122,0.0,False,0
+guitar,guitar_12,pickguard,guitar pickguard,commonsense,part,3,False,False,False,False,False,0.263671875,0,0,0,68122,0.0,False,0
+guitar,guitar_3,body,guitar body,commonsense,region,26,False,False,False,True,True,0.86328125,2,1,28362,33844,0.838022,True,1
+guitar,guitar_3,neck,guitar neck,both,part,18,False,True,True,True,True,0.7578125,1,1,2670,33844,0.078891,False,0
+guitar,guitar_3,headstock,guitar headstock,both,part,10,False,True,True,True,True,0.92578125,1,1,1198,33844,0.035398,False,0
+guitar,guitar_3,strings,guitar strings,both,part,10,True,True,False,False,False,0.443359375,0,0,0,33844,0.0,False,0
+guitar,guitar_3,fretboard,guitar fretboard,both,part,8,False,True,False,True,True,0.6171875,1,1,2659,33844,0.078566,False,0
+guitar,guitar_3,frets,guitar frets,commonsense,part,4,True,False,False,False,False,0.0,0,0,0,33844,0.0,False,0
+guitar,guitar_3,sound_hole,guitar sound hole,both,part,12,False,True,True,True,True,0.828125,1,1,1255,33844,0.037082,False,0
+guitar,guitar_3,bridge,guitar bridge,both,part,4,False,True,True,True,True,0.5703125,1,1,722,33844,0.021333,False,0
+guitar,guitar_3,tuning_pegs,guitar tuning pegs,both,part,5,False,True,True,True,True,0.7265625,4,1,57,33844,0.001684,False,3
+guitar,guitar_3,pickguard,guitar pickguard,commonsense,part,3,False,False,False,False,False,0.36328125,0,0,0,33844,0.0,False,0
+guitar,guitar_7,body,guitar body,commonsense,region,26,False,False,False,True,True,0.8359375,1,1,34209,45874,0.745717,False,0
+guitar,guitar_7,neck,guitar neck,both,part,18,False,True,False,True,True,0.71484375,1,1,5390,45874,0.117496,False,0
+guitar,guitar_7,headstock,guitar headstock,commonsense,part,10,False,False,False,False,False,0.0,0,0,0,45874,0.0,False,0
+guitar,guitar_7,strings,guitar strings,both,part,10,True,True,False,False,False,0.173828125,0,0,0,45874,0.0,False,0
+guitar,guitar_7,fretboard,guitar fretboard,both,part,8,False,True,False,True,True,0.80859375,1,1,5386,45874,0.117409,False,0
+guitar,guitar_7,frets,guitar frets,commonsense,part,4,True,False,False,False,False,0.0,0,0,0,45874,0.0,False,0
+guitar,guitar_7,sound_hole,guitar sound hole,commonsense,part,12,False,False,False,False,False,0.2294921875,0,0,0,45874,0.0,False,0
+guitar,guitar_7,bridge,guitar bridge,commonsense,part,4,False,False,False,False,False,0.42578125,0,0,0,45874,0.0,False,0
+guitar,guitar_7,tuning_pegs,guitar tuning pegs,both,part,5,False,True,False,False,False,0.25,0,0,0,45874,0.0,False,0
+guitar,guitar_7,pickguard,guitar pickguard,commonsense,part,3,False,False,False,False,False,0.1767578125,0,0,0,45874,0.0,False,0
+horse,horse_10,head,horse head,both,region,14,False,True,True,False,False,0.328125,0,0,0,56638,0.0,False,0
+horse,horse_10,ears,horse ears,both,part,6,False,True,True,True,True,0.875,2,2,482,56638,0.00851,False,0
+horse,horse_10,eyes,horse eyes,both,part,25,False,True,True,True,True,0.54296875,1,1,55,56638,0.000971,False,0
+horse,horse_10,muzzle,horse muzzle,commonsense,part,5,False,False,False,True,True,0.59765625,1,1,818,56638,0.014443,False,0
+horse,horse_10,nostrils,horse nostrils,commonsense,part,2,False,False,False,False,False,0.46875,0,0,0,56638,0.0,False,0
+horse,horse_10,neck,horse neck,both,part,11,False,True,True,True,True,0.65625,1,1,2607,56638,0.046029,False,0
+horse,horse_10,body,horse body,commonsense,region,12,False,False,False,True,True,0.74609375,2,1,27434,56638,0.484374,True,1
+horse,horse_10,legs,horse legs,both,part,14,False,True,True,True,True,0.90625,4,4,14144,56638,0.249726,False,0
+horse,horse_10,hooves,horse hooves,commonsense,part,3,False,False,False,True,True,0.50390625,1,1,187,56638,0.003302,False,0
+horse,horse_10,tail,horse tail,both,part,4,False,True,True,True,True,0.9140625,1,1,3618,56638,0.063879,False,0
+horse,horse_10,mane,horse mane,commonsense,part,3,False,False,False,True,True,0.62890625,1,1,830,56638,0.014654,False,0
+horse,horse_10,mouth,horse mouth,commonsense,part,1,False,False,False,False,False,0.3828125,0,0,0,56638,0.0,False,0
+horse,horse_14,head,horse head,both,region,14,False,True,True,False,False,0.1884765625,0,0,0,45292,0.0,False,0
+horse,horse_14,ears,horse ears,both,part,6,False,True,True,True,True,0.90625,2,2,426,45292,0.009406,False,0
+horse,horse_14,eyes,horse eyes,both,part,25,False,True,True,True,True,0.71484375,2,2,135,45292,0.002981,False,0
+horse,horse_14,muzzle,horse muzzle,both,part,5,False,True,True,True,True,0.5625,1,1,709,45292,0.015654,False,0
+horse,horse_14,nostrils,horse nostrils,commonsense,part,2,False,False,False,False,False,0.306640625,0,0,0,45292,0.0,False,0
+horse,horse_14,neck,horse neck,both,part,11,False,True,True,True,True,0.62109375,2,2,4254,45292,0.093924,False,0
+horse,horse_14,body,horse body,commonsense,region,12,False,False,False,True,True,0.72265625,2,1,18592,45292,0.410492,True,1
+horse,horse_14,legs,horse legs,both,part,14,False,True,True,True,True,0.8671875,4,4,10831,45292,0.239137,False,0
+horse,horse_14,hooves,horse hooves,commonsense,part,3,False,False,False,False,False,0.455078125,0,0,0,45292,0.0,False,0
+horse,horse_14,tail,horse tail,commonsense,part,4,False,False,False,True,True,0.78125,2,2,4698,45292,0.103727,False,0
+horse,horse_14,mane,horse mane,commonsense,part,3,False,False,False,True,True,0.78515625,1,1,3332,45292,0.073567,False,0
+horse,horse_14,mouth,horse mouth,commonsense,part,1,False,False,False,True,True,0.609375,1,1,184,45292,0.004063,False,0
+horse,horse_3,head,horse head,both,region,14,False,True,False,False,False,0.45703125,0,0,0,52900,0.0,False,0
+horse,horse_3,ears,horse ears,both,part,6,False,True,True,True,True,0.89453125,2,2,494,52900,0.009338,False,0
+horse,horse_3,eyes,horse eyes,both,part,25,False,True,True,True,True,0.62890625,2,2,112,52900,0.002117,False,0
+horse,horse_3,muzzle,horse muzzle,both,part,5,False,True,True,True,True,0.6171875,1,1,778,52900,0.014707,False,0
+horse,horse_3,nostrils,horse nostrils,both,part,2,False,True,False,False,False,0.298828125,0,0,0,52900,0.0,False,0
+horse,horse_3,neck,horse neck,both,part,11,False,True,True,True,True,0.69140625,1,1,6928,52900,0.130964,False,0
+horse,horse_3,body,horse body,commonsense,region,12,False,False,False,False,True,0.77734375,1,0,0,52900,0.0,True,1
+horse,horse_3,legs,horse legs,both,part,14,False,True,True,True,True,0.91015625,4,4,9413,52900,0.17794,False,0
+horse,horse_3,hooves,horse hooves,commonsense,part,3,False,False,False,True,True,0.6328125,3,3,1003,52900,0.01896,False,0
+horse,horse_3,tail,horse tail,commonsense,part,4,False,False,False,True,True,0.75390625,3,3,5250,52900,0.099244,False,0
+horse,horse_3,mane,horse mane,commonsense,part,3,False,False,False,True,True,0.66015625,2,2,3935,52900,0.074386,False,0
+horse,horse_3,mouth,horse mouth,commonsense,part,1,False,False,False,True,True,0.609375,1,1,100,52900,0.00189,False,0
+horse,horse_8,head,horse head,both,region,14,False,True,True,False,False,0.1259765625,0,0,0,56069,0.0,False,0
+horse,horse_8,ears,horse ears,both,part,6,False,True,True,True,True,0.796875,3,2,223,56069,0.003977,False,1
+horse,horse_8,eyes,horse eyes,commonsense,part,25,False,False,False,True,True,0.5625,1,1,96,56069,0.001712,False,0
+horse,horse_8,muzzle,horse muzzle,commonsense,part,5,False,False,False,False,False,0.2470703125,0,0,0,56069,0.0,False,0
+horse,horse_8,nostrils,horse nostrils,commonsense,part,2,False,False,False,False,False,0.26171875,0,0,0,56069,0.0,False,0
+horse,horse_8,neck,horse neck,both,part,11,False,True,True,True,True,0.6953125,1,1,3102,56069,0.055325,False,0
+horse,horse_8,body,horse body,commonsense,region,12,False,False,False,True,True,0.7265625,2,1,19147,56069,0.34149,True,1
+horse,horse_8,legs,horse legs,both,part,14,False,True,True,True,True,0.890625,4,4,10853,56069,0.193565,False,0
+horse,horse_8,hooves,horse hooves,both,part,3,False,True,False,True,True,0.71875,3,3,509,56069,0.009078,False,0
+horse,horse_8,tail,horse tail,commonsense,part,4,False,False,False,True,True,0.76171875,1,1,2107,56069,0.037579,False,0
+horse,horse_8,mane,horse mane,commonsense,part,3,False,False,False,True,True,0.7578125,2,2,10082,56069,0.179814,False,0
+horse,horse_8,mouth,horse mouth,commonsense,part,1,False,False,False,True,True,0.53515625,1,1,203,56069,0.003621,False,0
+horse,horse_9,head,horse head,both,region,14,False,True,False,False,False,0.111328125,0,0,0,32107,0.0,False,0
+horse,horse_9,ears,horse ears,both,part,6,False,True,True,True,True,0.88671875,2,2,280,32107,0.008721,False,0
+horse,horse_9,eyes,horse eyes,commonsense,part,25,False,False,False,True,True,0.64453125,1,1,61,32107,0.0019,False,0
+horse,horse_9,muzzle,horse muzzle,commonsense,part,5,False,False,False,False,False,0.462890625,0,0,0,32107,0.0,False,0
+horse,horse_9,nostrils,horse nostrils,commonsense,part,2,False,False,False,False,False,0.267578125,0,0,0,32107,0.0,False,0
+horse,horse_9,neck,horse neck,both,part,11,False,True,True,True,True,0.66015625,1,1,1917,32107,0.059707,False,0
+horse,horse_9,body,horse body,commonsense,region,12,False,False,False,False,True,0.76953125,1,0,0,32107,0.0,True,1
+horse,horse_9,legs,horse legs,both,part,14,False,True,True,True,True,0.8828125,4,4,5909,32107,0.184041,False,0
+horse,horse_9,hooves,horse hooves,both,part,3,False,True,True,True,True,0.6328125,4,4,336,32107,0.010465,False,0
+horse,horse_9,tail,horse tail,both,part,4,False,True,True,True,True,0.859375,1,1,1077,32107,0.033544,False,0
+horse,horse_9,mane,horse mane,both,part,3,False,True,True,True,True,0.6953125,2,2,3686,32107,0.114804,False,0
+horse,horse_9,mouth,horse mouth,commonsense,part,1,False,False,False,False,False,0.453125,0,0,0,32107,0.0,False,0
+house,house_15,roof,house roof,both,part,30,False,True,True,True,True,0.578125,4,4,4704,92724,0.050731,False,0
+house,house_15,walls,house walls,both,region,26,False,True,False,False,False,0.390625,0,0,0,92724,0.0,False,0
+house,house_15,door,house door,both,part,15,False,True,True,True,True,0.8828125,1,1,1559,92724,0.016813,False,0
+house,house_15,window,house window,both,part,14,False,True,True,True,True,0.83984375,4,4,1421,92724,0.015325,False,0
+house,house_15,chimney,house chimney,commonsense,part,7,False,False,False,False,True,0.5234375,1,0,0,92724,0.0,False,1
+house,house_15,garage,house garage,commonsense,part,3,False,False,False,False,False,0.0,0,0,0,92724,0.0,False,0
+house,house_15,door_knob,house door knob,commonsense,part,1,False,False,False,False,False,0.0,0,0,0,92724,0.0,False,0
+house,house_15,attic_window,house attic window,commonsense,part,4,False,False,False,False,False,0.263671875,0,0,0,92724,0.0,False,0
+house,house_21,roof,house roof,both,part,30,False,True,False,False,False,0.47265625,0,0,0,46862,0.0,False,0
+house,house_21,walls,house walls,both,region,26,False,True,False,False,False,0.32421875,0,0,0,46862,0.0,False,0
+house,house_21,door,house door,both,part,15,False,True,True,True,True,0.88671875,1,1,1044,46862,0.022278,False,0
+house,house_21,window,house window,both,part,14,False,True,True,True,True,0.86328125,4,4,1963,46862,0.041889,False,0
+house,house_21,chimney,house chimney,commonsense,part,7,False,False,False,True,True,0.7890625,3,2,197,46862,0.004204,False,1
+house,house_21,garage,house garage,commonsense,part,3,False,False,False,False,False,0.0,0,0,0,46862,0.0,False,0
+house,house_21,door_knob,house door knob,commonsense,part,1,False,False,False,False,False,0.0,0,0,0,46862,0.0,False,0
+house,house_21,attic_window,house attic window,commonsense,part,4,False,False,False,False,False,0.0986328125,0,0,0,46862,0.0,False,0
+house,house_24,roof,house roof,both,part,30,False,True,True,True,True,0.62890625,4,4,7694,50011,0.153846,False,0
+house,house_24,walls,house walls,both,region,26,False,True,False,False,False,0.3046875,0,0,0,50011,0.0,False,0
+house,house_24,door,house door,both,part,15,False,True,True,True,True,0.80078125,1,1,1060,50011,0.021195,False,0
+house,house_24,window,house window,both,part,14,False,True,True,True,True,0.81640625,4,4,1844,50011,0.036872,False,0
+house,house_24,chimney,house chimney,both,part,7,False,True,True,True,True,0.9140625,3,3,1714,50011,0.034272,False,0
+house,house_24,garage,house garage,commonsense,part,3,False,False,False,False,False,0.0,0,0,0,50011,0.0,False,0
+house,house_24,door_knob,house door knob,commonsense,part,1,False,False,False,False,False,0.0,0,0,0,50011,0.0,False,0
+house,house_24,attic_window,house attic window,commonsense,part,4,False,False,False,False,False,0.25,0,0,0,50011,0.0,False,0
+house,house_27,roof,house roof,both,part,30,False,True,True,True,True,0.67578125,2,2,6453,83275,0.07749,False,0
+house,house_27,walls,house walls,both,region,26,False,True,False,False,False,0.3828125,0,0,0,83275,0.0,False,0
+house,house_27,door,house door,both,part,15,False,True,True,True,True,0.72265625,3,3,747,83275,0.00897,False,0
+house,house_27,window,house window,both,part,14,False,True,True,True,True,0.8671875,4,4,1490,83275,0.017893,False,0
+house,house_27,chimney,house chimney,commonsense,part,7,False,False,False,True,True,0.8984375,2,2,726,83275,0.008718,False,0
+house,house_27,garage,house garage,commonsense,part,3,False,False,False,False,False,0.0,0,0,0,83275,0.0,False,0
+house,house_27,door_knob,house door knob,commonsense,part,1,False,False,False,False,False,0.0,0,0,0,83275,0.0,False,0
+house,house_27,attic_window,house attic window,commonsense,part,4,False,False,False,False,False,0.396484375,0,0,0,83275,0.0,False,0
+house,house_7,roof,house roof,both,part,30,False,True,True,True,True,0.85546875,1,1,5855,101098,0.057914,False,0
+house,house_7,walls,house walls,both,region,26,False,True,False,False,False,0.296875,0,0,0,101098,0.0,False,0
+house,house_7,door,house door,both,part,15,False,True,True,True,True,0.8828125,1,1,1165,101098,0.011523,False,0
+house,house_7,window,house window,both,part,14,False,True,True,True,True,0.8671875,4,4,3008,101098,0.029753,False,0
+house,house_7,chimney,house chimney,commonsense,part,7,False,False,False,False,False,0.0,0,0,0,101098,0.0,False,0
+house,house_7,garage,house garage,commonsense,part,3,False,False,False,False,False,0.0,0,0,0,101098,0.0,False,0
+house,house_7,door_knob,house door knob,commonsense,part,1,False,False,False,False,False,0.07568359375,0,0,0,101098,0.0,False,0
+house,house_7,attic_window,house attic window,commonsense,part,4,False,False,False,False,False,0.08203125,0,0,0,101098,0.0,False,0
+rabbit,rabbit_0,head,rabbit head,commonsense,region,14,False,False,False,True,True,0.8515625,2,2,22567,53073,0.425207,False,0
+rabbit,rabbit_0,ears,rabbit ears,both,part,22,False,True,True,True,True,0.91796875,4,4,9408,53073,0.177265,False,0
+rabbit,rabbit_0,eyes,rabbit eyes,both,part,25,False,True,True,True,True,0.890625,2,2,417,53073,0.007857,False,0
+rabbit,rabbit_0,nose,rabbit nose,both,part,4,False,True,True,True,True,0.65234375,2,2,268,53073,0.00505,False,0
+rabbit,rabbit_0,mouth,rabbit mouth,commonsense,part,3,False,False,False,True,True,0.65625,2,2,347,53073,0.006538,False,0
+rabbit,rabbit_0,body,rabbit body,commonsense,region,16,False,False,False,True,True,0.61328125,3,3,51072,53073,0.962297,False,0
+rabbit,rabbit_0,legs,rabbit legs,commonsense,part,6,False,False,False,True,True,0.625,4,4,6303,53073,0.118761,False,0
+rabbit,rabbit_0,tail,rabbit tail,commonsense,part,5,False,False,False,False,False,0.1630859375,0,0,0,53073,0.0,False,0
+rabbit,rabbit_0,paws,rabbit paws,commonsense,part,5,False,False,False,True,True,0.76171875,4,4,2632,53073,0.049592,False,0
+rabbit,rabbit_1,head,rabbit head,commonsense,region,14,False,False,False,True,True,0.76953125,1,1,22583,68290,0.330693,False,0
+rabbit,rabbit_1,ears,rabbit ears,both,part,22,False,True,True,True,True,0.875,3,3,9687,68290,0.141851,False,0
+rabbit,rabbit_1,eyes,rabbit eyes,both,part,25,False,True,True,True,True,0.85546875,1,1,360,68290,0.005272,False,0
+rabbit,rabbit_1,nose,rabbit nose,both,part,4,False,True,True,True,True,0.625,2,2,643,68290,0.009416,False,0
+rabbit,rabbit_1,mouth,rabbit mouth,both,part,3,False,True,False,False,False,0.453125,0,0,0,68290,0.0,False,0
+rabbit,rabbit_1,body,rabbit body,commonsense,region,16,False,False,False,True,True,0.64453125,2,1,36094,68290,0.52854,True,1
+rabbit,rabbit_1,legs,rabbit legs,commonsense,part,6,False,False,False,True,True,0.71875,3,3,6475,68290,0.094816,False,0
+rabbit,rabbit_1,tail,rabbit tail,commonsense,part,5,False,False,False,False,False,0.0,0,0,0,68290,0.0,False,0
+rabbit,rabbit_1,paws,rabbit paws,commonsense,part,5,False,False,False,True,True,0.5390625,1,1,1149,68290,0.016825,False,0
+rabbit,rabbit_2,head,rabbit head,commonsense,region,14,False,False,False,True,True,0.7109375,1,1,19828,48933,0.405207,False,0
+rabbit,rabbit_2,ears,rabbit ears,both,part,22,False,True,True,True,True,0.87109375,3,3,9316,48933,0.190383,False,0
+rabbit,rabbit_2,eyes,rabbit eyes,both,part,25,False,True,True,True,True,0.8125,3,3,252,48933,0.00515,False,0
+rabbit,rabbit_2,nose,rabbit nose,both,part,4,False,True,True,True,True,0.73828125,2,2,740,48933,0.015123,False,0
+rabbit,rabbit_2,mouth,rabbit mouth,both,part,3,False,True,False,False,False,0.46484375,0,0,0,48933,0.0,False,0
+rabbit,rabbit_2,body,rabbit body,commonsense,region,16,False,False,False,False,True,0.62890625,1,0,0,48933,0.0,True,1
+rabbit,rabbit_2,legs,rabbit legs,commonsense,part,6,False,False,False,False,False,0.404296875,0,0,0,48933,0.0,False,0
+rabbit,rabbit_2,tail,rabbit tail,commonsense,part,5,False,False,False,False,False,0.0,0,0,0,48933,0.0,False,0
+rabbit,rabbit_2,paws,rabbit paws,commonsense,part,5,False,False,False,True,True,0.52734375,2,2,2100,48933,0.042916,False,0
+rabbit,rabbit_4,head,rabbit head,commonsense,region,14,False,False,False,True,True,0.74609375,1,1,19092,62375,0.306084,False,0
+rabbit,rabbit_4,ears,rabbit ears,both,part,22,False,True,True,True,True,0.85546875,3,3,8300,62375,0.133066,False,0
+rabbit,rabbit_4,eyes,rabbit eyes,both,part,25,False,True,True,True,True,0.8125,2,1,236,62375,0.003784,False,1
+rabbit,rabbit_4,nose,rabbit nose,both,part,4,False,True,True,True,True,0.8046875,1,1,514,62375,0.00824,False,0
+rabbit,rabbit_4,mouth,rabbit mouth,commonsense,part,3,False,False,False,True,True,0.5625,1,1,2396,62375,0.038413,False,0
+rabbit,rabbit_4,body,rabbit body,commonsense,region,16,False,False,False,True,True,0.6015625,2,1,34008,62375,0.545218,True,1
+rabbit,rabbit_4,legs,rabbit legs,commonsense,part,6,False,False,False,True,True,0.59375,3,3,6533,62375,0.104737,False,0
+rabbit,rabbit_4,tail,rabbit tail,commonsense,part,5,False,False,False,False,False,0.0,0,0,0,62375,0.0,False,0
+rabbit,rabbit_4,paws,rabbit paws,commonsense,part,5,False,False,False,False,False,0.392578125,0,0,0,62375,0.0,False,0
+rabbit,rabbit_5,head,rabbit head,commonsense,region,14,False,False,False,True,True,0.83203125,1,1,25995,67107,0.387366,False,0
+rabbit,rabbit_5,ears,rabbit ears,both,part,22,False,True,True,True,True,0.890625,2,2,8723,67107,0.129986,False,0
+rabbit,rabbit_5,eyes,rabbit eyes,both,part,25,False,True,True,True,True,0.79296875,1,1,571,67107,0.008509,False,0
+rabbit,rabbit_5,nose,rabbit nose,both,part,4,False,True,True,True,True,0.7265625,1,1,479,67107,0.007138,False,0
+rabbit,rabbit_5,mouth,rabbit mouth,commonsense,part,3,False,False,False,False,False,0.4453125,0,0,0,67107,0.0,False,0
+rabbit,rabbit_5,body,rabbit body,commonsense,region,16,False,False,False,True,True,0.6171875,2,1,34571,67107,0.515162,True,1
+rabbit,rabbit_5,legs,rabbit legs,commonsense,part,6,False,False,False,True,True,0.5078125,1,1,830,67107,0.012368,False,0
+rabbit,rabbit_5,tail,rabbit tail,commonsense,part,5,False,False,False,False,False,0.0,0,0,0,67107,0.0,False,0
+rabbit,rabbit_5,paws,rabbit paws,commonsense,part,5,False,False,False,True,True,0.5625,2,2,2364,67107,0.035227,False,0
+teapot,teapot_0,body,teapot body,commonsense,region,32,False,False,False,True,True,0.828125,1,1,31923,55700,0.573124,False,0
+teapot,teapot_0,spout,teapot spout,both,part,24,False,True,True,True,True,0.87109375,1,1,4829,55700,0.086697,False,0
+teapot,teapot_0,handle,teapot handle,both,part,22,False,True,True,True,True,0.9609375,1,1,5554,55700,0.099713,False,0
+teapot,teapot_0,lid,teapot lid,both,part,12,False,True,True,True,True,0.94140625,1,1,5957,55700,0.106948,False,0
+teapot,teapot_0,lid_knob,teapot lid knob,commonsense,part,4,False,False,False,True,True,0.80859375,1,1,1466,55700,0.02632,False,0
+teapot,teapot_0,spout_tip,teapot spout tip,commonsense,part,3,False,False,False,True,True,0.52734375,1,1,297,55700,0.005332,False,0
+teapot,teapot_0,decorative_pattern,teapot decorative pattern,commonsense,pattern,3,True,False,False,False,True,0.51953125,1,0,0,55700,0.0,True,1
+teapot,teapot_1,body,teapot body,commonsense,region,32,False,False,False,True,True,0.72265625,2,1,33696,54843,0.614408,True,1
+teapot,teapot_1,spout,teapot spout,both,part,24,False,True,True,True,True,0.9140625,1,1,5048,54843,0.092045,False,0
+teapot,teapot_1,handle,teapot handle,both,part,22,False,True,True,True,True,0.95703125,1,1,5368,54843,0.097879,False,0
+teapot,teapot_1,lid,teapot lid,both,part,12,False,True,True,True,True,0.8046875,1,1,5498,54843,0.10025,False,0
+teapot,teapot_1,lid_knob,teapot lid knob,commonsense,part,4,False,False,False,True,True,0.8125,1,1,961,54843,0.017523,False,0
+teapot,teapot_1,spout_tip,teapot spout tip,commonsense,part,3,False,False,False,True,True,0.5234375,1,1,248,54843,0.004522,False,0
+teapot,teapot_1,decorative_pattern,teapot decorative pattern,commonsense,pattern,3,True,False,False,False,True,0.55859375,1,0,0,54843,0.0,True,1
+teapot,teapot_2,body,teapot body,commonsense,region,32,False,False,False,True,True,0.78125,1,1,32376,54480,0.594273,False,0
+teapot,teapot_2,spout,teapot spout,both,part,24,False,True,True,True,True,0.859375,1,1,2088,54480,0.038326,False,0
+teapot,teapot_2,handle,teapot handle,both,part,22,False,True,True,True,True,0.859375,2,2,8825,54480,0.161986,False,0
+teapot,teapot_2,lid,teapot lid,both,part,12,False,True,True,True,True,0.83984375,1,1,5561,54480,0.102074,False,0
+teapot,teapot_2,lid_knob,teapot lid knob,commonsense,part,4,False,False,False,True,True,0.76953125,1,1,1044,54480,0.019163,False,0
+teapot,teapot_2,spout_tip,teapot spout tip,commonsense,part,3,False,False,False,False,False,0.37890625,0,0,0,54480,0.0,False,0
+teapot,teapot_2,decorative_pattern,teapot decorative pattern,commonsense,pattern,3,True,False,False,False,True,0.62890625,1,0,0,54480,0.0,True,1
+teapot,teapot_3,body,teapot body,commonsense,region,32,False,False,False,True,True,0.78125,2,1,38071,60343,0.63091,True,1
+teapot,teapot_3,spout,teapot spout,both,part,24,False,True,True,True,True,0.90625,1,1,6024,60343,0.099829,False,0
+teapot,teapot_3,handle,teapot handle,both,part,22,False,True,True,True,True,0.95703125,1,1,5450,60343,0.090317,False,0
+teapot,teapot_3,lid,teapot lid,both,part,12,False,True,True,True,True,0.94921875,1,1,2790,60343,0.046236,False,0
+teapot,teapot_3,lid_knob,teapot lid knob,commonsense,part,4,False,False,False,True,True,0.88671875,1,1,655,60343,0.010855,False,0
+teapot,teapot_3,spout_tip,teapot spout tip,commonsense,part,3,False,False,False,False,False,0.421875,0,0,0,60343,0.0,False,0
+teapot,teapot_3,decorative_pattern,teapot decorative pattern,commonsense,pattern,3,True,False,False,False,True,0.63671875,1,0,0,60343,0.0,True,1
+teapot,teapot_4,body,teapot body,commonsense,region,32,False,False,False,True,True,0.72265625,2,1,32976,60161,0.548129,True,1
+teapot,teapot_4,spout,teapot spout,both,part,24,False,True,True,True,True,0.890625,1,1,4638,60161,0.077093,False,0
+teapot,teapot_4,handle,teapot handle,both,part,22,False,True,True,True,True,0.9609375,1,1,7030,60161,0.116853,False,0
+teapot,teapot_4,lid,teapot lid,both,part,12,False,True,True,True,True,0.7734375,2,2,6613,60161,0.109922,False,0
+teapot,teapot_4,lid_knob,teapot lid knob,both,part,4,False,True,True,True,True,0.7890625,2,2,1416,60161,0.023537,False,0
+teapot,teapot_4,spout_tip,teapot spout tip,commonsense,part,3,False,False,False,False,False,0.482421875,0,0,0,60161,0.0,False,0
+teapot,teapot_4,decorative_pattern,teapot decorative pattern,commonsense,pattern,3,True,False,False,False,True,0.59765625,1,0,0,60161,0.0,True,1

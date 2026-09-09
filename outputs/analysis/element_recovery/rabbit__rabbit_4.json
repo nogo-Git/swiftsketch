@@ -1,0 +1,227 @@
+{
+  "class": "rabbit",
+  "image_id": "rabbit_4",
+  "element_source": "all",
+  "confidence_threshold": 0.5,
+  "record_threshold": 0.05,
+  "n_targets": 9,
+  "n_present": 7,
+  "prepare_seconds": 0.25,
+  "segment_seconds": 13.85,
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "rabbit head",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 14,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.74609375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 19092,
+      "fg_area": 62375,
+      "area_ratio": 0.306084,
+      "instance_area_ratios": [
+        0.306084
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "rabbit ears",
+      "source": "both",
+      "category": "part",
+      "weight": 22,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.85546875,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 8300,
+      "fg_area": 62375,
+      "area_ratio": 0.133066,
+      "instance_area_ratios": [
+        0.069419,
+        0.13204,
+        0.061932
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "rabbit eyes",
+      "source": "both",
+      "category": "part",
+      "weight": 25,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.8125,
+      "n_detections": 2,
+      "n_instances": 1,
+      "mask_area": 236,
+      "fg_area": 62375,
+      "area_ratio": 0.003784,
+      "instance_area_ratios": [
+        0.000721,
+        0.003784
+      ],
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.73828125,
+          "area": 45,
+          "area_ratio": 0.000721
+        }
+      ]
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "rabbit nose",
+      "source": "both",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.8046875,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 514,
+      "fg_area": 62375,
+      "area_ratio": 0.00824,
+      "instance_area_ratios": [
+        0.00824
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "rabbit mouth",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.5625,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 2396,
+      "fg_area": 62375,
+      "area_ratio": 0.038413,
+      "instance_area_ratios": [
+        0.038413
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "rabbit body",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 16,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.6015625,
+      "n_detections": 2,
+      "n_instances": 1,
+      "mask_area": 34008,
+      "fg_area": 62375,
+      "area_ratio": 0.545218,
+      "instance_area_ratios": [
+        0.975856,
+        0.545218
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.6015625,
+          "area": 60869,
+          "area_ratio": 0.975856
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "rabbit legs",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 6,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.59375,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 6533,
+      "fg_area": 62375,
+      "area_ratio": 0.104737,
+      "instance_area_ratios": [
+        0.037659,
+        0.022413,
+        0.044665
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "rabbit tail",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 62375,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": []
+    },
+    {
+      "element_id": "paws",
+      "noun_phrase": "rabbit paws",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.392578125,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 62375,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": []
+    }
+  ]
+}
