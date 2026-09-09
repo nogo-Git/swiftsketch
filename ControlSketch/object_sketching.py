@@ -14,6 +14,7 @@ from torchvision import transforms
 from tqdm.auto import tqdm
 from control_sds_loss_file import ControlSDSLoss
 import config
+import run_environment
 import sketch_utils as utils
 from painter_params import Painter, PainterOptimizer
 from semantic_stroke_analysis import (
@@ -394,6 +395,9 @@ def save_grad_meta(args, renderer, geo_crit, reference):
     }
     semantic_metadata["Q"] = reference_count
     metadata = {
+        # Which machine produced this run. SAM3 scores move slightly between
+        # GPU models, so conditions are only strictly comparable within a host.
+        "host": run_environment.describe(),
         "canvas_width": int(renderer.canvas_width),
         "n": len(renderer.shapes),
         "num_iter": int(args.num_iter),

@@ -8,6 +8,32 @@ import numpy as np
 import torch
 
 
+# What the segmentation stage depended on before it had a key of its own. An
+# entry matching these settings keeps the unkeyed file names, so caches written
+# before the split stay valid.
+LEGACY_SEGMENTATION = {
+    "element_source": "vlm_filtered",
+    "weight_source": "vlm",
+    "sam3_confidence_threshold": 0.5,
+    "semantic_min_area_ratio": 0.0002,
+    "semantic_max_masks_per_part": 4,
+    "semantic_max_part_area_ratio": 0.90,
+    "union_area_check": False,
+    "segmenter": "sam3",
+}
+
+
+def compute_segmentation_key(settings):
+    """Identify one segmentation of an image, independent of the VLM call.
+
+    The enumeration prompt does not mention the segmenter, so the VLM output is
+    shared across conditions while the masks are not: two conditions differing
+    only in the presence threshold must not read each other's masks.
+    """
+    payload = json.dumps(settings, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24]
+
+
 class ReferenceCache:
     def __init__(self, root, cache_hash):
         self.root = Path(root)
@@ -15,8 +41,52 @@ class ReferenceCache:
         self.entry_dir = self.root / cache_hash
         self.parts_path = self.entry_dir / "parts.json"
         self.masks_path = self.entry_dir / "masks.npz"
+        self.segmentation_path = None
+        self.segmentation_key = None
+        self.legacy_segmentation = True
         self.reference_path = self.entry_dir / "reference.npz"
         self.reference_key = None
+
+    def set_segmentation_key(self, settings):
+        """Point the mask files at one segmentation condition."""
+        key = compute_segmentation_key(settings)
+        self.segmentation_key = key
+        self.legacy_segmentation = key == compute_segmentation_key(
+            LEGACY_SEGMENTATION
+        )
+        if self.legacy_segmentation:
+            self.masks_path = self.entry_dir / "masks.npz"
+            self.segmentation_path = None
+        else:
+            self.masks_path = self.entry_dir / f"masks_{key}.npz"
+            self.segmentation_path = self.entry_dir / f"segmentation_{key}.json"
+        return key
+
+    @property
+    def vlm_ready(self):
+        """The enumeration is cached, so the VLM need not be loaded."""
+        return self.parts_path.is_file()
+
+    @property
+    def segmentation_ready(self):
+        if not self.masks_path.is_file():
+            return False
+        if self.segmentation_path is None:
+            # Legacy entries keep the retained parts inside parts.json.
+            return self.parts_path.is_file()
+        return self.segmentation_path.is_file()
+
+    def load_segmentation(self):
+        if self.segmentation_path is None:
+            return self.load_parts()
+        with self.segmentation_path.open("r", encoding="utf-8") as file_obj:
+            return json.load(file_obj)
+
+    def save_segmentation(self, payload):
+        if self.segmentation_path is None:
+            return
+        self.entry_dir.mkdir(parents=True, exist_ok=True)
+        _atomic_json(self.segmentation_path, payload)
 
     def set_reference_key(self, reference_key):
         """Select a geometry variant without invalidating VLM/SAM data."""
@@ -36,7 +106,7 @@ class ReferenceCache:
 
     @property
     def semantic_ready(self):
-        return self.parts_path.is_file() and self.masks_path.is_file()
+        return self.vlm_ready and self.segmentation_ready
 
     @property
     def reference_ready(self):

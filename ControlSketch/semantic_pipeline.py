@@ -60,46 +60,71 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         use_caption=use_caption,
         candidate_parts=candidate_parts,
     )
-    # The default condition keeps the historical hash, so existing caches stay
-    # valid; anything else gets its own entry.
-    cache_prompt = prompt
-    if (element_source, weight_source) != ("vlm_filtered", "vlm"):
-        cache_prompt = (
-            f"{prompt}\n[element_source={element_source}"
-            f" weight_source={weight_source}]"
-        )
+    # The enumeration prompt does not mention the segmenter, so the VLM entry is
+    # shared across conditions and only the masks are keyed by condition.
     cache_hash = compute_cache_hash(
         args.target,
-        cache_prompt,
+        prompt,
         model_id,
         max_parts,
         seed,
         temperature,
     )
     cache = ReferenceCache(args.cache_dir, cache_hash)
+    segmentation_key = cache.set_segmentation_key({
+        "element_source": element_source,
+        "weight_source": weight_source,
+        "sam3_confidence_threshold": float(
+            getattr(args, "sam3_confidence_threshold", 0.5)
+        ),
+        "semantic_min_area_ratio": float(
+            getattr(args, "semantic_min_area_ratio", 0.0002)
+        ),
+        "semantic_max_masks_per_part": int(
+            getattr(args, "semantic_max_masks_per_part", 4)
+        ),
+        "semantic_max_part_area_ratio": float(
+            getattr(args, "semantic_max_part_area_ratio", 0.90)
+        ),
+        "union_area_check": bool(getattr(args, "union_area_check", True)),
+        "segmenter": getattr(args, "semantic_segmenter", "sam3"),
+    })
     rebuild = bool(getattr(args, "rebuild_reference", False))
 
     if cache.semantic_ready and not rebuild:
-        payload = cache.load_parts()
+        payload = dict(cache.load_parts())
+        payload.update(cache.load_segmentation())
         enumeration = SemanticPartEnumeration.from_cache(payload)
         masks = cache.load_masks()
         info = _cache_info(payload, cache, enumeration, cache_hit=True)
         _write_run_debug(args, enumeration)
-        print(f"[semantic_cache] hit={cache_hash}", flush=True)
+        print(
+            f"[semantic_cache] hit={cache_hash} seg={segmentation_key}",
+            flush=True,
+        )
         return enumeration, masks, cache, info
 
-    enumeration = enumerate_semantic_parts(
-        image=image,
-        object_name=class_name,
-        caption=getattr(args, "caption", ""),
-        model_id=model_id,
-        device=device,
-        max_parts=max_parts,
-        seed=seed,
-        temperature=temperature,
-        use_caption=use_caption,
-        candidate_parts=candidate_parts,
-    )
+    if cache.vlm_ready and not rebuild:
+        # Reuse the enumeration so the segmentation can be recomputed for this
+        # condition without loading the VLM.
+        enumeration = SemanticPartEnumeration.from_cache({
+            "parts": cache.load_parts().get("vlm_parts", []),
+            "raw_output": cache.load_parts().get("raw_output", ""),
+        })
+        print(f"[semantic_cache] vlm_hit={cache_hash}", flush=True)
+    else:
+        enumeration = enumerate_semantic_parts(
+            image=image,
+            object_name=class_name,
+            caption=getattr(args, "caption", ""),
+            model_id=model_id,
+            device=device,
+            max_parts=max_parts,
+            seed=seed,
+            temperature=temperature,
+            use_caption=use_caption,
+            candidate_parts=candidate_parts,
+        )
     original_components = list(enumeration.components)
     targets = None
     if element_source == "vlm_filtered":
@@ -200,11 +225,27 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         "vlm_temperature": temperature,
         "use_caption": use_caption,
     }
-    cache.save_parts(payload)
+    if cache.segmentation_path is None:
+        cache.save_parts(payload)
+    else:
+        if not cache.vlm_ready:
+            cache.save_parts({
+                key: payload[key] for key in payload
+                if key not in ("parts", "sam_dropped_parts", "elements")
+            })
+        cache.save_segmentation({
+            key: payload[key] for key in
+            ("parts", "sam_dropped_parts", "elements", "element_source",
+             "weight_source", "condition")
+            if key in payload
+        })
     cache.save_masks(masks)
     info = _cache_info(payload, cache, enumeration, cache_hit=False)
     _write_run_debug(args, enumeration)
-    print(f"[semantic_cache] wrote={cache_hash}", flush=True)
+    print(
+        f"[semantic_cache] wrote={cache_hash} seg={segmentation_key}",
+        flush=True,
+    )
     return enumeration, masks, cache, info
 
 

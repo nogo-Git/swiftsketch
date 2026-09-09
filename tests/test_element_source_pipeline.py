@@ -38,6 +38,11 @@ class Args:
         self.weight_source = "vlm"
         self.element_weight_root = ""
         self.noun_phrase_rules = ""
+        self.sam3_confidence_threshold = 0.5
+        self.semantic_min_area_ratio = 0.0002
+        self.semantic_max_masks_per_part = 4
+        self.semantic_max_part_area_ratio = 0.90
+        self.union_area_check = False
         for key, value in overrides.items():
             setattr(self, key, value)
 
@@ -123,7 +128,7 @@ class PipelineElementSourceTests(unittest.TestCase):
 
     def test_absent_elements_keep_a_score_in_the_metadata(self):
         _, _, cache, _ = self._run(element_source="all", weight_source="table")
-        payload = cache.load_parts()
+        payload = cache.load_segmentation()
         rows = {row["element_id"]: row for row in payload["elements"]}
         absent = [row for row in rows.values() if not row["sam3_present"]]
         self.assertTrue(absent)
@@ -174,10 +179,35 @@ class PipelineElementSourceTests(unittest.TestCase):
         self.assertEqual(info["condition"]["element_source"], "all")
         self.assertEqual(info["condition"]["weight_source"], "table")
 
-    def test_a_non_default_condition_gets_its_own_cache_entry(self):
+    def test_conditions_share_the_enumeration_but_not_the_masks(self):
+        """The prompt never mentions the segmenter, so the VLM entry is shared."""
         _, _, default_cache, _ = self._run()
         _, _, all_cache, _ = self._run(element_source="all")
-        self.assertNotEqual(default_cache.cache_hash, all_cache.cache_hash)
+        self.assertEqual(default_cache.cache_hash, all_cache.cache_hash)
+        self.assertNotEqual(
+            default_cache.segmentation_key, all_cache.segmentation_key
+        )
+        self.assertNotEqual(default_cache.masks_path, all_cache.masks_path)
+
+    def test_the_default_condition_keeps_the_unkeyed_mask_file(self):
+        _, _, cache, _ = self._run()
+        self.assertTrue(cache.legacy_segmentation)
+        self.assertEqual(cache.masks_path.name, "masks.npz")
+        self.assertIsNone(cache.segmentation_path)
+
+    def test_two_presence_thresholds_do_not_share_masks(self):
+        """The threshold was absent from the key, so conditions collided."""
+        _, _, low, _ = self._run(
+            element_source="all", weight_source="table",
+            sam3_confidence_threshold=0.3,
+        )
+        _, _, high, _ = self._run(
+            element_source="all", weight_source="table",
+            sam3_confidence_threshold=0.5,
+        )
+        self.assertEqual(low.cache_hash, high.cache_hash)
+        self.assertNotEqual(low.segmentation_key, high.segmentation_key)
+        self.assertNotEqual(low.masks_path, high.masks_path)
 
 
 if __name__ == "__main__":
