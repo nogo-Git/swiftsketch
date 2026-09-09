@@ -122,6 +122,7 @@ def measure_image(target, class_name, image_id, enumeration, args_cli, work_dir)
             "area_ratio": float(record.get("area_ratio", 0.0)),
             "instance_area_ratios": list(record.get("instance_area_ratios", [])),
             "rejected": list(record.get("rejected", [])),
+            "detections": list(record.get("detections", [])),
         })
     return {
         "class": class_name,

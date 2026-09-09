@@ -1,0 +1,174 @@
+{
+  "class": "teapot",
+  "image_id": "teapot_0",
+  "element_source": "all",
+  "confidence_threshold": 0.5,
+  "record_threshold": 0.05,
+  "n_targets": 7,
+  "n_present": 6,
+  "prepare_seconds": 0.15,
+  "segment_seconds": 14.05,
+  "elements": [
+    {
+      "element_id": "body",
+      "noun_phrase": "teapot body",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 32,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.828125,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 31923,
+      "fg_area": 55700,
+      "area_ratio": 0.573124,
+      "instance_area_ratios": [
+        0.573124
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "spout",
+      "noun_phrase": "teapot spout",
+      "source": "both",
+      "category": "part",
+      "weight": 24,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.87109375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 4829,
+      "fg_area": 55700,
+      "area_ratio": 0.086697,
+      "instance_area_ratios": [
+        0.086697
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "handle",
+      "noun_phrase": "teapot handle",
+      "source": "both",
+      "category": "part",
+      "weight": 22,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.9609375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 5554,
+      "fg_area": 55700,
+      "area_ratio": 0.099713,
+      "instance_area_ratios": [
+        0.099713
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "lid",
+      "noun_phrase": "teapot lid",
+      "source": "both",
+      "category": "part",
+      "weight": 12,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.94140625,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 5957,
+      "fg_area": 55700,
+      "area_ratio": 0.106948,
+      "instance_area_ratios": [
+        0.106948
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "lid_knob",
+      "noun_phrase": "teapot lid knob",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.80859375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 1466,
+      "fg_area": 55700,
+      "area_ratio": 0.02632,
+      "instance_area_ratios": [
+        0.02632
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "spout_tip",
+      "noun_phrase": "teapot spout tip",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.52734375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 297,
+      "fg_area": 55700,
+      "area_ratio": 0.005332,
+      "instance_area_ratios": [
+        0.005332
+      ],
+      "rejected": []
+    },
+    {
+      "element_id": "decorative_pattern",
+      "noun_phrase": "teapot decorative pattern",
+      "source": "commonsense",
+      "category": "pattern",
+      "weight": 3,
+      "thin": true,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": true,
+      "sam3_score": 0.51953125,
+      "n_detections": 1,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 55700,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [
+        0.973339
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.51953125,
+          "area": 54215,
+          "area_ratio": 0.973339
+        }
+      ]
+    }
+  ]
+}

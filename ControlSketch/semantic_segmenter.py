@@ -447,6 +447,7 @@ class SAM3SubprocessSegmenter:
                     "area_ratio": 0.0,
                     "instance_area_ratios": [],
                     "rejected": [],
+                    "detections": [],
                 }
                 records[part] = record
 
@@ -454,6 +455,12 @@ class SAM3SubprocessSegmenter:
                 if key not in data:
                     continue
 
+                # Measure every stored detection, not only the ones the
+                # presence threshold selects, so a threshold sweep can be
+                # replayed later without invoking SAM3 again.
+                record["detections"] = self._detection_table(
+                    data, part, fg, (h, w), min_area, fg_area
+                )
                 selected = self._production_masks(data, part)
                 record["n_detections"] = len(selected)
                 record["sam3_detected"] = bool(selected)
@@ -492,6 +499,34 @@ class SAM3SubprocessSegmenter:
                     record["sam3_present"] = True
 
             return part_masks, records
+
+    def _detection_table(self, data, part, fg, size, min_area, fg_area):
+        """Per-detection score, query index and area after the foreground cut.
+
+        Presence at any threshold at or above the record threshold follows from
+        this table: take the detections above the threshold, keep the first
+        ``max_masks_per_part`` in query order, and ask whether any of them clears
+        both area filters.
+        """
+        masks = data[f"{part}__masks"]
+        scores = data[f"{part}__scores"] if f"{part}__scores" in data else None
+        indices = data[f"{part}__indices"] if f"{part}__indices" in data else None
+        rows = []
+        for position, mask in enumerate(masks):
+            mask_np = _to_binary_mask(mask, size)
+            mask_np = np.logical_and(mask_np > 0, fg > 0).astype(np.uint8)
+            area = int(mask_np.sum())
+            ratio = area / float(fg_area)
+            rows.append({
+                "index": int(indices[position]) if indices is not None else position,
+                "score": float(scores[position]) if scores is not None else None,
+                "area": area,
+                "area_ratio": round(ratio, 6),
+                "passes_min_area": area >= min_area,
+                "passes_max_area_ratio": ratio <= self.max_part_area_ratio,
+            })
+        rows.sort(key=lambda row: row["index"])
+        return rows
 
     def _production_masks(self, data, part):
         """Detections above the presence threshold, in the model's own order.
