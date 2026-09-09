@@ -2,12 +2,14 @@
   "class": "elephant",
   "image_id": "elephant_2",
   "element_source": "all",
-  "confidence_threshold": 0.2,
+  "confidence_threshold": 0.3,
   "record_threshold": 0.05,
+  "union_area_check": true,
+  "verification_filter": true,
   "n_targets": 12,
   "n_present": 9,
-  "prepare_seconds": 0.25,
-  "segment_seconds": 14.23,
+  "prepare_seconds": 0.28,
+  "segment_seconds": 17.38,
   "elements": [
     {
       "element_id": "head",
@@ -20,70 +22,70 @@
       "in_vlm_kept": true,
       "sam3_present": true,
       "sam3_detected": true,
-      "sam3_score": 0.9296875,
+      "sam3_score": 0.93359375,
       "n_detections": 1,
       "n_instances": 1,
-      "mask_area": 44349,
+      "mask_area": 44344,
       "fg_area": 63836,
-      "area_ratio": 0.694733,
+      "area_ratio": 0.694655,
       "instance_area_ratios": [
-        0.694733
+        0.694655
       ],
       "rejected": [],
       "detections": [
         {
           "index": 0,
           "score": 0.06494140625,
-          "area": 43408,
-          "area_ratio": 0.679992,
+          "area": 43410,
+          "area_ratio": 0.680024,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 1,
           "score": 0.06494140625,
-          "area": 17885,
-          "area_ratio": 0.280171,
+          "area": 17899,
+          "area_ratio": 0.28039,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 2,
           "score": 0.05078125,
-          "area": 10571,
-          "area_ratio": 0.165596,
+          "area": 10572,
+          "area_ratio": 0.165612,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 3,
-          "score": 0.06884765625,
-          "area": 17645,
-          "area_ratio": 0.276411,
+          "score": 0.0703125,
+          "area": 17616,
+          "area_ratio": 0.275957,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 4,
-          "score": 0.9296875,
-          "area": 44349,
-          "area_ratio": 0.694733,
+          "score": 0.93359375,
+          "area": 44344,
+          "area_ratio": 0.694655,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 5,
-          "score": 0.07080078125,
-          "area": 30272,
-          "area_ratio": 0.474215,
+          "score": 0.072265625,
+          "area": 30376,
+          "area_ratio": 0.475844,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 6,
-          "score": 0.060546875,
-          "area": 10303,
-          "area_ratio": 0.161398,
+          "score": 0.060791015625,
+          "area": 10304,
+          "area_ratio": 0.161414,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         }
@@ -100,81 +102,80 @@
       "in_vlm_kept": true,
       "sam3_present": true,
       "sam3_detected": true,
-      "sam3_score": 0.578125,
-      "n_detections": 4,
-      "n_instances": 4,
-      "mask_area": 8101,
+      "sam3_score": 0.58203125,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 12481,
       "fg_area": 63836,
-      "area_ratio": 0.126903,
+      "area_ratio": 0.195517,
       "instance_area_ratios": [
-        0.018375,
-        0.030171,
-        0.078592,
-        0.112648
+        0.078608,
+        0.195423,
+        0.152265
       ],
       "rejected": [],
       "detections": [
         {
-          "index": 2,
-          "score": 0.1865234375,
-          "area": 7666,
-          "area_ratio": 0.120089,
+          "index": 4,
+          "score": 0.271484375,
+          "area": 1174,
+          "area_ratio": 0.018391,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 5,
-          "score": 0.26953125,
-          "area": 1173,
-          "area_ratio": 0.018375,
+          "score": 0.2470703125,
+          "area": 1927,
+          "area_ratio": 0.030187,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 6,
-          "score": 0.24609375,
-          "area": 1926,
-          "area_ratio": 0.030171,
+          "score": 0.197265625,
+          "area": 6448,
+          "area_ratio": 0.101009,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 10,
+          "index": 8,
           "score": 0.47265625,
-          "area": 5017,
-          "area_ratio": 0.078592,
+          "area": 5018,
+          "area_ratio": 0.078608,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.244140625,
+          "area": 7240,
+          "area_ratio": 0.113416,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 15,
-          "score": 0.25390625,
-          "area": 7191,
-          "area_ratio": 0.112648,
+          "score": 0.54296875,
+          "area": 12475,
+          "area_ratio": 0.195423,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 17,
-          "score": 0.546875,
-          "area": 12476,
-          "area_ratio": 0.195438,
+          "score": 0.58203125,
+          "area": 9720,
+          "area_ratio": 0.152265,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 19,
-          "score": 0.578125,
-          "area": 9729,
-          "area_ratio": 0.152406,
-          "passes_min_area": true,
-          "passes_max_area_ratio": true
-        },
-        {
-          "index": 23,
-          "score": 0.2470703125,
-          "area": 820,
-          "area_ratio": 0.012845,
+          "index": 21,
+          "score": 0.251953125,
+          "area": 818,
+          "area_ratio": 0.012814,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         }
@@ -192,23 +193,22 @@
       "sam3_present": true,
       "sam3_detected": true,
       "sam3_score": 0.91015625,
-      "n_detections": 3,
-      "n_instances": 3,
-      "mask_area": 20629,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 20487,
       "fg_area": 63836,
-      "area_ratio": 0.323156,
+      "area_ratio": 0.320932,
       "instance_area_ratios": [
-        0.161539,
-        0.159534,
-        0.320916
+        0.161461,
+        0.159471
       ],
       "rejected": [],
       "detections": [
         {
           "index": 0,
-          "score": 0.07373046875,
-          "area": 40645,
-          "area_ratio": 0.63671,
+          "score": 0.0712890625,
+          "area": 41062,
+          "area_ratio": 0.643242,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
@@ -231,38 +231,38 @@
         {
           "index": 3,
           "score": 0.06494140625,
-          "area": 10242,
-          "area_ratio": 0.160442,
-          "passes_min_area": true,
-          "passes_max_area_ratio": true
-        },
-        {
-          "index": 4,
-          "score": 0.90234375,
-          "area": 10312,
-          "area_ratio": 0.161539,
+          "area": 10244,
+          "area_ratio": 0.160474,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 5,
-          "score": 0.91015625,
-          "area": 10184,
-          "area_ratio": 0.159534,
+          "score": 0.90234375,
+          "area": 10307,
+          "area_ratio": 0.161461,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 6,
-          "score": 0.2265625,
-          "area": 20486,
-          "area_ratio": 0.320916,
+          "score": 0.91015625,
+          "area": 10180,
+          "area_ratio": 0.159471,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 7,
-          "score": 0.1298828125,
+          "score": 0.224609375,
+          "area": 20484,
+          "area_ratio": 0.320885,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.1279296875,
           "area": 129,
           "area_ratio": 0.002021,
           "passes_min_area": true,
@@ -282,36 +282,35 @@
       "sam3_present": true,
       "sam3_detected": true,
       "sam3_score": 0.9453125,
-      "n_detections": 3,
-      "n_instances": 3,
-      "mask_area": 1974,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 1973,
       "fg_area": 63836,
-      "area_ratio": 0.030923,
+      "area_ratio": 0.030907,
       "instance_area_ratios": [
         0.012673,
-        0.018219,
-        0.030516
+        0.018234
       ],
       "rejected": [],
       "detections": [
         {
           "index": 0,
-          "score": 0.0712890625,
+          "score": 0.072265625,
           "area": 72,
           "area_ratio": 0.001128,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 2,
-          "score": 0.10205078125,
-          "area": 856,
-          "area_ratio": 0.013409,
+          "index": 1,
+          "score": 0.1005859375,
+          "area": 854,
+          "area_ratio": 0.013378,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 3,
+          "index": 2,
           "score": 0.94140625,
           "area": 809,
           "area_ratio": 0.012673,
@@ -319,39 +318,39 @@
           "passes_max_area_ratio": true
         },
         {
-          "index": 5,
+          "index": 4,
           "score": 0.9453125,
-          "area": 1163,
-          "area_ratio": 0.018219,
+          "area": 1164,
+          "area_ratio": 0.018234,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 7,
+          "index": 6,
+          "score": 0.0732421875,
+          "area": 810,
+          "area_ratio": 0.012689,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.28515625,
+          "area": 1947,
+          "area_ratio": 0.0305,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
           "score": 0.07421875,
-          "area": 811,
-          "area_ratio": 0.012704,
-          "passes_min_area": true,
-          "passes_max_area_ratio": true
-        },
-        {
-          "index": 11,
-          "score": 0.2890625,
-          "area": 1948,
-          "area_ratio": 0.030516,
+          "area": 174,
+          "area_ratio": 0.002726,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 13,
-          "score": 0.07421875,
-          "area": 177,
-          "area_ratio": 0.002773,
-          "passes_min_area": true,
-          "passes_max_area_ratio": true
-        },
-        {
-          "index": 14,
           "score": 0.09765625,
           "area": 124,
           "area_ratio": 0.001942,
@@ -371,28 +370,28 @@
       "in_vlm_kept": false,
       "sam3_present": true,
       "sam3_detected": true,
-      "sam3_score": 0.78515625,
+      "sam3_score": 0.7890625,
       "n_detections": 2,
       "n_instances": 1,
-      "mask_area": 16341,
+      "mask_area": 16345,
       "fg_area": 63836,
-      "area_ratio": 0.255984,
+      "area_ratio": 0.256047,
       "instance_area_ratios": [
-        0.255984,
-        0.981311
+        0.256047,
+        0.981264
       ],
       "rejected": [
         {
           "reason": "max_part_area_ratio",
-          "score": 0.78515625,
-          "area": 62643,
-          "area_ratio": 0.981311
+          "score": 0.7890625,
+          "area": 62640,
+          "area_ratio": 0.981264
         }
       ],
       "detections": [
         {
           "index": 4,
-          "score": 0.1396484375,
+          "score": 0.1376953125,
           "area": 2713,
           "area_ratio": 0.0425,
           "passes_min_area": true,
@@ -400,57 +399,57 @@
         },
         {
           "index": 5,
-          "score": 0.091796875,
-          "area": 4725,
-          "area_ratio": 0.074018,
+          "score": 0.0908203125,
+          "area": 4748,
+          "area_ratio": 0.074378,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 9,
           "score": 0.115234375,
-          "area": 3509,
-          "area_ratio": 0.054969,
+          "area": 3512,
+          "area_ratio": 0.055016,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 10,
-          "score": 0.5234375,
-          "area": 16341,
-          "area_ratio": 0.255984,
+          "score": 0.515625,
+          "area": 16345,
+          "area_ratio": 0.256047,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 11,
-          "score": 0.11376953125,
-          "area": 7240,
-          "area_ratio": 0.113416,
+          "score": 0.11279296875,
+          "area": 7253,
+          "area_ratio": 0.113619,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 17,
-          "score": 0.78515625,
-          "area": 62643,
-          "area_ratio": 0.981311,
+          "index": 18,
+          "score": 0.7890625,
+          "area": 62640,
+          "area_ratio": 0.981264,
           "passes_min_area": true,
           "passes_max_area_ratio": false
         },
         {
-          "index": 19,
-          "score": 0.0859375,
-          "area": 21783,
-          "area_ratio": 0.341234,
+          "index": 20,
+          "score": 0.08447265625,
+          "area": 21784,
+          "area_ratio": 0.341249,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 21,
-          "score": 0.0791015625,
-          "area": 4963,
-          "area_ratio": 0.077746,
+          "index": 22,
+          "score": 0.07421875,
+          "area": 4810,
+          "area_ratio": 0.075349,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         }
@@ -467,30 +466,30 @@
       "in_vlm_kept": true,
       "sam3_present": true,
       "sam3_detected": true,
-      "sam3_score": 0.65625,
+      "sam3_score": 0.6484375,
       "n_detections": 4,
       "n_instances": 4,
-      "mask_area": 13340,
+      "mask_area": 13342,
       "fg_area": 63836,
-      "area_ratio": 0.208973,
+      "area_ratio": 0.209004,
       "instance_area_ratios": [
-        0.105426,
+        0.105442,
         0.081051,
-        0.050739,
+        0.051037,
         0.010339
       ],
       "rejected": [],
       "detections": [
         {
-          "index": 8,
-          "score": 0.65625,
-          "area": 6730,
-          "area_ratio": 0.105426,
+          "index": 7,
+          "score": 0.6484375,
+          "area": 6731,
+          "area_ratio": 0.105442,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 13,
+          "index": 12,
           "score": 0.609375,
           "area": 5174,
           "area_ratio": 0.081051,
@@ -498,15 +497,15 @@
           "passes_max_area_ratio": true
         },
         {
-          "index": 23,
-          "score": 0.453125,
-          "area": 3239,
-          "area_ratio": 0.050739,
+          "index": 22,
+          "score": 0.4453125,
+          "area": 3258,
+          "area_ratio": 0.051037,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 24,
+          "index": 23,
           "score": 0.33984375,
           "area": 660,
           "area_ratio": 0.010339,
@@ -514,34 +513,34 @@
           "passes_max_area_ratio": true
         },
         {
-          "index": 29,
+          "index": 28,
           "score": 0.353515625,
-          "area": 8351,
-          "area_ratio": 0.13082,
+          "area": 8355,
+          "area_ratio": 0.130882,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 40,
+          "index": 39,
           "score": 0.51171875,
-          "area": 883,
-          "area_ratio": 0.013832,
+          "area": 885,
+          "area_ratio": 0.013864,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 49,
-          "score": 0.357421875,
-          "area": 15978,
-          "area_ratio": 0.250298,
+          "index": 48,
+          "score": 0.35546875,
+          "area": 15979,
+          "area_ratio": 0.250313,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 55,
-          "score": 0.50390625,
-          "area": 6023,
-          "area_ratio": 0.094351,
+          "index": 54,
+          "score": 0.51171875,
+          "area": 6025,
+          "area_ratio": 0.094382,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         }
@@ -582,51 +581,51 @@
       "sam3_score": 0.75,
       "n_detections": 4,
       "n_instances": 4,
-      "mask_area": 1750,
+      "mask_area": 1753,
       "fg_area": 63836,
-      "area_ratio": 0.027414,
+      "area_ratio": 0.027461,
       "instance_area_ratios": [
-        0.012642,
-        0.002585,
-        0.012266,
-        0.001676
+        0.012657,
+        0.002569,
+        0.012297,
+        0.001661
       ],
       "rejected": [],
       "detections": [
         {
           "index": 5,
-          "score": 0.71875,
-          "area": 807,
-          "area_ratio": 0.012642,
+          "score": 0.72265625,
+          "area": 808,
+          "area_ratio": 0.012657,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 6,
           "score": 0.458984375,
-          "area": 165,
-          "area_ratio": 0.002585,
+          "area": 164,
+          "area_ratio": 0.002569,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 8,
           "score": 0.75,
-          "area": 783,
-          "area_ratio": 0.012266,
+          "area": 785,
+          "area_ratio": 0.012297,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 24,
-          "score": 0.30859375,
-          "area": 107,
-          "area_ratio": 0.001676,
+          "index": 25,
+          "score": 0.306640625,
+          "area": 106,
+          "area_ratio": 0.001661,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 27,
+          "index": 28,
           "score": 0.296875,
           "area": 1864,
           "area_ratio": 0.0292,
@@ -634,24 +633,24 @@
           "passes_max_area_ratio": true
         },
         {
-          "index": 28,
-          "score": 0.31640625,
-          "area": 87,
-          "area_ratio": 0.001363,
+          "index": 29,
+          "score": 0.3125,
+          "area": 88,
+          "area_ratio": 0.001379,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 30,
-          "score": 0.33203125,
-          "area": 113,
-          "area_ratio": 0.00177,
+          "index": 31,
+          "score": 0.328125,
+          "area": 114,
+          "area_ratio": 0.001786,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 32,
-          "score": 0.32421875,
+          "index": 33,
+          "score": 0.3203125,
           "area": 233,
           "area_ratio": 0.00365,
           "passes_min_area": true,
@@ -673,36 +672,36 @@
       "sam3_score": 0.74609375,
       "n_detections": 4,
       "n_instances": 4,
-      "mask_area": 793,
+      "mask_area": 741,
       "fg_area": 63836,
-      "area_ratio": 0.012422,
+      "area_ratio": 0.011608,
       "instance_area_ratios": [
-        0.000846,
         0.002068,
-        0.009415,
-        0.002162
+        0.009446,
+        0.002162,
+        0.003634
       ],
       "rejected": [],
       "detections": [
         {
           "index": 4,
-          "score": 0.177734375,
-          "area": 323,
-          "area_ratio": 0.00506,
+          "score": 0.1806640625,
+          "area": 320,
+          "area_ratio": 0.005013,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 8,
-          "score": 0.1806640625,
-          "area": 162,
-          "area_ratio": 0.002538,
+          "score": 0.185546875,
+          "area": 159,
+          "area_ratio": 0.002491,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 10,
-          "score": 0.2236328125,
+          "score": 0.2275390625,
           "area": 54,
           "area_ratio": 0.000846,
           "passes_min_area": true,
@@ -710,7 +709,7 @@
         },
         {
           "index": 11,
-          "score": 0.4921875,
+          "score": 0.490234375,
           "area": 132,
           "area_ratio": 0.002068,
           "passes_min_area": true,
@@ -719,8 +718,8 @@
         {
           "index": 12,
           "score": 0.337890625,
-          "area": 601,
-          "area_ratio": 0.009415,
+          "area": 603,
+          "area_ratio": 0.009446,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
@@ -735,14 +734,14 @@
         {
           "index": 20,
           "score": 0.2080078125,
-          "area": 137,
-          "area_ratio": 0.002146,
+          "area": 138,
+          "area_ratio": 0.002162,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 24,
-          "score": 0.546875,
+          "score": 0.55078125,
           "area": 232,
           "area_ratio": 0.003634,
           "passes_min_area": true,
@@ -761,79 +760,78 @@
       "in_vlm_kept": false,
       "sam3_present": true,
       "sam3_detected": true,
-      "sam3_score": 0.6015625,
-      "n_detections": 4,
-      "n_instances": 4,
-      "mask_area": 13988,
+      "sam3_score": 0.59765625,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 13998,
       "fg_area": 63836,
-      "area_ratio": 0.219124,
+      "area_ratio": 0.219281,
       "instance_area_ratios": [
-        0.122752,
-        0.018485,
-        0.218153,
-        0.031236
+        0.122501,
+        0.218372,
+        0.031221
       ],
       "rejected": [],
       "detections": [
         {
           "index": 1,
-          "score": 0.10595703125,
-          "area": 6490,
-          "area_ratio": 0.101667,
+          "score": 0.10546875,
+          "area": 6492,
+          "area_ratio": 0.101698,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 12,
-          "score": 0.314453125,
-          "area": 7836,
-          "area_ratio": 0.122752,
+          "score": 0.33203125,
+          "area": 7820,
+          "area_ratio": 0.122501,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 16,
-          "score": 0.10595703125,
-          "area": 13429,
-          "area_ratio": 0.210367,
+          "score": 0.1015625,
+          "area": 13776,
+          "area_ratio": 0.215803,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 17,
-          "score": 0.29296875,
-          "area": 1180,
-          "area_ratio": 0.018485,
+          "score": 0.2890625,
+          "area": 1179,
+          "area_ratio": 0.018469,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 27,
           "score": 0.3515625,
-          "area": 13926,
-          "area_ratio": 0.218153,
+          "area": 13940,
+          "area_ratio": 0.218372,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 28,
-          "score": 0.1953125,
-          "area": 53368,
-          "area_ratio": 0.836017,
+          "score": 0.1943359375,
+          "area": 53421,
+          "area_ratio": 0.836848,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 29,
-          "score": 0.6015625,
-          "area": 1994,
-          "area_ratio": 0.031236,
+          "score": 0.59765625,
+          "area": 1993,
+          "area_ratio": 0.031221,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 32,
-          "score": 0.251953125,
+          "score": 0.2490234375,
           "area": 827,
           "area_ratio": 0.012955,
           "passes_min_area": true,
@@ -852,7 +850,7 @@
       "in_vlm_kept": false,
       "sam3_present": false,
       "sam3_detected": false,
-      "sam3_score": 0.1259765625,
+      "sam3_score": 0.1220703125,
       "n_detections": 0,
       "n_instances": 0,
       "mask_area": 0,
@@ -862,66 +860,66 @@
       "rejected": [],
       "detections": [
         {
-          "index": 6,
-          "score": 0.095703125,
-          "area": 872,
-          "area_ratio": 0.01366,
+          "index": 4,
+          "score": 0.0908203125,
+          "area": 883,
+          "area_ratio": 0.013832,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 7,
-          "score": 0.0859375,
-          "area": 946,
-          "area_ratio": 0.014819,
+          "index": 5,
+          "score": 0.08203125,
+          "area": 928,
+          "area_ratio": 0.014537,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 14,
-          "score": 0.083984375,
-          "area": 547,
-          "area_ratio": 0.008569,
+          "index": 12,
+          "score": 0.07958984375,
+          "area": 538,
+          "area_ratio": 0.008428,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 17,
-          "score": 0.095703125,
+          "index": 15,
+          "score": 0.09130859375,
           "area": 642,
           "area_ratio": 0.010057,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 18,
-          "score": 0.0859375,
-          "area": 1341,
-          "area_ratio": 0.021007,
+          "index": 29,
+          "score": 0.07958984375,
+          "area": 341,
+          "area_ratio": 0.005342,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 34,
-          "score": 0.1259765625,
-          "area": 61592,
-          "area_ratio": 0.964847,
+          "index": 30,
+          "score": 0.1220703125,
+          "area": 61767,
+          "area_ratio": 0.967589,
           "passes_min_area": true,
           "passes_max_area_ratio": false
         },
         {
-          "index": 45,
-          "score": 0.0849609375,
-          "area": 753,
-          "area_ratio": 0.011796,
+          "index": 40,
+          "score": 0.08154296875,
+          "area": 764,
+          "area_ratio": 0.011968,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
-          "index": 46,
-          "score": 0.09375,
-          "area": 606,
-          "area_ratio": 0.009493,
+          "index": 41,
+          "score": 0.0888671875,
+          "area": 609,
+          "area_ratio": 0.00954,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         }
@@ -938,7 +936,7 @@
       "in_vlm_kept": false,
       "sam3_present": false,
       "sam3_detected": false,
-      "sam3_score": 0.15625,
+      "sam3_score": 0.16015625,
       "n_detections": 0,
       "n_instances": 0,
       "mask_area": 0,
@@ -949,15 +947,15 @@
       "detections": [
         {
           "index": 0,
-          "score": 0.055908203125,
-          "area": 8404,
-          "area_ratio": 0.13165,
+          "score": 0.05712890625,
+          "area": 8389,
+          "area_ratio": 0.131415,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 1,
-          "score": 0.06201171875,
+          "score": 0.06494140625,
           "area": 1631,
           "area_ratio": 0.02555,
           "passes_min_area": true,
@@ -965,15 +963,15 @@
         },
         {
           "index": 2,
-          "score": 0.060302734375,
-          "area": 7379,
-          "area_ratio": 0.115593,
+          "score": 0.0615234375,
+          "area": 7367,
+          "area_ratio": 0.115405,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 3,
-          "score": 0.15625,
+          "score": 0.16015625,
           "area": 2646,
           "area_ratio": 0.04145,
           "passes_min_area": true,
@@ -981,25 +979,25 @@
         },
         {
           "index": 4,
-          "score": 0.06298828125,
-          "area": 63039,
-          "area_ratio": 0.987515,
+          "score": 0.064453125,
+          "area": 63024,
+          "area_ratio": 0.98728,
           "passes_min_area": true,
           "passes_max_area_ratio": false
         },
         {
           "index": 5,
-          "score": 0.05712890625,
-          "area": 16774,
-          "area_ratio": 0.262767,
+          "score": 0.05810546875,
+          "area": 16814,
+          "area_ratio": 0.263394,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         },
         {
           "index": 6,
-          "score": 0.06396484375,
-          "area": 3495,
-          "area_ratio": 0.05475,
+          "score": 0.06640625,
+          "area": 3500,
+          "area_ratio": 0.054828,
           "passes_min_area": true,
           "passes_max_area_ratio": true
         }

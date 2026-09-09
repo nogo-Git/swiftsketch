@@ -1,0 +1,973 @@
+{
+  "class": "fish",
+  "image_id": "fish_13",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 12,
+  "n_present": 10,
+  "prepare_seconds": 0.29,
+  "segment_seconds": 14.8,
+  "elements": [
+    {
+      "element_id": "body",
+      "noun_phrase": "fish body",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 21,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.78125,
+      "n_detections": 3,
+      "n_instances": 2,
+      "mask_area": 25423,
+      "fg_area": 67441,
+      "area_ratio": 0.376967,
+      "instance_area_ratios": [
+        0.353005,
+        0.975831,
+        0.376967
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.78125,
+          "area": 65811,
+          "area_ratio": 0.975831
+        }
+      ],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.515625,
+          "area": 23807,
+          "area_ratio": 0.353005,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.06396484375,
+          "area": 7759,
+          "area_ratio": 0.115049,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.1337890625,
+          "area": 20606,
+          "area_ratio": 0.305541,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.1142578125,
+          "area": 1916,
+          "area_ratio": 0.02841,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.78125,
+          "area": 65811,
+          "area_ratio": 0.975831,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 13,
+          "score": 0.3359375,
+          "area": 25423,
+          "area_ratio": 0.376967,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.0693359375,
+          "area": 11762,
+          "area_ratio": 0.174404,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 16,
+          "score": 0.062255859375,
+          "area": 11719,
+          "area_ratio": 0.173767,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "head",
+      "noun_phrase": "fish head",
+      "source": "both",
+      "category": "region",
+      "weight": 9,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.78515625,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 11137,
+      "fg_area": 67441,
+      "area_ratio": 0.165137,
+      "instance_area_ratios": [
+        0.165137
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.07177734375,
+          "area": 2914,
+          "area_ratio": 0.043208,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.0771484375,
+          "area": 10840,
+          "area_ratio": 0.160733,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.78515625,
+          "area": 11137,
+          "area_ratio": 0.165137,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.07470703125,
+          "area": 1896,
+          "area_ratio": 0.028113,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.06689453125,
+          "area": 4185,
+          "area_ratio": 0.062054,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.1298828125,
+          "area": 6505,
+          "area_ratio": 0.096455,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.11181640625,
+          "area": 19717,
+          "area_ratio": 0.292359,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.09814453125,
+          "area": 61773,
+          "area_ratio": 0.915956,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        }
+      ]
+    },
+    {
+      "element_id": "tail_fin",
+      "noun_phrase": "fish tail fin",
+      "source": "both",
+      "category": "part",
+      "weight": 19,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.8828125,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 27059,
+      "fg_area": 67441,
+      "area_ratio": 0.401225,
+      "instance_area_ratios": [
+        0.112424,
+        0.13431,
+        0.022642,
+        0.131849
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.0810546875,
+          "area": 18010,
+          "area_ratio": 0.267048,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.8828125,
+          "area": 7582,
+          "area_ratio": 0.112424,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.34765625,
+          "area": 9058,
+          "area_ratio": 0.13431,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.2080078125,
+          "area": 1527,
+          "area_ratio": 0.022642,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.10595703125,
+          "area": 7957,
+          "area_ratio": 0.117985,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.126953125,
+          "area": 2564,
+          "area_ratio": 0.038018,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.1103515625,
+          "area": 17621,
+          "area_ratio": 0.26128,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.263671875,
+          "area": 8892,
+          "area_ratio": 0.131849,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "dorsal_fin",
+      "noun_phrase": "fish dorsal fin",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 11,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.9296875,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 20966,
+      "fg_area": 67441,
+      "area_ratio": 0.310879,
+      "instance_area_ratios": [
+        0.037826,
+        0.131952,
+        0.027016,
+        0.114085
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.50390625,
+          "area": 2551,
+          "area_ratio": 0.037826,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.91015625,
+          "area": 8899,
+          "area_ratio": 0.131952,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.162109375,
+          "area": 1055,
+          "area_ratio": 0.015643,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.373046875,
+          "area": 1822,
+          "area_ratio": 0.027016,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.1748046875,
+          "area": 7608,
+          "area_ratio": 0.11281,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.2333984375,
+          "area": 7694,
+          "area_ratio": 0.114085,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 16,
+          "score": 0.703125,
+          "area": 1514,
+          "area_ratio": 0.022449,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.9296875,
+          "area": 8732,
+          "area_ratio": 0.129476,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "pectoral_fins",
+      "noun_phrase": "fish pectoral fins",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 8,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.9296875,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 19879,
+      "fg_area": 67441,
+      "area_ratio": 0.294761,
+      "instance_area_ratios": [
+        0.13176,
+        0.022538,
+        0.113685,
+        0.026779
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.9296875,
+          "area": 8886,
+          "area_ratio": 0.13176,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.92578125,
+          "area": 1520,
+          "area_ratio": 0.022538,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.2314453125,
+          "area": 7667,
+          "area_ratio": 0.113685,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.498046875,
+          "area": 1806,
+          "area_ratio": 0.026779,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.166015625,
+          "area": 3940,
+          "area_ratio": 0.058421,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.34375,
+          "area": 7694,
+          "area_ratio": 0.114085,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 23,
+          "score": 0.92578125,
+          "area": 2525,
+          "area_ratio": 0.03744,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 26,
+          "score": 0.48828125,
+          "area": 8822,
+          "area_ratio": 0.130811,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "pelvic_fins",
+      "noun_phrase": "fish pelvic fins",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.9453125,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 20615,
+      "fg_area": 67441,
+      "area_ratio": 0.305675,
+      "instance_area_ratios": [
+        0.113091,
+        0.022509,
+        0.037855,
+        0.132219
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 6,
+          "score": 0.173828125,
+          "area": 16602,
+          "area_ratio": 0.246171,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.84765625,
+          "area": 7627,
+          "area_ratio": 0.113091,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.166015625,
+          "area": 1866,
+          "area_ratio": 0.027669,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.78515625,
+          "area": 1518,
+          "area_ratio": 0.022509,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.388671875,
+          "area": 2553,
+          "area_ratio": 0.037855,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 23,
+          "score": 0.140625,
+          "area": 17286,
+          "area_ratio": 0.256313,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 28,
+          "score": 0.9453125,
+          "area": 8917,
+          "area_ratio": 0.132219,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 30,
+          "score": 0.7109375,
+          "area": 8833,
+          "area_ratio": 0.130974,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "anal_fin",
+      "noun_phrase": "fish anal fin",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.65234375,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 19868,
+      "fg_area": 67441,
+      "area_ratio": 0.294598,
+      "instance_area_ratios": [
+        0.131967,
+        0.113373,
+        0.02672,
+        0.022538
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.65234375,
+          "area": 8900,
+          "area_ratio": 0.131967,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.275390625,
+          "area": 7646,
+          "area_ratio": 0.113373,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.28125,
+          "area": 1802,
+          "area_ratio": 0.02672,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.58984375,
+          "area": 1520,
+          "area_ratio": 0.022538,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.1630859375,
+          "area": 7567,
+          "area_ratio": 0.112202,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 21,
+          "score": 0.58984375,
+          "area": 2532,
+          "area_ratio": 0.037544,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 23,
+          "score": 0.2177734375,
+          "area": 1059,
+          "area_ratio": 0.015703,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 24,
+          "score": 0.50390625,
+          "area": 8810,
+          "area_ratio": 0.130633,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "gills",
+      "noun_phrase": "fish gills",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 67441,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "fish eyes",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 10,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.89453125,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 813,
+      "fg_area": 67441,
+      "area_ratio": 0.012055,
+      "instance_area_ratios": [
+        0.000845,
+        0.011892,
+        0.001735,
+        0.009831
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.310546875,
+          "area": 57,
+          "area_ratio": 0.000845,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.1279296875,
+          "area": 161,
+          "area_ratio": 0.002387,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.2001953125,
+          "area": 802,
+          "area_ratio": 0.011892,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.1611328125,
+          "area": 29,
+          "area_ratio": 0.00043,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.130859375,
+          "area": 202,
+          "area_ratio": 0.002995,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.3359375,
+          "area": 117,
+          "area_ratio": 0.001735,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.89453125,
+          "area": 663,
+          "area_ratio": 0.009831,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 18,
+          "score": 0.1181640625,
+          "area": 65438,
+          "area_ratio": 0.9703,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        }
+      ]
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "fish mouth",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.84375,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 3145,
+      "fg_area": 67441,
+      "area_ratio": 0.046633,
+      "instance_area_ratios": [
+        0.015851,
+        0.025089,
+        0.046159,
+        0.012885
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.09375,
+          "area": 1210,
+          "area_ratio": 0.017942,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.1044921875,
+          "area": 362,
+          "area_ratio": 0.005368,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.150390625,
+          "area": 739,
+          "area_ratio": 0.010958,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.244140625,
+          "area": 1069,
+          "area_ratio": 0.015851,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.84375,
+          "area": 1692,
+          "area_ratio": 0.025089,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.416015625,
+          "area": 3113,
+          "area_ratio": 0.046159,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.2138671875,
+          "area": 869,
+          "area_ratio": 0.012885,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.09619140625,
+          "area": 9020,
+          "area_ratio": 0.133747,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "scales",
+      "noun_phrase": "fish scales",
+      "source": "commonsense",
+      "category": "pattern",
+      "weight": 3,
+      "thin": true,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.427734375,
+      "n_detections": 2,
+      "n_instances": 1,
+      "mask_area": 19204,
+      "fg_area": 67441,
+      "area_ratio": 0.284753,
+      "instance_area_ratios": [
+        0.284753,
+        0.977047
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.423828125,
+          "area": 65893,
+          "area_ratio": 0.977047
+        }
+      ],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.427734375,
+          "area": 19204,
+          "area_ratio": 0.284753,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.173828125,
+          "area": 23724,
+          "area_ratio": 0.351774,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 28,
+          "score": 0.08251953125,
+          "area": 6190,
+          "area_ratio": 0.091784,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 32,
+          "score": 0.0732421875,
+          "area": 108,
+          "area_ratio": 0.001601,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 45,
+          "score": 0.423828125,
+          "area": 65893,
+          "area_ratio": 0.977047,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 52,
+          "score": 0.08544921875,
+          "area": 7253,
+          "area_ratio": 0.107546,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 55,
+          "score": 0.08740234375,
+          "area": 23831,
+          "area_ratio": 0.353361,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 60,
+          "score": 0.1708984375,
+          "area": 1909,
+          "area_ratio": 0.028306,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "markings",
+      "noun_phrase": "fish markings",
+      "source": "commonsense",
+      "category": "pattern",
+      "weight": 3,
+      "thin": true,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 67441,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": []
+    }
+  ]
+}

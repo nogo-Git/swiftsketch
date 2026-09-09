@@ -1,0 +1,573 @@
+{
+  "class": "flower",
+  "image_id": "flower_7",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 7,
+  "n_present": 6,
+  "prepare_seconds": 0.26,
+  "segment_seconds": 14.43,
+  "elements": [
+    {
+      "element_id": "petal",
+      "noun_phrase": "flower petal",
+      "source": "both",
+      "category": "part",
+      "weight": 34,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.75390625,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 4731,
+      "fg_area": 36328,
+      "area_ratio": 0.13023,
+      "instance_area_ratios": [
+        0.026949,
+        0.045502,
+        0.031023,
+        0.026756
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 30,
+          "score": 0.73046875,
+          "area": 979,
+          "area_ratio": 0.026949,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 37,
+          "score": 0.6796875,
+          "area": 1653,
+          "area_ratio": 0.045502,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 50,
+          "score": 0.73046875,
+          "area": 1127,
+          "area_ratio": 0.031023,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 60,
+          "score": 0.69140625,
+          "area": 972,
+          "area_ratio": 0.026756,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 62,
+          "score": 0.6640625,
+          "area": 1205,
+          "area_ratio": 0.03317,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 68,
+          "score": 0.75390625,
+          "area": 980,
+          "area_ratio": 0.026976,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 76,
+          "score": 0.72265625,
+          "area": 920,
+          "area_ratio": 0.025325,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 81,
+          "score": 0.6953125,
+          "area": 1145,
+          "area_ratio": 0.031518,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "stem",
+      "noun_phrase": "flower stem",
+      "source": "both",
+      "category": "part",
+      "weight": 20,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.89453125,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 1623,
+      "fg_area": 36328,
+      "area_ratio": 0.044676,
+      "instance_area_ratios": [
+        0.044676
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.056640625,
+          "area": 1615,
+          "area_ratio": 0.044456,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.0654296875,
+          "area": 32694,
+          "area_ratio": 0.899967,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.08984375,
+          "area": 2241,
+          "area_ratio": 0.061688,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.057373046875,
+          "area": 32636,
+          "area_ratio": 0.89837,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.89453125,
+          "area": 1623,
+          "area_ratio": 0.044676,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.05810546875,
+          "area": 417,
+          "area_ratio": 0.011479,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.056640625,
+          "area": 4979,
+          "area_ratio": 0.137057,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "center",
+      "noun_phrase": "flower center",
+      "source": "both",
+      "category": "part",
+      "weight": 18,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.78515625,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 6476,
+      "fg_area": 36328,
+      "area_ratio": 0.178265,
+      "instance_area_ratios": [
+        0.003,
+        0.178265
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.0537109375,
+          "area": 784,
+          "area_ratio": 0.021581,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.08642578125,
+          "area": 30334,
+          "area_ratio": 0.835003,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.058349609375,
+          "area": 4156,
+          "area_ratio": 0.114402,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.2041015625,
+          "area": 109,
+          "area_ratio": 0.003,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.06494140625,
+          "area": 6236,
+          "area_ratio": 0.171658,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.78515625,
+          "area": 6476,
+          "area_ratio": 0.178265,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.052734375,
+          "area": 1204,
+          "area_ratio": 0.033142,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "leaf",
+      "noun_phrase": "flower leaf",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 12,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.81640625,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 2585,
+      "fg_area": 36328,
+      "area_ratio": 0.071157,
+      "instance_area_ratios": [
+        0.010185,
+        0.053375,
+        0.008451,
+        0.003468
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 4,
+          "score": 0.2373046875,
+          "area": 370,
+          "area_ratio": 0.010185,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.81640625,
+          "area": 1939,
+          "area_ratio": 0.053375,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.439453125,
+          "area": 307,
+          "area_ratio": 0.008451,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.337890625,
+          "area": 126,
+          "area_ratio": 0.003468,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 24,
+          "score": 0.25390625,
+          "area": 181,
+          "area_ratio": 0.004982,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 43,
+          "score": 0.294921875,
+          "area": 646,
+          "area_ratio": 0.017782,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 44,
+          "score": 0.1650390625,
+          "area": 107,
+          "area_ratio": 0.002945,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 46,
+          "score": 0.8125,
+          "area": 2167,
+          "area_ratio": 0.059651,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "sepal",
+      "noun_phrase": "flower sepal",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 6,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.5234375,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 2607,
+      "fg_area": 36328,
+      "area_ratio": 0.071763,
+      "instance_area_ratios": [
+        0.0098,
+        0.008423,
+        0.018085,
+        0.05354
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.25,
+          "area": 356,
+          "area_ratio": 0.0098,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.322265625,
+          "area": 306,
+          "area_ratio": 0.008423,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.51171875,
+          "area": 657,
+          "area_ratio": 0.018085,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.380859375,
+          "area": 1945,
+          "area_ratio": 0.05354,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 16,
+          "score": 0.2431640625,
+          "area": 130,
+          "area_ratio": 0.003579,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.498046875,
+          "area": 4141,
+          "area_ratio": 0.113989,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 25,
+          "score": 0.23046875,
+          "area": 35777,
+          "area_ratio": 0.984833,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 32,
+          "score": 0.5234375,
+          "area": 2175,
+          "area_ratio": 0.059871,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "bud",
+      "noun_phrase": "flower bud",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.055908203125,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 36328,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.053466796875,
+          "area": 309,
+          "area_ratio": 0.008506,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.055908203125,
+          "area": 29693,
+          "area_ratio": 0.817359,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "stamen",
+      "noun_phrase": "flower stamen",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.3046875,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 6633,
+      "fg_area": 36328,
+      "area_ratio": 0.182586,
+      "instance_area_ratios": [
+        0.182586
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.08349609375,
+          "area": 54,
+          "area_ratio": 0.001486,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.08056640625,
+          "area": 133,
+          "area_ratio": 0.003661,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.3046875,
+          "area": 6633,
+          "area_ratio": 0.182586,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.083984375,
+          "area": 198,
+          "area_ratio": 0.00545,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.130859375,
+          "area": 96,
+          "area_ratio": 0.002643,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.1123046875,
+          "area": 69,
+          "area_ratio": 0.001899,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.07470703125,
+          "area": 193,
+          "area_ratio": 0.005313,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 21,
+          "score": 0.1416015625,
+          "area": 29417,
+          "area_ratio": 0.809761,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}

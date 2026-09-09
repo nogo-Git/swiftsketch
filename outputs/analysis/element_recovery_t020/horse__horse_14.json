@@ -1,0 +1,1033 @@
+{
+  "class": "horse",
+  "image_id": "horse_14",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 12,
+  "n_present": 11,
+  "prepare_seconds": 0.22,
+  "segment_seconds": 14.31,
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "horse head",
+      "source": "both",
+      "category": "region",
+      "weight": 14,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.1884765625,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 45292,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.1884765625,
+          "area": 4895,
+          "area_ratio": 0.108076,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.0771484375,
+          "area": 44297,
+          "area_ratio": 0.978031,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 2,
+          "score": 0.05029296875,
+          "area": 8201,
+          "area_ratio": 0.18107,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "horse ears",
+      "source": "both",
+      "category": "part",
+      "weight": 6,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.90625,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 427,
+      "fg_area": 45292,
+      "area_ratio": 0.009428,
+      "instance_area_ratios": [
+        0.004747,
+        0.009361,
+        0.004659
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.90625,
+          "area": 215,
+          "area_ratio": 0.004747,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.0546875,
+          "area": 29562,
+          "area_ratio": 0.652698,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.0712890625,
+          "area": 210,
+          "area_ratio": 0.004637,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.05908203125,
+          "area": 216,
+          "area_ratio": 0.004769,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.33984375,
+          "area": 424,
+          "area_ratio": 0.009361,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.8984375,
+          "area": 211,
+          "area_ratio": 0.004659,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "horse eyes",
+      "source": "both",
+      "category": "part",
+      "weight": 25,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.71484375,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 153,
+      "fg_area": 45292,
+      "area_ratio": 0.003378,
+      "instance_area_ratios": [
+        0.001148,
+        0.003378,
+        0.001833
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.609375,
+          "area": 52,
+          "area_ratio": 0.001148,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.0986328125,
+          "area": 32042,
+          "area_ratio": 0.707454,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.1328125,
+          "area": 79,
+          "area_ratio": 0.001744,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.119140625,
+          "area": 30,
+          "area_ratio": 0.000662,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.32421875,
+          "area": 153,
+          "area_ratio": 0.003378,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.1591796875,
+          "area": 47,
+          "area_ratio": 0.001038,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.71484375,
+          "area": 83,
+          "area_ratio": 0.001833,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 21,
+          "score": 0.08837890625,
+          "area": 23,
+          "area_ratio": 0.000508,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "muzzle",
+      "noun_phrase": "horse muzzle",
+      "source": "both",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.5625,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 719,
+      "fg_area": 45292,
+      "area_ratio": 0.015875,
+      "instance_area_ratios": [
+        0.015654,
+        0.004438
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.057373046875,
+          "area": 138,
+          "area_ratio": 0.003047,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.0888671875,
+          "area": 42730,
+          "area_ratio": 0.943434,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 2,
+          "score": 0.06201171875,
+          "area": 331,
+          "area_ratio": 0.007308,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.5625,
+          "area": 709,
+          "area_ratio": 0.015654,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.068359375,
+          "area": 558,
+          "area_ratio": 0.01232,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.318359375,
+          "area": 201,
+          "area_ratio": 0.004438,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.138671875,
+          "area": 1633,
+          "area_ratio": 0.036055,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.08447265625,
+          "area": 136,
+          "area_ratio": 0.003003,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "nostrils",
+      "noun_phrase": "horse nostrils",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 2,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.306640625,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 657,
+      "fg_area": 45292,
+      "area_ratio": 0.014506,
+      "instance_area_ratios": [
+        0.00234,
+        0.004482,
+        0.014241,
+        0.009958
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.306640625,
+          "area": 106,
+          "area_ratio": 0.00234,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.146484375,
+          "area": 131,
+          "area_ratio": 0.002892,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.271484375,
+          "area": 203,
+          "area_ratio": 0.004482,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.20703125,
+          "area": 645,
+          "area_ratio": 0.014241,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.2197265625,
+          "area": 451,
+          "area_ratio": 0.009958,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.25,
+          "area": 263,
+          "area_ratio": 0.005807,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.1748046875,
+          "area": 149,
+          "area_ratio": 0.00329,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.30078125,
+          "area": 136,
+          "area_ratio": 0.003003,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "neck",
+      "noun_phrase": "horse neck",
+      "source": "both",
+      "category": "part",
+      "weight": 11,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.62109375,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 4254,
+      "fg_area": 45292,
+      "area_ratio": 0.093924,
+      "instance_area_ratios": [
+        0.093416,
+        0.035989
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.0634765625,
+          "area": 4508,
+          "area_ratio": 0.099532,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.07373046875,
+          "area": 970,
+          "area_ratio": 0.021417,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.1435546875,
+          "area": 2282,
+          "area_ratio": 0.050384,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.11669921875,
+          "area": 4889,
+          "area_ratio": 0.107944,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.62109375,
+          "area": 4231,
+          "area_ratio": 0.093416,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.50390625,
+          "area": 1630,
+          "area_ratio": 0.035989,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.12353515625,
+          "area": 2666,
+          "area_ratio": 0.058862,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.06884765625,
+          "area": 2302,
+          "area_ratio": 0.050826,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "horse body",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 12,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.72265625,
+      "n_detections": 4,
+      "n_instances": 3,
+      "mask_area": 19618,
+      "fg_area": 45292,
+      "area_ratio": 0.433145,
+      "instance_area_ratios": [
+        0.257065,
+        0.961671,
+        0.410492,
+        0.162545
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.72265625,
+          "area": 43556,
+          "area_ratio": 0.961671
+        }
+      ],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.16015625,
+          "area": 19777,
+          "area_ratio": 0.436655,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.1416015625,
+          "area": 5903,
+          "area_ratio": 0.130332,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.1279296875,
+          "area": 386,
+          "area_ratio": 0.008522,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.41015625,
+          "area": 11643,
+          "area_ratio": 0.257065,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 27,
+          "score": 0.12158203125,
+          "area": 3924,
+          "area_ratio": 0.086638,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 29,
+          "score": 0.72265625,
+          "area": 43556,
+          "area_ratio": 0.961671,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 37,
+          "score": 0.55859375,
+          "area": 18592,
+          "area_ratio": 0.410492,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 41,
+          "score": 0.2412109375,
+          "area": 7362,
+          "area_ratio": 0.162545,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "horse legs",
+      "source": "both",
+      "category": "part",
+      "weight": 14,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.8671875,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 11011,
+      "fg_area": 45292,
+      "area_ratio": 0.243111,
+      "instance_area_ratios": [
+        0.062373,
+        0.073324,
+        0.052835,
+        0.054601
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 4,
+          "score": 0.296875,
+          "area": 2825,
+          "area_ratio": 0.062373,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.1845703125,
+          "area": 6362,
+          "area_ratio": 0.140466,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.1689453125,
+          "area": 956,
+          "area_ratio": 0.021107,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.69140625,
+          "area": 3321,
+          "area_ratio": 0.073324,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 18,
+          "score": 0.1650390625,
+          "area": 773,
+          "area_ratio": 0.017067,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 21,
+          "score": 0.81640625,
+          "area": 2393,
+          "area_ratio": 0.052835,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.83203125,
+          "area": 2473,
+          "area_ratio": 0.054601,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 26,
+          "score": 0.8671875,
+          "area": 2645,
+          "area_ratio": 0.058399,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "hooves",
+      "noun_phrase": "horse hooves",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.455078125,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 795,
+      "fg_area": 45292,
+      "area_ratio": 0.017553,
+      "instance_area_ratios": [
+        0.00457,
+        0.006491,
+        0.002142,
+        0.006491
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.337890625,
+          "area": 207,
+          "area_ratio": 0.00457,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.23046875,
+          "area": 294,
+          "area_ratio": 0.006491,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.2373046875,
+          "area": 97,
+          "area_ratio": 0.002142,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.455078125,
+          "area": 294,
+          "area_ratio": 0.006491,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.296875,
+          "area": 345,
+          "area_ratio": 0.007617,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.3828125,
+          "area": 203,
+          "area_ratio": 0.004482,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 21,
+          "score": 0.2158203125,
+          "area": 95,
+          "area_ratio": 0.002098,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.3046875,
+          "area": 282,
+          "area_ratio": 0.006226,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "horse tail",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.78125,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 4890,
+      "fg_area": 45292,
+      "area_ratio": 0.107966,
+      "instance_area_ratios": [
+        0.04577,
+        0.102866,
+        0.061909
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.6015625,
+          "area": 2073,
+          "area_ratio": 0.04577,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.06640625,
+          "area": 4807,
+          "area_ratio": 0.106134,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.0634765625,
+          "area": 2601,
+          "area_ratio": 0.057427,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.78125,
+          "area": 4659,
+          "area_ratio": 0.102866,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.07275390625,
+          "area": 10284,
+          "area_ratio": 0.22706,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.056640625,
+          "area": 38109,
+          "area_ratio": 0.841407,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.400390625,
+          "area": 2804,
+          "area_ratio": 0.061909,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.09033203125,
+          "area": 362,
+          "area_ratio": 0.007993,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "mane",
+      "noun_phrase": "horse mane",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.78515625,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 3391,
+      "fg_area": 45292,
+      "area_ratio": 0.07487,
+      "instance_area_ratios": [
+        0.056566,
+        0.073567,
+        0.014859
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.375,
+          "area": 2562,
+          "area_ratio": 0.056566,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.078125,
+          "area": 2851,
+          "area_ratio": 0.062947,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.078125,
+          "area": 213,
+          "area_ratio": 0.004703,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.10498046875,
+          "area": 4663,
+          "area_ratio": 0.102954,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.78515625,
+          "area": 3332,
+          "area_ratio": 0.073567,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.1748046875,
+          "area": 42594,
+          "area_ratio": 0.940431,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 9,
+          "score": 0.10205078125,
+          "area": 2080,
+          "area_ratio": 0.045924,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.2490234375,
+          "area": 673,
+          "area_ratio": 0.014859,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "horse mouth",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 1,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.609375,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 596,
+      "fg_area": 45292,
+      "area_ratio": 0.013159,
+      "instance_area_ratios": [
+        0.004063,
+        0.013159
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.1044921875,
+          "area": 43195,
+          "area_ratio": 0.9537,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 1,
+          "score": 0.609375,
+          "area": 184,
+          "area_ratio": 0.004063,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.1171875,
+          "area": 344,
+          "area_ratio": 0.007595,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.060791015625,
+          "area": 3932,
+          "area_ratio": 0.086814,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.0673828125,
+          "area": 212,
+          "area_ratio": 0.004681,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.185546875,
+          "area": 62,
+          "area_ratio": 0.001369,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.2119140625,
+          "area": 596,
+          "area_ratio": 0.013159,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}

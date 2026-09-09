@@ -1,0 +1,1047 @@
+{
+  "class": "elephant",
+  "image_id": "elephant_5",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 12,
+  "n_present": 10,
+  "prepare_seconds": 0.3,
+  "segment_seconds": 14.9,
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "elephant head",
+      "source": "both",
+      "category": "region",
+      "weight": 13,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.86328125,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 53504,
+      "fg_area": 78355,
+      "area_ratio": 0.682841,
+      "instance_area_ratios": [
+        0.682841
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.055419921875,
+          "area": 22238,
+          "area_ratio": 0.283811,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.09716796875,
+          "area": 14185,
+          "area_ratio": 0.181035,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.11962890625,
+          "area": 16235,
+          "area_ratio": 0.207198,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.10693359375,
+          "area": 16540,
+          "area_ratio": 0.211091,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.86328125,
+          "area": 53504,
+          "area_ratio": 0.682841,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.051513671875,
+          "area": 1169,
+          "area_ratio": 0.014919,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.0859375,
+          "area": 42688,
+          "area_ratio": 0.544803,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.099609375,
+          "area": 15911,
+          "area_ratio": 0.203063,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "trunk",
+      "noun_phrase": "elephant trunk",
+      "source": "both",
+      "category": "part",
+      "weight": 21,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.55078125,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 11451,
+      "fg_area": 78355,
+      "area_ratio": 0.146143,
+      "instance_area_ratios": [
+        0.100976,
+        0.144305,
+        0.014996,
+        0.060864
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.55078125,
+          "area": 7912,
+          "area_ratio": 0.100976,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.296875,
+          "area": 11307,
+          "area_ratio": 0.144305,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.2734375,
+          "area": 1175,
+          "area_ratio": 0.014996,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.2314453125,
+          "area": 4769,
+          "area_ratio": 0.060864,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.22265625,
+          "area": 4020,
+          "area_ratio": 0.051305,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.5078125,
+          "area": 10295,
+          "area_ratio": 0.131389,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.365234375,
+          "area": 13935,
+          "area_ratio": 0.177844,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 18,
+          "score": 0.2158203125,
+          "area": 705,
+          "area_ratio": 0.008998,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "elephant ears",
+      "source": "both",
+      "category": "part",
+      "weight": 19,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.87890625,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 30098,
+      "fg_area": 78355,
+      "area_ratio": 0.384124,
+      "instance_area_ratios": [
+        0.181597,
+        0.200957,
+        0.381814
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.0712890625,
+          "area": 15608,
+          "area_ratio": 0.199196,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.0859375,
+          "area": 50104,
+          "area_ratio": 0.639449,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.059814453125,
+          "area": 14090,
+          "area_ratio": 0.179823,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.84765625,
+          "area": 14229,
+          "area_ratio": 0.181597,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.87890625,
+          "area": 15746,
+          "area_ratio": 0.200957,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.2109375,
+          "area": 29917,
+          "area_ratio": 0.381814,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.0703125,
+          "area": 8137,
+          "area_ratio": 0.103848,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.0634765625,
+          "area": 9348,
+          "area_ratio": 0.119303,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "tusks",
+      "noun_phrase": "elephant tusks",
+      "source": "both",
+      "category": "part",
+      "weight": 8,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.94140625,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 1183,
+      "fg_area": 78355,
+      "area_ratio": 0.015098,
+      "instance_area_ratios": [
+        0.006215,
+        0.014996,
+        0.008883
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.0654296875,
+          "area": 488,
+          "area_ratio": 0.006228,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.93359375,
+          "area": 487,
+          "area_ratio": 0.006215,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.353515625,
+          "area": 1175,
+          "area_ratio": 0.014996,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.068359375,
+          "area": 138,
+          "area_ratio": 0.001761,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.94140625,
+          "area": 696,
+          "area_ratio": 0.008883,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.07470703125,
+          "area": 696,
+          "area_ratio": 0.008883,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.07080078125,
+          "area": 125,
+          "area_ratio": 0.001595,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.058349609375,
+          "area": 123,
+          "area_ratio": 0.00157,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "elephant body",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 12,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.76171875,
+      "n_detections": 3,
+      "n_instances": 2,
+      "mask_area": 20825,
+      "fg_area": 78355,
+      "area_ratio": 0.265778,
+      "instance_area_ratios": [
+        0.981533,
+        0.139315,
+        0.264986
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.76171875,
+          "area": 76908,
+          "area_ratio": 0.981533
+        }
+      ],
+      "detections": [
+        {
+          "index": 16,
+          "score": 0.1328125,
+          "area": 7355,
+          "area_ratio": 0.093868,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.76171875,
+          "area": 76908,
+          "area_ratio": 0.981533,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 21,
+          "score": 0.201171875,
+          "area": 10916,
+          "area_ratio": 0.139315,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.0986328125,
+          "area": 1551,
+          "area_ratio": 0.019795,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 25,
+          "score": 0.640625,
+          "area": 20763,
+          "area_ratio": 0.264986,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 26,
+          "score": 0.08447265625,
+          "area": 39656,
+          "area_ratio": 0.506107,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 27,
+          "score": 0.130859375,
+          "area": 3851,
+          "area_ratio": 0.049148,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 28,
+          "score": 0.1279296875,
+          "area": 2045,
+          "area_ratio": 0.026099,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "elephant legs",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 10,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.71484375,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 10750,
+      "fg_area": 78355,
+      "area_ratio": 0.137196,
+      "instance_area_ratios": [
+        0.029022,
+        0.084347,
+        0.047821,
+        0.023189
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.5234375,
+          "area": 2274,
+          "area_ratio": 0.029022,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.44140625,
+          "area": 6609,
+          "area_ratio": 0.084347,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.345703125,
+          "area": 3747,
+          "area_ratio": 0.047821,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 25,
+          "score": 0.5390625,
+          "area": 1817,
+          "area_ratio": 0.023189,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 33,
+          "score": 0.71484375,
+          "area": 7112,
+          "area_ratio": 0.090766,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 36,
+          "score": 0.3984375,
+          "area": 10118,
+          "area_ratio": 0.12913,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 48,
+          "score": 0.390625,
+          "area": 19092,
+          "area_ratio": 0.24366,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 52,
+          "score": 0.62109375,
+          "area": 6279,
+          "area_ratio": 0.080135,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "elephant tail",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.07568359375,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 78355,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.052490234375,
+          "area": 1435,
+          "area_ratio": 0.018314,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.07568359375,
+          "area": 593,
+          "area_ratio": 0.007568,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "toes",
+      "noun_phrase": "elephant toes",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 2,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.5859375,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 1827,
+      "fg_area": 78355,
+      "area_ratio": 0.023317,
+      "instance_area_ratios": [
+        0.013886,
+        0.005245,
+        0.004161,
+        0.006522
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.33203125,
+          "area": 1088,
+          "area_ratio": 0.013886,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.5859375,
+          "area": 411,
+          "area_ratio": 0.005245,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.337890625,
+          "area": 326,
+          "area_ratio": 0.004161,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 21,
+          "score": 0.466796875,
+          "area": 511,
+          "area_ratio": 0.006522,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 23,
+          "score": 0.359375,
+          "area": 111,
+          "area_ratio": 0.001417,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 25,
+          "score": 0.56640625,
+          "area": 657,
+          "area_ratio": 0.008385,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 27,
+          "score": 0.3046875,
+          "area": 1117,
+          "area_ratio": 0.014256,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 42,
+          "score": 0.4453125,
+          "area": 1996,
+          "area_ratio": 0.025474,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "eye",
+      "noun_phrase": "elephant eye",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.75,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 789,
+      "fg_area": 78355,
+      "area_ratio": 0.01007,
+      "instance_area_ratios": [
+        0.007913,
+        0.002157,
+        0.002029
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.0859375,
+          "area": 476,
+          "area_ratio": 0.006075,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.08984375,
+          "area": 76,
+          "area_ratio": 0.00097,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.21484375,
+          "area": 620,
+          "area_ratio": 0.007913,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.75,
+          "area": 169,
+          "area_ratio": 0.002157,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.09228515625,
+          "area": 122,
+          "area_ratio": 0.001557,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.0869140625,
+          "area": 56,
+          "area_ratio": 0.000715,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.1787109375,
+          "area": 107,
+          "area_ratio": 0.001366,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.62109375,
+          "area": 159,
+          "area_ratio": 0.002029,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "elephant mouth",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 2,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.66015625,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 16321,
+      "fg_area": 78355,
+      "area_ratio": 0.208296,
+      "instance_area_ratios": [
+        0.006394,
+        0.208283,
+        0.015583,
+        0.009074
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 7,
+          "score": 0.31640625,
+          "area": 501,
+          "area_ratio": 0.006394,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.2373046875,
+          "area": 16320,
+          "area_ratio": 0.208283,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.15234375,
+          "area": 638,
+          "area_ratio": 0.008142,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 25,
+          "score": 0.1875,
+          "area": 74551,
+          "area_ratio": 0.951452,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 30,
+          "score": 0.66015625,
+          "area": 1221,
+          "area_ratio": 0.015583,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 31,
+          "score": 0.142578125,
+          "area": 11757,
+          "area_ratio": 0.150048,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 33,
+          "score": 0.14453125,
+          "area": 9413,
+          "area_ratio": 0.120133,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 34,
+          "score": 0.318359375,
+          "area": 711,
+          "area_ratio": 0.009074,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "wrinkles",
+      "noun_phrase": "elephant wrinkles",
+      "source": "commonsense",
+      "category": "pattern",
+      "weight": 2,
+      "thin": true,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.1201171875,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 78355,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.08056640625,
+          "area": 810,
+          "area_ratio": 0.010338,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.078125,
+          "area": 1849,
+          "area_ratio": 0.023598,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.0771484375,
+          "area": 523,
+          "area_ratio": 0.006675,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.0849609375,
+          "area": 1029,
+          "area_ratio": 0.013133,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.08203125,
+          "area": 978,
+          "area_ratio": 0.012482,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 16,
+          "score": 0.0751953125,
+          "area": 796,
+          "area_ratio": 0.010159,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 21,
+          "score": 0.1201171875,
+          "area": 76829,
+          "area_ratio": 0.980525,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 23,
+          "score": 0.08203125,
+          "area": 665,
+          "area_ratio": 0.008487,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "belly",
+      "noun_phrase": "elephant belly",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.322265625,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 4024,
+      "fg_area": 78355,
+      "area_ratio": 0.051356,
+      "instance_area_ratios": [
+        0.008079,
+        0.025308,
+        0.049888,
+        0.016221
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.1298828125,
+          "area": 3094,
+          "area_ratio": 0.039487,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.28125,
+          "area": 633,
+          "area_ratio": 0.008079,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.1298828125,
+          "area": 1122,
+          "area_ratio": 0.014319,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.173828125,
+          "area": 933,
+          "area_ratio": 0.011907,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.322265625,
+          "area": 1983,
+          "area_ratio": 0.025308,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.1884765625,
+          "area": 3106,
+          "area_ratio": 0.03964,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 16,
+          "score": 0.240234375,
+          "area": 3909,
+          "area_ratio": 0.049888,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.2451171875,
+          "area": 1271,
+          "area_ratio": 0.016221,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}

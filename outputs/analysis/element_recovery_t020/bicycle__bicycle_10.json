@@ -1,0 +1,866 @@
+{
+  "class": "bicycle",
+  "image_id": "bicycle_10",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 10,
+  "n_present": 9,
+  "prepare_seconds": 0.25,
+  "segment_seconds": 14.04,
+  "elements": [
+    {
+      "element_id": "frame",
+      "noun_phrase": "bicycle frame",
+      "source": "both",
+      "category": "part",
+      "weight": 24,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.5390625,
+      "n_detections": 4,
+      "n_instances": 3,
+      "mask_area": 8989,
+      "fg_area": 40845,
+      "area_ratio": 0.220076,
+      "instance_area_ratios": [
+        0.083511,
+        0.117297,
+        0.207002,
+        0.93517
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.291015625,
+          "area": 38197,
+          "area_ratio": 0.93517
+        }
+      ],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.53515625,
+          "area": 3411,
+          "area_ratio": 0.083511,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.26171875,
+          "area": 4791,
+          "area_ratio": 0.117297,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 39,
+          "score": 0.197265625,
+          "area": 6027,
+          "area_ratio": 0.147558,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 41,
+          "score": 0.421875,
+          "area": 8455,
+          "area_ratio": 0.207002,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 49,
+          "score": 0.291015625,
+          "area": 38197,
+          "area_ratio": 0.93517,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 50,
+          "score": 0.50390625,
+          "area": 4742,
+          "area_ratio": 0.116097,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 55,
+          "score": 0.37890625,
+          "area": 7307,
+          "area_ratio": 0.178896,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 57,
+          "score": 0.5390625,
+          "area": 6694,
+          "area_ratio": 0.163888,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "wheel",
+      "noun_phrase": "bicycle wheel",
+      "source": "both",
+      "category": "part",
+      "weight": 26,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.9375,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 20584,
+      "fg_area": 40845,
+      "area_ratio": 0.503954,
+      "instance_area_ratios": [
+        0.290146,
+        0.213808
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.9375,
+          "area": 11851,
+          "area_ratio": 0.290146,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.078125,
+          "area": 2120,
+          "area_ratio": 0.051904,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.07373046875,
+          "area": 11196,
+          "area_ratio": 0.274109,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.0771484375,
+          "area": 7857,
+          "area_ratio": 0.192361,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.91796875,
+          "area": 8733,
+          "area_ratio": 0.213808,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "handlebars",
+      "noun_phrase": "bicycle handlebars",
+      "source": "both",
+      "category": "part",
+      "weight": 13,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.6640625,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 2061,
+      "fg_area": 40845,
+      "area_ratio": 0.050459,
+      "instance_area_ratios": [
+        0.022059,
+        0.016942,
+        0.010919,
+        0.050141
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.158203125,
+          "area": 698,
+          "area_ratio": 0.017089,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.443359375,
+          "area": 901,
+          "area_ratio": 0.022059,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.28125,
+          "area": 692,
+          "area_ratio": 0.016942,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 18,
+          "score": 0.39453125,
+          "area": 446,
+          "area_ratio": 0.010919,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.1640625,
+          "area": 193,
+          "area_ratio": 0.004725,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 26,
+          "score": 0.32421875,
+          "area": 2048,
+          "area_ratio": 0.050141,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 37,
+          "score": 0.6640625,
+          "area": 1468,
+          "area_ratio": 0.035941,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 38,
+          "score": 0.462890625,
+          "area": 268,
+          "area_ratio": 0.006561,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "seat",
+      "noun_phrase": "bicycle seat",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 8,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.93359375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 1173,
+      "fg_area": 40845,
+      "area_ratio": 0.028718,
+      "instance_area_ratios": [
+        0.028718
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.06982421875,
+          "area": 3292,
+          "area_ratio": 0.080597,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.068359375,
+          "area": 1165,
+          "area_ratio": 0.028522,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.0810546875,
+          "area": 3167,
+          "area_ratio": 0.077537,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.056396484375,
+          "area": 188,
+          "area_ratio": 0.004603,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.93359375,
+          "area": 1173,
+          "area_ratio": 0.028718,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.1240234375,
+          "area": 40087,
+          "area_ratio": 0.981442,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 8,
+          "score": 0.09130859375,
+          "area": 1140,
+          "area_ratio": 0.02791,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.08740234375,
+          "area": 2090,
+          "area_ratio": 0.051169,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "pedals",
+      "noun_phrase": "bicycle pedals",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 7,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.62890625,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 3651,
+      "fg_area": 40845,
+      "area_ratio": 0.089387,
+      "instance_area_ratios": [
+        0.057828,
+        0.004627,
+        0.011923,
+        0.026809
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.21875,
+          "area": 2362,
+          "area_ratio": 0.057828,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.25,
+          "area": 189,
+          "area_ratio": 0.004627,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 16,
+          "score": 0.2578125,
+          "area": 487,
+          "area_ratio": 0.011923,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.1904296875,
+          "area": 481,
+          "area_ratio": 0.011776,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 33,
+          "score": 0.62890625,
+          "area": 1095,
+          "area_ratio": 0.026809,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 45,
+          "score": 0.478515625,
+          "area": 201,
+          "area_ratio": 0.004921,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 51,
+          "score": 0.296875,
+          "area": 326,
+          "area_ratio": 0.007981,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 53,
+          "score": 0.287109375,
+          "area": 193,
+          "area_ratio": 0.004725,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "chain",
+      "noun_phrase": "bicycle chain",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": true,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.11767578125,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 40845,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.11767578125,
+          "area": 2067,
+          "area_ratio": 0.050606,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.050537109375,
+          "area": 290,
+          "area_ratio": 0.0071,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.11083984375,
+          "area": 2746,
+          "area_ratio": 0.06723,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.051513671875,
+          "area": 87,
+          "area_ratio": 0.00213,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.068359375,
+          "area": 4784,
+          "area_ratio": 0.117126,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "saddle",
+      "noun_phrase": "bicycle saddle",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.84375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 1174,
+      "fg_area": 40845,
+      "area_ratio": 0.028743,
+      "instance_area_ratios": [
+        0.028743
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.052978515625,
+          "area": 1164,
+          "area_ratio": 0.028498,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.12158203125,
+          "area": 3015,
+          "area_ratio": 0.073816,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.072265625,
+          "area": 276,
+          "area_ratio": 0.006757,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.84375,
+          "area": 1174,
+          "area_ratio": 0.028743,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.142578125,
+          "area": 40011,
+          "area_ratio": 0.979581,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 5,
+          "score": 0.059326171875,
+          "area": 1515,
+          "area_ratio": 0.037091,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.06787109375,
+          "area": 1108,
+          "area_ratio": 0.027127,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.091796875,
+          "area": 2043,
+          "area_ratio": 0.050018,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "spokes",
+      "noun_phrase": "bicycle spokes",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": true,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.375,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 13988,
+      "fg_area": 40845,
+      "area_ratio": 0.342465,
+      "instance_area_ratios": [
+        0.139111,
+        0.02081,
+        0.183694,
+        0.051757
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 14,
+          "score": 0.375,
+          "area": 5682,
+          "area_ratio": 0.139111,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 28,
+          "score": 0.162109375,
+          "area": 11385,
+          "area_ratio": 0.278737,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 35,
+          "score": 0.2294921875,
+          "area": 850,
+          "area_ratio": 0.02081,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 60,
+          "score": 0.1787109375,
+          "area": 2094,
+          "area_ratio": 0.051267,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 63,
+          "score": 0.322265625,
+          "area": 7503,
+          "area_ratio": 0.183694,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 73,
+          "score": 0.267578125,
+          "area": 2114,
+          "area_ratio": 0.051757,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 88,
+          "score": 0.2158203125,
+          "area": 38429,
+          "area_ratio": 0.94085,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 105,
+          "score": 0.19921875,
+          "area": 1006,
+          "area_ratio": 0.02463,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "chainring",
+      "noun_phrase": "bicycle chainring",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.62109375,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 3160,
+      "fg_area": 40845,
+      "area_ratio": 0.077366,
+      "instance_area_ratios": [
+        0.051634,
+        0.025731
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 4,
+          "score": 0.07763671875,
+          "area": 283,
+          "area_ratio": 0.006929,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.62109375,
+          "area": 2109,
+          "area_ratio": 0.051634,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.08251953125,
+          "area": 754,
+          "area_ratio": 0.01846,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.0859375,
+          "area": 13174,
+          "area_ratio": 0.322536,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 18,
+          "score": 0.11181640625,
+          "area": 1546,
+          "area_ratio": 0.03785,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.1689453125,
+          "area": 724,
+          "area_ratio": 0.017726,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 21,
+          "score": 0.2314453125,
+          "area": 1051,
+          "area_ratio": 0.025731,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 24,
+          "score": 0.07666015625,
+          "area": 177,
+          "area_ratio": 0.004333,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "fork",
+      "noun_phrase": "bicycle front fork",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.51953125,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 2526,
+      "fg_area": 40845,
+      "area_ratio": 0.061844,
+      "instance_area_ratios": [
+        0.046517,
+        0.05964,
+        0.021202
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 6,
+          "score": 0.1748046875,
+          "area": 1463,
+          "area_ratio": 0.035818,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.130859375,
+          "area": 954,
+          "area_ratio": 0.023357,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.1806640625,
+          "area": 1484,
+          "area_ratio": 0.036332,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.51953125,
+          "area": 1900,
+          "area_ratio": 0.046517,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 34,
+          "score": 0.494140625,
+          "area": 2436,
+          "area_ratio": 0.05964,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 45,
+          "score": 0.279296875,
+          "area": 866,
+          "area_ratio": 0.021202,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 57,
+          "score": 0.1806640625,
+          "area": 2119,
+          "area_ratio": 0.051879,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 60,
+          "score": 0.1669921875,
+          "area": 930,
+          "area_ratio": 0.022769,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}

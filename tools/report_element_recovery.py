@@ -16,7 +16,9 @@ sys.path.insert(0, str(ROOT / "ControlSketch"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from element_analysis_common import write_csv  # noqa: E402
-from element_weight_table import WEIGHT_TOTAL, load_weight_table  # noqa: E402
+from element_weight_table import (  # noqa: E402
+    WEIGHT_TOTAL, load_mask_verification, load_weight_table,
+)
 from predict_conditions import (  # noqa: E402
     DEFAULT_CACHE, class_elements, load_enumerations, measure_set,
 )

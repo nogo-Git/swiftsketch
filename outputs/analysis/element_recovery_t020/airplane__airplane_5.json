@@ -1,0 +1,888 @@
+{
+  "class": "airplane",
+  "image_id": "airplane_5",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 10,
+  "n_present": 8,
+  "prepare_seconds": 0.22,
+  "segment_seconds": 17.17,
+  "elements": [
+    {
+      "element_id": "fuselage",
+      "noun_phrase": "airplane fuselage",
+      "source": "both",
+      "category": "region",
+      "weight": 24,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.6875,
+      "n_detections": 2,
+      "n_instances": 1,
+      "mask_area": 4969,
+      "fg_area": 11275,
+      "area_ratio": 0.44071,
+      "instance_area_ratios": [
+        0.984745,
+        0.44071
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.380859375,
+          "area": 11103,
+          "area_ratio": 0.984745
+        }
+      ],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.05517578125,
+          "area": 10957,
+          "area_ratio": 0.971796,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 1,
+          "score": 0.06201171875,
+          "area": 2064,
+          "area_ratio": 0.18306,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.06201171875,
+          "area": 7650,
+          "area_ratio": 0.678492,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.09228515625,
+          "area": 6154,
+          "area_ratio": 0.545809,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.380859375,
+          "area": 11103,
+          "area_ratio": 0.984745,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 5,
+          "score": 0.6875,
+          "area": 4969,
+          "area_ratio": 0.44071,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.059326171875,
+          "area": 4909,
+          "area_ratio": 0.435388,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "wings",
+      "noun_phrase": "airplane wings",
+      "source": "both",
+      "category": "part",
+      "weight": 24,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.7421875,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 3033,
+      "fg_area": 11275,
+      "area_ratio": 0.269002,
+      "instance_area_ratios": [
+        0.052772,
+        0.022794,
+        0.133126,
+        0.061641
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.1259765625,
+          "area": 2661,
+          "area_ratio": 0.236009,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.7421875,
+          "area": 595,
+          "area_ratio": 0.052772,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.341796875,
+          "area": 257,
+          "area_ratio": 0.022794,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.65625,
+          "area": 1501,
+          "area_ratio": 0.133126,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.201171875,
+          "area": 695,
+          "area_ratio": 0.061641,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.1884765625,
+          "area": 901,
+          "area_ratio": 0.079911,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 23,
+          "score": 0.251953125,
+          "area": 2440,
+          "area_ratio": 0.216408,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 25,
+          "score": 0.224609375,
+          "area": 10602,
+          "area_ratio": 0.94031,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        }
+      ]
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "airplane tail",
+      "source": "both",
+      "category": "part",
+      "weight": 10,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.8515625,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 689,
+      "fg_area": 11275,
+      "area_ratio": 0.061109,
+      "instance_area_ratios": [
+        0.061109
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.154296875,
+          "area": 37,
+          "area_ratio": 0.003282,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.0849609375,
+          "area": 764,
+          "area_ratio": 0.067761,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.1416015625,
+          "area": 958,
+          "area_ratio": 0.084967,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.11279296875,
+          "area": 69,
+          "area_ratio": 0.00612,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.09521484375,
+          "area": 1058,
+          "area_ratio": 0.093836,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.115234375,
+          "area": 260,
+          "area_ratio": 0.02306,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.10205078125,
+          "area": 10796,
+          "area_ratio": 0.957517,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 13,
+          "score": 0.8515625,
+          "area": 689,
+          "area_ratio": 0.061109,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "vertical_stabilizer",
+      "noun_phrase": "airplane vertical stabilizer",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 8,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.75,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 687,
+      "fg_area": 11275,
+      "area_ratio": 0.060931,
+      "instance_area_ratios": [
+        0.060931
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.12158203125,
+          "area": 37,
+          "area_ratio": 0.003282,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.75,
+          "area": 687,
+          "area_ratio": 0.060931,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.0615234375,
+          "area": 676,
+          "area_ratio": 0.059956,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.06787109375,
+          "area": 143,
+          "area_ratio": 0.012683,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.07177734375,
+          "area": 259,
+          "area_ratio": 0.022971,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.08251953125,
+          "area": 70,
+          "area_ratio": 0.006208,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.1611328125,
+          "area": 11187,
+          "area_ratio": 0.992195,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        }
+      ]
+    },
+    {
+      "element_id": "horizontal_stabilizers",
+      "noun_phrase": "airplane tailplane",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 6,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.63671875,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 688,
+      "fg_area": 11275,
+      "area_ratio": 0.06102,
+      "instance_area_ratios": [
+        0.06102
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.10107421875,
+          "area": 37,
+          "area_ratio": 0.003282,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.63671875,
+          "area": 688,
+          "area_ratio": 0.06102,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.06298828125,
+          "area": 695,
+          "area_ratio": 0.061641,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.055908203125,
+          "area": 1032,
+          "area_ratio": 0.09153,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.0751953125,
+          "area": 976,
+          "area_ratio": 0.086563,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.0654296875,
+          "area": 78,
+          "area_ratio": 0.006918,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.11865234375,
+          "area": 259,
+          "area_ratio": 0.022971,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.091796875,
+          "area": 11090,
+          "area_ratio": 0.983592,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        }
+      ]
+    },
+    {
+      "element_id": "engines",
+      "noun_phrase": "airplane engines",
+      "source": "both",
+      "category": "part",
+      "weight": 8,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.87109375,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 1742,
+      "fg_area": 11275,
+      "area_ratio": 0.154501,
+      "instance_area_ratios": [
+        0.061729,
+        0.043725,
+        0.107228,
+        0.046918
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.81640625,
+          "area": 696,
+          "area_ratio": 0.061729,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.8203125,
+          "area": 493,
+          "area_ratio": 0.043725,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.345703125,
+          "area": 1209,
+          "area_ratio": 0.107228,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.8671875,
+          "area": 529,
+          "area_ratio": 0.046918,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.1328125,
+          "area": 11217,
+          "area_ratio": 0.994856,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 12,
+          "score": 0.87109375,
+          "area": 720,
+          "area_ratio": 0.063858,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 13,
+          "score": 0.111328125,
+          "area": 2576,
+          "area_ratio": 0.22847,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.10546875,
+          "area": 1247,
+          "area_ratio": 0.110599,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "cockpit",
+      "noun_phrase": "airplane cockpit",
+      "source": "both",
+      "category": "part",
+      "weight": 7,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.177734375,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 11275,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.07568359375,
+          "area": 11062,
+          "area_ratio": 0.981109,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 1,
+          "score": 0.177734375,
+          "area": 149,
+          "area_ratio": 0.013215,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.060302734375,
+          "area": 964,
+          "area_ratio": 0.085499,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.053955078125,
+          "area": 522,
+          "area_ratio": 0.046297,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "landing_gear",
+      "noun_phrase": "airplane landing gear",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 6,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.7421875,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 427,
+      "fg_area": 11275,
+      "area_ratio": 0.037871,
+      "instance_area_ratios": [
+        0.016408,
+        0.004878,
+        0.006741,
+        0.021463
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.1611328125,
+          "area": 68,
+          "area_ratio": 0.006031,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.1630859375,
+          "area": 434,
+          "area_ratio": 0.038492,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.703125,
+          "area": 185,
+          "area_ratio": 0.016408,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.2001953125,
+          "area": 55,
+          "area_ratio": 0.004878,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.1142578125,
+          "area": 51,
+          "area_ratio": 0.004523,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.11474609375,
+          "area": 26,
+          "area_ratio": 0.002306,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.2001953125,
+          "area": 76,
+          "area_ratio": 0.006741,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.7421875,
+          "area": 242,
+          "area_ratio": 0.021463,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "windows",
+      "noun_phrase": "airplane windows",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": true,
+      "sam3_score": 0.5546875,
+      "n_detections": 4,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 11275,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [
+        0.002838,
+        0.002572,
+        0.000798,
+        0.00133
+      ],
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.330078125,
+          "area": 32,
+          "area_ratio": 0.002838
+        },
+        {
+          "reason": "min_area",
+          "score": 0.2412109375,
+          "area": 29,
+          "area_ratio": 0.002572
+        },
+        {
+          "reason": "min_area",
+          "score": 0.275390625,
+          "area": 9,
+          "area_ratio": 0.000798
+        },
+        {
+          "reason": "min_area",
+          "score": 0.271484375,
+          "area": 15,
+          "area_ratio": 0.00133
+        }
+      ],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.330078125,
+          "area": 32,
+          "area_ratio": 0.002838,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 34,
+          "score": 0.2412109375,
+          "area": 29,
+          "area_ratio": 0.002572,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 44,
+          "score": 0.275390625,
+          "area": 9,
+          "area_ratio": 0.000798,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 73,
+          "score": 0.271484375,
+          "area": 15,
+          "area_ratio": 0.00133,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 78,
+          "score": 0.5546875,
+          "area": 125,
+          "area_ratio": 0.011086,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 83,
+          "score": 0.287109375,
+          "area": 40,
+          "area_ratio": 0.003548,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 92,
+          "score": 0.3203125,
+          "area": 17,
+          "area_ratio": 0.001508,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 97,
+          "score": 0.314453125,
+          "area": 15,
+          "area_ratio": 0.00133,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "airplane nose",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.546875,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 83,
+      "fg_area": 11275,
+      "area_ratio": 0.007361,
+      "instance_area_ratios": [
+        0.007361
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.154296875,
+          "area": 391,
+          "area_ratio": 0.034678,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.08251953125,
+          "area": 34,
+          "area_ratio": 0.003016,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.546875,
+          "area": 83,
+          "area_ratio": 0.007361,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.130859375,
+          "area": 823,
+          "area_ratio": 0.072993,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.1357421875,
+          "area": 157,
+          "area_ratio": 0.013925,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.08984375,
+          "area": 190,
+          "area_ratio": 0.016851,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 19,
+          "score": 0.09375,
+          "area": 255,
+          "area_ratio": 0.022616,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.1318359375,
+          "area": 290,
+          "area_ratio": 0.025721,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}

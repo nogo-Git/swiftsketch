@@ -1,0 +1,685 @@
+{
+  "class": "guitar",
+  "image_id": "guitar_3",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 10,
+  "n_present": 9,
+  "prepare_seconds": 0.23,
+  "segment_seconds": 14.67,
+  "elements": [
+    {
+      "element_id": "body",
+      "noun_phrase": "guitar body",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 26,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.86328125,
+      "n_detections": 2,
+      "n_instances": 1,
+      "mask_area": 28362,
+      "fg_area": 33844,
+      "area_ratio": 0.838022,
+      "instance_area_ratios": [
+        0.978342,
+        0.838022
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.69921875,
+          "area": 33111,
+          "area_ratio": 0.978342
+        }
+      ],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.69921875,
+          "area": 33111,
+          "area_ratio": 0.978342,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 1,
+          "score": 0.86328125,
+          "area": 28362,
+          "area_ratio": 0.838022,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "neck",
+      "noun_phrase": "guitar neck",
+      "source": "both",
+      "category": "part",
+      "weight": 18,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.7578125,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 2670,
+      "fg_area": 33844,
+      "area_ratio": 0.078891,
+      "instance_area_ratios": [
+        0.078891
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.07666015625,
+          "area": 2672,
+          "area_ratio": 0.07895,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.061767578125,
+          "area": 898,
+          "area_ratio": 0.026534,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.166015625,
+          "area": 33222,
+          "area_ratio": 0.981622,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 3,
+          "score": 0.09326171875,
+          "area": 1897,
+          "area_ratio": 0.056051,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.19921875,
+          "area": 3878,
+          "area_ratio": 0.114585,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.7578125,
+          "area": 2670,
+          "area_ratio": 0.078891,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "headstock",
+      "noun_phrase": "guitar headstock",
+      "source": "both",
+      "category": "part",
+      "weight": 10,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.92578125,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 1198,
+      "fg_area": 33844,
+      "area_ratio": 0.035398,
+      "instance_area_ratios": [
+        0.035398
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.051025390625,
+          "area": 3969,
+          "area_ratio": 0.117273,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.09228515625,
+          "area": 32969,
+          "area_ratio": 0.974146,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 2,
+          "score": 0.92578125,
+          "area": 1198,
+          "area_ratio": 0.035398,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "strings",
+      "noun_phrase": "guitar strings",
+      "source": "both",
+      "category": "part",
+      "weight": 10,
+      "thin": true,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.443359375,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 3496,
+      "fg_area": 33844,
+      "area_ratio": 0.103297,
+      "instance_area_ratios": [
+        0.091892,
+        0.052121,
+        0.077887,
+        0.030818
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 47,
+          "score": 0.267578125,
+          "area": 3110,
+          "area_ratio": 0.091892,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 55,
+          "score": 0.39453125,
+          "area": 1764,
+          "area_ratio": 0.052121,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 57,
+          "score": 0.443359375,
+          "area": 2636,
+          "area_ratio": 0.077887,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 60,
+          "score": 0.271484375,
+          "area": 1043,
+          "area_ratio": 0.030818,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 61,
+          "score": 0.2734375,
+          "area": 1002,
+          "area_ratio": 0.029606,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 63,
+          "score": 0.419921875,
+          "area": 1292,
+          "area_ratio": 0.038175,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 64,
+          "score": 0.28515625,
+          "area": 1599,
+          "area_ratio": 0.047246,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 69,
+          "score": 0.2734375,
+          "area": 883,
+          "area_ratio": 0.02609,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "fretboard",
+      "noun_phrase": "guitar fretboard",
+      "source": "both",
+      "category": "part",
+      "weight": 8,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.6171875,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 2659,
+      "fg_area": 33844,
+      "area_ratio": 0.078566,
+      "instance_area_ratios": [
+        0.078566
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.10498046875,
+          "area": 33001,
+          "area_ratio": 0.975092,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 1,
+          "score": 0.07470703125,
+          "area": 3897,
+          "area_ratio": 0.115146,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.6171875,
+          "area": 2659,
+          "area_ratio": 0.078566,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "frets",
+      "noun_phrase": "guitar frets",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": true,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 33844,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": []
+    },
+    {
+      "element_id": "sound_hole",
+      "noun_phrase": "guitar sound hole",
+      "source": "both",
+      "category": "part",
+      "weight": 12,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.828125,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 2722,
+      "fg_area": 33844,
+      "area_ratio": 0.080428,
+      "instance_area_ratios": [
+        0.043346,
+        0.037082
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.058349609375,
+          "area": 1242,
+          "area_ratio": 0.036698,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.06494140625,
+          "area": 887,
+          "area_ratio": 0.026208,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.1435546875,
+          "area": 33283,
+          "area_ratio": 0.983424,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 4,
+          "score": 0.055908203125,
+          "area": 24287,
+          "area_ratio": 0.717616,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.134765625,
+          "area": 62,
+          "area_ratio": 0.001832,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.33203125,
+          "area": 1467,
+          "area_ratio": 0.043346,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.828125,
+          "area": 1255,
+          "area_ratio": 0.037082,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.07568359375,
+          "area": 2853,
+          "area_ratio": 0.084299,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "bridge",
+      "noun_phrase": "guitar bridge",
+      "source": "both",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.5703125,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 722,
+      "fg_area": 33844,
+      "area_ratio": 0.021333,
+      "instance_area_ratios": [
+        0.021333
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.060302734375,
+          "area": 1498,
+          "area_ratio": 0.044262,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.051513671875,
+          "area": 138,
+          "area_ratio": 0.004078,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.1533203125,
+          "area": 215,
+          "area_ratio": 0.006353,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.1337890625,
+          "area": 33153,
+          "area_ratio": 0.979583,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 4,
+          "score": 0.5703125,
+          "area": 722,
+          "area_ratio": 0.021333,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.06689453125,
+          "area": 1551,
+          "area_ratio": 0.045828,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "tuning_pegs",
+      "noun_phrase": "guitar tuning pegs",
+      "source": "both",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.7265625,
+      "n_detections": 4,
+      "n_instances": 1,
+      "mask_area": 57,
+      "fg_area": 33844,
+      "area_ratio": 0.001684,
+      "instance_area_ratios": [
+        0.001684,
+        0.000975,
+        0.000502,
+        0.00068
+      ],
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.478515625,
+          "area": 33,
+          "area_ratio": 0.000975
+        },
+        {
+          "reason": "min_area",
+          "score": 0.5703125,
+          "area": 17,
+          "area_ratio": 0.000502
+        },
+        {
+          "reason": "min_area",
+          "score": 0.49609375,
+          "area": 23,
+          "area_ratio": 0.00068
+        }
+      ],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.7265625,
+          "area": 57,
+          "area_ratio": 0.001684,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.478515625,
+          "area": 33,
+          "area_ratio": 0.000975,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.5703125,
+          "area": 17,
+          "area_ratio": 0.000502,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 33,
+          "score": 0.49609375,
+          "area": 23,
+          "area_ratio": 0.00068,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 35,
+          "score": 0.408203125,
+          "area": 22,
+          "area_ratio": 0.00065,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 53,
+          "score": 0.470703125,
+          "area": 49,
+          "area_ratio": 0.001448,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 54,
+          "score": 0.72265625,
+          "area": 36,
+          "area_ratio": 0.001064,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 66,
+          "score": 0.67578125,
+          "area": 24,
+          "area_ratio": 0.000709,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "pickguard",
+      "noun_phrase": "guitar pickguard",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.36328125,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 21810,
+      "fg_area": 33844,
+      "area_ratio": 0.644427,
+      "instance_area_ratios": [
+        0.044203,
+        0.602204
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.0693359375,
+          "area": 1405,
+          "area_ratio": 0.041514,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.07470703125,
+          "area": 784,
+          "area_ratio": 0.023165,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.271484375,
+          "area": 1496,
+          "area_ratio": 0.044203,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.193359375,
+          "area": 33084,
+          "area_ratio": 0.977544,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 4,
+          "score": 0.36328125,
+          "area": 20381,
+          "area_ratio": 0.602204,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.0693359375,
+          "area": 7834,
+          "area_ratio": 0.231474,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}

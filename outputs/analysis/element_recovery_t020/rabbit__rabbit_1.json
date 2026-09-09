@@ -1,0 +1,711 @@
+{
+  "class": "rabbit",
+  "image_id": "rabbit_1",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 9,
+  "n_present": 8,
+  "prepare_seconds": 0.15,
+  "segment_seconds": 14.09,
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "rabbit head",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 14,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.76953125,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 22583,
+      "fg_area": 68290,
+      "area_ratio": 0.330693,
+      "instance_area_ratios": [
+        0.330693
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.115234375,
+          "area": 6048,
+          "area_ratio": 0.088563,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.1669921875,
+          "area": 11986,
+          "area_ratio": 0.175516,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.0751953125,
+          "area": 15897,
+          "area_ratio": 0.232787,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.06787109375,
+          "area": 9890,
+          "area_ratio": 0.144824,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.76953125,
+          "area": 22583,
+          "area_ratio": 0.330693,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.185546875,
+          "area": 66308,
+          "area_ratio": 0.970977,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 6,
+          "score": 0.06689453125,
+          "area": 3780,
+          "area_ratio": 0.055352,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "rabbit ears",
+      "source": "both",
+      "category": "part",
+      "weight": 22,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.875,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 9687,
+      "fg_area": 68290,
+      "area_ratio": 0.141851,
+      "instance_area_ratios": [
+        0.086191,
+        0.055133,
+        0.140577
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.71484375,
+          "area": 5886,
+          "area_ratio": 0.086191,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.74609375,
+          "area": 3765,
+          "area_ratio": 0.055133,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.875,
+          "area": 9600,
+          "area_ratio": 0.140577,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "rabbit eyes",
+      "source": "both",
+      "category": "part",
+      "weight": 25,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.85546875,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 635,
+      "fg_area": 68290,
+      "area_ratio": 0.009299,
+      "instance_area_ratios": [
+        0.009299,
+        0.005272
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.08837890625,
+          "area": 51542,
+          "area_ratio": 0.754752,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.0908203125,
+          "area": 307,
+          "area_ratio": 0.004496,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.12451171875,
+          "area": 771,
+          "area_ratio": 0.01129,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.1064453125,
+          "area": 235,
+          "area_ratio": 0.003441,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.0810546875,
+          "area": 20388,
+          "area_ratio": 0.29855,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.234375,
+          "area": 635,
+          "area_ratio": 0.009299,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.85546875,
+          "area": 360,
+          "area_ratio": 0.005272,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.0703125,
+          "area": 940,
+          "area_ratio": 0.013765,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "rabbit nose",
+      "source": "both",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.625,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 643,
+      "fg_area": 68290,
+      "area_ratio": 0.009416,
+      "instance_area_ratios": [
+        0.001904,
+        0.008801
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.06298828125,
+          "area": 278,
+          "area_ratio": 0.004071,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.10302734375,
+          "area": 274,
+          "area_ratio": 0.004012,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.09228515625,
+          "area": 270,
+          "area_ratio": 0.003954,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.08251953125,
+          "area": 296,
+          "area_ratio": 0.004334,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.625,
+          "area": 130,
+          "area_ratio": 0.001904,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.06396484375,
+          "area": 349,
+          "area_ratio": 0.005111,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.5859375,
+          "area": 601,
+          "area_ratio": 0.008801,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 11,
+          "score": 0.171875,
+          "area": 1046,
+          "area_ratio": 0.015317,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "rabbit mouth",
+      "source": "both",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.453125,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 934,
+      "fg_area": 68290,
+      "area_ratio": 0.013677,
+      "instance_area_ratios": [
+        0.011642,
+        0.001948,
+        0.008581,
+        0.007014
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.2001953125,
+          "area": 795,
+          "area_ratio": 0.011642,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.42578125,
+          "area": 133,
+          "area_ratio": 0.001948,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.271484375,
+          "area": 586,
+          "area_ratio": 0.008581,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 18,
+          "score": 0.283203125,
+          "area": 479,
+          "area_ratio": 0.007014,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.3125,
+          "area": 525,
+          "area_ratio": 0.007688,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.453125,
+          "area": 110,
+          "area_ratio": 0.001611,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 33,
+          "score": 0.2021484375,
+          "area": 1040,
+          "area_ratio": 0.015229,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 34,
+          "score": 0.208984375,
+          "area": 1070,
+          "area_ratio": 0.015668,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "rabbit body",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 16,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.64453125,
+      "n_detections": 2,
+      "n_instances": 1,
+      "mask_area": 36094,
+      "fg_area": 68290,
+      "area_ratio": 0.52854,
+      "instance_area_ratios": [
+        0.975502,
+        0.52854
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.64453125,
+          "area": 66617,
+          "area_ratio": 0.975502
+        }
+      ],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.06591796875,
+          "area": 11095,
+          "area_ratio": 0.162469,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.12353515625,
+          "area": 20199,
+          "area_ratio": 0.295783,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.0615234375,
+          "area": 11894,
+          "area_ratio": 0.174169,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.055908203125,
+          "area": 11777,
+          "area_ratio": 0.172456,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.64453125,
+          "area": 66617,
+          "area_ratio": 0.975502,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 5,
+          "score": 0.56640625,
+          "area": 36094,
+          "area_ratio": 0.52854,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.076171875,
+          "area": 18537,
+          "area_ratio": 0.271445,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.0673828125,
+          "area": 17982,
+          "area_ratio": 0.263318,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "rabbit legs",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 6,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.71875,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 7076,
+      "fg_area": 68290,
+      "area_ratio": 0.103617,
+      "instance_area_ratios": [
+        0.073393,
+        0.032889,
+        0.019681,
+        0.029741
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.21875,
+          "area": 5012,
+          "area_ratio": 0.073393,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.71875,
+          "area": 2246,
+          "area_ratio": 0.032889,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.326171875,
+          "area": 1344,
+          "area_ratio": 0.019681,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.71484375,
+          "area": 2031,
+          "area_ratio": 0.029741,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 20,
+          "score": 0.25,
+          "area": 4069,
+          "area_ratio": 0.059584,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.3203125,
+          "area": 6996,
+          "area_ratio": 0.102445,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 31,
+          "score": 0.57421875,
+          "area": 2198,
+          "area_ratio": 0.032186,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 32,
+          "score": 0.220703125,
+          "area": 917,
+          "area_ratio": 0.013428,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "rabbit tail",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 68290,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": []
+    },
+    {
+      "element_id": "paws",
+      "noun_phrase": "rabbit paws",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.5390625,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 4561,
+      "fg_area": 68290,
+      "area_ratio": 0.066789,
+      "instance_area_ratios": [
+        0.014585,
+        0.031996,
+        0.017938,
+        0.016825
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 2,
+          "score": 0.412109375,
+          "area": 996,
+          "area_ratio": 0.014585,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.1669921875,
+          "area": 1995,
+          "area_ratio": 0.029214,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.3515625,
+          "area": 2185,
+          "area_ratio": 0.031996,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.439453125,
+          "area": 1225,
+          "area_ratio": 0.017938,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.1923828125,
+          "area": 64923,
+          "area_ratio": 0.950696,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 13,
+          "score": 0.5390625,
+          "area": 1149,
+          "area_ratio": 0.016825,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.109375,
+          "area": 23343,
+          "area_ratio": 0.341822,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 17,
+          "score": 0.1259765625,
+          "area": 5370,
+          "area_ratio": 0.078635,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}

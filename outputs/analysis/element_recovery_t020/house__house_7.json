@@ -1,0 +1,498 @@
+{
+  "class": "house",
+  "image_id": "house_7",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 8,
+  "n_present": 4,
+  "prepare_seconds": 0.27,
+  "segment_seconds": 14.32,
+  "elements": [
+    {
+      "element_id": "roof",
+      "noun_phrase": "house roof",
+      "source": "both",
+      "category": "part",
+      "weight": 30,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.85546875,
+      "n_detections": 2,
+      "n_instances": 2,
+      "mask_area": 6104,
+      "fg_area": 101098,
+      "area_ratio": 0.060377,
+      "instance_area_ratios": [
+        0.009872,
+        0.057914
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.1552734375,
+          "area": 2610,
+          "area_ratio": 0.025817,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.294921875,
+          "area": 998,
+          "area_ratio": 0.009872,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.08740234375,
+          "area": 784,
+          "area_ratio": 0.007755,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.1796875,
+          "area": 2197,
+          "area_ratio": 0.021731,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.1669921875,
+          "area": 150,
+          "area_ratio": 0.001484,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.85546875,
+          "area": 5855,
+          "area_ratio": 0.057914,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.099609375,
+          "area": 1282,
+          "area_ratio": 0.012681,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 14,
+          "score": 0.0849609375,
+          "area": 1228,
+          "area_ratio": 0.012147,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "walls",
+      "noun_phrase": "house walls",
+      "source": "both",
+      "category": "region",
+      "weight": 26,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.296875,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 7745,
+      "fg_area": 101098,
+      "area_ratio": 0.076609,
+      "instance_area_ratios": [
+        0.018477,
+        0.01183,
+        0.028052,
+        0.01825
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 12,
+          "score": 0.265625,
+          "area": 1868,
+          "area_ratio": 0.018477,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.28125,
+          "area": 1196,
+          "area_ratio": 0.01183,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 38,
+          "score": 0.2490234375,
+          "area": 2836,
+          "area_ratio": 0.028052,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 57,
+          "score": 0.296875,
+          "area": 1845,
+          "area_ratio": 0.01825,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 64,
+          "score": 0.2265625,
+          "area": 18170,
+          "area_ratio": 0.179727,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 65,
+          "score": 0.244140625,
+          "area": 5344,
+          "area_ratio": 0.05286,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 68,
+          "score": 0.2451171875,
+          "area": 5422,
+          "area_ratio": 0.053631,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 79,
+          "score": 0.2333984375,
+          "area": 9307,
+          "area_ratio": 0.092059,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "door",
+      "noun_phrase": "house door",
+      "source": "both",
+      "category": "part",
+      "weight": 15,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.8828125,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 1165,
+      "fg_area": 101098,
+      "area_ratio": 0.011523,
+      "instance_area_ratios": [
+        0.011523
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.05322265625,
+          "area": 1134,
+          "area_ratio": 0.011217,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.1943359375,
+          "area": 2551,
+          "area_ratio": 0.025233,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.1435546875,
+          "area": 1958,
+          "area_ratio": 0.019367,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.8828125,
+          "area": 1165,
+          "area_ratio": 0.011523,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "window",
+      "noun_phrase": "house window",
+      "source": "both",
+      "category": "part",
+      "weight": 14,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": true,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.8671875,
+      "n_detections": 4,
+      "n_instances": 4,
+      "mask_area": 3008,
+      "fg_area": 101098,
+      "area_ratio": 0.029753,
+      "instance_area_ratios": [
+        0.007399,
+        0.008546,
+        0.013808,
+        0.008289
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.83984375,
+          "area": 748,
+          "area_ratio": 0.007399,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 16,
+          "score": 0.85546875,
+          "area": 864,
+          "area_ratio": 0.008546,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 18,
+          "score": 0.703125,
+          "area": 1396,
+          "area_ratio": 0.013808,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 22,
+          "score": 0.6015625,
+          "area": 838,
+          "area_ratio": 0.008289,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 28,
+          "score": 0.78125,
+          "area": 582,
+          "area_ratio": 0.005757,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 33,
+          "score": 0.8671875,
+          "area": 814,
+          "area_ratio": 0.008052,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 36,
+          "score": 0.8671875,
+          "area": 736,
+          "area_ratio": 0.00728,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 42,
+          "score": 0.8515625,
+          "area": 543,
+          "area_ratio": 0.005371,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "chimney",
+      "noun_phrase": "house chimney",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 7,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 101098,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": []
+    },
+    {
+      "element_id": "garage",
+      "noun_phrase": "house garage",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 101098,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": []
+    },
+    {
+      "element_id": "door_knob",
+      "noun_phrase": "house door knob",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 1,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.07568359375,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 101098,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.07568359375,
+          "area": 12,
+          "area_ratio": 0.000119,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "attic_window",
+      "noun_phrase": "house attic window",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.08203125,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 101098,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.058837890625,
+          "area": 804,
+          "area_ratio": 0.007953,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.0673828125,
+          "area": 738,
+          "area_ratio": 0.0073,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.064453125,
+          "area": 835,
+          "area_ratio": 0.008259,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.054443359375,
+          "area": 1483,
+          "area_ratio": 0.014669,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.0810546875,
+          "area": 561,
+          "area_ratio": 0.005549,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.0791015625,
+          "area": 802,
+          "area_ratio": 0.007933,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.0654296875,
+          "area": 721,
+          "area_ratio": 0.007132,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.08203125,
+          "area": 535,
+          "area_ratio": 0.005292,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}

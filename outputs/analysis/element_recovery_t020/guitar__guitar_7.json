@@ -1,0 +1,646 @@
+{
+  "class": "guitar",
+  "image_id": "guitar_7",
+  "element_source": "all",
+  "confidence_threshold": 0.2,
+  "record_threshold": 0.05,
+  "n_targets": 10,
+  "n_present": 6,
+  "prepare_seconds": 0.26,
+  "segment_seconds": 14.4,
+  "elements": [
+    {
+      "element_id": "body",
+      "noun_phrase": "guitar body",
+      "source": "commonsense",
+      "category": "region",
+      "weight": 26,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.8359375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 34209,
+      "fg_area": 45874,
+      "area_ratio": 0.745717,
+      "instance_area_ratios": [
+        0.745717
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.05859375,
+          "area": 719,
+          "area_ratio": 0.015673,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.1591796875,
+          "area": 44821,
+          "area_ratio": 0.977046,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 2,
+          "score": 0.8359375,
+          "area": 34209,
+          "area_ratio": 0.745717,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "neck",
+      "noun_phrase": "guitar neck",
+      "source": "both",
+      "category": "part",
+      "weight": 18,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.71484375,
+      "n_detections": 2,
+      "n_instances": 1,
+      "mask_area": 5390,
+      "fg_area": 45874,
+      "area_ratio": 0.117496,
+      "instance_area_ratios": [
+        0.975912,
+        0.117496
+      ],
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.2001953125,
+          "area": 44769,
+          "area_ratio": 0.975912
+        }
+      ],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.054443359375,
+          "area": 6480,
+          "area_ratio": 0.141256,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.2001953125,
+          "area": 44769,
+          "area_ratio": 0.975912,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 2,
+          "score": 0.71484375,
+          "area": 5390,
+          "area_ratio": 0.117496,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.058349609375,
+          "area": 1954,
+          "area_ratio": 0.042595,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.07568359375,
+          "area": 680,
+          "area_ratio": 0.014823,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "headstock",
+      "noun_phrase": "guitar headstock",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 10,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 45874,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": []
+    },
+    {
+      "element_id": "strings",
+      "noun_phrase": "guitar strings",
+      "source": "both",
+      "category": "part",
+      "weight": 10,
+      "thin": true,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.173828125,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 45874,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 14,
+          "score": 0.1484375,
+          "area": 663,
+          "area_ratio": 0.014453,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 38,
+          "score": 0.166015625,
+          "area": 621,
+          "area_ratio": 0.013537,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 41,
+          "score": 0.173828125,
+          "area": 793,
+          "area_ratio": 0.017286,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 46,
+          "score": 0.169921875,
+          "area": 628,
+          "area_ratio": 0.01369,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 49,
+          "score": 0.150390625,
+          "area": 643,
+          "area_ratio": 0.014017,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 51,
+          "score": 0.154296875,
+          "area": 776,
+          "area_ratio": 0.016916,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 52,
+          "score": 0.1572265625,
+          "area": 8461,
+          "area_ratio": 0.18444,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 54,
+          "score": 0.150390625,
+          "area": 862,
+          "area_ratio": 0.018791,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "fretboard",
+      "noun_phrase": "guitar fretboard",
+      "source": "both",
+      "category": "part",
+      "weight": 8,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.80859375,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 5386,
+      "fg_area": 45874,
+      "area_ratio": 0.117409,
+      "instance_area_ratios": [
+        0.117409
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.059326171875,
+          "area": 361,
+          "area_ratio": 0.007869,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.09765625,
+          "area": 45100,
+          "area_ratio": 0.983128,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 2,
+          "score": 0.80859375,
+          "area": 5386,
+          "area_ratio": 0.117409,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "frets",
+      "noun_phrase": "guitar frets",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": true,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.0,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 45874,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": []
+    },
+    {
+      "element_id": "sound_hole",
+      "noun_phrase": "guitar sound hole",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 12,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.2294921875,
+      "n_detections": 1,
+      "n_instances": 1,
+      "mask_area": 639,
+      "fg_area": 45874,
+      "area_ratio": 0.013929,
+      "instance_area_ratios": [
+        0.013929
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.09765625,
+          "area": 330,
+          "area_ratio": 0.007194,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.169921875,
+          "area": 748,
+          "area_ratio": 0.016306,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.068359375,
+          "area": 77,
+          "area_ratio": 0.001679,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.2294921875,
+          "area": 639,
+          "area_ratio": 0.013929,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.1806640625,
+          "area": 61,
+          "area_ratio": 0.00133,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.0693359375,
+          "area": 408,
+          "area_ratio": 0.008894,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.072265625,
+          "area": 1451,
+          "area_ratio": 0.03163,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 7,
+          "score": 0.0693359375,
+          "area": 45146,
+          "area_ratio": 0.98413,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        }
+      ]
+    },
+    {
+      "element_id": "bridge",
+      "noun_phrase": "guitar bridge",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 4,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.42578125,
+      "n_detections": 3,
+      "n_instances": 3,
+      "mask_area": 4534,
+      "fg_area": 45874,
+      "area_ratio": 0.098836,
+      "instance_area_ratios": [
+        0.039107,
+        0.031717,
+        0.028012
+      ],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 1,
+          "score": 0.0859375,
+          "area": 3291,
+          "area_ratio": 0.07174,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.12890625,
+          "area": 983,
+          "area_ratio": 0.021428,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 3,
+          "score": 0.42578125,
+          "area": 1794,
+          "area_ratio": 0.039107,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.10498046875,
+          "area": 45544,
+          "area_ratio": 0.992806,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 6,
+          "score": 0.1298828125,
+          "area": 701,
+          "area_ratio": 0.015281,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.42578125,
+          "area": 1455,
+          "area_ratio": 0.031717,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 10,
+          "score": 0.388671875,
+          "area": 1285,
+          "area_ratio": 0.028012,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 12,
+          "score": 0.1923828125,
+          "area": 779,
+          "area_ratio": 0.016981,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "tuning_pegs",
+      "noun_phrase": "guitar tuning pegs",
+      "source": "both",
+      "category": "part",
+      "weight": 5,
+      "thin": false,
+      "in_vlm_raw": true,
+      "in_vlm_kept": false,
+      "sam3_present": true,
+      "sam3_detected": true,
+      "sam3_score": 0.25,
+      "n_detections": 3,
+      "n_instances": 2,
+      "mask_area": 380,
+      "fg_area": 45874,
+      "area_ratio": 0.008284,
+      "instance_area_ratios": [
+        0.003902,
+        0.004382,
+        0.000567
+      ],
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.2060546875,
+          "area": 26,
+          "area_ratio": 0.000567
+        }
+      ],
+      "detections": [
+        {
+          "index": 3,
+          "score": 0.2041015625,
+          "area": 179,
+          "area_ratio": 0.003902,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.1650390625,
+          "area": 78,
+          "area_ratio": 0.0017,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 5,
+          "score": 0.1865234375,
+          "area": 166,
+          "area_ratio": 0.003619,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 6,
+          "score": 0.25,
+          "area": 201,
+          "area_ratio": 0.004382,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 8,
+          "score": 0.1845703125,
+          "area": 156,
+          "area_ratio": 0.003401,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 9,
+          "score": 0.1728515625,
+          "area": 182,
+          "area_ratio": 0.003967,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 15,
+          "score": 0.2060546875,
+          "area": 26,
+          "area_ratio": 0.000567,
+          "passes_min_area": false,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 18,
+          "score": 0.189453125,
+          "area": 136,
+          "area_ratio": 0.002965,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    },
+    {
+      "element_id": "pickguard",
+      "noun_phrase": "guitar pickguard",
+      "source": "commonsense",
+      "category": "part",
+      "weight": 3,
+      "thin": false,
+      "in_vlm_raw": false,
+      "in_vlm_kept": false,
+      "sam3_present": false,
+      "sam3_detected": false,
+      "sam3_score": 0.1767578125,
+      "n_detections": 0,
+      "n_instances": 0,
+      "mask_area": 0,
+      "fg_area": 45874,
+      "area_ratio": 0.0,
+      "instance_area_ratios": [],
+      "rejected": [],
+      "detections": [
+        {
+          "index": 0,
+          "score": 0.10400390625,
+          "area": 34471,
+          "area_ratio": 0.751428,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 1,
+          "score": 0.1767578125,
+          "area": 645,
+          "area_ratio": 0.01406,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 2,
+          "score": 0.11328125,
+          "area": 44854,
+          "area_ratio": 0.977765,
+          "passes_min_area": true,
+          "passes_max_area_ratio": false
+        },
+        {
+          "index": 3,
+          "score": 0.058837890625,
+          "area": 1280,
+          "area_ratio": 0.027903,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        },
+        {
+          "index": 4,
+          "score": 0.058837890625,
+          "area": 990,
+          "area_ratio": 0.021581,
+          "passes_min_area": true,
+          "passes_max_area_ratio": true
+        }
+      ]
+    }
+  ]
+}
