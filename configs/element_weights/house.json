@@ -57,6 +57,7 @@
   },
   "review_notes": [
     "walls part->region per the category definition; roof stays a part because it has its own contour and carries the recognition.",
-    "door_knob lowered to 1; it is optional and a few pixels wide."
+    "door_knob lowered to 1; it is optional and a few pixels wide.",
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
   ]
 }

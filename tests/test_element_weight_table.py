@@ -72,6 +72,34 @@ class CommittedWeightTableTests(unittest.TestCase):
                 self.assertEqual(list(table["elements"]), elements)
                 self.assertEqual(validate_table(table, elements), [])
 
+    def test_context_elements_are_labelled_and_excluded(self):
+        expected = {
+            "rabbit": {"carrot"},
+            "flower": {"ground"},
+            "fish": {"water_environment"},
+        }
+        for class_name, names in expected.items():
+            with self.subTest(class_name):
+                entries = load_weight_table(class_name)["elements"]
+                found = {
+                    name for name, entry in entries.items()
+                    if entry["category"] == "context"
+                }
+                self.assertEqual(found, names)
+                for name in names:
+                    self.assertEqual(entries[name]["weight"], 0)
+                    self.assertFalse(entries[name]["include"])
+
+    def test_motion_lines_stay_a_drawing_convention(self):
+        entry = load_weight_table("rabbit")["elements"]["hopping_motion"]
+        self.assertEqual(entry["category"], "convention")
+
+    def test_eyes_keep_the_weight_the_model_assigned(self):
+        for class_name in ("rabbit", "horse"):
+            with self.subTest(class_name):
+                entry = load_weight_table(class_name)["elements"]["eyes"]
+                self.assertEqual(entry["weight"], int(entry["raw_weight"]))
+
     def test_included_elements_drops_only_excluded_entries(self):
         table = load_weight_table("rabbit")
         included = included_elements(table)
@@ -102,7 +130,7 @@ class LargestRemainderTests(unittest.TestCase):
 
 
 class ParseWeightTableTests(unittest.TestCase):
-    ELEMENTS = ["head", "ears", "body", "whiskers"]
+    ELEMENTS = ["head", "ears", "body", "whiskers", "carrot"]
 
     def _parse(self, payload):
         return parse_weight_table(json.dumps(payload), self.ELEMENTS, "rabbit")
@@ -113,6 +141,7 @@ class ParseWeightTableTests(unittest.TestCase):
             {"id": "ears", "category": "part", "weight": 40},
             {"id": "body", "category": "region", "weight": 20},
             {"id": "whiskers", "category": "convention", "weight": 0},
+            {"id": "carrot", "category": "context", "weight": 0},
         ]})
         self.assertEqual(problems, [])
         self.assertEqual([entry["id"] for entry in entries], self.ELEMENTS)
@@ -124,6 +153,7 @@ class ParseWeightTableTests(unittest.TestCase):
             {"id": "ears", "category": "part", "weight": 60},
             {"id": "body", "category": "region", "weight": 30},
             {"id": "whiskers", "category": "convention", "weight": 0},
+            {"id": "carrot", "category": "context", "weight": 0},
         ]})
         self.assertEqual(sum(entry["weight"] for entry in entries), WEIGHT_TOTAL)
         self.assertTrue(any("150" in problem for problem in problems))
@@ -136,7 +166,22 @@ class ParseWeightTableTests(unittest.TestCase):
         by_id = {entry["id"]: entry for entry in entries}
         self.assertEqual(by_id["head"]["weight"], 0)
         self.assertEqual(by_id["whiskers"]["weight"], 0)
+        self.assertEqual(by_id["carrot"]["weight"], 0)
         self.assertTrue(any("head" in problem for problem in problems))
+        self.assertEqual(sum(entry["weight"] for entry in entries), WEIGHT_TOTAL)
+
+    def test_context_weight_is_zeroed_and_reported(self):
+        entries, problems = self._parse({"elements": [
+            {"id": "head", "category": "region", "weight": 30},
+            {"id": "ears", "category": "part", "weight": 30},
+            {"id": "body", "category": "region", "weight": 20},
+            {"id": "whiskers", "category": "convention", "weight": 0},
+            {"id": "carrot", "category": "context", "weight": 20},
+        ]})
+        by_id = {entry["id"]: entry for entry in entries}
+        self.assertEqual(by_id["carrot"]["weight"], 0)
+        self.assertEqual(by_id["carrot"]["raw_weight"], 20.0)
+        self.assertTrue(any("carrot" in problem for problem in problems))
         self.assertEqual(sum(entry["weight"] for entry in entries), WEIGHT_TOTAL)
 
     def test_convention_weight_is_zeroed_and_reported(self):
@@ -145,6 +190,7 @@ class ParseWeightTableTests(unittest.TestCase):
             {"id": "ears", "category": "part", "weight": 30},
             {"id": "body", "category": "region", "weight": 20},
             {"id": "whiskers", "category": "convention", "weight": 20},
+            {"id": "carrot", "category": "context", "weight": 0},
         ]})
         by_id = {entry["id"]: entry for entry in entries}
         self.assertEqual(by_id["whiskers"]["weight"], 0)
@@ -170,6 +216,7 @@ class ParseWeightTableTests(unittest.TestCase):
             {"id": "ears", "category": "part", "weight": 30},
             {"id": "body", "category": "region", "weight": 20},
             {"id": "whiskers", "category": "convention", "weight": 0},
+            {"id": "carrot", "category": "context", "weight": 0},
             {"id": "propeller", "category": "part", "weight": 10},
         ]})
         self.assertEqual([entry["id"] for entry in entries], self.ELEMENTS)
@@ -190,6 +237,8 @@ class WeightPromptTests(unittest.TestCase):
         for name in ("head", "ears", "whiskers"):
             self.assertIn(name, prompt)
         self.assertIn("sum to EXACTLY 100", prompt)
+        for category in ("part", "region", "pattern", "convention", "context"):
+            self.assertIn(f'"{category}"', prompt)
 
     def test_empty_element_list_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -212,6 +261,20 @@ class ValidateTableTests(unittest.TestCase):
             "b": {"category": "convention", "weight": 10, "include": False},
         })
         self.assertTrue(any("weight 0" in problem for problem in validate_table(table)))
+
+    def test_reports_a_weighted_context_element(self):
+        table = self._table({
+            "a": {"category": "part", "weight": 90, "include": True},
+            "b": {"category": "context", "weight": 10, "include": False},
+        })
+        self.assertTrue(any("weight 0" in problem for problem in validate_table(table)))
+
+    def test_accepts_a_zero_weight_context_element(self):
+        table = self._table({
+            "a": {"category": "part", "weight": 100, "include": True},
+            "b": {"category": "context", "weight": 0, "include": False},
+        })
+        self.assertEqual(validate_table(table), [])
 
     def test_reports_elements_outside_the_class_list(self):
         table = self._table({

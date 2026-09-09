@@ -51,6 +51,7 @@
   },
   "review_notes": [
     "body part->region per the category definition.",
-    "decorative_pattern lowered from 12 to 3; it is optional."
+    "decorative_pattern lowered from 12 to 3; it is optional.",
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
   ]
 }

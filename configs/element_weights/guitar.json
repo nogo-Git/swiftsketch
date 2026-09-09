@@ -69,6 +69,7 @@
   },
   "review_notes": [
     "body part->region per the category definition.",
-    "sound_hole raised from 5 to 12; it is a strong cue in a minimal drawing."
+    "sound_hole raised from 5 to 12; it is a strong cue in a minimal drawing.",
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
   ]
 }

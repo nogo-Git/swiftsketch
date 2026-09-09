@@ -8,25 +8,25 @@
   "elements": {
     "head": {
       "category": "region",
-      "weight": 18,
+      "weight": 14,
       "include": true,
       "raw_weight": 0.0
     },
     "ears": {
       "category": "part",
-      "weight": 28,
+      "weight": 22,
       "include": true,
       "raw_weight": 30.0
     },
     "eyes": {
       "category": "part",
-      "weight": 6,
+      "weight": 25,
       "include": true,
       "raw_weight": 25.0
     },
     "nose": {
       "category": "part",
-      "weight": 5,
+      "weight": 4,
       "include": true,
       "raw_weight": 15.0
     },
@@ -38,19 +38,19 @@
     },
     "body": {
       "category": "region",
-      "weight": 20,
+      "weight": 16,
       "include": true,
       "raw_weight": 15.0
     },
     "legs": {
       "category": "part",
-      "weight": 8,
+      "weight": 6,
       "include": true,
       "raw_weight": 10.0
     },
     "tail": {
       "category": "part",
-      "weight": 6,
+      "weight": 5,
       "include": true,
       "raw_weight": 5.0
     },
@@ -62,7 +62,7 @@
     },
     "paws": {
       "category": "part",
-      "weight": 6,
+      "weight": 5,
       "include": true,
       "raw_weight": 5.0
     },
@@ -79,7 +79,7 @@
       "raw_weight": 0.0
     },
     "carrot": {
-      "category": "convention",
+      "category": "context",
       "weight": 0,
       "include": false,
       "raw_weight": 0.0
@@ -88,7 +88,8 @@
   "review_notes": [
     "head was absent from the model output and had weight 0. Restored as a region with the second largest weight after ears.",
     "fur pattern->convention; the prompt lists fur lines as a convention and no photograph has a fur region to segment.",
-    "eyes lowered from 25 to 6.",
-    "hopping_motion and carrot are not parts of the object. Kept in the convention bucket (weight 0, excluded) for lack of a 'context' value."
+    "carrot convention->context: it is present in the photograph but is not part of the object. Behaviour is unchanged (weight 0, excluded); only the label is corrected.",
+    "eyes reverted from 6 to the model's 25. The earlier cut argued from the size of the region, not from recognition contribution. The remaining elements were rescaled in proportion to their reviewed weights, which preserves every other review decision's relative order, then rounded to 100 by largest remainder.",
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
   ]
 }

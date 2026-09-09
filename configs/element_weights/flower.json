@@ -49,7 +49,7 @@
       "raw_weight": 5.0
     },
     "ground": {
-      "category": "convention",
+      "category": "context",
       "weight": 0,
       "include": false,
       "raw_weight": 0.0
@@ -57,6 +57,7 @@
   },
   "review_notes": [
     "petal raised; it dominates a minimal flower drawing.",
-    "ground is not part of the object, so it moves to the excluded bucket for the same reason as fish/water_environment."
+    "ground convention->context: it is present in the photograph but is not part of the object. Behaviour is unchanged (weight 0, excluded); only the label is corrected.",
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
   ]
 }

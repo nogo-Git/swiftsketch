@@ -11,8 +11,8 @@ from pathlib import Path
 
 from element_vocab import CONFIG_ROOT, ElementVocabulary
 
-CATEGORIES = ("part", "region", "pattern", "convention")
-ZERO_WEIGHT_CATEGORIES = ("convention",)
+CATEGORIES = ("part", "region", "pattern", "convention", "context")
+ZERO_WEIGHT_CATEGORIES = ("convention", "context")
 WEIGHT_TOTAL = 100
 DEFAULT_WEIGHT_ROOT = CONFIG_ROOT / "element_weights"
 SCHEMA_VERSION = 1
@@ -41,11 +41,13 @@ For each element, decide two things.
     "pattern"    surface markings (stripes, spots)
     "convention" a drawing convention with no region in a photograph
                  (whiskers, fur lines, motion lines)
+    "context"    something present in the photograph but not a part of the
+                 object itself (ground, water, held items)
 
 (b) weight — an integer expressing how much this element helps a viewer
     recognize the category in a minimal line drawing. Weights over all
     elements must sum to EXACTLY 100. Give 0 to elements of category
-    "convention".
+    "convention" or "context".
 
 Return only JSON:
 {{"elements":[{{"id":"ears","category":"part","weight":30}}]}}

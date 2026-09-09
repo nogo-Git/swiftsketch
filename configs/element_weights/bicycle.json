@@ -69,6 +69,7 @@
   },
   "review_notes": [
     "wheel raised above frame; the two circles are the strongest bicycle cue.",
-    "CommonSketch lists both seat and saddle for the same part. Both stay in the table so it covers the class list exactly; the noun-phrase dedup collapses them before the segmenter sees them."
+    "CommonSketch lists both seat and saddle for the same part. Both stay in the table so it covers the class list exactly; the noun-phrase dedup collapses them before the segmenter sees them.",
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
   ]
 }

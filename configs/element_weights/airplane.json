@@ -69,6 +69,7 @@
   },
   "review_notes": [
     "fuselage part->region: it is the large body region, not a localized contour.",
-    "wings raised to match fuselage; a wing pair is the strongest airplane cue."
+    "wings raised to match fuselage; a wing pair is the strongest airplane cue.",
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
   ]
 }

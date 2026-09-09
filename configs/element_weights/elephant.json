@@ -82,6 +82,7 @@
   "review_notes": [
     "head part->region per the category definition.",
     "trunk raised to the top weight; it is the defining elephant cue.",
-    "wrinkles and belly lowered; both are optional and rarely drawn."
+    "wrinkles and belly lowered; both are optional and rarely drawn.",
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
   ]
 }
