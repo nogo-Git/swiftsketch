@@ -160,12 +160,18 @@ def measure_set(all_elements, subset, total_points, beta, instance_floor,
     }
 
 
-def report_weight_agreement(classes, enumerations):
-    """How far the per-image VLM weights sit from the class table weights."""
+def report_weight_agreement(classes, enumerations, min_elements=2):
+    """How far the per-image VLM weights sit from the class table weights.
+
+    ``min_elements`` guards the rank correlation: over two elements Spearman is
+    +1 or -1 by construction, so a class whose kept sets are all pairs reports a
+    correlation that carries no information.
+    """
     from scipy.stats import spearmanr
 
     lines = [
-        "\nagreement between the two weight vectors over the kept elements",
+        "\nagreement between the two weight vectors over the kept elements"
+        f" (min_elements = {min_elements})",
         f"{'class':10s} {'imgs':>4s} {'L1':>6s} {'rho':>6s} {'top1':>5s}",
     ]
     totals = []
@@ -176,7 +182,7 @@ def report_weight_agreement(classes, enumerations):
         for key in sorted(images):
             weights = enumerations[key]["vlm_weights"]
             names = [name for name in weights if name in table]
-            if len(names) < 2:
+            if len(names) < max(min_elements, 2):
                 continue
             vlm = np.array([weights[name] for name in names], dtype=float)
             ref = np.array([table[name]["weight"] for name in names], dtype=float)
@@ -336,7 +342,10 @@ def main(argv=None):
             print(f"{weight_source:8s} {total_points:3d} {cells} {mean:6.3f}")
         print()
 
-    print(report_weight_agreement(args.classes, enumerations))
+    for min_elements in (2, 3):
+        print(report_weight_agreement(
+            args.classes, enumerations, min_elements=min_elements
+        ))
 
     if unmatched:
         print("\nVLM names with no CommonSketch element (dropped from the sets)")
