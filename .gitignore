@@ -31,5 +31,12 @@ plan/
 ControlSketch/sam3
 ControlSketch/wandb
 
+# ローカル資料
+/docs/semantic_init_pipeline.md
+
 # DreamSIM model cache
 /models/
+
+# 生成物（未追跡のまま git add -A を詰まらせるため）
+/ControlSketch/output_sdxl_commonsense/
+/ControlSketch/output_commonsense/

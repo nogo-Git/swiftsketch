@@ -148,6 +148,27 @@ class PipelineElementSourceTests(unittest.TestCase):
         for component, weight in zip(enumeration.components, expected):
             self.assertAlmostEqual(component.weight, weight / total, places=6)
 
+    def test_both_weight_sources_normalise_the_same_way(self):
+        """Element weights must sum to one: the outline enters w(p) at 1.0.
+
+        Both routes go through semantic_part_enumerator._renormalize. The VLM
+        route reaches it from _normalize_components at parse time and again
+        from filtered() after SAM3 drops; the table route reaches it from
+        _enumeration_from_targets.
+        """
+        for element_source, weight_source in (
+            ("vlm_filtered", "vlm"), ("all", "table"), ("all", "vlm"),
+            ("commonsense", "table"),
+        ):
+            with self.subTest(element_source, weight_source=weight_source):
+                enumeration, _, _, _ = self._run(
+                    element_source=element_source, weight_source=weight_source
+                )
+                weights = [c.weight for c in enumeration.components]
+                self.assertTrue(weights)
+                self.assertAlmostEqual(sum(weights), 1.0, places=6)
+                self.assertTrue(all(0.0 <= value <= 1.0 for value in weights))
+
     def test_the_condition_is_recorded_for_the_cache(self):
         _, _, _, info = self._run(element_source="all", weight_source="table")
         self.assertEqual(info["condition"]["element_source"], "all")
