@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "class": "fish",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "a25b85457799dbc06a575b7528ea12abcb117d66818d7c2db3d467faac9db1e5",
+  "reviewed": true,
+  "elements": {
+    "body": {
+      "category": "region",
+      "weight": 22,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "head": {
+      "category": "region",
+      "weight": 10,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "tail_fin": {
+      "category": "part",
+      "weight": 20,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "dorsal_fin": {
+      "category": "part",
+      "weight": 12,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "pectoral_fins": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "pelvic_fins": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "anal_fin": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "gills": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "eyes": {
+      "category": "part",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "mouth": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "scales": {
+      "category": "pattern",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "water_environment": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": 0.0
+    },
+    "markings": {
+      "category": "pattern",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 10.0
+    }
+  },
+  "review_notes": [
+    "tail_fin and dorsal_fin raised; the paired fins and gills lowered.",
+    "water_environment is not part of the object. Kept in the convention bucket (weight 0, excluded) because the four categories have no 'context' value."
+  ]
+}

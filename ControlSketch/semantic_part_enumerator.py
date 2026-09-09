@@ -356,8 +356,21 @@ def _prepare_qwen_vl_inputs(processor, messages, family):
     )
 
 
+def generate_vlm_text(prompt, model_id=DEFAULT_QWEN25_VL_MODEL, device=None,
+                      seed=0, temperature=0.0):
+    """Run the semantic VLM on text alone, with no image in the conversation."""
+    return _run_qwen_vl(
+        image=None,
+        prompt=prompt,
+        model_id=model_id,
+        device=device,
+        seed=seed,
+        temperature=temperature,
+    )
+
+
 def _run_qwen_vl(image, prompt, model_id, device, seed=0, temperature=0.3):
-    image = _as_rgb_image(image)
+    image = _as_rgb_image(image) if image is not None else None
     device_name = str(device) if device is not None else (
         "cuda" if torch.cuda.is_available() else "cpu"
     )
@@ -378,17 +391,14 @@ def _generate_qwen_vl(
 ):
     from transformers import set_seed
 
-    image = _as_rgb_image(image)
+    image = _as_rgb_image(image) if image is not None else None
+    sample = float(temperature) > 0.0
     model.generation_config.temperature = float(temperature)
-    model.generation_config.do_sample = True
+    model.generation_config.do_sample = sample
     model.generation_config.num_beams = 1
-    messages = [{
-        "role": "user",
-        "content": [
-            {"type": "image", "image": image},
-            {"type": "text", "text": prompt},
-        ],
-    }]
+    content = [] if image is None else [{"type": "image", "image": image}]
+    content.append({"type": "text", "text": prompt})
+    messages = [{"role": "user", "content": content}]
     inputs = _prepare_qwen_vl_inputs(processor, messages, family)
     inputs = inputs.to(next(model.parameters()).device)
 
@@ -397,9 +407,9 @@ def _generate_qwen_vl(
         generated_ids = model.generate(
             **inputs,
             max_new_tokens=512,
-            do_sample=True,
+            do_sample=sample,
             num_beams=1,
-            temperature=float(temperature),
+            **({"temperature": float(temperature)} if sample else {}),
         )
     generated_ids = [
         out[len(inp):] for inp, out in zip(inputs.input_ids, generated_ids)

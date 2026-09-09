@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "class": "guitar",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "374b6ba1b57fdf85d98798c95b48856fcaf1d45acf9950db40df1aac6d1040da",
+  "reviewed": true,
+  "elements": {
+    "body": {
+      "category": "region",
+      "weight": 26,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "neck": {
+      "category": "part",
+      "weight": 18,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "headstock": {
+      "category": "part",
+      "weight": 10,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "strings": {
+      "category": "part",
+      "weight": 10,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "fretboard": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "frets": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "sound_hole": {
+      "category": "part",
+      "weight": 12,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "bridge": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "tuning_pegs": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "pickguard": {
+      "category": "part",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0
+    }
+  },
+  "review_notes": [
+    "body part->region per the category definition.",
+    "sound_hole raised from 5 to 12; it is a strong cue in a minimal drawing."
+  ]
+}

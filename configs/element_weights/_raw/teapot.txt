@@ -1,0 +1,11 @@
+```json
+[
+    {"id": "body", "category": "region", "weight": 25},
+    {"id": "spout", "category": "part", "weight": 15},
+    {"id": "handle", "category": "part", "weight": 15},
+    {"id": "lid", "category": "part", "weight": 10},
+    {"id": "lid_knob", "category": "part", "weight": 5},
+    {"id": "spout_tip", "category": "part", "weight": 5},
+    {"id": "decorative_pattern", "category": "pattern", "weight": 10}
+]
+```

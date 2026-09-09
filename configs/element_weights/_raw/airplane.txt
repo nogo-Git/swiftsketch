@@ -1,0 +1,14 @@
+```json
+[
+    {"id": "fuselage", "category": "part", "weight": 25},
+    {"id": "wings", "category": "part", "weight": 20},
+    {"id": "tail", "category": "part", "weight": 15},
+    {"id": "vertical_stabilizer", "category": "part", "weight": 10},
+    {"id": "horizontal_stabilizers", "category": "part", "weight": 10},
+    {"id": "engines", "category": "part", "weight": 10},
+    {"id": "cockpit", "category": "part", "weight": 10},
+    {"id": "landing_gear", "category": "part", "weight": 10},
+    {"id": "windows", "category": "part", "weight": 5},
+    {"id": "nose", "category": "part", "weight": 5}
+]
+```

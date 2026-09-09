@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "class": "elephant",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "836b244607b854d5a46408d8ed2f45530d686bfb769ff499718bb9f4327524bc",
+  "reviewed": true,
+  "elements": {
+    "head": {
+      "category": "region",
+      "weight": 14,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "trunk": {
+      "category": "part",
+      "weight": 22,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "ears": {
+      "category": "part",
+      "weight": 20,
+      "include": true,
+      "raw_weight": 30.0
+    },
+    "tusks": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "body": {
+      "category": "region",
+      "weight": 12,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "legs": {
+      "category": "part",
+      "weight": 10,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "tail": {
+      "category": "part",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "toes": {
+      "category": "part",
+      "weight": 2,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "eye": {
+      "category": "part",
+      "weight": 2,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "mouth": {
+      "category": "part",
+      "weight": 2,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "wrinkles": {
+      "category": "pattern",
+      "weight": 2,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "belly": {
+      "category": "region",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0
+    }
+  },
+  "review_notes": [
+    "head part->region per the category definition.",
+    "trunk raised to the top weight; it is the defining elephant cue.",
+    "wrinkles and belly lowered; both are optional and rarely drawn."
+  ]
+}

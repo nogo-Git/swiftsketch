@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "class": "rabbit",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "521c917b205a03d101034b58ab5ed25656ad922a7e4af383fd8f4bff3065f0c9",
+  "reviewed": true,
+  "elements": {
+    "head": {
+      "category": "region",
+      "weight": 18,
+      "include": true,
+      "raw_weight": 0.0
+    },
+    "ears": {
+      "category": "part",
+      "weight": 28,
+      "include": true,
+      "raw_weight": 30.0
+    },
+    "eyes": {
+      "category": "part",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "nose": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "mouth": {
+      "category": "part",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "body": {
+      "category": "region",
+      "weight": 20,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "legs": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "tail": {
+      "category": "part",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "whiskers": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": 0.0
+    },
+    "paws": {
+      "category": "part",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "fur": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": 10.0
+    },
+    "hopping_motion": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": 0.0
+    },
+    "carrot": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": 0.0
+    }
+  },
+  "review_notes": [
+    "head was absent from the model output and had weight 0. Restored as a region with the second largest weight after ears.",
+    "fur pattern->convention; the prompt lists fur lines as a convention and no photograph has a fur region to segment.",
+    "eyes lowered from 25 to 6.",
+    "hopping_motion and carrot are not parts of the object. Kept in the convention bucket (weight 0, excluded) for lack of a 'context' value."
+  ]
+}

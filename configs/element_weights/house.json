@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "class": "house",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "bfaa5ee45082fe81d80238bdb7baa18169cfef332f117181b830542179988c72",
+  "reviewed": true,
+  "elements": {
+    "roof": {
+      "category": "part",
+      "weight": 30,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "walls": {
+      "category": "region",
+      "weight": 26,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "door": {
+      "category": "part",
+      "weight": 15,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "window": {
+      "category": "part",
+      "weight": 14,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "chimney": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "garage": {
+      "category": "part",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "door_knob": {
+      "category": "part",
+      "weight": 1,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "attic_window": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0
+    }
+  },
+  "review_notes": [
+    "walls part->region per the category definition; roof stays a part because it has its own contour and carries the recognition.",
+    "door_knob lowered to 1; it is optional and a few pixels wide."
+  ]
+}

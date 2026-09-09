@@ -1,0 +1,17 @@
+```json
+[
+    {"id": "body", "category": "region", "weight": 25},
+    {"id": "head", "category": "region", "weight": 20},
+    {"id": "tail_fin", "category": "part", "weight": 15},
+    {"id": "dorsal_fin", "category": "part", "weight": 10},
+    {"id": "pectoral_fins", "category": "part", "weight": 10},
+    {"id": "pelvic_fins", "category": "part", "weight": 10},
+    {"id": "anal_fin", "category": "part", "weight": 10},
+    {"id": "gills", "category": "part", "weight": 10},
+    {"id": "eyes", "category": "part", "weight": 10},
+    {"id": "mouth", "category": "part", "weight": 10},
+    {"id": "scales", "category": "pattern", "weight": 10},
+    {"id": "water_environment", "category": "convention", "weight": 0},
+    {"id": "markings", "category": "pattern", "weight": 10}
+]
+```

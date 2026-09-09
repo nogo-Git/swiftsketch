@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "class": "bicycle",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "29c0509df96d4561974c7e255df0cda8961cb69ef00c4050db3a9e14d00e6a33",
+  "reviewed": true,
+  "elements": {
+    "frame": {
+      "category": "part",
+      "weight": 24,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "wheel": {
+      "category": "part",
+      "weight": 26,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "handlebars": {
+      "category": "part",
+      "weight": 13,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "seat": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "pedals": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "chain": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "saddle": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "spokes": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "chainring": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "fork": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 5.0
+    }
+  },
+  "review_notes": [
+    "wheel raised above frame; the two circles are the strongest bicycle cue.",
+    "CommonSketch lists both seat and saddle for the same part. Both stay in the table so it covers the class list exactly; the noun-phrase dedup collapses them before the segmenter sees them."
+  ]
+}
