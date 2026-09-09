@@ -349,6 +349,7 @@ class SAM3SubprocessSegmenter:
         max_part_area_ratio=0.90,
         record_threshold=None,
         max_record_masks=8,
+        union_area_check=True,
     ):
         self.sam3_python = sam3_python
         self.checkpoint_path = checkpoint_path
@@ -361,6 +362,10 @@ class SAM3SubprocessSegmenter:
         # experiment can move the threshold without invoking SAM3 again.
         self.record_threshold = record_threshold
         self.max_record_masks = max(int(max_record_masks), int(max_masks_per_part))
+        # max_part_area_ratio is meant to reject an element that comes back as
+        # the whole object. Applied per mask it misses the case where several
+        # accepted masks union into the whole object.
+        self.union_area_check = bool(union_area_check)
 
         if self.debug_dir is not None:
             os.makedirs(self.debug_dir, exist_ok=True)
@@ -492,8 +497,19 @@ class SAM3SubprocessSegmenter:
 
                 record["n_instances"] = kept
                 merged_area = int(merged.sum())
+                merged_ratio = merged_area / float(fg_area)
                 record["mask_area"] = merged_area
-                record["area_ratio"] = round(merged_area / float(fg_area), 6)
+                record["area_ratio"] = round(merged_ratio, 6)
+                if (
+                    self.union_area_check
+                    and merged_ratio > self.max_part_area_ratio
+                ):
+                    record["rejected"].append({
+                        "reason": "max_part_area_ratio_union", "score": None,
+                        "area": merged_area, "area_ratio": round(merged_ratio, 6),
+                    })
+                    record["n_instances"] = 0
+                    continue
                 if merged_area > 0:
                     part_masks[part] = torch.from_numpy(merged).float()
                     record["sam3_present"] = True

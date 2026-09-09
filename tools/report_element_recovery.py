@@ -188,10 +188,26 @@ def main(argv=None):
 
     # ---- 4-stage loss decomposition -------------------------------------
     print("\nloss decomposition over the class weight table (mean of 100)")
+    verification = load_mask_verification()
     stages = defaultdict(float)
     banned = {"body"}
     for result in results:
         rows = result["elements"]
+        sent = {row["element_id"] for row in rows}
+        table = load_weight_table(result["class"])["elements"]
+        stages["excluded_unreliable"] += sum(
+            entry["weight"] for name, entry in table.items()
+            if entry["include"] and name not in sent
+            and verification.get(f"{result['class']}/{name}", {}).get("status")
+            == "unreliable"
+        )
+        stages["excluded_duplicate"] += sum(
+            entry["weight"] for name, entry in table.items()
+            if entry["include"] and name not in sent
+            and verification.get(f"{result['class']}/{name}", {}).get("status")
+            == "duplicate_of"
+        )
+        stages["sent"] += sum(r["weight"] for r in rows)
         stages["vlm_raw"] += sum(r["weight"] for r in rows if r["in_vlm_raw"])
         stages["vlm_banned"] += sum(
             r["weight"] for r in rows
@@ -199,18 +215,28 @@ def main(argv=None):
         )
         stages["detected"] += sum(r["weight"] for r in rows if r["sam3_detected"])
         stages["present"] += sum(r["weight"] for r in rows if r["sam3_present"])
-        stages["area_rejected"] += sum(
-            r["weight"] for r in rows
-            if r["sam3_detected"] and not r["sam3_present"]
-        )
+        for row in rows:
+            if row["sam3_present"] or not row["sam3_detected"]:
+                continue
+            reasons = {item["reason"] for item in row["rejected"]}
+            if "max_part_area_ratio_union" in reasons:
+                stages["area_union"] += row["weight"]
+            elif "max_part_area_ratio" in reasons:
+                stages["area_per_mask"] += row["weight"]
+            else:
+                stages["area_min"] += row["weight"]
     for key in stages:
         stages[key] /= n_images
-    print(f"  all included elements                       {WEIGHT_TOTAL:6.1f}")
-    print(f"  the VLM route would enumerate               {stages['vlm_raw']:6.1f}"
+    print(f"  all included elements                        {WEIGHT_TOTAL:6.1f}")
+    print(f"  minus verified-wrong elements                {stages['sent']:6.1f}"
+          f"   (unreliable {stages['excluded_unreliable']:.1f}, "
+          f"duplicate_of {stages['excluded_duplicate']:.1f})")
+    print(f"  the VLM route would enumerate                {stages['vlm_raw']:6.1f}"
           f"   (of the loss, {stages['vlm_banned']:.1f} is the parser's banned list)")
-    print(f"  SAM3 returns a detection (element_source=all) {stages['detected']:6.1f}")
-    print(f"  survives the area filters                   {stages['present']:6.1f}"
-          f"   (area filter removed {stages['area_rejected']:.1f})")
+    print(f"  SAM3 returns a detection                     {stages['detected']:6.1f}")
+    print(f"  survives the area filters                    {stages['present']:6.1f}"
+          f"   (per-mask {stages['area_per_mask']:.1f}, "
+          f"union {stages['area_union']:.1f}, min area {stages['area_min']:.1f})")
 
     # ---- 6. the two contrasting failure modes ---------------------------
     print("\n6. fish and guitar: the two kinds of loss")

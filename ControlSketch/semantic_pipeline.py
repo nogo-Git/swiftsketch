@@ -292,6 +292,7 @@ def _make_segmenter(args, device):
             max_part_area_ratio=getattr(args, "semantic_max_part_area_ratio", 0.90),
             record_threshold=getattr(args, "sam3_record_threshold", None),
             max_record_masks=getattr(args, "sam3_max_record_masks", 8),
+            union_area_check=bool(getattr(args, "union_area_check", True)),
         )
     if name == "grounded_sam":
         return semantic_segmenter.GroundedSAMSegmenter(

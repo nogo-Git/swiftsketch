@@ -159,6 +159,14 @@ def build_parser():
     )
     parser.add_argument("--sam3_max_record_masks", type=int, default=8)
     parser.add_argument(
+        "--union_area_check", type=parse_bool, nargs="?", const=True,
+        default=True,
+        help="apply --semantic_max_part_area_ratio to the union of an "
+             "element's masks as well as to each one. Off reproduces the "
+             "earlier behaviour, where several accepted masks could union "
+             "into the whole object.",
+    )
+    parser.add_argument(
         "--commonsketch_elements_path", default=os.path.expanduser(
             "~/sketch/sea/data/CommonSketch/metadata/commonsense_elements.json"
         ),

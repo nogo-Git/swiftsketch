@@ -9,7 +9,13 @@ import json
 from pathlib import Path
 
 from element_vocab import CONFIG_ROOT, ElementVocabulary
-from element_weight_table import is_thin, load_weight_table
+from element_weight_table import (
+    EXCLUDED_STATUSES,
+    is_thin,
+    load_mask_verification,
+    load_weight_table,
+    verification_status,
+)
 
 ELEMENT_SOURCES = ("vlm_filtered", "all", "commonsense")
 WEIGHT_SOURCES = ("vlm", "table")
@@ -61,6 +67,7 @@ def resolve_targets(
     vocabulary=None,
     weight_root=None,
     prepend_class=None,
+    verification=None,
 ):
     """Return the ordered element records to send to the segmenter.
 
@@ -68,18 +75,30 @@ def resolve_targets(
     ``commonsense`` takes the included elements of the class table.
     ``all`` takes those plus any image-specific part the VLM named that the
     table does not already cover. The VLM is never used to remove an element.
+
+    ``verification`` drops elements whose masks were inspected and found not to
+    be the named part. Pass ``{}`` to send every element regardless.
     """
     if element_source not in ELEMENT_SOURCES:
         raise ValueError(f"unknown element_source: {element_source}")
     vocabulary = vocabulary or ElementVocabulary()
     rules = rules if rules is not None else load_noun_phrase_rules()
+    verification = (
+        load_mask_verification() if verification is None else verification
+    )
     if element_source != "vlm_filtered" and table is None:
         table = load_weight_table(class_name, weight_root)
 
     targets = []
     seen = {}
 
+    excluded = []
+
     def add(element_id, source, entry=None):
+        status = verification_status(class_name, element_id, verification)
+        if status in EXCLUDED_STATUSES:
+            excluded.append((element_id, status))
+            return
         key = vocabulary.normalize(element_id, class_name)[0]
         if key in seen:
             seen[key]["source"] = (

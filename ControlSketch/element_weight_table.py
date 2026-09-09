@@ -229,13 +229,18 @@ def validate_table(table, elements=None):
 
 
 THIN_CATEGORIES = ("pattern", "convention", "context")
+DEFAULT_VERIFICATION_PATH = CONFIG_ROOT / "mask_verification.json"
+# Statuses that keep an element out of the segmenter's target set.
+EXCLUDED_STATUSES = ("unreliable", "duplicate_of")
 
 
 def is_thin(name, entry):
-    """True when the element reads as lines rather than a region in a photograph.
+    """True when the element reads as lines rather than a region.
 
-    A text-prompted segmenter rarely returns a mask for these, so their weight
-    is structurally unreachable and cannot be recovered by any allocation.
+    This marks elements a sparse line drawing should not spend strokes on, not
+    elements a segmenter cannot find. Visual inspection at threshold 0.3 showed
+    SAM3 returning accurate masks for guitar strings and bicycle spokes, so the
+    flag is a design decision about what to draw, not a physical limit.
     """
     if "thin" in entry:
         return bool(entry["thin"])
@@ -248,6 +253,20 @@ def thin_weight(table):
         entry["weight"] for name, entry in table["elements"].items()
         if is_thin(name, entry)
     )
+
+
+def load_mask_verification(path=None):
+    """Verdicts from inspecting the masks SAM3 returns, keyed 'class/element'."""
+    path = Path(path) if path else DEFAULT_VERIFICATION_PATH
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("elements", {})
+
+
+def verification_status(class_name, element_id, verification):
+    """Verdict for one element, or None when it was never inspected."""
+    row = (verification or {}).get(f"{class_name}/{element_id}")
+    return row.get("status") if row else None
 
 
 def included_elements(table):

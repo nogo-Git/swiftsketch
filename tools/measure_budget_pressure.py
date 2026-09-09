@@ -8,11 +8,13 @@ we record
 Static: reads the committed weight tables and the instance-count estimates.
 Neither the VLM nor SAM3 is called, and no image is touched.
 
-The fraction is bounded above by what a segmenter can reach. Elements marked
-``thin`` are lines rather than regions in a photograph, so no mask comes back
-for them and their weight is unreachable whatever the allocation does. The
-report prints that ceiling next to the measured value; do not read the gap as
-an allocation failure.
+``reachable_weight_fraction`` is the share of the weight left once ``thin``
+elements are set aside. thin marks lines rather than regions -- strings,
+spokes, surface markings. Visual inspection at threshold 0.3 showed SAM3
+returning accurate masks for several of them, so this ceiling is a design
+decision about what a sparse drawing should spend strokes on, not a physical
+limit on what can be segmented. Read the gap as a policy, not as an allocation
+failure.
 
 Run with conda run -n mysketch_env python tools/measure_budget_pressure.py.
 """
@@ -302,7 +304,10 @@ def main(argv=None):
             budget = subset[next(iter(classes))]["budget"]
             print(f"{total_points:3d} {beta:5.2f} {budget:4d} {cells} {mean:6.2f}")
 
-    print("\nceiling from thin elements (weight that no mask can reach)")
+    print(
+        "\nceiling from thin elements "
+        "(weight deliberately not drawn, not weight that cannot be segmented)"
+    )
     for class_name, elements in classes.items():
         thin = [item for item in elements if item["thin"]]
         thin_weight = sum(item["weight"] for item in thin)

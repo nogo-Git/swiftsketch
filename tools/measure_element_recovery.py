@@ -35,7 +35,17 @@ def build_arg_parser():
     parser.add_argument("--sam3-python", default=DEFAULT_SAM3_PYTHON)
     parser.add_argument("--sam3-checkpoint-path", default="")
     parser.add_argument("--element-source", default="all")
-    parser.add_argument("--confidence-threshold", type=float, default=0.5)
+    parser.add_argument("--confidence-threshold", type=float, default=0.3)
+    parser.add_argument(
+        "--no-union-area-check", action="store_true",
+        help="reproduce the earlier behaviour, where the area ratio was "
+             "checked per mask but not on their union",
+    )
+    parser.add_argument(
+        "--no-verification-filter", action="store_true",
+        help="send every element, including those inspected and found not to "
+             "return the named part",
+    )
     parser.add_argument(
         "--record-threshold", type=float, default=0.05,
         help="keep detections down to this score so absent elements carry one",
@@ -79,6 +89,7 @@ def measure_image(target, class_name, image_id, enumeration, args_cli, work_dir)
     targets = resolve_targets(
         class_name, args_cli.element_source,
         qwen_components=qwen, rules=load_noun_phrase_rules(),
+        verification={} if args_cli.no_verification_filter else None,
     )
     segmenter = semantic_segmenter.SAM3SubprocessSegmenter(
         sam3_python=args_cli.sam3_python,
@@ -90,6 +101,7 @@ def measure_image(target, class_name, image_id, enumeration, args_cli, work_dir)
         max_part_area_ratio=args.semantic_max_part_area_ratio,
         record_threshold=args_cli.record_threshold,
         max_record_masks=args.sam3_max_record_masks,
+        union_area_check=not args_cli.no_union_area_check,
     )
     started = time.time()
     masks, records = segmenter.segment_parts_detailed(
@@ -130,6 +142,8 @@ def measure_image(target, class_name, image_id, enumeration, args_cli, work_dir)
         "element_source": args_cli.element_source,
         "confidence_threshold": args_cli.confidence_threshold,
         "record_threshold": args_cli.record_threshold,
+        "union_area_check": not args_cli.no_union_area_check,
+        "verification_filter": not args_cli.no_verification_filter,
         "n_targets": len(targets),
         "n_present": sum(row["sam3_present"] for row in rows),
         "prepare_seconds": round(prepare_seconds, 2),

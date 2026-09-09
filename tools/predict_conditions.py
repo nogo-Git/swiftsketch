@@ -148,6 +148,8 @@ def measure_set(all_elements, subset, total_points, beta, instance_floor,
         "n_allocated": len(reached),
         "allocated_weight": allocated,
         "allocated_weight_fraction": allocated / WEIGHT_TOTAL,
+        # thin is what a sparse drawing chooses not to draw, not what the
+        # segmenter cannot find, so this denominator is a design decision.
         "allocated_of_reachable": (
             sum(item["weight"] for item in reached if not item["thin"])
             / reachable if reachable else 1.0
