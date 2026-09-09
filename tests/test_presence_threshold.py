@@ -12,6 +12,11 @@ sys.path.insert(0, str(ROOT / "ControlSketch"))
 from sweep_presence_threshold import DEFAULT_INPUT, presence_at  # noqa: E402
 
 RECOVERY_T050 = ROOT / "outputs/analysis/element_recovery_t050"
+# Both were measured on the same host, so the replay must agree exactly. The
+# current element_recovery run is on different hardware, where bf16 scores
+# shift by a few thousandths and a detection sitting on a filter boundary can
+# flip; that comparison belongs in the report, not in an exactness test.
+RECOVERY_T020 = ROOT / "outputs/analysis/element_recovery_t020"
 
 
 def detection(index, score, ok_min=True, ok_max=True):
@@ -61,7 +66,7 @@ class ReplayAgreementTests(unittest.TestCase):
     """The replay must reproduce a measurement run made at that threshold."""
 
     def test_replay_at_050_matches_the_independent_050_run(self):
-        if not RECOVERY_T050.is_dir() or not Path(DEFAULT_INPUT).is_dir():
+        if not RECOVERY_T050.is_dir() or not RECOVERY_T020.is_dir():
             self.skipTest("recovery measurements are not available on this host")
         reference = {}
         for path in sorted(RECOVERY_T050.glob("*.json")):
@@ -72,7 +77,7 @@ class ReplayAgreementTests(unittest.TestCase):
                 ] = (element["sam3_present"], element["n_instances"])
         self.assertTrue(reference)
         compared = 0
-        for path in sorted(Path(DEFAULT_INPUT).glob("*.json")):
+        for path in sorted(RECOVERY_T020.glob("*.json")):
             payload = json.loads(path.read_text(encoding="utf-8"))
             for element in payload["elements"]:
                 key = (
