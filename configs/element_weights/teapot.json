@@ -10,48 +10,56 @@
       "category": "region",
       "weight": 32,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "spout": {
       "category": "part",
       "weight": 24,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "handle": {
       "category": "part",
       "weight": 22,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "lid": {
       "category": "part",
       "weight": 12,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "lid_knob": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "spout_tip": {
       "category": "part",
       "weight": 3,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "decorative_pattern": {
       "category": "pattern",
       "weight": 3,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": true
     }
   },
   "review_notes": [
     "body part->region per the category definition.",
     "decorative_pattern lowered from 12 to 3; it is optional.",
-    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here.",
+    "thin marks elements that are lines rather than regions in a photograph. SAM3 is unlikely to return a mask for them, so their weight is structurally unreachable: read a low allocated_weight_fraction for this class as a missing reference layer, not as a failure of the allocation."
   ]
 }

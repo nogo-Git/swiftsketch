@@ -111,6 +111,75 @@ def outline_split(total_points: int, outline_budget_ratio: float):
     return int(grouped[0]), int(grouped[1])
 
 
+INSTANCE_FLOOR_MODES = ("per_instance", "per_element", "none")
+DEFAULT_INSTANCE_FLOOR = "per_element"
+
+
+def allocate_elements(
+    weights,
+    total_points: int,
+    instance_floor: str = DEFAULT_INSTANCE_FLOOR,
+    instance_counts=None,
+):
+    """Split the element budget across elements under one floor policy.
+
+    ``none``         pure largest remainder. Low-weight elements reach zero, and
+                     that selection is the point: under a tight budget the
+                     weights choose what gets drawn.
+    ``per_element``  one stroke per element before the remainder is shared. This
+                     is the historical behaviour.
+    ``per_instance`` ``n_instances`` strokes per element as a floor, shedding the
+                     lowest-weight elements while the floors overrun the budget.
+
+    Returns an integer array summing to ``total_points``.
+    """
+    weights = np.asarray(weights, dtype=np.float64)
+    if instance_floor not in INSTANCE_FLOOR_MODES:
+        raise ValueError(f"unknown instance_floor: {instance_floor}")
+    if instance_floor == "none":
+        return allocate(weights, total_points, min_per_part=0, w_thresh=np.inf)
+    if instance_floor == "per_element":
+        return allocate(weights, total_points, min_per_part=1, w_thresh=0.05)
+
+    counts = (
+        np.ones(len(weights), dtype=np.int64)
+        if instance_counts is None
+        else np.asarray(instance_counts, dtype=np.int64)
+    )
+    if counts.shape != weights.shape:
+        raise ValueError("instance_counts must match weights")
+    if np.any(counts < 1):
+        raise ValueError("instance counts must be at least one")
+
+    kept = list(range(len(weights)))
+    dropped = []
+    # Never shed the last element: the budget still has to go somewhere.
+    while len(kept) > 1 and int(counts[kept].sum()) > total_points:
+        victim = min(kept, key=lambda index: (weights[index], index))
+        kept.remove(victim)
+        dropped.append(victim)
+
+    allocation = np.zeros(len(weights), dtype=np.int32)
+    floors = counts[kept]
+    if int(floors.sum()) > total_points:
+        # One element whose instance count alone overruns the budget.
+        allocation[kept[0]] = total_points
+    else:
+        allocation[kept] = floors
+        extra = total_points - int(floors.sum())
+        if extra:
+            allocation[kept] += allocate(
+                weights[kept], extra, min_per_part=0, w_thresh=np.inf
+            )
+    if dropped:
+        warnings.warn(
+            "per_instance floors overran the budget; dropped element indices "
+            f"{sorted(dropped)}"
+        )
+    assert int(allocation.sum()) == total_points
+    return allocation
+
+
 def allocate_points_by_score(scores: np.ndarray, total_points: int) -> np.ndarray:
     """Backward-compatible unconstrained largest-remainder allocation."""
     return allocate(scores, total_points, min_per_part=0, w_thresh=np.inf)

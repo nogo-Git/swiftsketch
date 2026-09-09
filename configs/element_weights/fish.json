@@ -8,86 +8,101 @@
   "elements": {
     "body": {
       "category": "region",
-      "weight": 22,
+      "weight": 21,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "head": {
       "category": "region",
-      "weight": 10,
+      "weight": 9,
       "include": true,
-      "raw_weight": 20.0
+      "raw_weight": 20.0,
+      "thin": false
     },
     "tail_fin": {
       "category": "part",
-      "weight": 20,
+      "weight": 19,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "dorsal_fin": {
       "category": "part",
-      "weight": 12,
+      "weight": 11,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "pectoral_fins": {
       "category": "part",
       "weight": 8,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "pelvic_fins": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "anal_fin": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "gills": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "eyes": {
       "category": "part",
-      "weight": 6,
+      "weight": 10,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "mouth": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "scales": {
       "category": "pattern",
       "weight": 3,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": true
     },
     "water_environment": {
       "category": "context",
       "weight": 0,
       "include": false,
-      "raw_weight": 0.0
+      "raw_weight": 0.0,
+      "thin": true
     },
     "markings": {
       "category": "pattern",
       "weight": 3,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": true
     }
   },
   "review_notes": [
     "tail_fin and dorsal_fin raised; the paired fins and gills lowered.",
     "water_environment convention->context: it is present in the photograph but is not part of the object. Behaviour is unchanged (weight 0, excluded); only the label is corrected.",
-    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here.",
+    "eyes reverted from 6 to the model's 10. The earlier cut argued from the size of the region, not from recognition contribution. The remaining elements were rescaled in proportion to their reviewed weights, then rounded to 100 by largest remainder.",
+    "thin marks elements that are lines rather than regions in a photograph. SAM3 is unlikely to return a mask for them, so their weight is structurally unreachable: read a low allocated_weight_fraction for this class as a missing reference layer, not as a failure of the allocation."
   ]
 }

@@ -10,61 +10,71 @@
       "category": "region",
       "weight": 24,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "wings": {
       "category": "part",
       "weight": 24,
       "include": true,
-      "raw_weight": 20.0
+      "raw_weight": 20.0,
+      "thin": false
     },
     "tail": {
       "category": "part",
       "weight": 10,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "vertical_stabilizer": {
       "category": "part",
       "weight": 8,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "horizontal_stabilizers": {
       "category": "part",
       "weight": 6,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "engines": {
       "category": "part",
       "weight": 8,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "cockpit": {
       "category": "part",
       "weight": 7,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "landing_gear": {
       "category": "part",
       "weight": 6,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "windows": {
       "category": "part",
       "weight": 3,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "nose": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     }
   },
   "review_notes": [

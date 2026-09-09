@@ -1,7 +1,18 @@
-"""Measure how tight the element stroke budget is before anything is generated.
+"""How much of each class's weight mass the stroke budget can actually reach.
+
+For every (class, n, beta, instance_floor) the element budget is allocated and
+we record
+
+    allocated_weight_fraction = sum{ weight_k : n_k >= 1 } / 100
 
 Static: reads the committed weight tables and the instance-count estimates.
 Neither the VLM nor SAM3 is called, and no image is touched.
+
+The fraction is bounded above by what a segmenter can reach. Elements marked
+``thin`` are lines rather than regions in a photograph, so no mask comes back
+for them and their weight is unreachable whatever the allocation does. The
+report prints that ceiling next to the measured value; do not read the gap as
+an allocation failure.
 
 Run with conda run -n mysketch_env python tools/measure_budget_pressure.py.
 """
@@ -10,6 +21,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+import warnings
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ControlSketch"))
@@ -17,9 +29,15 @@ sys.path.insert(0, str(ROOT / "ControlSketch"))
 from element_analysis_common import write_csv  # noqa: E402
 from element_weight_table import (  # noqa: E402
     DEFAULT_WEIGHT_ROOT,
+    WEIGHT_TOTAL,
+    is_thin,
     load_weight_table,
 )
-from semantic_init import outline_split  # noqa: E402
+from semantic_init import (  # noqa: E402
+    INSTANCE_FLOOR_MODES,
+    allocate_elements,
+    outline_split,
+)
 
 DEFAULT_CLASSES = (
     "airplane", "bicycle", "elephant", "fish", "flower",
@@ -28,6 +46,8 @@ DEFAULT_CLASSES = (
 DEFAULT_INSTANCES = ROOT / "configs/element_instances.json"
 DEFAULT_OUTPUT = ROOT / "outputs/analysis/budget_pressure.csv"
 STROKE_COUNTS = (16, 24, 32)
+BETAS = (0.5, 0.35, 0.2)
+THIN_NOTE_THRESHOLD = 5
 
 
 def build_arg_parser():
@@ -37,15 +57,15 @@ def build_arg_parser():
     parser.add_argument("--instances", default=str(DEFAULT_INSTANCES))
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
     parser.add_argument(
-        "--outline-budget-ratio", type=float, default=0.5,
-        help="beta: the share of the stroke budget reserved for the outline",
+        "--stroke-counts", nargs="+", type=int, default=list(STROKE_COUNTS)
+    )
+    parser.add_argument("--betas", nargs="+", type=float, default=list(BETAS))
+    parser.add_argument(
+        "--instance-floors", nargs="+", default=list(INSTANCE_FLOOR_MODES)
     )
     parser.add_argument(
         "--max-masks-per-part", type=int, default=4,
-        help="cap SAM3 applies per noun phrase; bounds the achievable n_instances",
-    )
-    parser.add_argument(
-        "--stroke-counts", nargs="+", type=int, default=list(STROKE_COUNTS)
+        help="cap SAM3 applies per noun phrase; bounds the usable n_instances",
     )
     return parser
 
@@ -55,162 +75,164 @@ def element_budget(total_points, beta):
     return outline_split(total_points, beta)[1]
 
 
-def drop_for_budget(elements, budget):
-    """Task 3's rule: shed the lowest-weight elements until the floors fit."""
-    kept = list(elements)
-    dropped = []
-    while kept and sum(item["instances"] for item in kept) > budget:
-        victim = min(kept, key=lambda item: (item["weight"], item["element"]))
-        kept.remove(victim)
-        dropped.append(victim["element"])
-    return kept, dropped
-
-
-def class_rows(class_name, weight_root, instance_counts, args):
+def load_class(class_name, weight_root, instance_counts, max_masks_per_part):
     table = load_weight_table(class_name, weight_root)
     counts = instance_counts[class_name]
     missing = [name for name in table["elements"] if name not in counts]
     if missing:
         raise KeyError(f"no instance estimate for {class_name}: {missing}")
-    included = [
+    return [
         {
             "element": name,
             "weight": entry["weight"],
-            "instances": counts[name],
-            "instances_capped": min(counts[name], args.max_masks_per_part),
+            "instances": min(counts[name], max_masks_per_part),
+            "thin": is_thin(name, entry),
         }
         for name, entry in table["elements"].items() if entry["include"]
     ]
-    row = {
-        "class_name": class_name,
-        "n_elements_total": len(table["elements"]),
-        "n_elements_included": len(included),
-        "sum_instances": sum(item["instances"] for item in included),
-        "sum_instances_capped": sum(item["instances_capped"] for item in included),
+
+
+def measure(elements, total_points, beta, instance_floor):
+    budget = element_budget(total_points, beta)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        allocation = allocate_elements(
+            [item["weight"] for item in elements],
+            budget,
+            instance_floor=instance_floor,
+            instance_counts=[item["instances"] for item in elements],
+        )
+    reached = [
+        item for item, count in zip(elements, allocation) if int(count) >= 1
+    ]
+    missed = [
+        item["element"] for item, count in zip(elements, allocation)
+        if int(count) < 1
+    ]
+    reachable = sum(item["weight"] for item in elements if not item["thin"])
+    return {
+        "budget": budget,
+        "n_allocated": len(reached),
+        "allocated_weight": sum(item["weight"] for item in reached),
+        "allocated_weight_fraction": (
+            sum(item["weight"] for item in reached) / WEIGHT_TOTAL
+        ),
+        "reachable_weight_fraction": reachable / WEIGHT_TOTAL,
+        "unallocated_elements": "|".join(missed),
     }
-    for total_points in args.stroke_counts:
-        budget = element_budget(total_points, args.outline_budget_ratio)
-        row[f"budget_{total_points}"] = budget
-        row[f"deficit_{total_points}"] = row["sum_instances"] - budget
-        row[f"deficit_capped_{total_points}"] = (
-            row["sum_instances_capped"] - budget
-        )
-        # One stroke per element, ignoring instances: the weakest requirement.
-        row[f"deficit_elements_{total_points}"] = (
-            row["n_elements_included"] - budget
-        )
-    smallest = min(args.stroke_counts)
-    budget = element_budget(smallest, args.outline_budget_ratio)
-    _, dropped = drop_for_budget(included, budget)
-    _, dropped_capped = drop_for_budget(
-        [dict(item, instances=item["instances_capped"]) for item in included],
-        budget,
-    )
-    row[f"dropped_at_{smallest}"] = "|".join(dropped)
-    row[f"n_dropped_at_{smallest}"] = len(dropped)
-    row[f"dropped_capped_at_{smallest}"] = "|".join(dropped_capped)
-    row[f"n_dropped_capped_at_{smallest}"] = len(dropped_capped)
-    row["dropped_weight_sum"] = sum(
-        item["weight"] for item in included if item["element"] in set(dropped)
-    )
-    return row, included
-
-
-def largest_feasible_beta(rows_by_class, stroke_counts, key="sum_instances"):
-    """Exact largest outline share that still leaves room for every floor.
-
-    Returns ``{n: (beta, binding_class, needed)}`` with ``beta`` None when even
-    the whole budget is too small.
-    """
-    binding = max(rows_by_class, key=lambda row: row[key])
-    needed = binding[key]
-    results = {}
-    for total_points in stroke_counts:
-        beta = (
-            (total_points - needed) / total_points
-            if needed <= total_points else None
-        )
-        results[total_points] = (beta, binding["class_name"], needed)
-    return results
 
 
 def main(argv=None):
     args = build_arg_parser().parse_args(argv)
     instance_counts = json.loads(Path(args.instances).read_text(encoding="utf-8"))
+    classes = {
+        class_name: load_class(
+            class_name, args.weight_root, instance_counts, args.max_masks_per_part
+        )
+        for class_name in args.classes
+    }
+
     rows = []
-    details = {}
-    for class_name in args.classes:
-        row, included = class_rows(
-            class_name, args.weight_root, instance_counts, args
-        )
-        rows.append(row)
-        details[class_name] = included
-
+    for class_name, elements in classes.items():
+        thin_weight = sum(item["weight"] for item in elements if item["thin"])
+        for instance_floor in args.instance_floors:
+            for total_points in args.stroke_counts:
+                for beta in args.betas:
+                    result = measure(
+                        elements, total_points, beta, instance_floor
+                    )
+                    rows.append({
+                        "class_name": class_name,
+                        "instance_floor": instance_floor,
+                        "n": total_points,
+                        "beta": beta,
+                        "n_elements_included": len(elements),
+                        "thin_weight": thin_weight,
+                        **result,
+                    })
     write_csv(args.output, rows)
-    print(f"wrote {args.output}")
 
-    beta = args.outline_budget_ratio
-    print(f"\nbeta = {beta} (outline share), instance counts are estimates")
-    header = (
-        f"{'class':10s} {'inc':>3s} {'sumI':>4s} {'cap':>4s} "
-        + " ".join(f"{'b' + str(n):>5s} {'d' + str(n):>4s}" for n in args.stroke_counts)
+    summary_path = Path(args.output).with_name(
+        Path(args.output).stem + "_summary.csv"
     )
-    print(header)
-    for row in rows:
-        cells = " ".join(
-            f"{row['budget_' + str(n)]:5d} {row['deficit_' + str(n)]:4d}"
-            for n in args.stroke_counts
-        )
-        print(
-            f"{row['class_name']:10s} {row['n_elements_included']:3d} "
-            f"{row['sum_instances']:4d} {row['sum_instances_capped']:4d} {cells}"
-        )
+    summary = []
+    for instance_floor in args.instance_floors:
+        for total_points in args.stroke_counts:
+            for beta in args.betas:
+                subset = [
+                    row for row in rows
+                    if row["instance_floor"] == instance_floor
+                    and row["n"] == total_points and row["beta"] == beta
+                ]
+                summary.append({
+                    "instance_floor": instance_floor,
+                    "n": total_points,
+                    "beta": beta,
+                    "budget": subset[0]["budget"],
+                    "mean_allocated_weight_fraction": (
+                        sum(row["allocated_weight_fraction"] for row in subset)
+                        / len(subset)
+                    ),
+                    "mean_reachable_weight_fraction": (
+                        sum(row["reachable_weight_fraction"] for row in subset)
+                        / len(subset)
+                    ),
+                    "min_allocated_weight_fraction": min(
+                        row["allocated_weight_fraction"] for row in subset
+                    ),
+                    "worst_class": min(
+                        subset, key=lambda row: row["allocated_weight_fraction"]
+                    )["class_name"],
+                })
+    write_csv(summary_path, summary)
+    print(f"wrote {args.output}")
+    print(f"wrote {summary_path}")
 
-    for total_points in args.stroke_counts:
-        over = [
-            row["class_name"] for row in rows
-            if row[f"deficit_{total_points}"] > 0
-        ]
-        over_capped = [
-            row["class_name"] for row in rows
-            if row[f"deficit_capped_{total_points}"] > 0
-        ]
-        print(
-            f"\nn={total_points}: deficit > 0 in {len(over)}/{len(rows)} classes "
-            f"({', '.join(over) or 'none'})"
-        )
-        print(
-            f"          with the SAM3 cap of {args.max_masks_per_part}: "
-            f"{len(over_capped)}/{len(rows)} ({', '.join(over_capped) or 'none'})"
-        )
-
-    smallest = min(args.stroke_counts)
-    print(f"\ndropped at n={smallest}, beta={beta}:")
-    for row in rows:
-        print(
-            f"  {row['class_name']:10s} "
-            f"{row[f'n_dropped_at_{smallest}']:2d} dropped "
-            f"(weight {row['dropped_weight_sum']:3d}): "
-            f"{row[f'dropped_at_{smallest}'].replace('|', ', ') or '-'}"
-        )
-
-    print("\nlargest beta with no deficit in any class (exact):")
-    for key, label in (
-        ("sum_instances", "estimated"),
-        ("sum_instances_capped", f"capped@{args.max_masks_per_part}"),
-        ("n_elements_included", "1 per elem"),
-    ):
-        feasible = largest_feasible_beta(rows, args.stroke_counts, key=key)
-        for total_points, (beta, binding, needed) in feasible.items():
-            print(
-                f"  {label:12s} n={total_points:2d}: "
-                + (
-                    f"beta <= {beta:.4f}"
-                    if beta is not None
-                    else "impossible, even beta = 0"
+    print("\nallocated_weight_fraction by class (rows: n x beta)")
+    for instance_floor in args.instance_floors:
+        print(f"\ninstance_floor = {instance_floor}")
+        header = f"{'n':>3s} {'beta':>5s} {'bud':>4s} " + " ".join(
+            f"{name[:8]:>8s}" for name in classes
+        ) + f" {'mean':>6s}"
+        print(header)
+        for total_points in args.stroke_counts:
+            for beta in args.betas:
+                subset = {
+                    row["class_name"]: row for row in rows
+                    if row["instance_floor"] == instance_floor
+                    and row["n"] == total_points and row["beta"] == beta
+                }
+                cells = " ".join(
+                    f"{subset[name]['allocated_weight_fraction']:8.2f}"
+                    for name in classes
                 )
-                + f"   (binding: {binding} needs {needed})"
+                mean = sum(
+                    row["allocated_weight_fraction"] for row in subset.values()
+                ) / len(subset)
+                budget = subset[next(iter(classes))]["budget"]
+                print(
+                    f"{total_points:3d} {beta:5.2f} {budget:4d} {cells} {mean:6.2f}"
+                )
+
+    print("\nceiling from thin elements (weight that no mask can reach)")
+    for class_name, elements in classes.items():
+        thin = [item for item in elements if item["thin"]]
+        thin_weight = sum(item["weight"] for item in thin)
+        if thin_weight >= THIN_NOTE_THRESHOLD:
+            print(
+                f"  {class_name:10s} ceiling {1 - thin_weight / WEIGHT_TOTAL:.2f} "
+                f"— {thin_weight} of the weight sits on "
+                f"{', '.join(item['element'] for item in thin)}. "
+                "A low fraction here is a missing reference layer, not a "
+                "failed allocation."
             )
+    below = [
+        name for name, elements in classes.items()
+        if 0 < sum(item["weight"] for item in elements if item["thin"])
+        < THIN_NOTE_THRESHOLD
+    ]
+    if below:
+        print(f"  minor thin weight, no ceiling note: {', '.join(below)}")
     return 0
 
 

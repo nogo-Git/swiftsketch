@@ -10,79 +10,92 @@
       "category": "region",
       "weight": 14,
       "include": true,
-      "raw_weight": 0.0
+      "raw_weight": 0.0,
+      "thin": false
     },
     "ears": {
       "category": "part",
       "weight": 22,
       "include": true,
-      "raw_weight": 30.0
+      "raw_weight": 30.0,
+      "thin": false
     },
     "eyes": {
       "category": "part",
       "weight": 25,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "nose": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "mouth": {
       "category": "part",
       "weight": 3,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "body": {
       "category": "region",
       "weight": 16,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "legs": {
       "category": "part",
       "weight": 6,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "tail": {
       "category": "part",
       "weight": 5,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "whiskers": {
       "category": "convention",
       "weight": 0,
       "include": false,
-      "raw_weight": 0.0
+      "raw_weight": 0.0,
+      "thin": true
     },
     "paws": {
       "category": "part",
       "weight": 5,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "fur": {
       "category": "convention",
       "weight": 0,
       "include": false,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": true
     },
     "hopping_motion": {
       "category": "convention",
       "weight": 0,
       "include": false,
-      "raw_weight": 0.0
+      "raw_weight": 0.0,
+      "thin": true
     },
     "carrot": {
       "category": "context",
       "weight": 0,
       "include": false,
-      "raw_weight": 0.0
+      "raw_weight": 0.0,
+      "thin": true
     }
   },
   "review_notes": [
@@ -90,6 +103,7 @@
     "fur pattern->convention; the prompt lists fur lines as a convention and no photograph has a fur region to segment.",
     "carrot convention->context: it is present in the photograph but is not part of the object. Behaviour is unchanged (weight 0, excluded); only the label is corrected.",
     "eyes reverted from 6 to the model's 25. The earlier cut argued from the size of the region, not from recognition contribution. The remaining elements were rescaled in proportion to their reviewed weights, which preserves every other review decision's relative order, then rounded to 100 by largest remainder.",
-    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here.",
+    "thin marks elements that are lines rather than regions in a photograph. SAM3 is unlikely to return a mask for them, so their weight is structurally unreachable: read a low allocated_weight_fraction for this class as a missing reference layer, not as a failure of the allocation."
   ]
 }

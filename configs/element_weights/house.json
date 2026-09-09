@@ -10,49 +10,57 @@
       "category": "part",
       "weight": 30,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "walls": {
       "category": "region",
       "weight": 26,
       "include": true,
-      "raw_weight": 20.0
+      "raw_weight": 20.0,
+      "thin": false
     },
     "door": {
       "category": "part",
       "weight": 15,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "window": {
       "category": "part",
       "weight": 14,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "chimney": {
       "category": "part",
       "weight": 7,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "garage": {
       "category": "part",
       "weight": 3,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "door_knob": {
       "category": "part",
       "weight": 1,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "attic_window": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     }
   },
   "review_notes": [

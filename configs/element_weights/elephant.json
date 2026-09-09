@@ -8,81 +8,95 @@
   "elements": {
     "head": {
       "category": "region",
-      "weight": 14,
+      "weight": 13,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "trunk": {
       "category": "part",
-      "weight": 22,
+      "weight": 21,
       "include": true,
-      "raw_weight": 20.0
+      "raw_weight": 20.0,
+      "thin": false
     },
     "ears": {
       "category": "part",
-      "weight": 20,
+      "weight": 19,
       "include": true,
-      "raw_weight": 30.0
+      "raw_weight": 30.0,
+      "thin": false
     },
     "tusks": {
       "category": "part",
       "weight": 8,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "body": {
       "category": "region",
       "weight": 12,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "legs": {
       "category": "part",
       "weight": 10,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "tail": {
       "category": "part",
       "weight": 3,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "toes": {
       "category": "part",
       "weight": 2,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "eye": {
       "category": "part",
-      "weight": 2,
+      "weight": 5,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "mouth": {
       "category": "part",
       "weight": 2,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "wrinkles": {
       "category": "pattern",
       "weight": 2,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": true
     },
     "belly": {
       "category": "region",
       "weight": 3,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     }
   },
   "review_notes": [
     "head part->region per the category definition.",
     "trunk raised to the top weight; it is the defining elephant cue.",
     "wrinkles and belly lowered; both are optional and rarely drawn.",
-    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here.",
+    "eye reverted from 2 to the model's 5. The earlier cut argued from the size of the region, not from recognition contribution. The remaining elements were rescaled in proportion to their reviewed weights, then rounded to 100 by largest remainder.",
+    "thin marks elements that are lines rather than regions in a photograph. SAM3 is unlikely to return a mask for them, so their weight is structurally unreachable: read a low allocated_weight_fraction for this class as a missing reference layer, not as a failure of the allocation."
   ]
 }

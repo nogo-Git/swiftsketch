@@ -10,66 +10,77 @@
       "category": "region",
       "weight": 26,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "neck": {
       "category": "part",
       "weight": 18,
       "include": true,
-      "raw_weight": 20.0
+      "raw_weight": 20.0,
+      "thin": false
     },
     "headstock": {
       "category": "part",
       "weight": 10,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "strings": {
       "category": "part",
       "weight": 10,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": true
     },
     "fretboard": {
       "category": "part",
       "weight": 8,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "frets": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": true
     },
     "sound_hole": {
       "category": "part",
       "weight": 12,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "bridge": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "tuning_pegs": {
       "category": "part",
       "weight": 5,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "pickguard": {
       "category": "part",
       "weight": 3,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     }
   },
   "review_notes": [
     "body part->region per the category definition.",
     "sound_hole raised from 5 to 12; it is a strong cue in a minimal drawing.",
-    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here.",
+    "thin marks elements that are lines rather than regions in a photograph. SAM3 is unlikely to return a mask for them, so their weight is structurally unreachable: read a low allocated_weight_fraction for this class as a missing reference layer, not as a failure of the allocation."
   ]
 }

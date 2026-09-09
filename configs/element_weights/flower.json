@@ -10,54 +10,63 @@
       "category": "part",
       "weight": 34,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "stem": {
       "category": "part",
       "weight": 20,
       "include": true,
-      "raw_weight": 20.0
+      "raw_weight": 20.0,
+      "thin": false
     },
     "center": {
       "category": "part",
       "weight": 18,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "leaf": {
       "category": "part",
       "weight": 12,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "sepal": {
       "category": "part",
       "weight": 6,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "bud": {
       "category": "part",
       "weight": 5,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "stamen": {
       "category": "part",
       "weight": 5,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "ground": {
       "category": "context",
       "weight": 0,
       "include": false,
-      "raw_weight": 0.0
+      "raw_weight": 0.0,
+      "thin": true
     }
   },
   "review_notes": [
     "petal raised; it dominates a minimal flower drawing.",
     "ground convention->context: it is present in the photograph but is not part of the object. Behaviour is unchanged (weight 0, excluded); only the label is corrected.",
-    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here.",
+    "thin marks elements that are lines rather than regions in a photograph. SAM3 is unlikely to return a mask for them, so their weight is structurally unreachable: read a low allocated_weight_fraction for this class as a missing reference layer, not as a failure of the allocation."
   ]
 }

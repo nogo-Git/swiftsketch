@@ -10,66 +10,77 @@
       "category": "part",
       "weight": 24,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "wheel": {
       "category": "part",
       "weight": 26,
       "include": true,
-      "raw_weight": 20.0
+      "raw_weight": 20.0,
+      "thin": false
     },
     "handlebars": {
       "category": "part",
       "weight": 13,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "seat": {
       "category": "part",
       "weight": 8,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "pedals": {
       "category": "part",
       "weight": 7,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "chain": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": true
     },
     "saddle": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "spokes": {
       "category": "part",
       "weight": 5,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": true
     },
     "chainring": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "fork": {
       "category": "part",
       "weight": 5,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     }
   },
   "review_notes": [
     "wheel raised above frame; the two circles are the strongest bicycle cue.",
     "CommonSketch lists both seat and saddle for the same part. Both stay in the table so it covers the class list exactly; the noun-phrase dedup collapses them before the segmenter sees them.",
-    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here."
+    "weight expresses recognition contribution only. Size correction belongs to the alpha contour-length normalisation in Task 4, so it is not folded into the weights here.",
+    "thin marks elements that are lines rather than regions in a photograph. SAM3 is unlikely to return a mask for them, so their weight is structurally unreachable: read a low allocated_weight_fraction for this class as a missing reference layer, not as a failure of the allocation."
   ]
 }

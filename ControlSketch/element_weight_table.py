@@ -228,6 +228,28 @@ def validate_table(table, elements=None):
     return problems
 
 
+THIN_CATEGORIES = ("pattern", "convention", "context")
+
+
+def is_thin(name, entry):
+    """True when the element reads as lines rather than a region in a photograph.
+
+    A text-prompted segmenter rarely returns a mask for these, so their weight
+    is structurally unreachable and cannot be recovered by any allocation.
+    """
+    if "thin" in entry:
+        return bool(entry["thin"])
+    return entry.get("category") in THIN_CATEGORIES
+
+
+def thin_weight(table):
+    """Share of the class weight that sits on line-like elements, in percent."""
+    return sum(
+        entry["weight"] for name, entry in table["elements"].items()
+        if is_thin(name, entry)
+    )
+
+
 def included_elements(table):
     """Element ids the table sends to the segmenter, in table order."""
     return [

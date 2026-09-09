@@ -10,73 +10,85 @@
       "category": "region",
       "weight": 14,
       "include": true,
-      "raw_weight": 0.0
+      "raw_weight": 0.0,
+      "thin": false
     },
     "ears": {
       "category": "part",
       "weight": 6,
       "include": true,
-      "raw_weight": 30.0
+      "raw_weight": 30.0,
+      "thin": false
     },
     "eyes": {
       "category": "part",
       "weight": 25,
       "include": true,
-      "raw_weight": 25.0
+      "raw_weight": 25.0,
+      "thin": false
     },
     "muzzle": {
       "category": "part",
       "weight": 5,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "nostrils": {
       "category": "part",
       "weight": 2,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "neck": {
       "category": "part",
       "weight": 11,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "body": {
       "category": "region",
       "weight": 12,
       "include": true,
-      "raw_weight": 15.0
+      "raw_weight": 15.0,
+      "thin": false
     },
     "legs": {
       "category": "part",
       "weight": 14,
       "include": true,
-      "raw_weight": 10.0
+      "raw_weight": 10.0,
+      "thin": false
     },
     "hooves": {
       "category": "part",
       "weight": 3,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "tail": {
       "category": "part",
       "weight": 4,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     },
     "mane": {
       "category": "part",
       "weight": 3,
       "include": true,
-      "raw_weight": 0.0
+      "raw_weight": 0.0,
+      "thin": false
     },
     "mouth": {
       "category": "part",
       "weight": 1,
       "include": true,
-      "raw_weight": 5.0
+      "raw_weight": 5.0,
+      "thin": false
     }
   },
   "review_notes": [
