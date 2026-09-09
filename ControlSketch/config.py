@@ -170,6 +170,13 @@ def build_parser():
              "lowest-weight elements when those floors overrun the budget.",
     )
     parser.add_argument(
+        "--weight_threshold", type=float, default=0.05,
+        help="normalised weight an element needs before it is granted a floor. "
+             "Only --instance_floor per_element uses it; none hands out no "
+             "floors and per_instance takes its floors from the instance "
+             "counts. The remainder is always shared over every element.",
+    )
+    parser.add_argument(
         "--instance_placement", choices=["proportional", "top_k"],
         default="proportional",
         help="how one element's strokes spread over the contours of its mask. "

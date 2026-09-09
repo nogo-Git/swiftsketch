@@ -629,6 +629,10 @@ class Painter(torch.nn.Module):
                     self.args, "instance_placement",
                     semantic_init.DEFAULT_INSTANCE_PLACEMENT,
                 ),
+                weight_threshold=float(getattr(
+                    self.args, "weight_threshold",
+                    semantic_init.DEFAULT_WEIGHT_THRESHOLD,
+                )),
             )
 
             if result is not None:

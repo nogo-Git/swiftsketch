@@ -13,16 +13,17 @@ sys.path.insert(0, str(ROOT / "ControlSketch"))
 
 from semantic_init import (
     DEFAULT_INSTANCE_FLOOR,
+    DEFAULT_WEIGHT_THRESHOLD,
     INSTANCE_FLOOR_MODES,
     allocate,
     allocate_elements,
 )
 
 
-def _allocate(weights, total, mode, counts=None):
+def _allocate(weights, total, mode, counts=None, threshold=DEFAULT_WEIGHT_THRESHOLD):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        return allocate_elements(weights, total, mode, counts)
+        return allocate_elements(weights, total, mode, counts, threshold)
 
 
 class AllocationInvariantTests(unittest.TestCase):
@@ -87,6 +88,47 @@ class PerElementTests(unittest.TestCase):
             allocate_elements([50, 30, 20], 6),
             allocate([50, 30, 20], 6, min_per_part=1, w_thresh=0.05),
         )
+
+
+class WeightThresholdTests(unittest.TestCase):
+    """The threshold gates floors only, so two modes cannot see it at all."""
+
+    # eighty per cent on one element pushes the rest under any sane threshold.
+    WEIGHTS = [80, 10, 6, 4]
+    COUNTS = [1, 1, 1, 1]
+
+    def test_the_default_is_the_historical_value(self):
+        self.assertEqual(DEFAULT_WEIGHT_THRESHOLD, 0.05)
+
+    def test_no_floor_mode_ignores_the_threshold_entirely(self):
+        for total in range(1, 30):
+            with self.subTest(total=total):
+                np.testing.assert_array_equal(
+                    _allocate(self.WEIGHTS, total, "none", threshold=0.05),
+                    _allocate(self.WEIGHTS, total, "none", threshold=0.0),
+                )
+
+    def test_per_instance_ignores_the_threshold_entirely(self):
+        for total in range(1, 30):
+            with self.subTest(total=total):
+                np.testing.assert_array_equal(
+                    _allocate(
+                        self.WEIGHTS, total, "per_instance", self.COUNTS, 0.05
+                    ),
+                    _allocate(
+                        self.WEIGHTS, total, "per_instance", self.COUNTS, 0.0
+                    ),
+                )
+
+    def test_per_element_grants_a_floor_to_light_elements_only_at_zero(self):
+        floored = _allocate(self.WEIGHTS, 4, "per_element", threshold=0.05)
+        self.assertEqual(int(floored[3]), 0)
+        opened = _allocate(self.WEIGHTS, 4, "per_element", threshold=0.0)
+        self.assertTrue((opened >= 1).all())
+
+    def test_a_negative_threshold_is_rejected(self):
+        with self.assertRaises(ValueError):
+            allocate_elements([1.0], 4, "per_element", None, -0.1)
 
 
 class PerInstanceTests(unittest.TestCase):

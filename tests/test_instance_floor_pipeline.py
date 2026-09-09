@@ -13,6 +13,7 @@ import config  # noqa: E402
 from semantic_init import (  # noqa: E402
     DEFAULT_INSTANCE_FLOOR,
     DEFAULT_INSTANCE_PLACEMENT,
+    DEFAULT_WEIGHT_THRESHOLD,
     allocate,
     allocate_instances,
     build_semantic_initial_points,
@@ -33,6 +34,8 @@ class DefaultsTests(unittest.TestCase):
         self.assertEqual(args.instance_floor, "per_element")
         self.assertEqual(args.instance_placement, "proportional")
         self.assertEqual(args.outline_budget_ratio, 0.5)
+        self.assertEqual(args.weight_threshold, DEFAULT_WEIGHT_THRESHOLD)
+        self.assertEqual(args.weight_threshold, 0.05)
 
 
 class AllocateInstancesTests(unittest.TestCase):
@@ -57,6 +60,22 @@ class AllocateInstancesTests(unittest.TestCase):
         self.assertTrue((allocation >= 1).all())
         self.assertEqual(int(allocation.sum()), 8)
         self.assertEqual(int(allocation[0]), int(allocation.max()))
+
+    def test_top_k_is_not_an_instance_level_floor(self):
+        """k < m must leave the shortest m - k contours with nothing."""
+        for k in range(1, len(self.SIZES)):
+            with self.subTest(k=k):
+                allocation = allocate_instances(self.SIZES, k, "top_k")
+                np.testing.assert_array_equal(
+                    allocation, [1] * k + [0] * (len(self.SIZES) - k)
+                )
+
+    def test_top_k_spreads_only_the_surplus_by_length(self):
+        """k > m gives one each, then shares k - m in proportion to length."""
+        sizes = [100.0, 60.0, 30.0, 10.0]
+        allocation = allocate_instances(sizes, 14, "top_k")
+        surplus = allocate(sizes, 14 - len(sizes), min_per_part=0, w_thresh=np.inf)
+        np.testing.assert_array_equal(allocation, np.array([1, 1, 1, 1]) + surplus)
 
     def test_an_unknown_mode_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -95,6 +114,7 @@ class InitialiserTests(unittest.TestCase):
                     total_points,
                     instance_floor="per_element",
                     instance_placement="proportional",
+                    weight_threshold=0.05,
                 )
                 np.testing.assert_array_equal(base, explicit)
                 self.assertEqual(base_parts, explicit_parts)

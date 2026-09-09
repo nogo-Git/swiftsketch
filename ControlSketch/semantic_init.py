@@ -113,6 +113,7 @@ def outline_split(total_points: int, outline_budget_ratio: float):
 
 INSTANCE_FLOOR_MODES = ("per_instance", "per_element", "none")
 DEFAULT_INSTANCE_FLOOR = "per_element"
+DEFAULT_WEIGHT_THRESHOLD = 0.05
 
 
 def allocate_elements(
@@ -120,6 +121,7 @@ def allocate_elements(
     total_points: int,
     instance_floor: str = DEFAULT_INSTANCE_FLOOR,
     instance_counts=None,
+    weight_threshold: float = DEFAULT_WEIGHT_THRESHOLD,
 ):
     """Split the element budget across elements under one floor policy.
 
@@ -131,15 +133,25 @@ def allocate_elements(
     ``per_instance`` ``n_instances`` strokes per element as a floor, shedding the
                      lowest-weight elements while the floors overrun the budget.
 
+    ``weight_threshold`` is the normalised weight an element needs before it is
+    granted a floor at all. It therefore bites in ``per_element`` only: ``none``
+    hands out no floors, and ``per_instance`` sets its floors from the instance
+    counts. In every mode the remainder is shared over all elements regardless
+    of the threshold.
+
     Returns an integer array summing to ``total_points``.
     """
     weights = np.asarray(weights, dtype=np.float64)
     if instance_floor not in INSTANCE_FLOOR_MODES:
         raise ValueError(f"unknown instance_floor: {instance_floor}")
+    if weight_threshold < 0:
+        raise ValueError("weight_threshold must be non-negative")
     if instance_floor == "none":
         return allocate(weights, total_points, min_per_part=0, w_thresh=np.inf)
     if instance_floor == "per_element":
-        return allocate(weights, total_points, min_per_part=1, w_thresh=0.05)
+        return allocate(
+            weights, total_points, min_per_part=1, w_thresh=weight_threshold
+        )
 
     counts = (
         np.ones(len(weights), dtype=np.int64)
@@ -188,10 +200,12 @@ def allocate_instances(sizes, total_points: int, instance_placement: str):
     """Spread one element's strokes over the contours its mask breaks into.
 
     ``proportional``  strokes in proportion to contour length. Historical.
-    ``top_k``         one stroke each to the largest contours, largest first,
-                      leaving the smallest uncovered when there are not enough
-                      strokes to go round. Only once every contour holds a
-                      stroke does the remainder spread by length.
+    ``top_k``         with ``k`` strokes over ``m`` contours, the longest
+                      ``min(k, m)`` contours take one stroke each. When ``k <
+                      m`` the remaining ``m - k`` contours stay uncovered, which
+                      is the intended graceful degradation. When ``k > m`` the
+                      surplus ``k - m`` spreads by length. This is not an
+                      instance-level floor: no contour is guaranteed a stroke.
 
     Contours are ranked by length rather than area: removing the stretch that
     overlaps the object outline leaves open runs, for which area is undefined.
@@ -491,6 +505,7 @@ def build_semantic_initial_points(
     instance_floor: str = DEFAULT_INSTANCE_FLOOR,
     instance_counts: Optional[Dict[str, int]] = None,
     instance_placement: str = DEFAULT_INSTANCE_PLACEMENT,
+    weight_threshold: float = DEFAULT_WEIGHT_THRESHOLD,
 ) -> Optional[Tuple[np.ndarray, np.ndarray]]:
     target_size = (canvas_height, canvas_width)
     foreground_mask = _mask_to_numpy(mask, target_size)
@@ -602,12 +617,14 @@ def build_semantic_initial_points(
                 [part_order[index] for index in semantic_indices],
                 instance_counts,
             ),
+            weight_threshold=weight_threshold,
         )
     else:
         part_allocations = allocate_elements(
             part_weights, total_points,
             instance_floor=instance_floor,
             instance_counts=_instance_count_array(part_order, instance_counts),
+            weight_threshold=weight_threshold,
         )
     allocations = np.zeros(len(regions), dtype=np.int32)
     for part, part_count in zip(part_order, part_allocations):
