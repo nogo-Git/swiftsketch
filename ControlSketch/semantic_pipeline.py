@@ -382,6 +382,11 @@ def _cache_info(payload, cache, enumeration, cache_hit):
             payload.get("vlm_parts", payload.get("parts", []))
         ),
         "cache_hash": cache.cache_hash,
+        # Surfaced at the top level so the analysis scripts need not reach into
+        # the condition dict; a twelve-hour run is expensive to repeat.
+        "segmentation_key": cache.segmentation_key,
+        "element_source": condition.get("element_source", "vlm_filtered"),
+        "weight_source": condition.get("weight_source", "vlm"),
         "parts": raw_parts,
         "sam_dropped_parts": list(payload.get("sam_dropped_parts", [])),
         "vlm_fallback": bool(payload.get("vlm_fallback", False)),

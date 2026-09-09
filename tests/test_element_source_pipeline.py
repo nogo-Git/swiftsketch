@@ -175,9 +175,15 @@ class PipelineElementSourceTests(unittest.TestCase):
                 self.assertTrue(all(0.0 <= value <= 1.0 for value in weights))
 
     def test_the_condition_is_recorded_for_the_cache(self):
-        _, _, _, info = self._run(element_source="all", weight_source="table")
+        _, _, cache, info = self._run(
+            element_source="all", weight_source="table"
+        )
         self.assertEqual(info["condition"]["element_source"], "all")
         self.assertEqual(info["condition"]["weight_source"], "table")
+        # Also at the top level, where meta.json and the analysis scripts read.
+        self.assertEqual(info["element_source"], "all")
+        self.assertEqual(info["weight_source"], "table")
+        self.assertEqual(info["segmentation_key"], cache.segmentation_key)
 
     def test_conditions_share_the_enumeration_but_not_the_masks(self):
         """The prompt never mentions the segmenter, so the VLM entry is shared."""
