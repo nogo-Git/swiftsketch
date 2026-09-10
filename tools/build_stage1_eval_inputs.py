@@ -45,6 +45,8 @@ def collect(runs_root, condition):
             "sketch_image": str(sketch.resolve()),
             "class_name": meta["class"],
             "stroke_count": int(meta["n"]),
+            # compute_xdog_perceptual_scores.py keys its rows by sample_id.
+            "sample_id": meta["image_id"],
         })
     return rows, missing
 
@@ -53,7 +55,10 @@ def main(argv=None):
     args = build_arg_parser().parse_args(argv)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    fields = ["reference_image", "sketch_image", "class_name", "stroke_count"]
+    fields = [
+        "reference_image", "sketch_image", "class_name", "stroke_count",
+        "sample_id",
+    ]
     problems = 0
     for condition in args.conditions:
         rows, missing = collect(args.runs, condition)
