@@ -1,0 +1,120 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage2_beta/D1_b020/flower/flower_7/flower_7_16_strokes_D1_b020/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage2_beta/D1_b020/flower/flower_7/flower_7_16_strokes_D1_b020/final_sketch.png",
+  "class_name": "flower",
+  "stroke_count": 16,
+  "commonsense_elements": [
+    "petal",
+    "stem",
+    "center",
+    "leaf",
+    "sepal",
+    "bud",
+    "stamen",
+    "ground"
+  ],
+  "reference_visibility": {
+    "petal": 1.0,
+    "stem": 1.0,
+    "center": 1.0,
+    "leaf": 1.0,
+    "sepal": 0.0,
+    "bud": 0.0,
+    "stamen": 0.0,
+    "ground": 0.0
+  },
+  "sketch_representation": {
+    "petal": 1.0,
+    "stem": 1.0,
+    "center": 0.0,
+    "leaf": 0.0,
+    "sepal": 0.0,
+    "bud": 0.0,
+    "stamen": 0.0,
+    "ground": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "petal": "Selected as visually identifiable in the reference image.",
+      "stem": "Selected as visually identifiable in the reference image.",
+      "center": "Selected as visually identifiable in the reference image.",
+      "leaf": "Selected as visually identifiable in the reference image.",
+      "sepal": "Not selected; treated as not visible.",
+      "bud": "Not selected; treated as not visible.",
+      "stamen": "Not selected; treated as not visible.",
+      "ground": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "petal": "Selected as visually represented.",
+      "stem": "Selected as visually represented.",
+      "center": "Not selected; treated as not represented.",
+      "leaf": "Not selected; treated as not represented.",
+      "sepal": "Not selected; treated as not represented.",
+      "bud": "Not selected; treated as not represented.",
+      "stamen": "Not selected; treated as not represented.",
+      "ground": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.5,
+    "weighted_element_coverage": 0.5,
+    "recognition_score": 0.00032615798409096897,
+    "final_score": 0.00016307899204548448,
+    "semantic_density": 1.019243700284278e-05
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "flower",
+    "target_probability": 0.00032615798409096897,
+    "target_rank": 51,
+    "target_cosine_similarity": 0.2295367419719696,
+    "top1_class": "key",
+    "top5": [
+      {
+        "class_name": "key",
+        "probability": 0.8805321455001831,
+        "cosine_similarity": 0.3085457384586334
+      },
+      {
+        "class_name": "hammer",
+        "probability": 0.010781561024487019,
+        "cosine_similarity": 0.2645188570022583
+      },
+      {
+        "class_name": "keyboard",
+        "probability": 0.009767529554665089,
+        "cosine_similarity": 0.2635311186313629
+      },
+      {
+        "class_name": "trombone",
+        "probability": 0.009095260873436928,
+        "cosine_similarity": 0.26281800866127014
+      },
+      {
+        "class_name": "screwdriver",
+        "probability": 0.009046781808137894,
+        "cosine_similarity": 0.262764573097229
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"petal\",\n    \"stem\",\n    \"center\",\n    \"leaf\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\"petal\", \"stem\"]\n}\n```"
+  }
+}
