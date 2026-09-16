@@ -44,10 +44,17 @@ for object_name in "${classes[@]}"; do
 done
 echo "slot $gpu_slot/$n_slots: ${#targets[@]} images x ${#conditions[@]} cond x ${#stroke_counts[@]} n x ${#seeds[@]} seeds"
 
+# GPU 3 is an RTX A4000, the others are A5000s. In the n=32 run the A4000 slot
+# was still going after the other three had finished, so images are dealt out
+# in proportion to measured speed (1 : 1 : 1 : 0.85) rather than evenly. That
+# gives 13/13/13/11 images, which lands all four slots within twelve minutes of
+# each other instead of leaving one to finish alone.
+assignment=(0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2)
+
 scheduled=0; skipped=0; failures=0; index=-1
 for entry in "${targets[@]}"; do
     index=$((index + 1))
-    (( index % n_slots == gpu_slot )) || continue
+    (( assignment[index] == gpu_slot )) || continue
     object_name="${entry%%|*}"; target="${entry#*|}"
     sample=$(basename "$target" .npz)
 
