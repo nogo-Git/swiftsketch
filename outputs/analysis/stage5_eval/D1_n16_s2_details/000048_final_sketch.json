@@ -1,0 +1,115 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage5_seeds/D1_n16_s2/teapot/teapot_3/teapot_3_16_strokes_D1_n16_s2/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage5_seeds/D1_n16_s2/teapot/teapot_3/teapot_3_16_strokes_D1_n16_s2/final_sketch.png",
+  "class_name": "teapot",
+  "stroke_count": 16,
+  "commonsense_elements": [
+    "body",
+    "spout",
+    "handle",
+    "lid",
+    "lid_knob",
+    "spout_tip",
+    "decorative_pattern"
+  ],
+  "reference_visibility": {
+    "body": 1.0,
+    "spout": 1.0,
+    "handle": 1.0,
+    "lid": 1.0,
+    "lid_knob": 1.0,
+    "spout_tip": 1.0,
+    "decorative_pattern": 1.0
+  },
+  "sketch_representation": {
+    "body": 1.0,
+    "spout": 1.0,
+    "handle": 1.0,
+    "lid": 1.0,
+    "lid_knob": 1.0,
+    "spout_tip": 0.0,
+    "decorative_pattern": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "body": "Selected as visually identifiable in the reference image.",
+      "spout": "Selected as visually identifiable in the reference image.",
+      "handle": "Selected as visually identifiable in the reference image.",
+      "lid": "Selected as visually identifiable in the reference image.",
+      "lid_knob": "Selected as visually identifiable in the reference image.",
+      "spout_tip": "Selected as visually identifiable in the reference image.",
+      "decorative_pattern": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "body": "Selected as visually represented.",
+      "spout": "Selected as visually represented.",
+      "handle": "Selected as visually represented.",
+      "lid": "Selected as visually represented.",
+      "lid_knob": "Selected as visually represented.",
+      "spout_tip": "Not selected; treated as not represented.",
+      "decorative_pattern": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.7142857142857143,
+    "weighted_element_coverage": 0.7142857142857143,
+    "recognition_score": 0.9995978474617004,
+    "final_score": 0.7139984624726432,
+    "semantic_density": 0.0446249039045402
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "teapot",
+    "target_probability": 0.9995978474617004,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.36039939522743225,
+    "top1_class": "teapot",
+    "top5": [
+      {
+        "class_name": "teapot",
+        "probability": 0.9995978474617004,
+        "cosine_similarity": 0.36039939522743225
+      },
+      {
+        "class_name": "mug",
+        "probability": 9.646134276408702e-05,
+        "cosine_similarity": 0.2679397463798523
+      },
+      {
+        "class_name": "frying_pan",
+        "probability": 2.8424376068869606e-05,
+        "cosine_similarity": 0.2557207942008972
+      },
+      {
+        "class_name": "bucket",
+        "probability": 1.0970326911774464e-05,
+        "cosine_similarity": 0.24620026350021362
+      },
+      {
+        "class_name": "bell",
+        "probability": 1.027019061439205e-05,
+        "cosine_similarity": 0.2455407679080963
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"body\",\n    \"spout\",\n    \"handle\",\n    \"lid\",\n    \"lid_knob\",\n    \"spout_tip\",\n    \"decorative_pattern\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"body\",\n    \"spout\",\n    \"handle\",\n    \"lid\",\n    \"lid_knob\"\n  ]\n}\n```"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage6_n32seeds/D0_n32_s2/flower/flower_1/flower_1_32_strokes_D0_n32_s2/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage6_n32seeds/D0_n32_s2/flower/flower_1/flower_1_32_strokes_D0_n32_s2/final_sketch.png",
+  "class_name": "flower",
+  "stroke_count": 32,
+  "commonsense_elements": [
+    "petal",
+    "stem",
+    "center",
+    "leaf",
+    "sepal",
+    "bud",
+    "stamen",
+    "ground"
+  ],
+  "reference_visibility": {
+    "petal": 1.0,
+    "stem": 1.0,
+    "center": 0.0,
+    "leaf": 0.0,
+    "sepal": 0.0,
+    "bud": 0.0,
+    "stamen": 0.0,
+    "ground": 0.0
+  },
+  "sketch_representation": {
+    "petal": 1.0,
+    "stem": 1.0,
+    "center": 0.0,
+    "leaf": 0.0,
+    "sepal": 0.0,
+    "bud": 0.0,
+    "stamen": 0.0,
+    "ground": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "petal": "Selected as visually identifiable in the reference image.",
+      "stem": "Selected as visually identifiable in the reference image.",
+      "center": "Not selected; treated as not visible.",
+      "leaf": "Not selected; treated as not visible.",
+      "sepal": "Not selected; treated as not visible.",
+      "bud": "Not selected; treated as not visible.",
+      "stamen": "Not selected; treated as not visible.",
+      "ground": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "petal": "Selected as visually represented.",
+      "stem": "Selected as visually represented.",
+      "center": "Not selected; treated as not represented.",
+      "leaf": "Not selected; treated as not represented.",
+      "sepal": "Not selected; treated as not represented.",
+      "bud": "Not selected; treated as not represented.",
+      "stamen": "Not selected; treated as not represented.",
+      "ground": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 1.0,
+    "weighted_element_coverage": 1.0,
+    "recognition_score": 0.13038651645183563,
+    "final_score": 0.13038651645183563,
+    "semantic_density": 0.0040745786391198635
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "flower",
+    "target_probability": 0.13038651645183563,
+    "target_rank": 2,
+    "target_cosine_similarity": 0.26811277866363525,
+    "top1_class": "dandelion",
+    "top5": [
+      {
+        "class_name": "dandelion",
+        "probability": 0.31886792182922363,
+        "cosine_similarity": 0.2770555019378662
+      },
+      {
+        "class_name": "flower",
+        "probability": 0.13038651645183563,
+        "cosine_similarity": 0.26811277866363525
+      },
+      {
+        "class_name": "sheep",
+        "probability": 0.10246577113866806,
+        "cosine_similarity": 0.265703022480011
+      },
+      {
+        "class_name": "clover",
+        "probability": 0.07740352302789688,
+        "cosine_similarity": 0.2628980576992035
+      },
+      {
+        "class_name": "broccoli",
+        "probability": 0.07190237939357758,
+        "cosine_similarity": 0.2621608376502991
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"petal\",\n    \"stem\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\"petal\", \"stem\"]\n}\n```"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage5_seeds/D1_n16_s2/rabbit/rabbit_0/rabbit_0_16_strokes_D1_n16_s2/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage5_seeds/D1_n16_s2/rabbit/rabbit_0/rabbit_0_16_strokes_D1_n16_s2/final_sketch.png",
+  "class_name": "rabbit",
+  "stroke_count": 16,
+  "commonsense_elements": [
+    "head",
+    "ears",
+    "eyes",
+    "nose",
+    "mouth",
+    "body",
+    "legs",
+    "tail",
+    "whiskers",
+    "paws",
+    "fur",
+    "hopping_motion",
+    "carrot"
+  ],
+  "reference_visibility": {
+    "head": 1.0,
+    "ears": 1.0,
+    "eyes": 1.0,
+    "nose": 1.0,
+    "mouth": 1.0,
+    "body": 1.0,
+    "legs": 1.0,
+    "tail": 0.0,
+    "whiskers": 0.0,
+    "paws": 1.0,
+    "fur": 1.0,
+    "hopping_motion": 0.0,
+    "carrot": 0.0
+  },
+  "sketch_representation": {
+    "head": 1.0,
+    "ears": 1.0,
+    "eyes": 1.0,
+    "nose": 1.0,
+    "mouth": 0.0,
+    "body": 1.0,
+    "legs": 0.0,
+    "tail": 0.0,
+    "whiskers": 0.0,
+    "paws": 0.0,
+    "fur": 0.0,
+    "hopping_motion": 0.0,
+    "carrot": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "head": "Selected as visually identifiable in the reference image.",
+      "ears": "Selected as visually identifiable in the reference image.",
+      "eyes": "Selected as visually identifiable in the reference image.",
+      "nose": "Selected as visually identifiable in the reference image.",
+      "mouth": "Selected as visually identifiable in the reference image.",
+      "body": "Selected as visually identifiable in the reference image.",
+      "legs": "Selected as visually identifiable in the reference image.",
+      "tail": "Not selected; treated as not visible.",
+      "whiskers": "Not selected; treated as not visible.",
+      "paws": "Selected as visually identifiable in the reference image.",
+      "fur": "Selected as visually identifiable in the reference image.",
+      "hopping_motion": "Not selected; treated as not visible.",
+      "carrot": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "head": "Selected as visually represented.",
+      "ears": "Selected as visually represented.",
+      "eyes": "Selected as visually represented.",
+      "nose": "Selected as visually represented.",
+      "mouth": "Not selected; treated as not represented.",
+      "body": "Selected as visually represented.",
+      "legs": "Not selected; treated as not represented.",
+      "tail": "Not selected; treated as not represented.",
+      "whiskers": "Not selected; treated as not represented.",
+      "paws": "Not selected; treated as not represented.",
+      "fur": "Not selected; treated as not represented.",
+      "hopping_motion": "Not selected; treated as not represented.",
+      "carrot": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.5555555555555556,
+    "weighted_element_coverage": 0.5555555555555556,
+    "recognition_score": 0.9308450222015381,
+    "final_score": 0.5171361234452989,
+    "semantic_density": 0.03232100771533118
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "rabbit",
+    "target_probability": 0.9308450222015381,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.27432331442832947,
+    "top1_class": "rabbit",
+    "top5": [
+      {
+        "class_name": "rabbit",
+        "probability": 0.9308450222015381,
+        "cosine_similarity": 0.27432331442832947
+      },
+      {
+        "class_name": "kangaroo",
+        "probability": 0.010631769895553589,
+        "cosine_similarity": 0.22960084676742554
+      },
+      {
+        "class_name": "carrot",
+        "probability": 0.008877857588231564,
+        "cosine_similarity": 0.2277979850769043
+      },
+      {
+        "class_name": "deer",
+        "probability": 0.007297365926206112,
+        "cosine_similarity": 0.22583751380443573
+      },
+      {
+        "class_name": "moose",
+        "probability": 0.0063042473047971725,
+        "cosine_similarity": 0.22437462210655212
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"head\",\n    \"ears\",\n    \"eyes\",\n    \"nose\",\n    \"mouth\",\n    \"body\",\n    \"legs\",\n    \"paws\",\n    \"fur\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"head\",\n    \"ears\",\n    \"eyes\",\n    \"nose\",\n    \"body\"\n  ]\n}\n```"
+  }
+}
