@@ -81,6 +81,31 @@ class RemoveDuplicateMasksTests(unittest.TestCase):
         self.assertEqual(removed, [])
 
 
+class ApplyDuplicateWeightsTests(unittest.TestCase):
+    def test_the_kept_element_takes_the_largest_weight_of_its_group(self):
+        duplicates = [
+            {"removed": "neck", "kept": "fretboard"},
+            {"removed": "vertical_stabilizer", "kept": "tail"},
+            {"removed": "horizontal_stabilizers", "kept": "tail"},
+        ]
+        applied = semantic_pipeline.apply_duplicate_weights(duplicates, {
+            "neck": 18, "fretboard": 8, "tail": 10,
+            "vertical_stabilizer": 8, "horizontal_stabilizers": 6,
+        })
+        self.assertEqual(applied, {"fretboard": 18, "tail": 10})
+        self.assertEqual(
+            [(d["kept_weight"], d["removed_weight"], d["applied_weight"])
+             for d in duplicates],
+            [(8, 18, 18), (10, 8, 10), (10, 6, 10)],
+        )
+
+    def test_weights_are_not_summed(self):
+        applied = semantic_pipeline.apply_duplicate_weights(
+            [{"removed": "saddle", "kept": "seat"}], {"seat": 8, "saddle": 4},
+        )
+        self.assertEqual(applied, {"seat": 8})
+
+
 class PipelineDuplicateTests(unittest.TestCase):
     """seat and saddle coincide in every bicycle image; saddle must go."""
 
@@ -93,6 +118,7 @@ class PipelineDuplicateTests(unittest.TestCase):
         self.image_path = Path(self.temp_dir) / "bicycle_1.png"
         Image.new("RGB", (SIZE, SIZE), "white").save(self.image_path)
         self.calls = []
+        self.scores = {"seat": 0.93, "saddle": 0.89}
 
     def _segment(self, image, parts, foreground_mask, object_name, part_queries):
         self.calls.append(list(parts))
@@ -105,7 +131,7 @@ class PipelineDuplicateTests(unittest.TestCase):
                 # A fixed cell per element, so a later call cannot collide.
                 row, col = divmod((order.index(part) + 1) % 16, 4)
                 masks[part] = _box(2 + 15 * row, 2 + 15 * col, 8, 8)
-            score = {"seat": 0.93, "saddle": 0.89}.get(part, 0.5)
+            score = self.scores.get(part, 0.5)
             records[part] = {"sam3_present": True, "sam3_score": score}
         return masks, records
 
@@ -148,6 +174,25 @@ class PipelineDuplicateTests(unittest.TestCase):
         )
         self.assertAlmostEqual(info["duplicates_removed"][0]["iou"], 1.0)
         self.assertEqual(info["duplicate_mask_iou"], 0.9)
+
+    def test_the_group_weight_does_not_depend_on_the_surviving_name(self):
+        seat_kept, _, _, seat_info = self._prepare()
+        self.setUp()
+        self.scores = {"seat": 0.80, "saddle": 0.95}
+        saddle_kept, _, _, saddle_info = self._prepare()
+        by_name = lambda e: {c.name: c.weight for c in e.components}
+        self.assertIn("saddle", by_name(saddle_kept))
+        self.assertNotIn("seat", by_name(saddle_kept))
+        # saddle carries seat's larger table weight (8), not its own (4).
+        self.assertAlmostEqual(
+            by_name(saddle_kept)["saddle"], by_name(seat_kept)["seat"], places=9
+        )
+        pair = saddle_info["duplicates_removed"][0]
+        self.assertEqual(
+            (pair["kept"], pair["kept_weight"], pair["removed_weight"],
+             pair["applied_weight"]),
+            ("saddle", 4.0, 8.0, 8.0),
+        )
 
     def test_a_cache_hit_repeats_the_removal_without_segmenting(self):
         first, first_masks, cache, _ = self._prepare()

@@ -176,8 +176,9 @@ def build_parser():
     parser.add_argument(
         "--duplicate_mask_iou", type=float, default=0.9,
         help="for the table element sources, drop the lower-scoring element "
-             "of any pair whose masks in the same image reach this IoU; its "
-             "weight is discarded and the rest renormalised. 0 disables.",
+             "of any pair whose masks in the same image reach this IoU. The "
+             "kept element takes the largest weight of the group, then all "
+             "weights are renormalised. 0 disables.",
     )
     parser.add_argument(
         "--commonsketch_elements_path", default=os.path.expanduser(

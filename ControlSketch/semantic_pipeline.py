@@ -221,7 +221,11 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         enumeration = enumeration.filtered(retained)
     else:
         enumeration = _enumeration_from_targets(
-            targets, retained, weight_source, original_components
+            targets, retained, weight_source, original_components,
+            weight_overrides=apply_duplicate_weights(
+                duplicates,
+                _raw_weights(targets, weight_source, original_components),
+            ),
         )
     if dropped:
         print(
@@ -232,7 +236,8 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         print(
             f"[semantic_segmenter] duplicate: dropped {pair['removed']} "
             f"(score {pair['removed_score']:.3f}) for {pair['kept']} "
-            f"(score {pair['kept_score']:.3f}), IoU {pair['iou']:.3f}",
+            f"(score {pair['kept_score']:.3f}), IoU {pair['iou']:.3f}, "
+            f"weight {pair['applied_weight']:g}",
             flush=True,
         )
     new_rows = _element_metadata(
@@ -330,8 +335,9 @@ def remove_duplicate_masks(names, masks, scores, threshold=DEFAULT_DUPLICATE_IOU
     target order). One whose mask has IoU >= ``threshold`` with an element
     already kept is removed, recorded against the kept element it overlaps
     most. ``threshold <= 0`` disables the rule. Returns ``(kept, removed)``;
-    ``kept`` preserves the order of ``names``. The removed weight is not moved:
-    the caller renormalises over the kept elements.
+    ``kept`` preserves the order of ``names``. The kept element's mask stands
+    for the group; ``apply_duplicate_weights`` gives it the group's largest
+    weight before the caller renormalises.
     """
     names = list(names)
     if threshold <= 0:
@@ -368,18 +374,54 @@ def _mask_numpy_bool(mask):
     return np.asarray(mask) > 0
 
 
-def _enumeration_from_targets(targets, retained, weight_source, qwen_components):
-    """Rebuild the enumeration from the retained targets and the chosen weights."""
+def _raw_weights(targets, weight_source, qwen_components):
+    """Unnormalised weight per target under the chosen weight source."""
     qwen_weights = {
         component.name: float(component.weight) for component in qwen_components
     }
+    return {
+        target["element_id"]: (
+            float(target["weight"]) if weight_source == "table"
+            else qwen_weights.get(target["element_id"], 0.0)
+        )
+        for target in targets
+    }
+
+
+def apply_duplicate_weights(duplicates, raw_weights):
+    """Give each kept element the largest weight of its duplicate group.
+
+    Whichever name survives, the region is the same one, so the group's weight
+    must not depend on which element had the higher SAM3 score. The weights
+    are not summed: listing one part twice does not make it more important.
+    Returns ``{kept: applied_weight}`` and annotates ``duplicates`` in place.
+    """
+    groups = {}
+    for pair in duplicates:
+        groups.setdefault(pair["kept"], [pair["kept"]]).append(pair["removed"])
+    applied = {
+        kept: max(raw_weights.get(name, 0.0) for name in members)
+        for kept, members in groups.items()
+    }
+    for pair in duplicates:
+        pair["kept_weight"] = raw_weights.get(pair["kept"], 0.0)
+        pair["removed_weight"] = raw_weights.get(pair["removed"], 0.0)
+        pair["applied_weight"] = applied[pair["kept"]]
+    return applied
+
+
+def _enumeration_from_targets(
+    targets, retained, weight_source, qwen_components, weight_overrides=None,
+):
+    """Rebuild the enumeration from the retained targets and the chosen weights."""
+    raw_weights = _raw_weights(targets, weight_source, qwen_components)
+    weight_overrides = weight_overrides or {}
     kept = [target for target in targets if target["element_id"] in set(retained)]
     components = []
     for target in kept:
-        if weight_source == "table":
-            weight = float(target["weight"])
-        else:
-            weight = qwen_weights.get(target["element_id"], 0.0)
+        weight = weight_overrides.get(
+            target["element_id"], raw_weights[target["element_id"]]
+        )
         components.append(SemanticComponent(
             name=target["element_id"],
             phrase=target["noun_phrase"],

@@ -11,6 +11,8 @@ Writes, under --output-dir:
   duplicate_rule_vs_verdicts.csv  every old duplicate_of pair and what the rule keeps
   duplicate_rule_near.csv       pairs with 0.8 <= IoU < threshold
   duplicate_rule_elements.json  per image: sent, present, retained elements
+                                and their weights next to stage 1
+  changed_images.txt            images whose element set or weights change
 """
 
 import argparse
@@ -91,11 +93,15 @@ def main(argv=None):
                  for name, mask in cache.load_masks().items() if name in rows}
         present = [name for name in rows if name in masks]
         retained = [component.name for component in enumeration.components]
+        weights = {c.name: c.weight for c in enumeration.components}
+        stage1 = {part["name"]: part["weight"] for part in meta["sam_retained_parts"]}
+        changed = set(weights) != set(stage1) or any(
+            abs(weights[name] - stage1[name]) > 1e-9 for name in weights
+        )
         per_image[image_id] = {
             "class": cls, "sent": list(rows), "present": present,
-            "retained": retained, "stage1_retained": [
-                part["name"] for part in meta["sam_retained_parts"]
-            ],
+            "retained": retained, "stage1_retained": list(stage1),
+            "weights": weights, "stage1_weights": stage1, "changed": changed,
             "duplicates_removed": info["duplicates_removed"],
         }
         for pair in info["duplicates_removed"]:
@@ -105,6 +111,9 @@ def main(argv=None):
                 "iou": round(pair["iou"], 3),
                 "kept_score": round(pair["kept_score"], 3),
                 "removed_score": round(pair["removed_score"], 3),
+                "kept_weight": pair["kept_weight"],
+                "removed_weight": pair["removed_weight"],
+                "applied_weight": pair["applied_weight"],
             })
         for first, second in itertools.combinations(present, 2):
             union = int((masks[first] | masks[second]).sum())
@@ -147,7 +156,8 @@ def main(argv=None):
 
     write("duplicate_rule_removed.csv", removed_rows,
           ["class_name", "image_id", "kept", "removed", "iou",
-           "kept_score", "removed_score"])
+           "kept_score", "removed_score", "kept_weight", "removed_weight",
+           "applied_weight"])
     write("duplicate_rule_vs_verdicts.csv", verdict_rows,
           ["class_name", "image_id", "old_removed", "old_kept", "iou",
            "element_score", "target_score", "rule_keeps"])
@@ -157,8 +167,13 @@ def main(argv=None):
     (out / "duplicate_rule_elements.json").write_text(
         json.dumps(per_image, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+    changed = [image for image, row in per_image.items() if row["changed"]]
+    # The phase-1 rerun list: element set or weights differ from stage 1.
+    (out / "changed_images.txt").write_text(
+        "".join(f"{image}\n" for image in changed), encoding="utf-8"
+    )
     print(f"removed={len(removed_rows)} near={len(near_rows)} "
-          f"images_changed={sum(1 for v in per_image.values() if v['duplicates_removed'])}")
+          f"images_changed={len(changed)}")
     return 0
 
 
