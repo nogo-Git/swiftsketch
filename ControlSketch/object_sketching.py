@@ -40,6 +40,7 @@ from losses.geo_loss import (
     contour_prf,
     grad_norm_ratio,
 )
+import semantic_init
 from semantic_init import parse_semantic_weights
 from semantic_reference_cache import compute_reference_key
 from optimization_diagnostics import (
@@ -353,6 +354,36 @@ def save_loss_history(loss_history, output_dir):
     plt.close(fig)
 
 
+def effective_parts(renderer, geo_active):
+    """Elements as the run used them, not as the segmentation recorded them.
+
+    ``sam_retained_parts`` lists what the segmenter kept. An element can still
+    miss the initialization (no mask under its name, or no contour left after
+    the outline overlap is removed) and the reference, so record both here.
+    """
+    parts_text = getattr(renderer, "semantic_parts_text", None)
+    if not parts_text:
+        return []
+    parts = semantic_init.parse_semantic_parts(parts_text)
+    weights = parse_semantic_weights(
+        getattr(renderer, "semantic_weights_text", ""), parts
+    )
+    masks = getattr(renderer, "semantic_part_masks", {}) or {}
+    strokes = list(getattr(renderer, "semantic_stroke_parts", None) or [])
+    rows = []
+    for part in parts:
+        in_reference = bool(geo_active and part in masks and weights[part] > 0)
+        rows.append({
+            "name": part,
+            "weight": float(weights[part]),
+            "has_mask": part in masks,
+            "n_strokes": strokes.count(part),
+            "in_reference": in_reference,
+            "reference_weight": 3.0 * float(weights[part]) if in_reference else 0.0,
+        })
+    return rows
+
+
 def save_grad_meta(args, renderer, geo_crit, reference):
     scale = float(renderer.canvas_width) / 224.0
     tau0 = geo_crit.tau0 if geo_crit is not None else args.geo_tau0 * scale
@@ -416,6 +447,7 @@ def save_grad_meta(args, renderer, geo_crit, reference):
         "input_image_path": str(Path(args.target).resolve()),
     }
     metadata.update(semantic_metadata)
+    metadata["effective_parts"] = effective_parts(renderer, geo_crit is not None)
     reference_cache = getattr(renderer, "semantic_reference_cache", None)
     metadata["reference_key"] = getattr(reference_cache, "reference_key", None)
     output_dir = Path(args.output_dir)
