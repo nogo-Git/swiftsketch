@@ -69,16 +69,26 @@ class VerificationFileTests(unittest.TestCase):
 
 
 class TargetFilteringTests(unittest.TestCase):
-    def test_unreliable_and_duplicate_elements_are_not_sent(self):
+    def test_unreliable_elements_are_not_sent(self):
         for class_name, element_id in (
             ("house", "walls"), ("guitar", "pickguard"),
-            ("flower", "stamen"), ("airplane", "horizontal_stabilizers"),
         ):
             with self.subTest(class_name, element=element_id):
                 ids = [
                     t["element_id"] for t in resolve_targets(class_name, "all")
                 ]
                 self.assertNotIn(element_id, ids)
+
+    def test_duplicate_of_elements_are_sent_to_the_iou_rule(self):
+        """The per-image mask IoU rule now decides duplicates."""
+        for class_name, element_id in (
+            ("flower", "stamen"), ("airplane", "horizontal_stabilizers"),
+        ):
+            with self.subTest(class_name, element=element_id):
+                ids = [
+                    t["element_id"] for t in resolve_targets(class_name, "all")
+                ]
+                self.assertIn(element_id, ids)
 
     def test_an_uncertain_element_is_still_sent(self):
         ids = [t["element_id"] for t in resolve_targets("elephant", "all")]
@@ -92,7 +102,7 @@ class TargetFilteringTests(unittest.TestCase):
         self.assertIn("walls", ids)
 
     def test_the_excluded_statuses_are_declared(self):
-        self.assertEqual(set(EXCLUDED_STATUSES), {"unreliable", "duplicate_of"})
+        self.assertEqual(set(EXCLUDED_STATUSES), {"unreliable"})
 
 
 class ThinDefinitionTests(unittest.TestCase):

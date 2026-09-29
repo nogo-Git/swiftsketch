@@ -91,15 +91,16 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
     })
     rebuild = bool(getattr(args, "rebuild_reference", False))
 
-    if cache.semantic_ready and not rebuild:
+    # The table sources rebuild their elements from the cached masks on every
+    # run (below), so the duplicate removal and a changed target set are
+    # applied to a cache hit as well. Only the VLM source returns early.
+    if (
+        element_source == "vlm_filtered"
+        and cache.semantic_ready and not rebuild
+    ):
         payload = dict(cache.load_parts())
         payload.update(cache.load_segmentation())
-        if element_source == "vlm_filtered":
-            enumeration = SemanticPartEnumeration.from_cache(payload)
-        else:
-            # Table element ids must reach the masks unchanged; the VLM
-            # clean-up in from_cache renames or drops them.
-            enumeration = SemanticPartEnumeration.from_saved_components(payload)
+        enumeration = SemanticPartEnumeration.from_cache(payload)
         masks = cache.load_masks()
         info = _cache_info(payload, cache, enumeration, cache_hit=True)
         _write_run_debug(args, enumeration)
@@ -157,18 +158,31 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
 
     masks = {}
     records = {}
+    cached_rows = {}
+    if targets is not None and cache.segmentation_ready and not rebuild:
+        # Masks are cached per element, and SAM3 segments each prompt on its
+        # own, so only elements the cache has never seen go to the segmenter.
+        # The masks already cached stay byte-identical.
+        masks = cache.load_masks()
+        cached_rows = {
+            row["element_id"]: row
+            for row in cache.load_segmentation().get("elements", [])
+        }
+    to_segment = [name for name in requested_parts if name not in cached_rows]
+    segmentation_failed = False
 
-    if requested_parts and not skip_segmentation:
+    if to_segment and not skip_segmentation:
         try:
             segmenter = _make_segmenter(args, device)
             if segmenter is not None:
-                masks, records = segmenter.segment_parts_detailed(
+                new_masks, records = segmenter.segment_parts_detailed(
                     image=image,
-                    parts=requested_parts,
+                    parts=to_segment,
                     foreground_mask=foreground_mask,
                     object_name=segmenter_object_name,
                     part_queries=part_queries,
                 )
+                masks.update(new_masks)
         except Exception as error:
             print(
                 f"[semantic_segmenter] warning: outline-only after failure: {error}",
@@ -177,13 +191,32 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
             )
             masks = {}
             records = {}
+            cached_rows = {}
+            to_segment = list(requested_parts)
+            # Never overwrite a good cache entry with the empty fallback.
+            segmentation_failed = True
 
-    retained = [
+    present = [
         name for name in requested_parts
         if name in masks and _mask_has_foreground(masks[name])
     ]
-    dropped = [name for name in requested_parts if name not in retained]
-    masks = {name: masks[name] for name in retained}
+    duplicates = []
+    retained = present
+    if targets is not None:
+        scores = {
+            name: float(
+                records.get(name, cached_rows.get(name, {})).get("sam3_score", 0.0)
+            )
+            for name in present
+        }
+        retained, duplicates = remove_duplicate_masks(
+            present, masks, scores,
+            float(getattr(args, "duplicate_mask_iou", DEFAULT_DUPLICATE_IOU)),
+        )
+    dropped = [name for name in requested_parts if name not in present]
+    # The cache keeps every present mask; the duplicate removal is re-derived
+    # from them on each run.
+    masks = {name: masks[name] for name in present}
     if targets is None:
         enumeration = enumeration.filtered(retained)
     else:
@@ -195,10 +228,22 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
             f"[semantic_segmenter] dropped parts: {','.join(dropped)}",
             flush=True,
         )
-    element_records = _element_metadata(
-        targets, original_components, requested_parts, part_queries,
-        records, retained, class_name,
+    for pair in duplicates:
+        print(
+            f"[semantic_segmenter] duplicate: dropped {pair['removed']} "
+            f"(score {pair['removed_score']:.3f}) for {pair['kept']} "
+            f"(score {pair['kept_score']:.3f}), IoU {pair['iou']:.3f}",
+            flush=True,
+        )
+    new_rows = _element_metadata(
+        targets, original_components, to_segment, part_queries,
+        records, present, class_name,
     )
+    element_records = [
+        cached_rows[name] if name in cached_rows
+        else next(row for row in new_rows if row["element_id"] == name)
+        for name in requested_parts
+    ]
     annotated_vlm_parts = annotate_parts(
         [component.public_dict() for component in original_components],
         candidate_parts, class_name,
@@ -229,29 +274,98 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
         "vlm_seed": seed,
         "vlm_temperature": temperature,
         "use_caption": use_caption,
+        "duplicates_removed": duplicates,
     }
-    if cache.segmentation_path is None:
-        cache.save_parts(payload)
-    else:
-        if not cache.vlm_ready:
-            cache.save_parts({
-                key: payload[key] for key in payload
-                if key not in ("parts", "sam_dropped_parts", "elements")
+    cache_hit = targets is not None and not to_segment
+    if not cache_hit and not segmentation_failed:
+        if cache.segmentation_path is None:
+            cache.save_parts(payload)
+        else:
+            if not cache.vlm_ready:
+                cache.save_parts({
+                    key: payload[key] for key in payload
+                    if key not in ("parts", "sam_dropped_parts", "elements",
+                                   "duplicates_removed")
+                })
+            cache.save_segmentation({
+                key: payload[key] for key in
+                ("parts", "sam_dropped_parts", "elements", "element_source",
+                 "weight_source", "condition", "duplicates_removed")
+                if key in payload
             })
-        cache.save_segmentation({
-            key: payload[key] for key in
-            ("parts", "sam_dropped_parts", "elements", "element_source",
-             "weight_source", "condition")
-            if key in payload
-        })
-    cache.save_masks(masks)
-    info = _cache_info(payload, cache, enumeration, cache_hit=False)
+        cache.save_masks(masks)
+    info = _cache_info(payload, cache, enumeration, cache_hit=cache_hit)
+    info["duplicates_removed"] = duplicates
+    info["duplicate_mask_iou"] = (
+        float(getattr(args, "duplicate_mask_iou", DEFAULT_DUPLICATE_IOU))
+        if targets is not None else None
+    )
     _write_run_debug(args, enumeration)
     print(
-        f"[semantic_cache] wrote={cache_hash} seg={segmentation_key}",
+        f"[semantic_cache] {'hit' if cache_hit else 'wrote'}={cache_hash} "
+        f"seg={segmentation_key} segmented={len(to_segment)}",
         flush=True,
     )
-    return enumeration, masks, cache, info
+    return enumeration, {name: masks[name] for name in retained}, cache, info
+
+
+DEFAULT_DUPLICATE_IOU = 0.9
+
+
+def _mask_iou(first, second):
+    import numpy as np
+
+    first = np.asarray(first) > 0
+    second = np.asarray(second) > 0
+    union = int(np.logical_or(first, second).sum())
+    if union == 0:
+        return 0.0
+    return int(np.logical_and(first, second).sum()) / union
+
+
+def remove_duplicate_masks(names, masks, scores, threshold=DEFAULT_DUPLICATE_IOU):
+    """Keep one element of every group whose masks coincide.
+
+    Elements are visited from the highest SAM3 score down (ties keep the
+    target order). One whose mask has IoU >= ``threshold`` with an element
+    already kept is removed, recorded against the kept element it overlaps
+    most. ``threshold <= 0`` disables the rule. Returns ``(kept, removed)``;
+    ``kept`` preserves the order of ``names``. The removed weight is not moved:
+    the caller renormalises over the kept elements.
+    """
+    names = list(names)
+    if threshold <= 0:
+        return names, []
+    arrays = {name: _mask_numpy_bool(masks[name]) for name in names}
+    order = sorted(
+        range(len(names)), key=lambda index: (-scores.get(names[index], 0.0), index)
+    )
+    kept, removed = [], []
+    for index in order:
+        name = names[index]
+        overlaps = [(_mask_iou(arrays[name], arrays[other]), other) for other in kept]
+        best_iou, best = max(overlaps, default=(0.0, None))
+        if best is not None and best_iou >= threshold:
+            removed.append({
+                "removed": name, "kept": best, "iou": round(best_iou, 6),
+                "removed_score": scores.get(name, 0.0),
+                "kept_score": scores.get(best, 0.0),
+            })
+        else:
+            kept.append(name)
+    kept_set = set(kept)
+    return [name for name in names if name in kept_set], removed
+
+
+def _mask_numpy_bool(mask):
+    import numpy as np
+    try:
+        import torch
+        if isinstance(mask, torch.Tensor):
+            return mask.detach().cpu().numpy() > 0
+    except ImportError:
+        pass
+    return np.asarray(mask) > 0
 
 
 def _enumeration_from_targets(targets, retained, weight_source, qwen_components):

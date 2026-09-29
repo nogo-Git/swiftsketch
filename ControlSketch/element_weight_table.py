@@ -231,7 +231,9 @@ def validate_table(table, elements=None):
 THIN_CATEGORIES = ("pattern", "convention", "context")
 DEFAULT_VERIFICATION_PATH = CONFIG_ROOT / "mask_verification.json"
 # Statuses that keep an element out of the segmenter's target set.
-EXCLUDED_STATUSES = ("unreliable", "duplicate_of")
+# duplicate_of is no longer one of them: the per-image mask IoU rule in
+# semantic_pipeline.remove_duplicate_masks decides duplicates instead.
+EXCLUDED_STATUSES = ("unreliable",)
 
 
 def is_thin(name, entry):

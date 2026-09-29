@@ -167,6 +167,19 @@ def build_parser():
              "into the whole object.",
     )
     parser.add_argument(
+        "--geo_reference", choices=("auto", "elements"), default="auto",
+        help="auto: the semantic elements under --init_placement semantic, "
+             "the foreground outline otherwise. elements: build the reference "
+             "from the semantic elements even under --init_placement kmeans, "
+             "which still places the strokes.",
+    )
+    parser.add_argument(
+        "--duplicate_mask_iou", type=float, default=0.9,
+        help="for the table element sources, drop the lower-scoring element "
+             "of any pair whose masks in the same image reach this IoU; its "
+             "weight is discarded and the rest renormalised. 0 disables.",
+    )
+    parser.add_argument(
         "--commonsketch_elements_path", default=os.path.expanduser(
             "~/sketch/sea/data/CommonSketch/metadata/commonsense_elements.json"
         ),
