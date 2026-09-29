@@ -94,7 +94,12 @@ def prepare_auto_semantic_data(args, image, foreground_mask, device):
     if cache.semantic_ready and not rebuild:
         payload = dict(cache.load_parts())
         payload.update(cache.load_segmentation())
-        enumeration = SemanticPartEnumeration.from_cache(payload)
+        if element_source == "vlm_filtered":
+            enumeration = SemanticPartEnumeration.from_cache(payload)
+        else:
+            # Table element ids must reach the masks unchanged; the VLM
+            # clean-up in from_cache renames or drops them.
+            enumeration = SemanticPartEnumeration.from_saved_components(payload)
         masks = cache.load_masks()
         info = _cache_info(payload, cache, enumeration, cache_hit=True)
         _write_run_debug(args, enumeration)

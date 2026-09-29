@@ -97,6 +97,32 @@ class SemanticPartEnumeration:
             attempts=int(payload.get("attempts", 1)),
         )
 
+    @classmethod
+    def from_saved_components(cls, payload):
+        """Rebuild an enumeration exactly as ``from_components`` saved it.
+
+        The saved parts already passed every filter on the way in. Sending them
+        through ``_normalize_components`` again applies the VLM clean-up to
+        CommonSketch identifiers: ``tail_fin`` becomes ``tail fin`` and no
+        longer matches its mask, and ``body`` is dropped as a banned word.
+        """
+        components = [
+            SemanticComponent(
+                name=str(item["name"]),
+                phrase=str(item.get("phrase") or item["name"]),
+                count=max(int(item.get("count", 1)), 1),
+                weight=float(item["weight"]),
+            )
+            for item in payload.get("parts", [])
+        ]
+        return cls.from_components(
+            components,
+            raw_text=payload.get("raw_output", ""),
+            fallback=bool(payload.get("vlm_fallback", False)),
+            parse_failed=bool(payload.get("parse_failed", False)),
+            attempts=int(payload.get("attempts", 1)),
+        )
+
     def filtered(self, names):
         wanted = set(names)
         return self.from_components(
