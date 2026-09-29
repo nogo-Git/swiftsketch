@@ -497,7 +497,15 @@ class Painter(torch.nn.Module):
         mask = (mask / mask.max()) * 255
         mask = mask.detach().cpu().numpy().astype(np.uint8)
 
-        if getattr(self.args, "init_placement", "kmeans") == "semantic":
+        init_placement = getattr(self.args, "init_placement", "kmeans")
+        # K-Means places the strokes, but the geometry reference is built from
+        # the same elements as the semantic initialization: the ablation that
+        # separates the initialization from the loss.
+        reference_only = (
+            init_placement == "kmeans"
+            and getattr(self.args, "geo_reference", "auto") == "elements"
+        )
+        if init_placement == "semantic" or reference_only:
             part_masks = None
 
             parts_text = getattr(self.args, "semantic_parts", "outline")
@@ -645,6 +653,12 @@ class Painter(torch.nn.Module):
                 ) = result
                 self.semantic_part_masks = part_masks_for_loss
                 self._prepare_semantic_sdt_maps(part_masks_for_loss)
+                if reference_only:
+                    self.semantic_stroke_parts = None
+                    self.semantic_part_contours = None
+                    self.inds, self.clustered_mask_to_plot = (
+                        self.get_points_smart_clustering(mask, weights)
+                    )
             elif getattr(self.args, "semantic_fallback", "kmeans") == "kmeans":
                 self.inds, self.clustered_mask_to_plot = self.get_points_smart_clustering(mask, weights)
             else:
