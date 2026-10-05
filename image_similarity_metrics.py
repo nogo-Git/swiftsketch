@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Iterable, Sequence
@@ -13,6 +14,16 @@ from compute_clip_score import load_image
 
 
 RESAMPLING = Image.Resampling if hasattr(Image, "Resampling") else Image
+# DreamSIM's own default is "./models", which drops 3 GB of weights into the
+# current directory; DREAMSIM_CACHE_DIR overrides this shared location.
+DEFAULT_DREAMSIM_CACHE_DIR = Path.home() / ".cache" / "dreamsim"
+
+
+def resolve_dreamsim_cache_dir(cache_dir: Path | str | None = None) -> Path:
+    """Return the weight directory: argument, then $DREAMSIM_CACHE_DIR, then default."""
+    if cache_dir is None:
+        cache_dir = os.environ.get("DREAMSIM_CACHE_DIR") or DEFAULT_DREAMSIM_CACHE_DIR
+    return Path(cache_dir).expanduser()
 
 
 @dataclass(frozen=True)
@@ -131,7 +142,12 @@ def _chunks(items: Sequence[Any], batch_size: int) -> Iterable[Sequence[Any]]:
 class DreamSimEvaluator:
     """Load DreamSIM once and compute cached image embeddings in batches."""
 
-    def __init__(self, device: str, model_type: str = "ensemble") -> None:
+    def __init__(
+        self,
+        device: str,
+        model_type: str = "ensemble",
+        cache_dir: Path | str | None = None,
+    ) -> None:
         try:
             import torch
             from dreamsim import dreamsim
@@ -144,9 +160,13 @@ class DreamSimEvaluator:
         self.torch = torch
         self.device = resolve_device(device, torch)
         self.model_type = model_type
+        self.cache_dir = resolve_dreamsim_cache_dir(cache_dir)
+        # dreamsim creates only the leaf directory, so make the parents here.
+        self.cache_dir.parent.mkdir(parents=True, exist_ok=True)
         kwargs: dict[str, Any] = {
             "pretrained": True,
             "device": self.device,
+            "cache_dir": str(self.cache_dir),
         }
         if model_type != "ensemble":
             kwargs["dreamsim_type"] = model_type

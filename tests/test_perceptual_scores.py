@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -11,7 +13,13 @@ from compute_controlsketch_perceptual_scores import (
     METRIC_MS_SSIM,
     summarize_results,
 )
-from image_similarity_metrics import XDoGConfig, _chunks, resize_image
+from image_similarity_metrics import (
+    DEFAULT_DREAMSIM_CACHE_DIR,
+    XDoGConfig,
+    _chunks,
+    resize_image,
+    resolve_dreamsim_cache_dir,
+)
 
 
 class XDoGConfigTests(unittest.TestCase):
@@ -26,6 +34,20 @@ class XDoGConfigTests(unittest.TestCase):
             XDoGConfig(sigma=0).validate()
         with self.assertRaisesRegex(ValueError, "k"):
             XDoGConfig(k=1).validate()
+
+
+class DreamSimCacheDirTests(unittest.TestCase):
+    def test_default_is_outside_working_directory(self) -> None:
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(resolve_dreamsim_cache_dir(), DEFAULT_DREAMSIM_CACHE_DIR)
+
+    def test_environment_variable_overrides_default(self) -> None:
+        with mock.patch.dict(os.environ, {"DREAMSIM_CACHE_DIR": "/tmp/ds"}):
+            self.assertEqual(resolve_dreamsim_cache_dir(), Path("/tmp/ds"))
+
+    def test_argument_overrides_environment(self) -> None:
+        with mock.patch.dict(os.environ, {"DREAMSIM_CACHE_DIR": "/tmp/ds"}):
+            self.assertEqual(resolve_dreamsim_cache_dir("~/w"), Path.home() / "w")
 
 
 class ResizeTests(unittest.TestCase):
