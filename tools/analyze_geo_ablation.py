@@ -17,6 +17,10 @@ is paired with D0b over the same images: mean +- standard error.
 With --run-perceptual the missing DreamSIM / MS-SSIM JSONs of A / B / C are
 computed first, in the evaluator environment on --gpu.
 
+Each A / B / C run is tagged with the GPU model that ran it (from the worker
+logs), and the summary repeats the paired differences per GPU model, so a
+difference between GPUs in the metrics, not only in time, would show.
+
 Writes outputs/analysis/geo_ablation/{summary.txt, per_image.csv, timing.txt}.
 """
 
@@ -135,21 +139,33 @@ def fmt_diff(metric, diff):
     return f"{diff[0]:+.3f}±{diff[1]:.3f}"
 
 
-def timing():
-    """Seconds per run by tag and GPU, from the DONE lines of the worker logs."""
-    gpu_names = {}
+def gpu_names():
+    """{UUID: model name} of the GPUs nvidia-smi can see."""
     try:
         listing = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout
-        gpu_names = {m.group(2): m.group(1) for m in
-                     re.finditer(r"GPU \d+: (.+?) \(UUID: (GPU-[0-9a-f-]+)\)", listing)}
+        return {m.group(2): m.group(1).replace("NVIDIA ", "") for m in
+                re.finditer(r"GPU \d+: (.+?) \(UUID: (GPU-[0-9a-f-]+)\)", listing)}
     except OSError:
-        pass
-    seconds = defaultdict(list)
+        return {}
+
+
+def finished_runs():
+    """[(tag, sample_id, GPU model, seconds)] from the DONE lines of the worker logs."""
+    names = gpu_names()
+    runs = []
     for log in sorted(LOGS.glob("phase*_gpu*.log")):
         gpu = log.stem.split("_gpu", 1)[1]
-        for match in re.finditer(r"^DONE  (\S+) \S+ (\d+)s$", log.read_text(errors="replace"),
-                                 re.M):
-            seconds[(match.group(1), gpu_names.get(gpu, gpu))].append(int(match.group(2)))
+        for match in re.finditer(r"^DONE  (\S+) \S+/(\S+) (\d+)s$",
+                                 log.read_text(errors="replace"), re.M):
+            runs.append((match.group(1), match.group(2), names.get(gpu, gpu), int(match.group(3))))
+    return runs
+
+
+def timing(runs):
+    """Seconds per run by tag and GPU model."""
+    seconds = defaultdict(list)
+    for tag, _, gpu, value in runs:
+        seconds[(tag, gpu)].append(value)
     lines = [f"{'tag':22s} {'GPU':22s} {'runs':>5s} {'mean s':>8s} {'median s':>9s}"]
     for (tag, gpu), values in sorted(seconds.items()):
         lines.append(f"{tag:22s} {gpu:22s} {len(values):5d} {st.mean(values):8.0f}"
@@ -171,7 +187,9 @@ def main(argv=None):
         cache = {tuple(k.split("|")): v for k, v in
                  json.loads(cache_path.read_text(encoding="utf-8")).items()}
 
-    rows, lines = [], []
+    runs = finished_runs()
+    run_gpu = {(tag, sample): gpu for tag, sample, gpu, _ in runs}
+    rows, lines, by_gpu = [], [], []
     for n in NS:
         base = load(n, "D0b", cache)
         lines.append(f"\n## n = {n}   (mean over 50 images; Δ = paired difference vs D0b, mean ± se)")
@@ -186,8 +204,15 @@ def main(argv=None):
             if label != "D0b" and base is not None:
                 lines.append(f"{'  Δ':8s} " + " ".join(
                     f"{fmt_diff(m, grid.paired(data, base, m)):>12s}" for m in METRICS))
+            tag = condition(n, label)[1]
             for sample, values in sorted(data.items()):
-                rows.append({"n": n, "condition": label, "image": sample, **values})
+                rows.append({"n": n, "condition": label, "image": sample,
+                             "gpu": run_gpu.get((tag, sample), ""), **values})
+            if label in ABLATION and base is not None:
+                for gpu in sorted({run_gpu.get((tag, s), "?") for s in data}):
+                    part = {s: v for s, v in data.items() if run_gpu.get((tag, s), "?") == gpu}
+                    by_gpu.append(f"n={n:2d} {label} {gpu:12s} {len(part):3d} " + " ".join(
+                        f"{fmt_diff(m, grid.paired(part, base, m)):>12s}" for m in METRICS))
     if rows:
         with (OUT_DIR / "per_image.csv").open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
@@ -195,11 +220,15 @@ def main(argv=None):
             writer.writerows(rows)
     cache_path.write_text(json.dumps({"|".join(k): v for k, v in cache.items()}),
                           encoding="utf-8")
+    if by_gpu:
+        lines.append("\n## paired Δ vs D0b by the GPU that ran the ablation run (images differ between rows)")
+        lines.append(f"{'':24s} {'img':>3s} " + " ".join(f"{m:>12s}" for m in METRICS))
+        lines.extend(by_gpu)
     text = "\n".join(lines)
     (OUT_DIR / "summary.txt").write_text(text + "\n", encoding="utf-8")
-    (OUT_DIR / "timing.txt").write_text(timing() + "\n", encoding="utf-8")
+    (OUT_DIR / "timing.txt").write_text(timing(runs) + "\n", encoding="utf-8")
     print(text)
-    print("\n## seconds per run\n" + timing())
+    print("\n## seconds per run\n" + timing(runs))
     return 0
 
 
