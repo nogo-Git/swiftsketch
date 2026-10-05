@@ -6,6 +6,15 @@
 #   3  D0b seeds 1 and 2, n=16/24/32
 #   4  K-Means with no geometry loss (the ControlSketch baseline), seeds 0-2
 #   5  D0b beta 0.35 and 0.20, n=16, seed 0
+#   6  beta x n grid: n=24/32, beta 0.35/0.25           (PHASES="6 7")
+#   7  beta x n grid: n=24/32 beta 0.15, n=16 beta 0.25/0.15
+#   8  geometry-loss ablation, n=16 seed 0: no SDS, position only, coverage only
+#   9  ablation n=24/32: no SDS
+#  10  D0b n=32 beta 0.35 seeds 1-2; K-Means + geo seeds 1-2, n=16/24/32
+#  11  ablation n=24/32: position only, coverage only
+#
+# GPUS may list indices or UUIDs. A worker waits before each job until its GPU
+# holds less than GPU_IDLE_MIB of memory, so a GPU someone else took is left alone.
 #
 # Code comes from this checkout; outputs go to OUT_BASE, never over an existing
 # run. Jobs are pulled from a shared queue by one worker per GPU. After each
@@ -36,6 +45,16 @@ for path in "$samples_dir" "$elements_path" "$sam3_python" "$seed_cache" "$chang
     [[ -e "$path" ]] || { echo "missing: $path" >&2; exit 1; }
 done
 
+ablate_tag() { case $1 in nosds) echo NoSDS ;; posonly) echo PosOnly ;; covonly) echo CovOnly ;; esac; }
+
+wait_gpu_idle() {
+    local used
+    while used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i "$1" 2>/dev/null) \
+            && (( ${used:-0} > ${GPU_IDLE_MIB:-1000} )); do
+        echo "WAIT  gpu=$1 busy ${used}MiB $(date +%H:%M:%S)"; sleep 300
+    done
+}
+
 # job line: root|tag|n|seed|beta|mode|image_filter
 phase_jobs() {
     local phase=$1 n seed
@@ -48,6 +67,23 @@ phase_jobs() {
                echo "output_v2_kmeans|KM_n${n}_s${seed}|$n|$seed|0.5|km|all"; done; done ;;
         5) echo "output_v2_d0b|D0b_b035_n16_s0|16|0|0.35|d0b|all"
            echo "output_v2_d0b|D0b_b020_n16_s0|16|0|0.20|d0b|all" ;;
+        # beta x n grid. n0 = round(beta n); the two n0 = 8 cells come first.
+        6) echo "output_v2_d0b|D0b_b035_n24_s0|24|0|0.35|d0b|all"
+           echo "output_v2_d0b|D0b_b025_n32_s0|32|0|0.25|d0b|all"
+           echo "output_v2_d0b|D0b_b025_n24_s0|24|0|0.25|d0b|all"
+           echo "output_v2_d0b|D0b_b035_n32_s0|32|0|0.35|d0b|all" ;;
+        8) for mode in nosds posonly covonly; do
+               echo "output_v2_ablate|$(ablate_tag $mode)_n16_s0|16|0|0.5|$mode|all"; done ;;
+        9) for n in 24 32; do echo "output_v2_ablate|NoSDS_n${n}_s0|$n|0|0.5|nosds|all"; done ;;
+        10) for seed in 1 2; do echo "output_v2_d0b|D0b_b035_n32_s${seed}|32|$seed|0.35|d0b|all"; done
+            for seed in 1 2; do for n in 16 24 32; do
+                echo "output_v2_kmgeo|KMgeo_n${n}_s${seed}|$n|$seed|0.5|kmgeo|all"; done; done ;;
+        11) for mode in posonly covonly; do for n in 24 32; do
+                echo "output_v2_ablate|$(ablate_tag $mode)_n${n}_s0|$n|0|0.5|$mode|all"; done; done ;;
+        7) echo "output_v2_d0b|D0b_b015_n24_s0|24|0|0.15|d0b|all"
+           echo "output_v2_d0b|D0b_b015_n32_s0|32|0|0.15|d0b|all"
+           echo "output_v2_d0b|D0b_b025_n16_s0|16|0|0.25|d0b|all"
+           echo "output_v2_d0b|D0b_b015_n16_s0|16|0|0.15|d0b|all" ;;
     esac
 }
 
@@ -74,10 +110,16 @@ run_one() {
         kmgeo) extra=(--init_placement kmeans --geo_reference elements "${semantic[@]}") ;;
         km)    extra=(--init_placement kmeans --geo_pos_weight 0 --geo_cov_weight 0
                       --geo_tan_weight 0 --grad_log false) ;;
+        nosds)   extra=(--init_placement semantic "${semantic[@]}" --sds_loss_weight 0) ;;
+        posonly) extra=(--init_placement semantic "${semantic[@]}" --geo_cov_weight 0) ;;
+        covonly) extra=(--init_placement semantic "${semantic[@]}" --geo_pos_weight 0) ;;
     esac
+    wait_gpu_idle "$CUDA_VISIBLE_DEVICES"
+    local start=$SECONDS
     echo "RUN   $tag $object_name/$sample $(date +%H:%M:%S)"
     (cd "$script_dir" && HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
         "$python_bin" object_sketching.py "${common[@]}" "${extra[@]}") || return 1
+    echo "DONE  $tag $object_name/$sample $((SECONDS - start))s"
     [[ -s "$class_dir/$sample/$run_name/final_svg.svg" ]]
 }
 
@@ -111,6 +153,10 @@ run_phase() {
                 if [[ "$filter" == changed ]] && ! grep -qx "$(basename "$target" .npz)" "$changed_list"; then
                     continue
                 fi
+                # SAMPLE_FILTER="a_1 b_2" restricts a phase to those images (smoke tests).
+                if [[ -n "${SAMPLE_FILTER:-}" && " $SAMPLE_FILTER " != *" $(basename "$target" .npz) "* ]]; then
+                    continue
+                fi
                 echo "$root|$tag|$n|$seed|$beta|$mode|$object_name|$target" >> "$queue"
             done
         done
@@ -131,6 +177,7 @@ evaluate_phase() {
     for root in $(phase_jobs "$phase" | cut -d'|' -f1 | sort -u); do
         tags=$(phase_jobs "$phase" | awk -F'|' -v r="$root" '$1 == r {print $2}')
         # The evaluator loads a 7B VLM, so it runs only while no sketch job holds the GPU.
+        wait_gpu_idle "${gpus[0]}"
         "$repo_dir/tools/eval_rerun_stage.sh" "$out_base/$root" "v2_${root#output_v2_}_p${phase}" \
             "${gpus[0]}" $tags || return 1
     done
@@ -138,12 +185,13 @@ evaluate_phase() {
         > "$analysis/v2_summary_phase${phase}.txt" 2>&1
 }
 
-for phase in 1 2 3 4 5; do
+for phase in ${PHASES:-1 2 3 4 5}; do
     (( phase < first_phase )) && continue
     if ! run_phase "$phase"; then
         echo "STOPPED phase=$phase: failures above $(date '+%m-%d %H:%M')" | tee "$logs/STATUS"
         exit 1
     fi
+    [[ -n "${SKIP_EVAL:-}" ]] && { echo "phase $phase run, evaluation skipped"; continue; }
     if ! evaluate_phase "$phase"; then
         echo "STOPPED phase=$phase: evaluation failed $(date '+%m-%d %H:%M')" | tee "$logs/STATUS"
         exit 1
