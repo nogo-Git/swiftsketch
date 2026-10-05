@@ -33,6 +33,8 @@ samples_dir="${SAMPLES_DIR:-$main_repo/SDXL_samples}"
 seed_cache="${SEED_CACHE:-$out_base/output_dedup_seed_cache}"
 changed_list="${CHANGED_LIST:-$analysis/duplicate_rule/changed_images.txt}"
 python_bin="${CONTROL_SKETCH_PYTHON:-/mnt/cggfs01disk/takei/miniconda3/envs/mysketch_env/bin/python}"
+# make_video calls ffmpeg, which lives in the same environment.
+export PATH="$(dirname "$python_bin"):$PATH"
 sam3_python="${SAM3_PYTHON:-/mnt/cggfs01disk/takei/miniconda3/envs/sam3_env/bin/python}"
 elements_path="${COMMONSKETCH_ELEMENTS_PATH:-$HOME/sketch/sea/data/CommonSketch/metadata/commonsense_elements.json}"
 gpus=(${GPUS:-0 1 2 3})
