@@ -434,6 +434,7 @@ def save_grad_meta(args, renderer, geo_crit, reference):
         "num_iter": int(args.num_iter),
         "tau0": float(tau0),
         "tau1": float(tau1),
+        "w_sds": float(getattr(args, "sds_loss_weight", 1.0)),
         "w_pos": float(args.geo_pos_weight),
         "w_cov": float(args.geo_cov_weight),
         "w_tan": float(args.geo_tan_weight),
@@ -473,7 +474,10 @@ def main(args):
     print("run object sketching", flush=True)
     inputs, mask = get_target(args)  
     renderer = load_renderer(args, inputs, mask) 
-    sds_loss = ControlSDSLoss(args, args.device)
+    # sds_loss_weight 0 optimises the geometry loss alone, without loading
+    # the diffusion model or ControlNet.
+    sds_loss = (ControlSDSLoss(args, args.device)
+                if args.sds_loss_weight != 0.0 else None)
 
     optimizer = PainterOptimizer(args, renderer)
     img = renderer.init_image()  
@@ -610,8 +614,13 @@ def main(args):
         ):
             semantic_analyzer.capture(epoch, renderer.shapes)
         optimizer.zero_grad_()
-        sketches = renderer.get_image().to(args.device)
-        sds_loss_value = sds_loss(sketches)
+        if sds_loss is not None:
+            sketches = renderer.get_image().to(args.device)
+            sds_loss_value = sds_loss(sketches)
+            if args.sds_loss_weight != 1.0:
+                sds_loss_value = args.sds_loss_weight * sds_loss_value
+        else:
+            sds_loss_value = torch.zeros((), device=args.device)
 
         geo_loss_value = sds_loss_value.new_zeros(())
         geo_logs = None

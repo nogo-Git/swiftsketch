@@ -321,6 +321,8 @@ def build_parser():
     parser.add_argument("--diffusion_guidance_scale", type=int, default=100)
     parser.add_argument("--caption", type=str, default="")
     parser.add_argument("--conditioning_scale", type=float, default=0.15)
+    parser.add_argument("--sds_loss_weight", type=float, default=1.0,
+                        help="0 skips SDS: the diffusion model and ControlNet are never loaded")
     parser.add_argument("--condition", type=str, default="depth", choices=["depth", "hed", "scribble", "seg", "canny", "normal"], 
                         help="Choose between depth, hed, scribble, seg, canny, normal")
    
