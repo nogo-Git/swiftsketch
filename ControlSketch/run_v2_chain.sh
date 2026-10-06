@@ -12,6 +12,7 @@
 #   9  ablation n=24/32: no SDS
 #  10  D0b n=32 beta 0.35 seeds 1-2; K-Means + geo seeds 1-2, n=16/24/32
 #  11  ablation n=24/32: position only, coverage only
+#  12  D0b with the unreviewed VLM weights (configs/element_weights_raw/tables_orig), seed 0
 #
 # GPUS may list indices or UUIDs. A worker waits before each job until its GPU
 # holds less than GPU_IDLE_MIB of memory, so a GPU someone else took is left alone.
@@ -80,6 +81,7 @@ phase_jobs() {
         10) for seed in 1 2; do echo "output_v2_d0b|D0b_b035_n32_s${seed}|32|$seed|0.35|d0b|all"; done
             for seed in 1 2; do for n in 16 24 32; do
                 echo "output_v2_kmgeo|KMgeo_n${n}_s${seed}|$n|$seed|0.5|kmgeo|all"; done; done ;;
+        12) for n in 16 24 32; do echo "output_v2_vlmw|D0bVLMW_n${n}_s0|$n|0|0.5|d0bvlmw|all"; done ;;
         11) for mode in posonly covonly; do for n in 24 32; do
                 echo "output_v2_ablate|$(ablate_tag $mode)_n${n}_s0|$n|0|0.5|$mode|all"; done; done ;;
         7) echo "output_v2_d0b|D0b_b015_n24_s0|24|0|0.15|d0b|all"
@@ -115,6 +117,8 @@ run_one() {
         nosds)   extra=(--init_placement semantic "${semantic[@]}" --sds_loss_weight 0) ;;
         posonly) extra=(--init_placement semantic "${semantic[@]}" --geo_cov_weight 0) ;;
         covonly) extra=(--init_placement semantic "${semantic[@]}" --geo_pos_weight 0) ;;
+        d0bvlmw) extra=(--init_placement semantic "${semantic[@]}"
+                        --element_weight_root "$main_repo/configs/element_weights_raw/tables_orig") ;;
     esac
     wait_gpu_idle "$CUDA_VISIBLE_DEVICES"
     local start=$SECONDS

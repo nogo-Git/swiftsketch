@@ -33,15 +33,17 @@
 #            a worker that fails twice in a row exits.
 #
 # Usage:
-#   run_v2_dist.sh jobs                   write $dist/jobs.txt
+#   run_v2_dist.sh jobs [PHASE...]        write $dist/jobs_v3.txt (default: phases 10 and 11)
 #   run_v2_dist.sh worker UUID            loop on this host's GPU UUID
 #   run_v2_dist.sh check UUID OUT_BASE    one image (PosOnly n=16 airplane_3) into OUT_BASE
 set -uo pipefail
 
-CODE_COMMIT=1027039
+# CODE_COMMIT: the commit whose run_one the workers use; DIST: claims, jobs and
+# STOP files, one directory per experiment.
+CODE_COMMIT=${CODE_COMMIT:-1027039}
 self_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 main_repo="${MAIN_REPO:-$HOME/sketch/swiftsketch}"
-dist="$main_repo/ControlSketch/output_v2_logs/dist"
+dist="${DIST:-$main_repo/ControlSketch/output_v2_logs/dist}"
 host=$(hostname)
 # Paths whose content the runs and evaluation depend on.
 code_paths=(ControlSketch losses tools/eval_rerun_stage.sh tools/build_stage1_eval_inputs.py
@@ -75,16 +77,24 @@ gpu_free() {   # no compute process and < 1 GiB used
 
 write_jobs() {
     mkdir -p "$dist/claims"
-    local out="$dist/jobs.txt" tmp="$dist/jobs.txt.tmp" root tag n seed beta mode filter object_name target
+    local out="$dist/jobs_v3.txt" tmp="$dist/jobs_v3.txt.tmp" phase root tag n seed beta mode filter object_name target
+    local phases=("$@"); (( ${#phases[@]} )) || phases=(10 11)
     : > "$tmp"
-    # Priority: K-Means + geo (phase 10), D0b beta 0.35 (phase 10), then phase 11.
-    { phase_jobs 10 | grep kmgeo; phase_jobs 10 | grep -v kmgeo; phase_jobs 11; } |
-    while IFS='|' read -r root tag n seed beta mode filter; do
-        for object_name in "${classes[@]}"; do
-            for target in "$samples_dir/$object_name"/*.npz; do
-                echo "$root|$tag|$n|$seed|$beta|$mode|$object_name|$target" >> "$tmp"
+    for phase in "${phases[@]}"; do
+        local lines=()
+        while IFS='|' read -r root tag n seed beta mode filter; do
+            for object_name in "${classes[@]}"; do
+                for target in "$samples_dir/$object_name"/*.npz; do
+                    lines+=("$root|$tag|$n|$seed|$beta|$mode|$object_name|$target")
+                done
             done
-        done
+        done < <(if (( phase == 10 )); then phase_jobs 10 | grep kmgeo; phase_jobs 10 | grep -v kmgeo;
+                 else phase_jobs "$phase"; fi)
+        if (( phase == 11 )); then
+            for ((i = ${#lines[@]} - 1; i >= 0; i--)); do echo "${lines[$i]}|$i" >> "$tmp"; done
+        else
+            printf '%s|-1\n' "${lines[@]}" >> "$tmp"
+        fi
     done
     mv "$tmp" "$out"
     echo "$(wc -l < "$out") jobs -> $out"
@@ -172,7 +182,7 @@ check() {   # one image into a separate OUT_BASE, for comparing loss_history.csv
 
 code_ok || { echo "code differs from $CODE_COMMIT; nothing started" >&2; exit 1; }
 case "${1:-}" in
-    jobs)   write_jobs ;;
+    jobs)   shift; write_jobs "$@" ;;
     worker) worker "$2" ;;
     check)  check "$2" "$3" ;;
     *)      echo "usage: $0 jobs | worker UUID | check UUID OUT_BASE" >&2; exit 2 ;;
