@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "class": "house",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "source": "unreviewed VLM weights from /home/takei/sketch/swiftsketch/configs/element_weights_raw/run1/_raw",
+  "reviewed": false,
+  "elements": {
+    "roof": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 28,
+      "raw_weight": 25.0
+    },
+    "walls": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 22,
+      "raw_weight": 20.0
+    },
+    "door": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 17,
+      "raw_weight": 15.0
+    },
+    "window": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 11,
+      "raw_weight": 10.0
+    },
+    "chimney": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 6,
+      "raw_weight": 5.0
+    },
+    "garage": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 6,
+      "raw_weight": 5.0
+    },
+    "door_knob": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 5,
+      "raw_weight": 5.0
+    },
+    "attic_window": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 5,
+      "raw_weight": 5.0
+    }
+  },
+  "missing_from_vlm": [],
+  "unknown_from_vlm": []
+}

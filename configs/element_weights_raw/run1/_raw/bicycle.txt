@@ -1,0 +1,14 @@
+```json
+[
+    {"id": "frame", "category": "part", "weight": 25},
+    {"id": "wheel", "category": "part", "weight": 20},
+    {"id": "handlebars", "category": "part", "weight": 15},
+    {"id": "seat", "category": "part", "weight": 10},
+    {"id": "pedals", "category": "part", "weight": 10},
+    {"id": "chain", "category": "part", "weight": 5},
+    {"id": "saddle", "category": "part", "weight": 5},
+    {"id": "spokes", "category": "part", "weight": 5},
+    {"id": "chainring", "category": "part", "weight": 5},
+    {"id": "fork", "category": "part", "weight": 5}
+]
+```

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "class": "rabbit",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "source": "unreviewed VLM weights from /home/takei/sketch/swiftsketch/configs/element_weights/_raw",
+  "reviewed": false,
+  "elements": {
+    "head": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 0,
+      "raw_weight": 0.0
+    },
+    "ears": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 26,
+      "raw_weight": 30.0
+    },
+    "eyes": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 22,
+      "raw_weight": 25.0
+    },
+    "nose": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 13,
+      "raw_weight": 15.0
+    },
+    "mouth": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 9,
+      "raw_weight": 10.0
+    },
+    "body": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 13,
+      "raw_weight": 15.0
+    },
+    "legs": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 9,
+      "raw_weight": 10.0
+    },
+    "tail": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    },
+    "whiskers": {
+      "category": "convention",
+      "include": false,
+      "thin": true,
+      "weight": 0,
+      "raw_weight": 0.0
+    },
+    "paws": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    },
+    "fur": {
+      "category": "convention",
+      "include": false,
+      "thin": true,
+      "weight": 0,
+      "raw_weight": 10.0
+    },
+    "hopping_motion": {
+      "category": "convention",
+      "include": false,
+      "thin": true,
+      "weight": 0,
+      "raw_weight": 0.0
+    },
+    "carrot": {
+      "category": "context",
+      "include": false,
+      "thin": true,
+      "weight": 0,
+      "raw_weight": 0.0
+    }
+  },
+  "missing_from_vlm": [
+    "head"
+  ],
+  "unknown_from_vlm": []
+}

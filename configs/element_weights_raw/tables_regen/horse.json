@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "class": "horse",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "source": "unreviewed VLM weights from /home/takei/sketch/swiftsketch/configs/element_weights_raw/run1/_raw",
+  "reviewed": false,
+  "elements": {
+    "head": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 0,
+      "raw_weight": 0.0
+    },
+    "ears": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 23,
+      "raw_weight": 30.0
+    },
+    "eyes": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 19,
+      "raw_weight": 25.0
+    },
+    "muzzle": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 11,
+      "raw_weight": 15.0
+    },
+    "nostrils": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 8,
+      "raw_weight": 10.0
+    },
+    "neck": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 8,
+      "raw_weight": 10.0
+    },
+    "body": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 11,
+      "raw_weight": 15.0
+    },
+    "legs": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 8,
+      "raw_weight": 10.0
+    },
+    "hooves": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    },
+    "tail": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    },
+    "mane": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 0,
+      "raw_weight": 0.0
+    },
+    "mouth": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    }
+  },
+  "missing_from_vlm": [
+    "head"
+  ],
+  "unknown_from_vlm": []
+}

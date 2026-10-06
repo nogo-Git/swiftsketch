@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "class": "guitar",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "source": "unreviewed VLM weights from /home/takei/sketch/swiftsketch/configs/element_weights_raw/run1/_raw",
+  "reviewed": false,
+  "elements": {
+    "body": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 24,
+      "raw_weight": 25.0
+    },
+    "neck": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 19,
+      "raw_weight": 20.0
+    },
+    "headstock": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 14,
+      "raw_weight": 15.0
+    },
+    "strings": {
+      "category": "part",
+      "include": true,
+      "thin": true,
+      "weight": 9,
+      "raw_weight": 10.0
+    },
+    "fretboard": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 9,
+      "raw_weight": 10.0
+    },
+    "frets": {
+      "category": "part",
+      "include": true,
+      "thin": true,
+      "weight": 5,
+      "raw_weight": 5.0
+    },
+    "sound_hole": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 5,
+      "raw_weight": 5.0
+    },
+    "bridge": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 5,
+      "raw_weight": 5.0
+    },
+    "tuning_pegs": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 5,
+      "raw_weight": 5.0
+    },
+    "pickguard": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 5,
+      "raw_weight": 5.0
+    }
+  },
+  "missing_from_vlm": [],
+  "unknown_from_vlm": []
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "class": "fish",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "source": "unreviewed VLM weights from /home/takei/sketch/swiftsketch/configs/element_weights/_raw",
+  "reviewed": false,
+  "elements": {
+    "body": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 17,
+      "raw_weight": 25.0
+    },
+    "head": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 13,
+      "raw_weight": 20.0
+    },
+    "tail_fin": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 10,
+      "raw_weight": 15.0
+    },
+    "dorsal_fin": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 7,
+      "raw_weight": 10.0
+    },
+    "pectoral_fins": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 7,
+      "raw_weight": 10.0
+    },
+    "pelvic_fins": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 7,
+      "raw_weight": 10.0
+    },
+    "anal_fin": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 7,
+      "raw_weight": 10.0
+    },
+    "gills": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 7,
+      "raw_weight": 10.0
+    },
+    "eyes": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 7,
+      "raw_weight": 10.0
+    },
+    "mouth": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 6,
+      "raw_weight": 10.0
+    },
+    "scales": {
+      "category": "pattern",
+      "include": true,
+      "thin": true,
+      "weight": 6,
+      "raw_weight": 10.0
+    },
+    "water_environment": {
+      "category": "context",
+      "include": false,
+      "thin": true,
+      "weight": 0,
+      "raw_weight": 0.0
+    },
+    "markings": {
+      "category": "pattern",
+      "include": true,
+      "thin": true,
+      "weight": 6,
+      "raw_weight": 10.0
+    }
+  },
+  "missing_from_vlm": [],
+  "unknown_from_vlm": []
+}

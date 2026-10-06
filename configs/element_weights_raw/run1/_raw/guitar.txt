@@ -1,0 +1,14 @@
+```json
+[
+    {"id": "body", "category": "part", "weight": 25},
+    {"id": "neck", "category": "part", "weight": 20},
+    {"id": "headstock", "category": "part", "weight": 15},
+    {"id": "strings", "category": "part", "weight": 10},
+    {"id": "fretboard", "category": "part", "weight": 10},
+    {"id": "frets", "category": "part", "weight": 5},
+    {"id": "sound_hole", "category": "part", "weight": 5},
+    {"id": "bridge", "category": "part", "weight": 5},
+    {"id": "tuning_pegs", "category": "part", "weight": 5},
+    {"id": "pickguard", "category": "part", "weight": 5}
+]
+```

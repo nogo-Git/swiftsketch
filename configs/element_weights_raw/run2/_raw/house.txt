@@ -1,0 +1,12 @@
+```json
+[
+    {"id": "roof", "category": "part", "weight": 25},
+    {"id": "walls", "category": "part", "weight": 20},
+    {"id": "door", "category": "part", "weight": 15},
+    {"id": "window", "category": "part", "weight": 10},
+    {"id": "chimney", "category": "part", "weight": 5},
+    {"id": "garage", "category": "part", "weight": 5},
+    {"id": "door_knob", "category": "part", "weight": 5},
+    {"id": "attic_window", "category": "part", "weight": 5}
+]
+```

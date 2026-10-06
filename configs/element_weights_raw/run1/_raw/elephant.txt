@@ -1,0 +1,16 @@
+```json
+[
+    {"id": "head", "category": "part", "weight": 25},
+    {"id": "trunk", "category": "part", "weight": 20},
+    {"id": "ears", "category": "part", "weight": 30},
+    {"id": "tusks", "category": "part", "weight": 15},
+    {"id": "body", "category": "region", "weight": 10},
+    {"id": "legs", "category": "part", "weight": 10},
+    {"id": "tail", "category": "part", "weight": 5},
+    {"id": "toes", "category": "part", "weight": 5},
+    {"id": "eye", "category": "part", "weight": 5},
+    {"id": "mouth", "category": "part", "weight": 5},
+    {"id": "wrinkles", "category": "pattern", "weight": 0},
+    {"id": "belly", "category": "region", "weight": 0}
+]
+```

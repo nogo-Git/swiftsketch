@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "class": "elephant",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "source": "unreviewed VLM weights from /home/takei/sketch/swiftsketch/configs/element_weights/_raw",
+  "reviewed": false,
+  "elements": {
+    "head": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 18,
+      "raw_weight": 25.0
+    },
+    "trunk": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 14,
+      "raw_weight": 20.0
+    },
+    "ears": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 21,
+      "raw_weight": 30.0
+    },
+    "tusks": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 11,
+      "raw_weight": 15.0
+    },
+    "body": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 7,
+      "raw_weight": 10.0
+    },
+    "legs": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 7,
+      "raw_weight": 10.0
+    },
+    "tail": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    },
+    "toes": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    },
+    "eye": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    },
+    "mouth": {
+      "category": "part",
+      "include": true,
+      "thin": false,
+      "weight": 4,
+      "raw_weight": 5.0
+    },
+    "wrinkles": {
+      "category": "pattern",
+      "include": true,
+      "thin": true,
+      "weight": 3,
+      "raw_weight": 5.0
+    },
+    "belly": {
+      "category": "region",
+      "include": true,
+      "thin": false,
+      "weight": 3,
+      "raw_weight": 5.0
+    }
+  },
+  "missing_from_vlm": [],
+  "unknown_from_vlm": []
+}

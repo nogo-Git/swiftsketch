@@ -1,0 +1,16 @@
+```json
+[
+    {"id": "ears", "category": "part", "weight": 30},
+    {"id": "eyes", "category": "part", "weight": 25},
+    {"id": "nose", "category": "part", "weight": 15},
+    {"id": "mouth", "category": "part", "weight": 10},
+    {"id": "body", "category": "region", "weight": 15},
+    {"id": "legs", "category": "part", "weight": 10},
+    {"id": "tail", "category": "part", "weight": 5},
+    {"id": "whiskers", "category": "convention", "weight": 0},
+    {"id": "paws", "category": "part", "weight": 5},
+    {"id": "fur", "category": "pattern", "weight": 10},
+    {"id": "hopping_motion", "category": "convention", "weight": 0},
+    {"id": "carrot", "category": "object", "weight": 0}
+]
+```

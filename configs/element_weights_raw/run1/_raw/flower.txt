@@ -1,0 +1,12 @@
+```json
+[
+    {"id": "petal", "category": "part", "weight": 25},
+    {"id": "stem", "category": "part", "weight": 20},
+    {"id": "center", "category": "part", "weight": 15},
+    {"id": "leaf", "category": "part", "weight": 10},
+    {"id": "sepal", "category": "part", "weight": 10},
+    {"id": "bud", "category": "part", "weight": 10},
+    {"id": "stamen", "category": "part", "weight": 5},
+    {"id": "ground", "category": "region", "weight": 0}
+]
+```
