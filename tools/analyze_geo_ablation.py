@@ -17,8 +17,8 @@ is paired with D0b over the same images: mean +- standard error.
 With --run-perceptual the missing DreamSIM / MS-SSIM JSONs of A / B / C are
 computed first, in the evaluator environment on --gpu.
 
-Each A / B / C run is tagged with the GPU model that ran it (from the worker
-logs), and the summary repeats the paired differences per GPU model, so a
+Each A / B / C run is tagged with the host and GPU model that ran it (worker
+logs are named by GPU UUID; output_v2_logs/gpu_hosts.tsv maps it to the host), and the summary repeats the paired differences per GPU model, so a
 difference between GPUs in the metrics, not only in time, would show.
 
 Writes outputs/analysis/geo_ablation/{summary.txt, per_image.csv, timing.txt}.
@@ -140,32 +140,40 @@ def fmt_diff(metric, diff):
 
 
 def gpu_names():
-    """{UUID: model name} of the GPUs nvidia-smi can see."""
+    """{UUID: (host, model)}: output_v2_logs/gpu_hosts.tsv, else the local nvidia-smi."""
+    table = LOGS / "gpu_hosts.tsv"
+    if table.is_file():
+        with table.open(newline="", encoding="utf-8") as stream:
+            return {r["uuid"]: (r["host"], r["model"].replace("NVIDIA ", ""))
+                    for r in csv.DictReader(stream, delimiter="\t")}
     try:
         listing = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout
-        return {m.group(2): m.group(1).replace("NVIDIA ", "") for m in
+        host = os.uname().nodename
+        return {m.group(2): (host, m.group(1).replace("NVIDIA ", "")) for m in
                 re.finditer(r"GPU \d+: (.+?) \(UUID: (GPU-[0-9a-f-]+)\)", listing)}
     except OSError:
         return {}
 
 
 def finished_runs():
-    """[(tag, sample_id, GPU model, seconds)] from the DONE lines of the worker logs."""
+    """[(tag, sample_id, host, GPU model, seconds)] from the DONE lines of the worker logs."""
     names = gpu_names()
     runs = []
-    for log in sorted(LOGS.glob("phase*_gpu*.log")):
-        gpu = log.stem.split("_gpu", 1)[1]
+    # phase*_gpu<UUID>.log: the npalgpu01 chain; dist_<host>_gpu<UUID>[.v1].log: run_v2_dist.sh workers.
+    for log in sorted([*LOGS.glob("phase*_gpu*.log"), *LOGS.glob("dist_*_gpu*.log")]):
+        gpu = log.name.split("_gpu", 1)[1].split(".")[0]
+        host, model = names.get(gpu, ("?", gpu))
         for match in re.finditer(r"^DONE  (\S+) \S+/(\S+) (\d+)s$",
                                  log.read_text(errors="replace"), re.M):
-            runs.append((match.group(1), match.group(2), names.get(gpu, gpu), int(match.group(3))))
+            runs.append((match.group(1), match.group(2), host, model, int(match.group(3))))
     return runs
 
 
 def timing(runs):
-    """Seconds per run by tag and GPU model."""
+    """Seconds per run by tag, host and GPU model."""
     seconds = defaultdict(list)
-    for tag, _, gpu, value in runs:
-        seconds[(tag, gpu)].append(value)
+    for tag, _, host, model, value in runs:
+        seconds[(tag, f"{host} {model}")].append(value)
     lines = [f"{'tag':22s} {'GPU':22s} {'runs':>5s} {'mean s':>8s} {'median s':>9s}"]
     for (tag, gpu), values in sorted(seconds.items()):
         lines.append(f"{tag:22s} {gpu:22s} {len(values):5d} {st.mean(values):8.0f}"
@@ -188,7 +196,8 @@ def main(argv=None):
                  json.loads(cache_path.read_text(encoding="utf-8")).items()}
 
     runs = finished_runs()
-    run_gpu = {(tag, sample): gpu for tag, sample, gpu, _ in runs}
+    run_gpu = {(tag, sample): model for tag, sample, _, model, _ in runs}
+    run_host = {(tag, sample): host for tag, sample, host, _, _ in runs}
     rows, lines, by_gpu = [], [], []
     for n in NS:
         base = load(n, "D0b", cache)
@@ -207,6 +216,7 @@ def main(argv=None):
             tag = condition(n, label)[1]
             for sample, values in sorted(data.items()):
                 rows.append({"n": n, "condition": label, "image": sample,
+                             "host": run_host.get((tag, sample), ""),
                              "gpu": run_gpu.get((tag, sample), ""), **values})
             if label in ABLATION and base is not None:
                 for gpu in sorted({run_gpu.get((tag, s), "?") for s in data}):
