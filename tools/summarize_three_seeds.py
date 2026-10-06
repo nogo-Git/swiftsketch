@@ -41,6 +41,9 @@ def sources(method, n, seed):
         if seed == 0:
             return "v2_d0b_p6", tag, ANALYSIS / f"beta_grid_perceptual/{tag}.json"
         return "v2_d0b_p10", tag, ANALYSIS / f"perceptual_v2/{tag}_dreamsim.json"
+    if method == "VLMW":   # D0b with the unreviewed VLM weights (phase 12)
+        tag = f"D0bVLMW_n{n}_s{seed}"
+        return "v2_vlmw_p12", tag, ANALYSIS / f"perceptual_v2/{tag}_dreamsim.json"
     raise ValueError(method)
 
 
