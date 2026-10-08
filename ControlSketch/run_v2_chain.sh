@@ -13,6 +13,8 @@
 #  10  D0b n=32 beta 0.35 seeds 1-2; K-Means + geo seeds 1-2, n=16/24/32
 #  11  ablation n=24/32: position only, coverage only
 #  12  D0b with the unreviewed VLM weights (configs/element_weights_raw/tables_orig), seed 0
+#  13  D0b beta 1.00/0.80/0.65, n=16/24/32, seed 0 (beta 1.00: every stroke on the
+#      outline, the elements stay in the geometry reference)
 #
 # GPUS may list indices or UUIDs. A worker waits before each job until its GPU
 # holds less than GPU_IDLE_MIB of memory, so a GPU someone else took is left alone.
@@ -82,6 +84,8 @@ phase_jobs() {
             for seed in 1 2; do for n in 16 24 32; do
                 echo "output_v2_kmgeo|KMgeo_n${n}_s${seed}|$n|$seed|0.5|kmgeo|all"; done; done ;;
         12) for n in 16 24 32; do echo "output_v2_vlmw|D0bVLMW_n${n}_s0|$n|0|0.5|d0bvlmw|all"; done ;;
+        13) for beta in 1.00 0.80 0.65; do for n in 16 24 32; do
+                echo "output_v2_betahi|D0b_b${beta/./}_n${n}_s0|$n|0|$beta|d0b|all"; done; done ;;
         11) for mode in posonly covonly; do for n in 24 32; do
                 echo "output_v2_ablate|$(ablate_tag $mode)_n${n}_s0|$n|0|0.5|$mode|all"; done; done ;;
         7) echo "output_v2_d0b|D0b_b015_n24_s0|24|0|0.15|d0b|all"
