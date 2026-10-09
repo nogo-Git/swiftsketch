@@ -86,7 +86,7 @@ while true; do
     while read -r h u used info; do
         [[ -z "$u" ]] && continue
         echo "$in_use" | grep -qx "$u" || continue
-        others=$(echo "${info#*|}" | tr ',' '\n' | grep -v "^$USER\|^-$" | paste -sd,)
+        others=$(echo "${info#*|}" | tr ',' '\n' | grep -v "^${USER}x[0-9]*$\|^-$" | paste -sd,)
         if [[ -n "$others" && ! -e "$dist/vacate/$u" ]]; then
             touch "$dist/vacate/$u"
             event "OTHER_USER_ON_MY_GPU $h $u $others -> vacate after the current run"
