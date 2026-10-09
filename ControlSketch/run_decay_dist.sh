@@ -44,8 +44,10 @@ code_ok() {
     GIT_OPTIONAL_LOCKS=0 git -C "$main_repo" diff --quiet "$CODE_COMMIT" -- "${code_paths[@]}"
 }
 
-# Variables, phase_jobs and run_one exactly as committed (OUT_BASE: where runs go).
+# Variables, phase_jobs and run_one exactly as committed (OUT_BASE: where runs go;
+# the semantic seed cache is the one every v2 run started from).
 export OUT_BASE="$decay_base"
+export SEED_CACHE="${SEED_CACHE:-$main_repo/ControlSketch/output_dedup_seed_cache}"
 eval "$(git -C "$main_repo" show "$CODE_COMMIT:ControlSketch/run_v2_chain.sh" \
         | sed -n '/^script_dir=/,/^worker() {/p' | sed '$d' \
         | sed "s|^script_dir=.*|script_dir=$self_dir|")"
