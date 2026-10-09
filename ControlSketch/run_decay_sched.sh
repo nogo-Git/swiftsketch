@@ -134,7 +134,7 @@ while true; do
         pick=$(echo "$free_gpus" | head -1)
         if [[ -n "$pick" ]] && (( n_in_use < max_gpus )); then
             read -r h u <<< "$pick"
-            ssh -o BatchMode=yes "$h" "cd $main_repo && nohup tools/run_decay_eval.sh $c $u \
+            timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=10 "$h" "cd $main_repo && setsid nohup tools/run_decay_eval.sh $c $u \
                 >> $dist/eval/$c.log 2>&1 < /dev/null &" < /dev/null
             echo "$h $u $(stamp)" > "$dist/eval/$c.started"
             event "EVAL_START $c on $h $u"
@@ -155,7 +155,7 @@ while true; do
             (( n_in_use >= max_gpus )) && break
             # leave a drained GPU's slot for the evaluation
             [[ -n "$(ls "$dist"/drain 2>/dev/null)" ]] && (( n_in_use >= max_gpus - 1 )) && break
-            ssh -o BatchMode=yes "$h" "cd $cs && CODE_COMMIT=$CODE_COMMIT nohup ./run_decay_dist.sh worker $u \
+            timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=10 "$h" "cd $cs && CODE_COMMIT=$CODE_COMMIT setsid nohup ./run_decay_dist.sh worker $u \
                 >> $dist/worker_${h}_$u.log 2>&1 < /dev/null &" < /dev/null
             event "WORKER_START $h $u (in use $((n_in_use + 1))/$max_gpus, unclaimed $left)"
             streak[$u]=0; n_in_use=$((n_in_use + 1))
