@@ -1,0 +1,18 @@
+E: edge_mask of the proposed runs' geometry reference (same key in every n, seeds 1-2), original frame; TEED: threshold 0.25; tolerance 4 px; 50 images
+                                mean     min     max  median
+share of E within 4 px of TEED  0.9615  0.8622  0.9986  0.9712   (min elephant_3, max airplane_7)
+share of TEED within 4 px of E  0.6087  0.2349  0.9484  0.5902   (min house_7, max airplane_7)
+E_px                            6954    2687   20465
+TEED_px                        27110   10311   65763
+
+per class (mean of E_near_TEED / TEED_near_E):
+  airplane   0.982 / 0.786  (5 images)
+  bicycle    0.994 / 0.860  (5 images)
+  elephant   0.906 / 0.575  (5 images)
+  fish       0.980 / 0.492  (5 images)
+  flower     0.966 / 0.476  (5 images)
+  guitar     0.979 / 0.647  (5 images)
+  horse      0.921 / 0.748  (5 images)
+  house      0.965 / 0.385  (5 images)
+  rabbit     0.948 / 0.607  (5 images)
+  teapot     0.973 / 0.512  (5 images)
