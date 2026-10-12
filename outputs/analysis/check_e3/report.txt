@@ -1,0 +1,38 @@
+n=16: images per seed [50, 50, 50], same 50 ids in all seeds True, distinct sketches 150, meta.json seed/n match in all 150 runs True
+    seed 0: /home/takei/sketch/swiftsketch/ControlSketch/output_stage1/D0b, /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n16_s0
+    seed 1: /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n16_s1
+    seed 2: /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n16_s2
+n=24: images per seed [50, 50, 50], same 50 ids in all seeds True, distinct sketches 150, meta.json seed/n match in all 150 runs True
+    seed 0: /home/takei/sketch/swiftsketch/ControlSketch/output_rerun_stage3_n/D0b, /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n24_s0
+    seed 1: /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n24_s1
+    seed 2: /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n24_s2
+n=32: images per seed [50, 50, 50], same 50 ids in all seeds True, distinct sketches 150, meta.json seed/n match in all 150 runs True
+    seed 0: /home/takei/sketch/swiftsketch/ControlSketch/output_rerun_stage4_n32/D0b, /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n32_s0
+    seed 1: /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n32_s1
+    seed 2: /home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n32_s2
+runs read here vs table-1 per-image CSV: same sketch in all 450/450 rows, max |value difference| 0
+table-2 script reads the same files (sources('D0b') = v2_d0b_s0 / v2_d0b_p3 and perceptual_v2/D0b_n*_s*_dreamsim.json)
+
+D0b v2 (proposed), 50 images x 3 seeds
+  n metric        seed-first mean       150 pooled  T1 (4dp)  T1→3dp  T2 (3dp) direct 3dp     
+ 16 F4               0.5958590165     0.5958590165    0.5959   0.596     0.596      0.596 
+ 16 P4               0.9262354557     0.9262354557    0.9262   0.926     0.926      0.926 
+ 16 R4               0.4504222606     0.4504222606    0.4504   0.450     0.450      0.450 
+ 16 Coverage         0.5617130832     0.5617130832    0.5617   0.562     0.562      0.562 
+ 16 Recognition      0.7925385952     0.7925385952    0.7925   0.793     0.793      0.793 
+ 16 DreamSIM         0.6095445639     0.6095445639    0.6095   0.610     0.610      0.610 
+ 16 MS-SSIM          0.6163730031     0.6163730031    0.6164   0.616     0.616      0.616 
+ 24 F4               0.6324816040     0.6324816040    0.6325   0.633     0.632      0.632 DIFF
+ 24 P4               0.9353362534     0.9353362534    0.9353   0.935     0.935      0.935 
+ 24 R4               0.4898949279     0.4898949279    0.4899   0.490     0.490      0.490 
+ 24 Coverage         0.6459800385     0.6459800385    0.6460   0.646     0.646      0.646 
+ 24 Recognition      0.8677536758     0.8677536758    0.8678   0.868     0.868      0.868 
+ 24 DreamSIM         0.5674403546     0.5674403546    0.5674   0.567     0.567      0.567 
+ 24 MS-SSIM          0.6336897906     0.6336897906    0.6337   0.634     0.634      0.634 
+ 32 F4               0.6527084943     0.6527084943    0.6527   0.653     0.653      0.653 
+ 32 P4               0.9381238876     0.9381238876    0.9381   0.938     0.938      0.938 
+ 32 R4               0.5125866736     0.5125866736    0.5126   0.513     0.513      0.513 
+ 32 Coverage         0.6758665224     0.6758665224    0.6759   0.676     0.676      0.676 
+ 32 Recognition      0.8964650430     0.8964650430    0.8965   0.897     0.896      0.896 DIFF
+ 32 DreamSIM         0.5481016904     0.5481016904    0.5481   0.548     0.548      0.548 
+ 32 MS-SSIM          0.6380904283     0.6380904283    0.6381   0.638     0.638      0.638 
