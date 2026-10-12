@@ -1,0 +1,114 @@
+# Figure 1 (teaser): input + ControlSketch / proposed (D0b) at n = 32, 24, 16.
+# Build: python paper/scripts/make_teaser_v3.py [--config paper/configs/teaser_v3.yaml]
+# v3 of teaser.yaml: the n = 32 / 24 / 16 headings go under the columns (as
+# in v2), and the circles are thin dashed lines one size larger than the
+# element, so they do not cover its strokes (marks_style). Everything else is
+# the same as teaser.yaml.
+# Paths are relative to the repository root.
+
+# Runs: all seed 0, the same runs as tab:quantitative and fig:qualitative (v2).
+# Patterns are under `root`, with {n}, {cls} and {image} filled in.
+runs:
+  root: ControlSketch
+  # ControlSketch: v2 phase 4 (current code, no geometry loss).
+  kmeans: "output_v2_kmeans/KM_n{n}_s0/{cls}/{image}/{image}_{n}_strokes_KM_n{n}_s0"
+  # Proposed (D0b), the v2 seed-0 set (tools/summarize_v2_phase.py, v2_d0b_s0):
+  # the 19 images listed in changed_images were rerun in phase 1 after the
+  # duplicate rule changed their element set or weights; the other 31 keep
+  # their earlier run (stage 1 for n=16, the (a) rerun with the fixed cache
+  # loading for n=24/32). rabbit_1 is one of the 31.
+  changed_images: outputs/analysis/duplicate_rule/changed_images.txt
+  d0b_changed: "output_v2_d0b/D0b_n{n}_s0/{cls}/{image}/{image}_{n}_strokes_D0b_n{n}_s0"
+  d0b_unchanged:
+    16: "output_stage1/D0b/{cls}/{image}/{image}_16_strokes_D0b"
+    24: "output_rerun_stage3_n/D0b/{cls}/{image}/{image}_24_strokes_D0b"
+    32: "output_rerun_stage4_n32/D0b/{cls}/{image}/{image}_32_strokes_D0b"
+  # F4 (sigma = 4) for the cross-check: [CSV under outputs/analysis, condition].
+  f4:
+    kmeans:
+      16: [v2_kmeans_p4_edge_prf.csv, KM_n16_s0]
+      24: [v2_kmeans_p4_edge_prf.csv, KM_n24_s0]
+      32: [v2_kmeans_p4_edge_prf.csv, KM_n32_s0]
+    d0b:
+      16: [v2_d0b_s0_edge_prf.csv, D0b_n16_s0]
+      24: [v2_d0b_s0_edge_prf.csv, D0b_n24_s0]
+      32: [v2_d0b_s0_edge_prf.csv, D0b_n32_s0]
+
+output:
+  pdf: paper/fig/abstract_v3.pdf
+  svg: paper/fig/abstract_v3.svg              # intermediate, vector
+  preview_png: paper/fig/abstract_v3.png
+  preview_dpi: 600
+  preview_8cm_png: paper/fig/abstract_v3_preview_8cm.png   # actual size
+  preview_8cm_dpi: 150
+
+layout:
+  width_cm: 8.0          # single-column width
+  # Text as in fig:qualitative (paper/configs/qualitative.yaml): Noto Sans
+  # CJK JP at 8 pt, and "n = 32" with an italic n in Liberation Serif.
+  font_family: "Noto Sans CJK JP"
+  math_font: "Liberation Serif"
+  label_pt: 8            # column / row headings
+  # Force the Regular face of font_family (cairo would pick Medium where
+  # NotoSansCJK-Medium.ttc is installed; fig:qualitative is Regular).
+  regular_weight: true
+  # F4 under each sketch. Off for the paper figure; the values stay in
+  # paper/fig/candidates/f4_table.csv. true brings the line back.
+  show_scores: false
+  score_pt: 8.0
+  gap_pt: 1.5            # between cells
+  row_label_pt: 10       # width of the rotated row-label column
+  header_pt: 11          # height of the column-heading row (under the cells)
+  score_h_pt: 10.5       # height of the F4 line, and of the input label
+  object_gap_pt: 6       # vertical gap between stacked objects
+  frame_color: "#bbbbbb"
+  frame_width_pt: 0.3
+  # Sketch stroke width is the one stored in each SVG (5.0 on the 512 canvas)
+  # and is not touched; set a number here only to override it for every cell.
+  stroke_width: null
+
+labels:
+  input: "入力画像"
+  kmeans: "ControlSketch"
+  d0b: "提案手法"
+  score_format: "F4 = {:.3f}"
+
+# Circles drawn from SAM3 element masks (minimum enclosing circle + padding).
+marks_style:
+  # Same red as fig:qualitative. v3: half the printed width of v1/v2
+  # (0.75 pt), dashed, as fig:qualitative v3.
+  color: "#d62728"
+  width_pt: 0.375
+  dash_pt: [1.2, 0.8]    # printed dash and gap
+  padding_px: 6          # on the 512 canvas
+  # v3: the padded circle is scaled by this about its centre, so it clears
+  # the element's strokes instead of running over them. Of 1.2-1.35, the
+  # scale whose circle runs along sketch strokes for the shortest arc in both
+  # n = 16 cells (as fig:qualitative v3).
+  radius_scale: 1.3
+  min_diameter_mm: 4     # printed size; smaller circles are grown to this
+  # union: one circle around every pixel of the element;
+  # components: one circle per connected component above min_area_px.
+  mode: union
+  min_area_px: 30
+
+# Cells a mark goes on when a mark does not list its own.
+marks_default_cells:
+  - [kmeans, 16]
+  - [d0b, 16]
+
+objects:
+  - image_id: rabbit_1
+    # auto = the Step-2 crop (union of sketch ink + margin, square);
+    # or [x, y, side] on the 512 canvas to override.
+    crop: auto
+    crop_margin_px: 12
+    # One circle around the union of several element masks. cells: default
+    # = marks_default_cells (both rows at n=16); or a list such as
+    # [[d0b, 16], [d0b, 24]]. A single element can be given as element: ears,
+    # and mode: components draws one circle per connected piece.
+    # v2: ControlSketch loses the front contour of the head at n = 16 (only the
+    # eye and mouth strokes are left); at n = 24 / 32 both methods keep it.
+    marks:
+      - elements: [eyes, nose, mouth]
+        cells: default

@@ -1,0 +1,130 @@
+# 定性評価の図（fig:qualitative）の設定
+# qualitative.yaml の v3（make_qualitative_v3.py）: 列の見出しを画像の下に置く（v2 と同じ）。
+# 丸は細い破線にし，部位を囲む円より一回り大きくする（highlight_style）。それ以外は同じ
+# パスのプレースホルダ: {root} {image} {cls} {n} {seed}
+# * を含むパターンは glob で解決する（ちょうど 1 件に一致する必要がある）
+# 座標系: 元の座標系（評価・図1と同じ）。input.png と final_svg.svg（512x512、viewBox なし）
+
+root: /home/takei/sketch/swiftsketch/ControlSketch
+
+# input.png は 512x512、手法・n・シードによらず同一（300 組で一致を確認）
+input_image: "{root}/output_v2_kmeans/KM_n16_s0/{cls}/{image}/{image}_16_strokes_KM_n16_s0/input.png"
+
+methods:
+  # 比較手法: v2 フェーズ 4（現行コード、幾何損失なし、--grad_log false）。表 tab:quantitative と同じ run
+  - key: controlsketch
+    label: ControlSketch
+    svg: "{root}/output_v2_kmeans/KM_n{n}_s{seed}/{cls}/{image}/{image}_{n}_strokes_KM_n{n}_s{seed}/final_svg.svg"
+    seed: 0
+  # 提案手法: D0b（beta = 0.5）の seed 0。既定のパターンは重複除去で要素集合・重みが
+  # 変わった 19 画像（フェーズ 1、outputs/analysis/duplicate_rule/changed_images.txt）
+  - key: ours
+    label: 提案手法
+    svg: "{root}/output_v2_d0b/D0b_n{n}_s{seed}/{cls}/{image}/{image}_{n}_strokes_D0b_n{n}_s{seed}/final_svg.svg"
+    seed: 0
+    # 要素集合・重みが変わらない 31 画像は既存の run（n=16 は stage1、n=24/32 は (a) の再実行）。
+    # どれも effective_parts（stage1 は cache_hit=False と sam_retained_parts）で
+    # 重複除去後の要素・重みと一致することを確認済み
+    svg_overrides:
+      airplane_0: &old
+        16: "{root}/output_stage1/D0b/{cls}/{image}/{image}_16_strokes_D0b/final_svg.svg"
+        24: "{root}/output_rerun_stage3_n/D0b/{cls}/{image}/{image}_24_strokes_D0b/final_svg.svg"
+        32: "{root}/output_rerun_stage4_n32/D0b/{cls}/{image}/{image}_32_strokes_D0b/final_svg.svg"
+      airplane_4: *old
+      elephant_0: *old
+      elephant_2: *old
+      elephant_3: *old
+      fish_10: *old
+      fish_13: *old
+      flower_0: *old
+      flower_1: *old
+      flower_5: *old
+      flower_9: *old
+      guitar_0: *old
+      horse_10: *old
+      horse_14: *old
+      horse_3: *old
+      horse_8: *old
+      horse_9: *old
+      house_15: *old
+      house_21: *old
+      house_24: *old
+      house_27: *old
+      house_7: *old
+      rabbit_0: *old
+      rabbit_1: *old
+      rabbit_2: *old
+      rabbit_4: *old
+      rabbit_5: *old
+      teapot_0: *old
+      teapot_1: *old
+      teapot_3: *old
+      teapot_4: *old
+
+n_list: [32, 24, 16]
+
+# 載せる画像（select_qualitative.py の候補から選ぶ）
+images:
+  - teapot_0
+  - airplane_0
+  - fish_10
+  - horse_14
+  - elephant_3
+
+canvas: 512
+crop: null   # 元の座標系では対象の大きさが画像ごとに違うので全体を表示
+
+# レイアウト（figure* の \linewidth ≒ 170 mm に収まるように）
+cell_mm: 22.5
+gap_mm: 0.8
+group_gap_mm: 2.5
+row_gap_mm: 0.8
+font_family: "Noto Sans CJK JP"
+font_size_pt: 8
+math_font: "Liberation Serif"   # ヘッダの n（斜体）と「= 32」に使う。fc-list で Italic があることを確認
+input_label: 入力画像
+row_labels: false
+cell_border: true
+png_dpi: 200
+
+# 差の部分に印を付ける（チェックリスト A-23）。座標は 512^2 のキャンバス上
+# v3: 線幅は v1/v2（6.0 = 0.75 pt）の半分，破線（dash_pt は印刷時の pt で線・隙間）。
+# 円は下の highlights の半径を radius_scale 倍に広げ（中心は同じ），キャンバスの端から
+# keep_inside_px より外にはみ出す場合だけ，はみ出さない位置まで中心を内側へずらす。
+# radius_scale は画像ごとに highlights の各行で上書きする: 1.2〜1.35 のうち，円が
+# スケッチの線に沿って重なる長さ（連続して線に乗る角度の最大）が両手法で最も短いもの
+highlight_style: {color: "#d62728", width: 3.0, dash: null, dash_pt: [1.2, 0.8],
+                  radius_scale: 1.25, keep_inside_px: 3}
+# 丸は SAM 3 のマスク（提案手法の seed 0 の run が使ったもの）の最小外接円に 8 px を足したもの。
+# 再配置した画像は、マスクを最適化の座標系から元の座標系へ変換している
+highlights:
+  teapot_0:    # 蓋（lid）。ControlSketch の n = 24 で消える
+    - {method: controlsketch, n: 24, cx: 279, cy: 206, r: 80, radius_scale: 1.2}
+    - {method: ours,          n: 24, cx: 279, cy: 206, r: 80, radius_scale: 1.2}
+  airplane_0:  # 胴体（fuselage）
+    - {method: controlsketch, n: 16, cx: 273, cy: 236, r: 102, radius_scale: 1.35}
+    - {method: ours,          n: 16, cx: 273, cy: 236, r: 102, radius_scale: 1.35}
+  fish_10:     # 尾びれ（tail_fin）。マスクが左端に接するので、輪の左端が x = 3 に収まる範囲で
+               # 最小の円にした（マスクの画素の 96.7% を囲む）
+    - {method: controlsketch, n: 16, cx: 81, cy: 240, r: 78, radius_scale: 1.2}
+    - {method: ours,          n: 16, cx: 81, cy: 240, r: 78, radius_scale: 1.2}
+  horse_14:    # 頭部（ears + eyes + muzzle + nostrils + mouth。head のマスクは無し）
+    - {method: controlsketch, n: 16, cx: 311, cy: 97, r: 92, radius_scale: 1.25}
+    - {method: ours,          n: 16, cx: 311, cy: 97, r: 92, radius_scale: 1.25}
+  elephant_3:  # 胴体の背中側の輪郭（body のマスクの境界のうち外形に沿う上半分）。
+               # ControlSketch の n = 24 で途切れる
+    - {method: controlsketch, n: 24, cx: 154, cy: 228, r: 97, radius_scale: 1.3}
+    - {method: ours,          n: 24, cx: 154, cy: 228, r: 97, radius_scale: 1.3}
+
+output: paper/fig/qualitative_v3.pdf
+
+# 候補選び（select_qualitative.py）
+selection:
+  # 既存の評価結果（tools/measure_edge_prf.py の F4）から作った縦持ち CSV。
+  # ours は seed 0〜2、controlsketch は seed 0（output_v2_kmeans）
+  scores_csv: outputs/analysis/qualitative_scores.csv
+  columns: {image: image, method: method, n: n, seed: seed, score: F4}
+  baseline: controlsketch
+  proposed: ours
+  seeds: null          # null なら全シードの平均で並べる
+  sheet_output: paper/fig/_qualitative_candidates.pdf
