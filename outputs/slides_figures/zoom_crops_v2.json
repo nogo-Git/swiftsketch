@@ -1,0 +1,72 @@
+{
+  "coordinates": "512 x 512 input/output pixels (x right, y down): x0, y0, w, h; zoom images: pixels of the written PNG",
+  "zoom_horse_8_v2": {
+    "seed": 1,
+    "row_rect_512": [
+      85.869,
+      54.869,
+      409.467,
+      432.262
+    ],
+    "image_size": [
+      970,
+      1024
+    ],
+    "image_lefts": [
+      0,
+      1030
+    ],
+    "runs": [
+      "ControlSketch/output_v2_kmeans/KM_n16_s1/horse/horse_8/horse_8_16_strokes_KM_n16_s1",
+      "ControlSketch/output_v2_d0b/D0b_n16_s1/horse/horse_8/horse_8_16_strokes_D0b_n16_s1"
+    ]
+  },
+  "zoom_horse_8_head_v2": {
+    "seed": 1,
+    "head_rect_512": [
+      88.0,
+      56.0,
+      272.0,
+      272.0
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "image_lefts": [
+      0,
+      1084
+    ],
+    "head_rect_in_each_image_of_zoom_horse_8_v2": [
+      5.0,
+      2.7,
+      644.3,
+      644.3
+    ],
+    "zoom_horse_8_v2_image_lefts": [
+      0,
+      1030
+    ]
+  },
+  "zoom_airplane_3_v2": {
+    "seed": 0,
+    "row_rect_512": [
+      -12.59,
+      42.41,
+      537.18,
+      380.328
+    ],
+    "image_size": [
+      1024,
+      725
+    ],
+    "image_lefts": [
+      0,
+      1084
+    ],
+    "runs": [
+      "ControlSketch/output_v2_kmeans/KM_n16_s0/airplane/airplane_3/airplane_3_16_strokes_KM_n16_s0",
+      "ControlSketch/output_v2_d0b/D0b_n16_s0/airplane/airplane_3/airplane_3_16_strokes_D0b_n16_s0"
+    ]
+  }
+}
