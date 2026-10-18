@@ -1,0 +1,41 @@
+{
+  "coordinates": "pixels of the 512 x 512 input/output (x right, y down); side is the square's edge",
+  "guitar_7": {
+    "square_x0_y0_side": [
+      39.41999999999996,
+      -20.08000000000004,
+      542.1600000000001
+    ],
+    "foreground_bbox_l_t_r_b": [
+      174,
+      0,
+      447,
+      502
+    ]
+  },
+  "elephant_4": {
+    "square_x0_y0_side": [
+      1.7799999999999727,
+      21.279999999999973,
+      478.44000000000005
+    ],
+    "foreground_bbox_l_t_r_b": [
+      46,
+      39,
+      436,
+      482
+    ]
+  },
+  "elephant_4_zoom": {
+    "square_x0_y0_side": [
+      148.0,
+      60.0,
+      160.0
+    ],
+    "in_elephant_4_output_n16_png_x0_y0_side": [
+      312.9530975670931,
+      82.87200066884044,
+      342.4462837555388
+    ]
+  }
+}
