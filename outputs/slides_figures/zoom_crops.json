@@ -1,0 +1,72 @@
+{
+  "coordinates": "512 x 512 input/output pixels (x right, y down): x0, y0, w, h; zoom images: pixels of the written PNG",
+  "zoom_horse_8": {
+    "seed": 1,
+    "row_rect_512": [
+      85.869,
+      54.869,
+      409.467,
+      432.262
+    ],
+    "image_size": [
+      970,
+      1024
+    ],
+    "image_lefts": [
+      0,
+      1030
+    ],
+    "runs": [
+      "ControlSketch/output_v2_kmeans/KM_n16_s1/horse/horse_8/horse_8_16_strokes_KM_n16_s1",
+      "ControlSketch/output_v2_d0b/D0b_n16_s1/horse/horse_8/horse_8_16_strokes_D0b_n16_s1"
+    ]
+  },
+  "zoom_horse_8_head": {
+    "seed": 1,
+    "head_rect_512": [
+      88.0,
+      56.0,
+      272.0,
+      272.0
+    ],
+    "image_size": [
+      1024,
+      1024
+    ],
+    "image_lefts": [
+      0,
+      1084
+    ],
+    "head_rect_in_each_image_of_zoom_horse_8": [
+      5.0,
+      2.7,
+      644.3,
+      644.3
+    ],
+    "zoom_horse_8_image_lefts": [
+      0,
+      1030
+    ]
+  },
+  "zoom_flower_5": {
+    "seed": 0,
+    "row_rect_512": [
+      33.475,
+      34.475,
+      449.049,
+      446.857
+    ],
+    "image_size": [
+      1024,
+      1019
+    ],
+    "image_lefts": [
+      0,
+      1084
+    ],
+    "runs": [
+      "ControlSketch/output_v2_kmeans/KM_n16_s0/flower/flower_5/flower_5_16_strokes_KM_n16_s0",
+      "ControlSketch/output_stage1/D0b/flower/flower_5/flower_5_16_strokes_D0b"
+    ]
+  }
+}

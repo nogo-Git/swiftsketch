@@ -1,0 +1,450 @@
+{
+  "canvas": {
+    "w": 4501,
+    "h": 1230
+  },
+  "caption_canvas": {
+    "w": 4501,
+    "h": 1352
+  },
+  "row_height": 600,
+  "column_widths": [
+    603,
+    603,
+    603,
+    603,
+    603,
+    603,
+    603
+  ],
+  "column_lefts": [
+    0,
+    643,
+    1286,
+    1929,
+    2612,
+    3255,
+    3898
+  ],
+  "column_gap": 40,
+  "group_gap": 80,
+  "row_gap": 30,
+  "caption_font_px": 36,
+  "coordinates": "pixels, origin top-left; identical in qualitative_all.png and qualitative_all_caption.png",
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "input",
+      "caption": "入力画像",
+      "group": null,
+      "framed": false,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/input.png",
+      "cell": {
+        "x": 0,
+        "y": 0,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 17,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "controlsketch_n32",
+      "caption": "32 本",
+      "group": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/controlsketch_n32.png",
+      "cell": {
+        "x": 643,
+        "y": 0,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 660,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "controlsketch_n24",
+      "caption": "24 本",
+      "group": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/controlsketch_n24.png",
+      "cell": {
+        "x": 1286,
+        "y": 0,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1303,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "controlsketch_n16",
+      "caption": "16 本",
+      "group": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/controlsketch_n16.png",
+      "cell": {
+        "x": 1929,
+        "y": 0,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1946,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "proposed_n32",
+      "caption": "32 本",
+      "group": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/proposed_n32.png",
+      "cell": {
+        "x": 2612,
+        "y": 0,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 2629,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "proposed_n24",
+      "caption": "24 本",
+      "group": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/proposed_n24.png",
+      "cell": {
+        "x": 3255,
+        "y": 0,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 3272,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "proposed_n16",
+      "caption": "16 本",
+      "group": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/proposed_n16.png",
+      "cell": {
+        "x": 3898,
+        "y": 0,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 3915,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "input",
+      "caption": "入力画像",
+      "group": null,
+      "framed": false,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/input.png",
+      "cell": {
+        "x": 0,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 0,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "controlsketch_n32",
+      "caption": "32 本",
+      "group": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/controlsketch_n32.png",
+      "cell": {
+        "x": 643,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 643,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "controlsketch_n24",
+      "caption": "24 本",
+      "group": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/controlsketch_n24.png",
+      "cell": {
+        "x": 1286,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1286,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "controlsketch_n16",
+      "caption": "16 本",
+      "group": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/controlsketch_n16.png",
+      "cell": {
+        "x": 1929,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1929,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "proposed_n32",
+      "caption": "32 本",
+      "group": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/proposed_n32.png",
+      "cell": {
+        "x": 2612,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 2612,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "proposed_n24",
+      "caption": "24 本",
+      "group": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/proposed_n24.png",
+      "cell": {
+        "x": 3255,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 3255,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "proposed_n16",
+      "caption": "16 本",
+      "group": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/proposed_n16.png",
+      "cell": {
+        "x": 3898,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 3898,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    }
+  ],
+  "captions": [
+    {
+      "line": 1,
+      "text": "入力画像",
+      "bbox": {
+        "x": 229,
+        "y": 1250,
+        "w": 144,
+        "h": 36
+      }
+    },
+    {
+      "line": 1,
+      "text": "32 本",
+      "bbox": {
+        "x": 902,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    },
+    {
+      "line": 1,
+      "text": "24 本",
+      "bbox": {
+        "x": 1545,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    },
+    {
+      "line": 1,
+      "text": "16 本",
+      "bbox": {
+        "x": 2188,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    },
+    {
+      "line": 1,
+      "text": "32 本",
+      "bbox": {
+        "x": 2871,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    },
+    {
+      "line": 1,
+      "text": "24 本",
+      "bbox": {
+        "x": 3514,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    },
+    {
+      "line": 1,
+      "text": "16 本",
+      "bbox": {
+        "x": 4157,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    },
+    {
+      "line": 2,
+      "text": "ControlSketch",
+      "bbox": {
+        "x": 1468,
+        "y": 1300,
+        "w": 239,
+        "h": 30
+      }
+    },
+    {
+      "line": 2,
+      "text": "提案手法",
+      "bbox": {
+        "x": 3484,
+        "y": 1300,
+        "w": 144,
+        "h": 36
+      }
+    }
+  ]
+}
