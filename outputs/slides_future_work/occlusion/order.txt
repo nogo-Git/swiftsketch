@@ -1,0 +1,10 @@
+airplane: airplane_0 airplane_3 airplane_4 airplane_5 airplane_7
+bicycle: bicycle_1 bicycle_2 bicycle_4 bicycle_7 bicycle_10
+elephant: elephant_0 elephant_2 elephant_3 elephant_4 elephant_5
+fish: fish_5 fish_9 fish_10 fish_12 fish_13
+flower: flower_0 flower_1 flower_5 flower_7 flower_9
+guitar: guitar_0 guitar_3 guitar_7 guitar_10 guitar_12
+horse: horse_3 horse_8 horse_9 horse_10 horse_14
+house: house_7 house_15 house_21 house_24 house_27
+rabbit: rabbit_0 rabbit_1 rabbit_2 rabbit_4 rabbit_5
+teapot: teapot_0 teapot_1 teapot_2 teapot_3 teapot_4
