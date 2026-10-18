@@ -1,0 +1,186 @@
+{
+  "canvas": {
+    "w": 3848,
+    "h": 1230
+  },
+  "caption_canvas": {
+    "w": 3848,
+    "h": 1302
+  },
+  "row_height": 600,
+  "column_widths": [
+    1256,
+    1256,
+    1256
+  ],
+  "column_gap": 40,
+  "row_gap": 30,
+  "caption_font_px": 36,
+  "coordinates": "pixels, origin top-left; identical in <name>.png and <name>_caption.png",
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "image": "guitar_3",
+      "seed": 0,
+      "column": "proposed_n32",
+      "caption": "32 本",
+      "framed": true,
+      "source": "outputs/slides_candidates/simplicity/guitar_3_s0/proposed_n32.png",
+      "cell": {
+        "x": 0,
+        "y": 0,
+        "w": 1256,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 472,
+        "y": 0,
+        "w": 312,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "image": "guitar_3",
+      "seed": 0,
+      "column": "proposed_n24",
+      "caption": "24 本",
+      "framed": true,
+      "source": "outputs/slides_candidates/simplicity/guitar_3_s0/proposed_n24.png",
+      "cell": {
+        "x": 1296,
+        "y": 0,
+        "w": 1256,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1768,
+        "y": 0,
+        "w": 312,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "image": "guitar_3",
+      "seed": 0,
+      "column": "proposed_n16",
+      "caption": "16 本",
+      "framed": true,
+      "source": "outputs/slides_candidates/simplicity/guitar_3_s0/proposed_n16.png",
+      "cell": {
+        "x": 2592,
+        "y": 0,
+        "w": 1256,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 3064,
+        "y": 0,
+        "w": 312,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "image": "airplane_0",
+      "seed": 1,
+      "column": "proposed_n32",
+      "caption": "32 本",
+      "framed": true,
+      "source": "outputs/slides_candidates/simplicity/airplane_0_s1/proposed_n32.png",
+      "cell": {
+        "x": 0,
+        "y": 630,
+        "w": 1256,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 0,
+        "y": 630,
+        "w": 1256,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "image": "airplane_0",
+      "seed": 1,
+      "column": "proposed_n24",
+      "caption": "24 本",
+      "framed": true,
+      "source": "outputs/slides_candidates/simplicity/airplane_0_s1/proposed_n24.png",
+      "cell": {
+        "x": 1296,
+        "y": 630,
+        "w": 1256,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1296,
+        "y": 630,
+        "w": 1256,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "image": "airplane_0",
+      "seed": 1,
+      "column": "proposed_n16",
+      "caption": "16 本",
+      "framed": true,
+      "source": "outputs/slides_candidates/simplicity/airplane_0_s1/proposed_n16.png",
+      "cell": {
+        "x": 2592,
+        "y": 630,
+        "w": 1256,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 2592,
+        "y": 630,
+        "w": 1256,
+        "h": 600
+      }
+    }
+  ],
+  "captions": [
+    {
+      "col": 0,
+      "text": "32 本",
+      "bbox": {
+        "x": 586,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    },
+    {
+      "col": 1,
+      "text": "24 本",
+      "bbox": {
+        "x": 1882,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    },
+    {
+      "col": 2,
+      "text": "16 本",
+      "bbox": {
+        "x": 3178,
+        "y": 1250,
+        "w": 84,
+        "h": 35
+      }
+    }
+  ]
+}

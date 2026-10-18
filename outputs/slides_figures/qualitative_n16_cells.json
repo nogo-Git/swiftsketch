@@ -1,0 +1,252 @@
+{
+  "canvas": {
+    "w": 2621,
+    "h": 1860
+  },
+  "caption_canvas": {
+    "w": 2621,
+    "h": 1932
+  },
+  "row_height": 600,
+  "column_widths": [
+    847,
+    847,
+    847
+  ],
+  "column_gap": 40,
+  "row_gap": 30,
+  "caption_font_px": 36,
+  "coordinates": "pixels, origin top-left; identical in <name>.png and <name>_caption.png",
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "input",
+      "caption": "入力画像",
+      "framed": false,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/input.png",
+      "cell": {
+        "x": 0,
+        "y": 0,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 139,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "controlsketch_n16",
+      "caption": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/controlsketch_n16.png",
+      "cell": {
+        "x": 887,
+        "y": 0,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1026,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "image": "horse_8",
+      "seed": 1,
+      "column": "proposed_n16",
+      "caption": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/proposed_n16.png",
+      "cell": {
+        "x": 1774,
+        "y": 0,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1913,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "input",
+      "caption": "入力画像",
+      "framed": false,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/input.png",
+      "cell": {
+        "x": 0,
+        "y": 630,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 122,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "controlsketch_n16",
+      "caption": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/controlsketch_n16.png",
+      "cell": {
+        "x": 887,
+        "y": 630,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1009,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "image": "flower_5",
+      "seed": 0,
+      "column": "proposed_n16",
+      "caption": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/flower_5_s0/proposed_n16.png",
+      "cell": {
+        "x": 1774,
+        "y": 630,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1896,
+        "y": 630,
+        "w": 603,
+        "h": 600
+      }
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "image": "airplane_3",
+      "seed": 0,
+      "column": "input",
+      "caption": "入力画像",
+      "framed": false,
+      "source": "outputs/slides_candidates/vs_controlsketch/airplane_3_s0/input.png",
+      "cell": {
+        "x": 0,
+        "y": 1260,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 0,
+        "y": 1260,
+        "w": 847,
+        "h": 600
+      }
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "image": "airplane_3",
+      "seed": 0,
+      "column": "controlsketch_n16",
+      "caption": "ControlSketch",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/airplane_3_s0/controlsketch_n16.png",
+      "cell": {
+        "x": 887,
+        "y": 1260,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 887,
+        "y": 1260,
+        "w": 847,
+        "h": 600
+      }
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "image": "airplane_3",
+      "seed": 0,
+      "column": "proposed_n16",
+      "caption": "提案手法",
+      "framed": true,
+      "source": "outputs/slides_candidates/vs_controlsketch/airplane_3_s0/proposed_n16.png",
+      "cell": {
+        "x": 1774,
+        "y": 1260,
+        "w": 847,
+        "h": 600
+      },
+      "image_rect": {
+        "x": 1774,
+        "y": 1260,
+        "w": 847,
+        "h": 600
+      }
+    }
+  ],
+  "captions": [
+    {
+      "col": 0,
+      "text": "入力画像",
+      "bbox": {
+        "x": 351,
+        "y": 1880,
+        "w": 144,
+        "h": 36
+      }
+    },
+    {
+      "col": 1,
+      "text": "ControlSketch",
+      "bbox": {
+        "x": 1191,
+        "y": 1880,
+        "w": 239,
+        "h": 30
+      }
+    },
+    {
+      "col": 2,
+      "text": "提案手法",
+      "bbox": {
+        "x": 2125,
+        "y": 1880,
+        "w": 144,
+        "h": 36
+      }
+    }
+  ]
+}
