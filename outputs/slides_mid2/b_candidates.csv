@@ -1,0 +1,11 @@
+image,F4_proposed,F4_C3,F4_diff,rank,seed,n,run_C3,run_proposed
+bicycle_4,0.6159,0.2917,0.3242,1,0,16,outputs/review_c2c3/runs/C3_n16_s0/bicycle/bicycle_4/bicycle_4_16_strokes_C3_n16_s0,ControlSketch/output_v2_d0b/D0b_n16_s0/bicycle/bicycle_4/bicycle_4_16_strokes_D0b_n16_s0
+horse_8,0.6981,0.3949,0.3032,2,0,16,outputs/review_c2c3/runs/C3_n16_s0/horse/horse_8/horse_8_16_strokes_C3_n16_s0,ControlSketch/output_stage1/D0b/horse/horse_8/horse_8_16_strokes_D0b
+airplane_3,0.661,0.3988,0.2622,3,0,16,outputs/review_c2c3/runs/C3_n16_s0/airplane/airplane_3/airplane_3_16_strokes_C3_n16_s0,ControlSketch/output_v2_d0b/D0b_n16_s0/airplane/airplane_3/airplane_3_16_strokes_D0b_n16_s0
+airplane_7,0.8353,0.5743,0.2609,4,0,16,outputs/review_c2c3/runs/C3_n16_s0/airplane/airplane_7/airplane_7_16_strokes_C3_n16_s0,ControlSketch/output_v2_d0b/D0b_n16_s0/airplane/airplane_7/airplane_7_16_strokes_D0b_n16_s0
+guitar_0,0.5714,0.3106,0.2608,5,0,16,outputs/review_c2c3/runs/C3_n16_s0/guitar/guitar_0/guitar_0_16_strokes_C3_n16_s0,ControlSketch/output_stage1/D0b/guitar/guitar_0/guitar_0_16_strokes_D0b
+bicycle_10,0.5613,0.3038,0.2576,6,0,16,outputs/review_c2c3/runs/C3_n16_s0/bicycle/bicycle_10/bicycle_10_16_strokes_C3_n16_s0,ControlSketch/output_v2_d0b/D0b_n16_s0/bicycle/bicycle_10/bicycle_10_16_strokes_D0b_n16_s0
+horse_14,0.725,0.4747,0.2502,7,0,16,outputs/review_c2c3/runs/C3_n16_s0/horse/horse_14/horse_14_16_strokes_C3_n16_s0,ControlSketch/output_stage1/D0b/horse/horse_14/horse_14_16_strokes_D0b
+bicycle_7,0.6575,0.4106,0.247,8,0,16,outputs/review_c2c3/runs/C3_n16_s0/bicycle/bicycle_7/bicycle_7_16_strokes_C3_n16_s0,ControlSketch/output_v2_d0b/D0b_n16_s0/bicycle/bicycle_7/bicycle_7_16_strokes_D0b_n16_s0
+bicycle_2,0.7258,0.4969,0.2289,9,0,16,outputs/review_c2c3/runs/C3_n16_s0/bicycle/bicycle_2/bicycle_2_16_strokes_C3_n16_s0,ControlSketch/output_v2_d0b/D0b_n16_s0/bicycle/bicycle_2/bicycle_2_16_strokes_D0b_n16_s0
+airplane_0,0.8173,0.5897,0.2277,10,0,16,outputs/review_c2c3/runs/C3_n16_s0/airplane/airplane_0/airplane_0_16_strokes_C3_n16_s0,ControlSketch/output_stage1/D0b/airplane/airplane_0/airplane_0_16_strokes_D0b
