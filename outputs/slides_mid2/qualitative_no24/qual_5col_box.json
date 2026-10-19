@@ -1,0 +1,73 @@
+{
+  "figure": "qual_5col.png",
+  "figure_size": [
+    4395,
+    1689
+  ],
+  "cell_size": 824,
+  "head_rect_512": [
+    88.0,
+    56.0,
+    272.0,
+    272.0
+  ],
+  "row_rect_512": [
+    85.869,
+    54.869,
+    409.467,
+    432.262
+  ],
+  "coordinates": "pixels of qual_5col.png (x right, y down): x, y, w, h; fraction: relative to the cell (0-1, origin top-left of the cell)",
+  "controlsketch_n16": {
+    "cell": {
+      "x": 1758,
+      "y": 0,
+      "w": 824,
+      "h": 824
+    },
+    "box_px": [
+      1783.8,
+      2.2,
+      518.5,
+      518.5
+    ],
+    "box_in_cell_px": [
+      25.8,
+      2.2,
+      518.5,
+      518.5
+    ],
+    "box_fraction": [
+      0.0313,
+      0.0026,
+      0.6292,
+      0.6292
+    ]
+  },
+  "proposed_n16": {
+    "cell": {
+      "x": 3571,
+      "y": 0,
+      "w": 824,
+      "h": 824
+    },
+    "box_px": [
+      3596.8,
+      2.2,
+      518.5,
+      518.5
+    ],
+    "box_in_cell_px": [
+      25.8,
+      2.2,
+      518.5,
+      518.5
+    ],
+    "box_fraction": [
+      0.0313,
+      0.0026,
+      0.6292,
+      0.6292
+    ]
+  }
+}

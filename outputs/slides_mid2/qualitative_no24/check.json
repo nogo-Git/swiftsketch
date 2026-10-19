@@ -1,0 +1,239 @@
+{
+  "layout": {
+    "width": 4395,
+    "height": 1689,
+    "cell": 824,
+    "column_gap": 55,
+    "group_gap": 110,
+    "row_gap": 41,
+    "lefts": [
+      0,
+      879,
+      1758,
+      2692,
+      3571
+    ],
+    "input_frame_px": 3
+  },
+  "cells": [
+    {
+      "image": "horse_8",
+      "seed": 1,
+      "column": "input",
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/input.png",
+      "v2_image_rect": {
+        "x": 139,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      },
+      "tile_size": [
+        970,
+        1024
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": false,
+      "v2_vs_source_max_abs_diff": 64,
+      "new_cell_resized_to_v2_size_max_abs_diff": 64,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.6755,
+      "new_cell_resized_to_v2_size_pixels_over_32": 2272
+    },
+    {
+      "image": "horse_8",
+      "seed": 1,
+      "column": "cs32",
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/controlsketch_n32.png",
+      "v2_image_rect": {
+        "x": 1026,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      },
+      "tile_size": [
+        970,
+        1024
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": true,
+      "v2_vs_source_max_abs_diff": 0,
+      "new_cell_resized_to_v2_size_max_abs_diff": 52,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.4077,
+      "new_cell_resized_to_v2_size_pixels_over_32": 721
+    },
+    {
+      "image": "horse_8",
+      "seed": 1,
+      "column": "cs16",
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/controlsketch_n16.png",
+      "v2_image_rect": {
+        "x": 2800,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      },
+      "tile_size": [
+        970,
+        1024
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": true,
+      "v2_vs_source_max_abs_diff": 0,
+      "new_cell_resized_to_v2_size_max_abs_diff": 50,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.2769,
+      "new_cell_resized_to_v2_size_pixels_over_32": 500
+    },
+    {
+      "image": "horse_8",
+      "seed": 1,
+      "column": "ours32",
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/proposed_n32.png",
+      "v2_image_rect": {
+        "x": 3727,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      },
+      "tile_size": [
+        970,
+        1024
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": true,
+      "v2_vs_source_max_abs_diff": 0,
+      "new_cell_resized_to_v2_size_max_abs_diff": 53,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.4762,
+      "new_cell_resized_to_v2_size_pixels_over_32": 1060
+    },
+    {
+      "image": "horse_8",
+      "seed": 1,
+      "column": "ours16",
+      "source": "outputs/slides_candidates/vs_controlsketch/horse_8_s1/proposed_n16.png",
+      "v2_image_rect": {
+        "x": 5501,
+        "y": 0,
+        "w": 568,
+        "h": 600
+      },
+      "tile_size": [
+        970,
+        1024
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": true,
+      "v2_vs_source_max_abs_diff": 0,
+      "new_cell_resized_to_v2_size_max_abs_diff": 53,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.4061,
+      "new_cell_resized_to_v2_size_pixels_over_32": 905
+    },
+    {
+      "image": "airplane_3",
+      "seed": 0,
+      "column": "input",
+      "source": "outputs/slides_candidates/vs_controlsketch/airplane_3_s0/input.png",
+      "v2_image_rect": {
+        "x": 0,
+        "y": 630,
+        "w": 847,
+        "h": 600
+      },
+      "tile_size": [
+        1024,
+        725
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": false,
+      "v2_vs_source_max_abs_diff": 64,
+      "new_cell_resized_to_v2_size_max_abs_diff": 64,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 1.2036,
+      "new_cell_resized_to_v2_size_pixels_over_32": 5909
+    },
+    {
+      "image": "airplane_3",
+      "seed": 0,
+      "column": "cs32",
+      "source": "outputs/slides_candidates/vs_controlsketch/airplane_3_s0/controlsketch_n32.png",
+      "v2_image_rect": {
+        "x": 887,
+        "y": 630,
+        "w": 847,
+        "h": 600
+      },
+      "tile_size": [
+        1024,
+        725
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": true,
+      "v2_vs_source_max_abs_diff": 0,
+      "new_cell_resized_to_v2_size_max_abs_diff": 89,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.8484,
+      "new_cell_resized_to_v2_size_pixels_over_32": 3966
+    },
+    {
+      "image": "airplane_3",
+      "seed": 0,
+      "column": "cs16",
+      "source": "outputs/slides_candidates/vs_controlsketch/airplane_3_s0/controlsketch_n16.png",
+      "v2_image_rect": {
+        "x": 2661,
+        "y": 630,
+        "w": 847,
+        "h": 600
+      },
+      "tile_size": [
+        1024,
+        725
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": true,
+      "v2_vs_source_max_abs_diff": 0,
+      "new_cell_resized_to_v2_size_max_abs_diff": 86,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.5803,
+      "new_cell_resized_to_v2_size_pixels_over_32": 2643
+    },
+    {
+      "image": "airplane_3",
+      "seed": 0,
+      "column": "ours32",
+      "source": "outputs/slides_candidates/vs_controlsketch/airplane_3_s0/proposed_n32.png",
+      "v2_image_rect": {
+        "x": 3588,
+        "y": 630,
+        "w": 847,
+        "h": 600
+      },
+      "tile_size": [
+        1024,
+        725
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": true,
+      "v2_vs_source_max_abs_diff": 0,
+      "new_cell_resized_to_v2_size_max_abs_diff": 85,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.7359,
+      "new_cell_resized_to_v2_size_pixels_over_32": 3419
+    },
+    {
+      "image": "airplane_3",
+      "seed": 0,
+      "column": "ours16",
+      "source": "outputs/slides_candidates/vs_controlsketch/airplane_3_s0/proposed_n16.png",
+      "v2_image_rect": {
+        "x": 5362,
+        "y": 630,
+        "w": 847,
+        "h": 600
+      },
+      "tile_size": [
+        1024,
+        725
+      ],
+      "v2_cell_equals_source_tile_at_v2_size": true,
+      "v2_vs_source_max_abs_diff": 0,
+      "new_cell_resized_to_v2_size_max_abs_diff": 87,
+      "new_cell_resized_to_v2_size_mean_abs_diff": 0.6234,
+      "new_cell_resized_to_v2_size_pixels_over_32": 3060
+    }
+  ],
+  "zoom_head": {
+    "reference": "outputs/slides_figures/zoom_horse_8_head_v2.png",
+    "same_size": true,
+    "differing_pixels": 0,
+    "runs": [
+      "ControlSketch/output_v2_kmeans/KM_n16_s1/horse/horse_8/horse_8_16_strokes_KM_n16_s1",
+      "ControlSketch/output_v2_d0b/D0b_n16_s1/horse/horse_8/horse_8_16_strokes_D0b_n16_s1"
+    ]
+  }
+}
