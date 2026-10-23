@@ -1,0 +1,94 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n32_s1/airplane/airplane_5/airplane_5_32_strokes_KM_n32_s1/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n32_s1/airplane/airplane_5/airplane_5_32_strokes_KM_n32_s1/final_sketch.png",
+  "class_name": "airplane",
+  "stroke_count": 32,
+  "commonsense_elements": [
+    "fuselage",
+    "wings",
+    "tail",
+    "vertical_stabilizer",
+    "horizontal_stabilizers",
+    "engines",
+    "cockpit",
+    "landing_gear",
+    "windows",
+    "nose"
+  ],
+  "reference_visibility": {
+    "fuselage": 1.0,
+    "wings": 1.0,
+    "tail": 1.0,
+    "vertical_stabilizer": 1.0,
+    "horizontal_stabilizers": 1.0,
+    "engines": 1.0,
+    "cockpit": 1.0,
+    "landing_gear": 1.0,
+    "windows": 1.0,
+    "nose": 1.0
+  },
+  "sketch_representation": {
+    "fuselage": 1.0,
+    "wings": 1.0,
+    "tail": 1.0,
+    "vertical_stabilizer": 1.0,
+    "horizontal_stabilizers": 1.0,
+    "engines": 1.0,
+    "cockpit": 1.0,
+    "landing_gear": 1.0,
+    "windows": 0.0,
+    "nose": 1.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "fuselage": "Selected as visually identifiable in the reference image.",
+      "wings": "Selected as visually identifiable in the reference image.",
+      "tail": "Selected as visually identifiable in the reference image.",
+      "vertical_stabilizer": "Selected as visually identifiable in the reference image.",
+      "horizontal_stabilizers": "Selected as visually identifiable in the reference image.",
+      "engines": "Selected as visually identifiable in the reference image.",
+      "cockpit": "Selected as visually identifiable in the reference image.",
+      "landing_gear": "Selected as visually identifiable in the reference image.",
+      "windows": "Selected as visually identifiable in the reference image.",
+      "nose": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "fuselage": "Selected as visually represented.",
+      "wings": "Selected as visually represented.",
+      "tail": "Selected as visually represented.",
+      "vertical_stabilizer": "Selected as visually represented.",
+      "horizontal_stabilizers": "Selected as visually represented.",
+      "engines": "Selected as visually represented.",
+      "cockpit": "Selected as visually represented.",
+      "landing_gear": "Selected as visually represented.",
+      "windows": "Not selected; treated as not represented.",
+      "nose": "Selected as visually represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.9,
+    "weighted_element_coverage": 0.9,
+    "recognition_score": 1.0,
+    "final_score": 0.9,
+    "semantic_density": 0.028125
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+    "representation_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+    "recognition_model": "disabled",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "raw_vlm_output": {
+    "visibility": "{\n  \"visible_elements\": [\n    \"fuselage\",\n    \"wings\",\n    \"tail\",\n    \"vertical_stabilizer\",\n    \"horizontal_stabilizers\",\n    \"engines\",\n    \"cockpit\",\n    \"landing_gear\",\n    \"windows\",\n    \"nose\"\n  ]\n}",
+    "representation": "{\n  \"present_elements\": [\n    \"fuselage\",\n    \"wings\",\n    \"tail\",\n    \"vertical_stabilizer\",\n    \"horizontal_stabilizers\",\n    \"engines\",\n    \"cockpit\",\n    \"landing_gear\",\n    \"nose\"\n  ]\n}"
+  }
+}

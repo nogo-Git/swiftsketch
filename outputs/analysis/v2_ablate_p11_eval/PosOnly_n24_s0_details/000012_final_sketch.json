@@ -1,0 +1,140 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_ablate/PosOnly_n24_s0/elephant/elephant_3/elephant_3_24_strokes_PosOnly_n24_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_ablate/PosOnly_n24_s0/elephant/elephant_3/elephant_3_24_strokes_PosOnly_n24_s0/final_sketch.png",
+  "class_name": "elephant",
+  "stroke_count": 24,
+  "commonsense_elements": [
+    "head",
+    "trunk",
+    "ears",
+    "tusks",
+    "body",
+    "legs",
+    "tail",
+    "toes",
+    "eye",
+    "mouth",
+    "wrinkles",
+    "belly"
+  ],
+  "reference_visibility": {
+    "head": 1.0,
+    "trunk": 1.0,
+    "ears": 1.0,
+    "tusks": 1.0,
+    "body": 1.0,
+    "legs": 1.0,
+    "tail": 1.0,
+    "toes": 1.0,
+    "eye": 1.0,
+    "mouth": 1.0,
+    "wrinkles": 1.0,
+    "belly": 1.0
+  },
+  "sketch_representation": {
+    "head": 1.0,
+    "trunk": 1.0,
+    "ears": 1.0,
+    "tusks": 1.0,
+    "body": 1.0,
+    "legs": 1.0,
+    "tail": 1.0,
+    "toes": 1.0,
+    "eye": 1.0,
+    "mouth": 1.0,
+    "wrinkles": 0.0,
+    "belly": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "head": "Selected as visually identifiable in the reference image.",
+      "trunk": "Selected as visually identifiable in the reference image.",
+      "ears": "Selected as visually identifiable in the reference image.",
+      "tusks": "Selected as visually identifiable in the reference image.",
+      "body": "Selected as visually identifiable in the reference image.",
+      "legs": "Selected as visually identifiable in the reference image.",
+      "tail": "Selected as visually identifiable in the reference image.",
+      "toes": "Selected as visually identifiable in the reference image.",
+      "eye": "Selected as visually identifiable in the reference image.",
+      "mouth": "Selected as visually identifiable in the reference image.",
+      "wrinkles": "Selected as visually identifiable in the reference image.",
+      "belly": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "head": "Selected as visually represented.",
+      "trunk": "Selected as visually represented.",
+      "ears": "Selected as visually represented.",
+      "tusks": "Selected as visually represented.",
+      "body": "Selected as visually represented.",
+      "legs": "Selected as visually represented.",
+      "tail": "Selected as visually represented.",
+      "toes": "Selected as visually represented.",
+      "eye": "Selected as visually represented.",
+      "mouth": "Selected as visually represented.",
+      "wrinkles": "Not selected; treated as not represented.",
+      "belly": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.8333333333333334,
+    "weighted_element_coverage": 0.8333333333333334,
+    "recognition_score": 0.991493821144104,
+    "final_score": 0.82624485095342,
+    "semantic_density": 0.03442686878972583
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "elephant",
+    "target_probability": 0.991493821144104,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.3083874583244324,
+    "top1_class": "elephant",
+    "top5": [
+      {
+        "class_name": "elephant",
+        "probability": 0.991493821144104,
+        "cosine_similarity": 0.3083874583244324
+      },
+      {
+        "class_name": "monkey",
+        "probability": 0.0007422550115734339,
+        "cosine_similarity": 0.23641470074653625
+      },
+      {
+        "class_name": "giraffe",
+        "probability": 0.0005573172820731997,
+        "cosine_similarity": 0.2335491180419922
+      },
+      {
+        "class_name": "camel",
+        "probability": 0.00039770762668922544,
+        "cosine_similarity": 0.2301749438047409
+      },
+      {
+        "class_name": "nose",
+        "probability": 0.0003863753518089652,
+        "cosine_similarity": 0.22988586127758026
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"head\",\n    \"trunk\",\n    \"ears\",\n    \"tusks\",\n    \"body\",\n    \"legs\",\n    \"tail\",\n    \"toes\",\n    \"eye\",\n    \"mouth\",\n    \"wrinkles\",\n    \"belly\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"head\",\n    \"trunk\",\n    \"ears\",\n    \"tusks\",\n    \"body\",\n    \"legs\",\n    \"tail\",\n    \"toes\",\n    \"eye\",\n    \"mouth\"\n  ]\n}\n```"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmgeo/KMgeo_n16_s2/house/house_24/house_24_16_strokes_KMgeo_n16_s2/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmgeo/KMgeo_n16_s2/house/house_24/house_24_16_strokes_KMgeo_n16_s2/final_sketch.png",
+  "class_name": "house",
+  "stroke_count": 16,
+  "commonsense_elements": [
+    "roof",
+    "walls",
+    "door",
+    "window",
+    "chimney",
+    "garage",
+    "door_knob",
+    "attic_window"
+  ],
+  "reference_visibility": {
+    "roof": 1.0,
+    "walls": 1.0,
+    "door": 1.0,
+    "window": 1.0,
+    "chimney": 1.0,
+    "garage": 0.0,
+    "door_knob": 0.0,
+    "attic_window": 0.0
+  },
+  "sketch_representation": {
+    "roof": 1.0,
+    "walls": 0.0,
+    "door": 1.0,
+    "window": 0.0,
+    "chimney": 0.0,
+    "garage": 0.0,
+    "door_knob": 0.0,
+    "attic_window": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "roof": "Selected as visually identifiable in the reference image.",
+      "walls": "Selected as visually identifiable in the reference image.",
+      "door": "Selected as visually identifiable in the reference image.",
+      "window": "Selected as visually identifiable in the reference image.",
+      "chimney": "Selected as visually identifiable in the reference image.",
+      "garage": "Not selected; treated as not visible.",
+      "door_knob": "Not selected; treated as not visible.",
+      "attic_window": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "roof": "Selected as visually represented.",
+      "walls": "Not selected; treated as not represented.",
+      "door": "Selected as visually represented.",
+      "window": "Not selected; treated as not represented.",
+      "chimney": "Not selected; treated as not represented.",
+      "garage": "Not selected; treated as not represented.",
+      "door_knob": "Not selected; treated as not represented.",
+      "attic_window": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.4,
+    "weighted_element_coverage": 0.4,
+    "recognition_score": 0.016742870211601257,
+    "final_score": 0.006697148084640503,
+    "semantic_density": 0.00041857175529003143
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 2
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "house",
+    "target_probability": 0.016742870211601257,
+    "target_rank": 11,
+    "target_cosine_similarity": 0.2411627471446991,
+    "top1_class": "pretzel",
+    "top5": [
+      {
+        "class_name": "pretzel",
+        "probability": 0.04557264223694801,
+        "cosine_similarity": 0.2511760890483856
+      },
+      {
+        "class_name": "bed",
+        "probability": 0.02726009674370289,
+        "cosine_similarity": 0.24603724479675293
+      },
+      {
+        "class_name": "hamburger",
+        "probability": 0.025493573397397995,
+        "cosine_similarity": 0.24536728858947754
+      },
+      {
+        "class_name": "foot",
+        "probability": 0.023438390344381332,
+        "cosine_similarity": 0.24452675879001617
+      },
+      {
+        "class_name": "peanut",
+        "probability": 0.02224191464483738,
+        "cosine_similarity": 0.2440028041601181
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"roof\",\n    \"walls\",\n    \"door\",\n    \"window\",\n    \"chimney\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\"roof\", \"door\"]\n}\n```"
+  }
+}

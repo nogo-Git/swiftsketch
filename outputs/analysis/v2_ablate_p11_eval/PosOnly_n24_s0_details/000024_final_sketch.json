@@ -1,0 +1,120 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_ablate/PosOnly_n24_s0/flower/flower_9/flower_9_24_strokes_PosOnly_n24_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_ablate/PosOnly_n24_s0/flower/flower_9/flower_9_24_strokes_PosOnly_n24_s0/final_sketch.png",
+  "class_name": "flower",
+  "stroke_count": 24,
+  "commonsense_elements": [
+    "petal",
+    "stem",
+    "center",
+    "leaf",
+    "sepal",
+    "bud",
+    "stamen",
+    "ground"
+  ],
+  "reference_visibility": {
+    "petal": 1.0,
+    "stem": 1.0,
+    "center": 1.0,
+    "leaf": 0.0,
+    "sepal": 0.0,
+    "bud": 0.0,
+    "stamen": 0.0,
+    "ground": 0.0
+  },
+  "sketch_representation": {
+    "petal": 1.0,
+    "stem": 0.0,
+    "center": 1.0,
+    "leaf": 0.0,
+    "sepal": 0.0,
+    "bud": 0.0,
+    "stamen": 0.0,
+    "ground": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "petal": "Selected as visually identifiable in the reference image.",
+      "stem": "Selected as visually identifiable in the reference image.",
+      "center": "Selected as visually identifiable in the reference image.",
+      "leaf": "Not selected; treated as not visible.",
+      "sepal": "Not selected; treated as not visible.",
+      "bud": "Not selected; treated as not visible.",
+      "stamen": "Not selected; treated as not visible.",
+      "ground": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "petal": "Selected as visually represented.",
+      "stem": "Not selected; treated as not represented.",
+      "center": "Selected as visually represented.",
+      "leaf": "Not selected; treated as not represented.",
+      "sepal": "Not selected; treated as not represented.",
+      "bud": "Not selected; treated as not represented.",
+      "stamen": "Not selected; treated as not represented.",
+      "ground": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.6666666666666666,
+    "weighted_element_coverage": 0.6666666666666666,
+    "recognition_score": 0.021611511707305908,
+    "final_score": 0.014407674471537272,
+    "semantic_density": 0.0006003197696473863
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "flower",
+    "target_probability": 0.021611511707305908,
+    "target_rank": 4,
+    "target_cosine_similarity": 0.24991288781166077,
+    "top1_class": "dandelion",
+    "top5": [
+      {
+        "class_name": "dandelion",
+        "probability": 0.6048836708068848,
+        "cosine_similarity": 0.2832309901714325
+      },
+      {
+        "class_name": "ceiling_fan",
+        "probability": 0.039547890424728394,
+        "cosine_similarity": 0.2559557557106018
+      },
+      {
+        "class_name": "clover",
+        "probability": 0.029147498309612274,
+        "cosine_similarity": 0.25290432572364807
+      },
+      {
+        "class_name": "flower",
+        "probability": 0.021611511707305908,
+        "cosine_similarity": 0.24991288781166077
+      },
+      {
+        "class_name": "alarm_clock",
+        "probability": 0.01939617283642292,
+        "cosine_similarity": 0.2488313913345337
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"petal\",\n    \"stem\",\n    \"center\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\"petal\", \"center\"]\n}\n```"
+  }
+}

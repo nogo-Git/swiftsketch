@@ -1,0 +1,120 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmgeo/KMgeo_n16_s0/flower/flower_9/flower_9_16_strokes_KMgeo_n16_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmgeo/KMgeo_n16_s0/flower/flower_9/flower_9_16_strokes_KMgeo_n16_s0/final_sketch.png",
+  "class_name": "flower",
+  "stroke_count": 16,
+  "commonsense_elements": [
+    "petal",
+    "stem",
+    "center",
+    "leaf",
+    "sepal",
+    "bud",
+    "stamen",
+    "ground"
+  ],
+  "reference_visibility": {
+    "petal": 1.0,
+    "stem": 1.0,
+    "center": 1.0,
+    "leaf": 0.0,
+    "sepal": 0.0,
+    "bud": 0.0,
+    "stamen": 0.0,
+    "ground": 0.0
+  },
+  "sketch_representation": {
+    "petal": 1.0,
+    "stem": 0.0,
+    "center": 0.0,
+    "leaf": 0.0,
+    "sepal": 0.0,
+    "bud": 0.0,
+    "stamen": 0.0,
+    "ground": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "petal": "Selected as visually identifiable in the reference image.",
+      "stem": "Selected as visually identifiable in the reference image.",
+      "center": "Selected as visually identifiable in the reference image.",
+      "leaf": "Not selected; treated as not visible.",
+      "sepal": "Not selected; treated as not visible.",
+      "bud": "Not selected; treated as not visible.",
+      "stamen": "Not selected; treated as not visible.",
+      "ground": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "petal": "Selected as visually represented.",
+      "stem": "Not selected; treated as not represented.",
+      "center": "Not selected; treated as not represented.",
+      "leaf": "Not selected; treated as not represented.",
+      "sepal": "Not selected; treated as not represented.",
+      "bud": "Not selected; treated as not represented.",
+      "stamen": "Not selected; treated as not represented.",
+      "ground": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.3333333333333333,
+    "weighted_element_coverage": 0.3333333333333333,
+    "recognition_score": 0.0013141680974513292,
+    "final_score": 0.0004380560324837764,
+    "semantic_density": 2.7378502030236025e-05
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "flower",
+    "target_probability": 0.0013141680974513292,
+    "target_rank": 134,
+    "target_cosine_similarity": 0.2088622748851776,
+    "top1_class": "bottlecap",
+    "top5": [
+      {
+        "class_name": "bottlecap",
+        "probability": 0.06299972534179688,
+        "cosine_similarity": 0.2475615292787552
+      },
+      {
+        "class_name": "ipod",
+        "probability": 0.05919676274061203,
+        "cosine_similarity": 0.24693889915943146
+      },
+      {
+        "class_name": "wheel",
+        "probability": 0.039150409400463104,
+        "cosine_similarity": 0.24280433356761932
+      },
+      {
+        "class_name": "alarm_clock",
+        "probability": 0.03677896410226822,
+        "cosine_similarity": 0.2421794831752777
+      },
+      {
+        "class_name": "donut",
+        "probability": 0.03417665511369705,
+        "cosine_similarity": 0.2414456605911255
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"petal\",\n    \"stem\",\n    \"center\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\"petal\"]\n}\n```"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n32_s0/guitar/guitar_7/guitar_7_32_strokes_KM_n32_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n32_s0/guitar/guitar_7/guitar_7_32_strokes_KM_n32_s0/final_sketch.png",
+  "class_name": "guitar",
+  "stroke_count": 32,
+  "commonsense_elements": [
+    "body",
+    "neck",
+    "headstock",
+    "strings",
+    "fretboard",
+    "frets",
+    "sound_hole",
+    "bridge",
+    "tuning_pegs",
+    "pickguard"
+  ],
+  "reference_visibility": {
+    "body": 1.0,
+    "neck": 1.0,
+    "headstock": 1.0,
+    "strings": 1.0,
+    "fretboard": 1.0,
+    "frets": 1.0,
+    "sound_hole": 1.0,
+    "bridge": 1.0,
+    "tuning_pegs": 1.0,
+    "pickguard": 1.0
+  },
+  "sketch_representation": {
+    "body": 1.0,
+    "neck": 1.0,
+    "headstock": 1.0,
+    "strings": 1.0,
+    "fretboard": 1.0,
+    "frets": 0.0,
+    "sound_hole": 0.0,
+    "bridge": 0.0,
+    "tuning_pegs": 1.0,
+    "pickguard": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "body": "Selected as visually identifiable in the reference image.",
+      "neck": "Selected as visually identifiable in the reference image.",
+      "headstock": "Selected as visually identifiable in the reference image.",
+      "strings": "Selected as visually identifiable in the reference image.",
+      "fretboard": "Selected as visually identifiable in the reference image.",
+      "frets": "Selected as visually identifiable in the reference image.",
+      "sound_hole": "Selected as visually identifiable in the reference image.",
+      "bridge": "Selected as visually identifiable in the reference image.",
+      "tuning_pegs": "Selected as visually identifiable in the reference image.",
+      "pickguard": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "body": "Selected as visually represented.",
+      "neck": "Selected as visually represented.",
+      "headstock": "Selected as visually represented.",
+      "strings": "Selected as visually represented.",
+      "fretboard": "Selected as visually represented.",
+      "frets": "Not selected; treated as not represented.",
+      "sound_hole": "Not selected; treated as not represented.",
+      "bridge": "Not selected; treated as not represented.",
+      "tuning_pegs": "Selected as visually represented.",
+      "pickguard": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.6,
+    "weighted_element_coverage": 0.6,
+    "recognition_score": 0.982111930847168,
+    "final_score": 0.5892671585083008,
+    "semantic_density": 0.0184145987033844
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "guitar",
+    "target_probability": 0.982111930847168,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.3248516917228699,
+    "top1_class": "guitar",
+    "top5": [
+      {
+        "class_name": "guitar",
+        "probability": 0.982111930847168,
+        "cosine_similarity": 0.3248516917228699
+      },
+      {
+        "class_name": "axe",
+        "probability": 0.005373338703066111,
+        "cosine_similarity": 0.27276912331581116
+      },
+      {
+        "class_name": "saxophone",
+        "probability": 0.0029977380763739347,
+        "cosine_similarity": 0.2669332027435303
+      },
+      {
+        "class_name": "violin",
+        "probability": 0.001395298750139773,
+        "cosine_similarity": 0.25928571820259094
+      },
+      {
+        "class_name": "computer",
+        "probability": 0.0006264143157750368,
+        "cosine_similarity": 0.25127720832824707
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"body\",\n    \"neck\",\n    \"headstock\",\n    \"strings\",\n    \"fretboard\",\n    \"frets\",\n    \"sound_hole\",\n    \"bridge\",\n    \"tuning_pegs\",\n    \"pickguard\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"body\",\n    \"neck\",\n    \"headstock\",\n    \"strings\",\n    \"fretboard\",\n    \"tuning_pegs\"\n  ]\n}\n```"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "class": "teapot",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-10-06",
+  "prompt_sha256": "eb55e0fc89400b55ee00bb5d20571b58a8cbf941565c280b4b8b23d835dfe40d",
+  "reviewed": false,
+  "elements": {
+    "body": {
+      "category": "region",
+      "weight": 26,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "spout": {
+      "category": "part",
+      "weight": 21,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "handle": {
+      "category": "part",
+      "weight": 21,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "lid": {
+      "category": "part",
+      "weight": 16,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "lid_knob": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "spout_tip": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "decorative_pattern": {
+      "category": "pattern",
+      "weight": 0,
+      "include": true,
+      "raw_weight": 0.0
+    }
+  }
+}

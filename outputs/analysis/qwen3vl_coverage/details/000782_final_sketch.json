@@ -1,0 +1,104 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n24_s2/horse/horse_3/horse_3_24_strokes_D0b_n24_s2/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n24_s2/horse/horse_3/horse_3_24_strokes_D0b_n24_s2/final_sketch.png",
+  "class_name": "horse",
+  "stroke_count": 24,
+  "commonsense_elements": [
+    "head",
+    "ears",
+    "eyes",
+    "muzzle",
+    "nostrils",
+    "neck",
+    "body",
+    "legs",
+    "hooves",
+    "tail",
+    "mane",
+    "mouth"
+  ],
+  "reference_visibility": {
+    "head": 1.0,
+    "ears": 1.0,
+    "eyes": 1.0,
+    "muzzle": 1.0,
+    "nostrils": 1.0,
+    "neck": 1.0,
+    "body": 1.0,
+    "legs": 1.0,
+    "hooves": 1.0,
+    "tail": 1.0,
+    "mane": 1.0,
+    "mouth": 1.0
+  },
+  "sketch_representation": {
+    "head": 1.0,
+    "ears": 1.0,
+    "eyes": 1.0,
+    "muzzle": 1.0,
+    "nostrils": 1.0,
+    "neck": 1.0,
+    "body": 1.0,
+    "legs": 1.0,
+    "hooves": 1.0,
+    "tail": 1.0,
+    "mane": 1.0,
+    "mouth": 1.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "head": "Selected as visually identifiable in the reference image.",
+      "ears": "Selected as visually identifiable in the reference image.",
+      "eyes": "Selected as visually identifiable in the reference image.",
+      "muzzle": "Selected as visually identifiable in the reference image.",
+      "nostrils": "Selected as visually identifiable in the reference image.",
+      "neck": "Selected as visually identifiable in the reference image.",
+      "body": "Selected as visually identifiable in the reference image.",
+      "legs": "Selected as visually identifiable in the reference image.",
+      "hooves": "Selected as visually identifiable in the reference image.",
+      "tail": "Selected as visually identifiable in the reference image.",
+      "mane": "Selected as visually identifiable in the reference image.",
+      "mouth": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "head": "Selected as visually represented.",
+      "ears": "Selected as visually represented.",
+      "eyes": "Selected as visually represented.",
+      "muzzle": "Selected as visually represented.",
+      "nostrils": "Selected as visually represented.",
+      "neck": "Selected as visually represented.",
+      "body": "Selected as visually represented.",
+      "legs": "Selected as visually represented.",
+      "hooves": "Selected as visually represented.",
+      "tail": "Selected as visually represented.",
+      "mane": "Selected as visually represented.",
+      "mouth": "Selected as visually represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 1.0,
+    "weighted_element_coverage": 1.0,
+    "recognition_score": 1.0,
+    "final_score": 1.0,
+    "semantic_density": 0.041666666666666664
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+    "representation_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+    "recognition_model": "disabled",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "raw_vlm_output": {
+    "visibility": "{\n  \"visible_elements\": [\n    \"head\",\n    \"ears\",\n    \"eyes\",\n    \"muzzle\",\n    \"nostrils\",\n    \"neck\",\n    \"body\",\n    \"legs\",\n    \"hooves\",\n    \"tail\",\n    \"mane\",\n    \"mouth\"\n  ]\n}",
+    "representation": "{\n  \"present_elements\": [\n    \"head\",\n    \"ears\",\n    \"eyes\",\n    \"muzzle\",\n    \"nostrils\",\n    \"neck\",\n    \"body\",\n    \"legs\",\n    \"hooves\",\n    \"tail\",\n    \"mane\",\n    \"mouth\"\n  ]\n}"
+  }
+}

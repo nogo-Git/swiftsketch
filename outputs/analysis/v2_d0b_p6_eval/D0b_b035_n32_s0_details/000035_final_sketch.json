@@ -1,0 +1,120 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_b035_n32_s0/house/house_15/house_15_32_strokes_D0b_b035_n32_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_b035_n32_s0/house/house_15/house_15_32_strokes_D0b_b035_n32_s0/final_sketch.png",
+  "class_name": "house",
+  "stroke_count": 32,
+  "commonsense_elements": [
+    "roof",
+    "walls",
+    "door",
+    "window",
+    "chimney",
+    "garage",
+    "door_knob",
+    "attic_window"
+  ],
+  "reference_visibility": {
+    "roof": 1.0,
+    "walls": 1.0,
+    "door": 1.0,
+    "window": 1.0,
+    "chimney": 1.0,
+    "garage": 0.0,
+    "door_knob": 0.0,
+    "attic_window": 0.0
+  },
+  "sketch_representation": {
+    "roof": 1.0,
+    "walls": 0.0,
+    "door": 1.0,
+    "window": 1.0,
+    "chimney": 0.0,
+    "garage": 0.0,
+    "door_knob": 0.0,
+    "attic_window": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "roof": "Selected as visually identifiable in the reference image.",
+      "walls": "Selected as visually identifiable in the reference image.",
+      "door": "Selected as visually identifiable in the reference image.",
+      "window": "Selected as visually identifiable in the reference image.",
+      "chimney": "Selected as visually identifiable in the reference image.",
+      "garage": "Not selected; treated as not visible.",
+      "door_knob": "Not selected; treated as not visible.",
+      "attic_window": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "roof": "Selected as visually represented.",
+      "walls": "Not selected; treated as not represented.",
+      "door": "Selected as visually represented.",
+      "window": "Selected as visually represented.",
+      "chimney": "Not selected; treated as not represented.",
+      "garage": "Not selected; treated as not represented.",
+      "door_knob": "Not selected; treated as not represented.",
+      "attic_window": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.6,
+    "weighted_element_coverage": 0.6,
+    "recognition_score": 0.6555086970329285,
+    "final_score": 0.39330521821975706,
+    "semantic_density": 0.012290788069367408
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "house",
+    "target_probability": 0.6555086970329285,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.31486424803733826,
+    "top1_class": "house",
+    "top5": [
+      {
+        "class_name": "house",
+        "probability": 0.6555086970329285,
+        "cosine_similarity": 0.31486424803733826
+      },
+      {
+        "class_name": "castle",
+        "probability": 0.07011349499225616,
+        "cosine_similarity": 0.2925112843513489
+      },
+      {
+        "class_name": "barn",
+        "probability": 0.041994962841272354,
+        "cosine_similarity": 0.28738564252853394
+      },
+      {
+        "class_name": "church",
+        "probability": 0.015941983088850975,
+        "cosine_similarity": 0.27769970893859863
+      },
+      {
+        "class_name": "hospital",
+        "probability": 0.015394695103168488,
+        "cosine_similarity": 0.27735036611557007
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"roof\",\n    \"walls\",\n    \"door\",\n    \"window\",\n    \"chimney\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"roof\",\n    \"window\",\n    \"door\"\n  ]\n}\n```"
+  }
+}

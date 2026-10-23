@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "class": "fish",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-10-06",
+  "prompt_sha256": "a25b85457799dbc06a575b7528ea12abcb117d66818d7c2db3d467faac9db1e5",
+  "reviewed": false,
+  "elements": {
+    "body": {
+      "category": "region",
+      "weight": 17,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "head": {
+      "category": "region",
+      "weight": 13,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "tail_fin": {
+      "category": "part",
+      "weight": 10,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "dorsal_fin": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "pectoral_fins": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "pelvic_fins": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "anal_fin": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "gills": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "eyes": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "mouth": {
+      "category": "part",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "scales": {
+      "category": "pattern",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "water_environment": {
+      "category": "region",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "markings": {
+      "category": "pattern",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0
+    }
+  }
+}

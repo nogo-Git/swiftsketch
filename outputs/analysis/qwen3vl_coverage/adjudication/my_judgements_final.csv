@@ -1,0 +1,101 @@
+item,mine,note
+item_001,0,no eye marks distinguishable on the head
+item_002,1,fin strokes under the belly
+item_003,1,rounded front end of the fuselage
+item_004,1,oval below the sound-hole area on the body
+item_005,1,closed circle in the middle of the petals
+item_006,1,two fin strokes under the belly
+item_007,0,only ambiguous ticks near engines; no gear legs/wheels
+item_008,0,scribbles at top read as headstock at best; no pegs
+item_009,1,underside contour between the legs drawn
+item_010,0,arch scribbles not identifiable as a window
+item_011,0,muzzle lines but no nose shape
+item_012,0,single vertical line above roof; not identifiable as chimney
+item_013,1,curled tip at the end of the spout
+item_014,1,leg strokes under the body
+item_015,0,no eyes on the face
+item_016,1,fin stroke under the front of the belly
+item_017,1,rounded front of the fuselage
+item_018,0,no mouth drawn
+item_019,1,rectangular protrusion rising from the roof line
+item_020,0,electric guitar body with pickups; no hole
+item_021,0,no nostrils on the head
+item_022,0,no knob on top of the lid
+item_023,1,vertical wall lines and facade drawn
+item_024,1,nose/mouth Y mark on the face
+item_025,0,no tusk shapes beside the trunk
+item_026,0,single short line left of roof; not identifiable as chimney
+item_027,0,no eye on the head
+item_028,1,arc behind the head as gill line
+item_029,1,hatching strokes along top of neck
+item_030,1,pointed leaf shape at the bottom
+item_031,1,circular center drawn
+item_032,1,spout tip at end of spout
+item_033,0,no mouth on the head
+item_034,0,no nostrils
+item_035,1,spout tip drawn
+item_036,0,only a dash on the forehead; not identifiable as an eye
+item_037,1,round front of fuselage in front view
+item_038,1,loop at the crank position
+item_039,0,inner neck lines; no mane shape
+item_040,1,spout tip drawn
+item_041,0,rim line and a dot only; no lid shape
+item_042,1,facade and wall outlines
+item_043,0,no tusks; only trunk curl
+item_044,1,small oval below the sound hole
+item_045,0,no mane on the neck
+item_046,1,stroke below sound hole as bridge
+item_047,1,facade rectangle walls
+item_048,0,no windows on fuselage
+item_049,1,short stroke protruding beside the trunk
+item_050,1,fin strokes under the belly
+item_051,0,tangle of lines; no identifiable chain
+item_052,1,nose oval on the face
+item_053,1,hook-shaped seat above the rear wheel
+item_054,0,no spoke lines inside the wheels
+item_055,0,cropped body only; headstock not in the sketch
+item_056,1,flared spout tip
+item_057,0,spout is one curve; no distinct tip
+item_058,1,dark hatching along the back of the neck
+item_059,1,lower body contour between legs
+item_060,0,fuselage front oval without windshield
+item_061,0,hooks near trunk too ambiguous for tusks
+item_062,1,arcs behind the head as gills
+item_063,1,fin strokes under the belly
+item_064,0,bottom strokes not identifiable as paws
+item_065,0,no mouth on the face
+item_066,0,no tail bump
+item_067,0,loop at headstock; no individual pegs
+item_068,1,line from handlebar head to front hub
+item_069,0,no toe/toenail marks on the feet
+item_070,1,T-shaped seat on the seat post
+item_071,1,windshield line inside the fuselage front
+item_072,1,lips at the front of the head
+item_073,1,two parallel uprights above the roof
+item_074,1,oval engines under the wings
+item_075,0,front of head without a mouth shape
+item_076,1,loop shapes at the bottom front as paws
+item_077,1,leaf loop at the bottom of the stem
+item_078,0,no mouth on the head
+item_079,0,scribble; no chain
+item_080,0,no mane
+item_081,0,neck lines without cross frets
+item_082,1,base line at the bottom of the stem
+item_083,1,circle inside the bloom
+item_084,1,flared spout tip
+item_085,0,single curve above the roof; not a chimney
+item_086,0,arch on ground line not identifiable as door
+item_087,0,no mane
+item_088,0,neck lines without frets
+item_089,1,oval engines under the wings
+item_090,1,spout tip drawn
+item_091,1,foot shapes at the bottom
+item_092,0,tail crossings not identifiable as horizontal stabilizers
+item_093,1,spout tip drawn
+item_094,1,curve from handlebar stem to front hub
+item_095,1,horizontal oval on the lower body as bridge
+item_096,0,no eye on the head
+item_097,0,scribble at the crank; no pedal shapes
+item_098,0,no chimney on the roof
+item_099,1,small circle where petals meet
+item_100,0,scribbled wheels; no spokes

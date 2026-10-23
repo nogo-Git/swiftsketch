@@ -1,0 +1,120 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n16_s1/house/house_24/house_24_16_strokes_KM_n16_s1/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n16_s1/house/house_24/house_24_16_strokes_KM_n16_s1/final_sketch.png",
+  "class_name": "house",
+  "stroke_count": 16,
+  "commonsense_elements": [
+    "roof",
+    "walls",
+    "door",
+    "window",
+    "chimney",
+    "garage",
+    "door_knob",
+    "attic_window"
+  ],
+  "reference_visibility": {
+    "roof": 1.0,
+    "walls": 1.0,
+    "door": 1.0,
+    "window": 1.0,
+    "chimney": 1.0,
+    "garage": 0.0,
+    "door_knob": 0.0,
+    "attic_window": 0.0
+  },
+  "sketch_representation": {
+    "roof": 1.0,
+    "walls": 0.0,
+    "door": 1.0,
+    "window": 0.0,
+    "chimney": 0.0,
+    "garage": 0.0,
+    "door_knob": 0.0,
+    "attic_window": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "roof": "Selected as visually identifiable in the reference image.",
+      "walls": "Selected as visually identifiable in the reference image.",
+      "door": "Selected as visually identifiable in the reference image.",
+      "window": "Selected as visually identifiable in the reference image.",
+      "chimney": "Selected as visually identifiable in the reference image.",
+      "garage": "Not selected; treated as not visible.",
+      "door_knob": "Not selected; treated as not visible.",
+      "attic_window": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "roof": "Selected as visually represented.",
+      "walls": "Not selected; treated as not represented.",
+      "door": "Selected as visually represented.",
+      "window": "Not selected; treated as not represented.",
+      "chimney": "Not selected; treated as not represented.",
+      "garage": "Not selected; treated as not represented.",
+      "door_knob": "Not selected; treated as not represented.",
+      "attic_window": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.4,
+    "weighted_element_coverage": 0.4,
+    "recognition_score": 0.08370330929756165,
+    "final_score": 0.03348132371902466,
+    "semantic_density": 0.0020925827324390412
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 3
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "house",
+    "target_probability": 0.08370330929756165,
+    "target_rank": 2,
+    "target_cosine_similarity": 0.26801836490631104,
+    "top1_class": "bench",
+    "top5": [
+      {
+        "class_name": "bench",
+        "probability": 0.0932229608297348,
+        "cosine_similarity": 0.2690955102443695
+      },
+      {
+        "class_name": "house",
+        "probability": 0.08370330929756165,
+        "cosine_similarity": 0.26801836490631104
+      },
+      {
+        "class_name": "bed",
+        "probability": 0.05379814654588699,
+        "cosine_similarity": 0.2635979652404785
+      },
+      {
+        "class_name": "dog",
+        "probability": 0.05035336688160896,
+        "cosine_similarity": 0.26293623447418213
+      },
+      {
+        "class_name": "camel",
+        "probability": 0.04020826891064644,
+        "cosine_similarity": 0.26068630814552307
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"roof\",\n    \"walls\",\n    \"door\",\n    \"window\",\n    \"chimney\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\"roof\", \"wall\", \"door\"]\n}\n```"
+  }
+}

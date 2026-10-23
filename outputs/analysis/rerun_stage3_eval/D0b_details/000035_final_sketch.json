@@ -1,0 +1,120 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_rerun_stage3_n/D0b/house/house_15/house_15_24_strokes_D0b/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_rerun_stage3_n/D0b/house/house_15/house_15_24_strokes_D0b/final_sketch.png",
+  "class_name": "house",
+  "stroke_count": 24,
+  "commonsense_elements": [
+    "roof",
+    "walls",
+    "door",
+    "window",
+    "chimney",
+    "garage",
+    "door_knob",
+    "attic_window"
+  ],
+  "reference_visibility": {
+    "roof": 1.0,
+    "walls": 1.0,
+    "door": 1.0,
+    "window": 1.0,
+    "chimney": 1.0,
+    "garage": 0.0,
+    "door_knob": 0.0,
+    "attic_window": 0.0
+  },
+  "sketch_representation": {
+    "roof": 1.0,
+    "walls": 0.0,
+    "door": 0.0,
+    "window": 1.0,
+    "chimney": 1.0,
+    "garage": 0.0,
+    "door_knob": 0.0,
+    "attic_window": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "roof": "Selected as visually identifiable in the reference image.",
+      "walls": "Selected as visually identifiable in the reference image.",
+      "door": "Selected as visually identifiable in the reference image.",
+      "window": "Selected as visually identifiable in the reference image.",
+      "chimney": "Selected as visually identifiable in the reference image.",
+      "garage": "Not selected; treated as not visible.",
+      "door_knob": "Not selected; treated as not visible.",
+      "attic_window": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "roof": "Selected as visually represented.",
+      "walls": "Not selected; treated as not represented.",
+      "door": "Not selected; treated as not represented.",
+      "window": "Selected as visually represented.",
+      "chimney": "Selected as visually represented.",
+      "garage": "Not selected; treated as not represented.",
+      "door_knob": "Not selected; treated as not represented.",
+      "attic_window": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.6,
+    "weighted_element_coverage": 0.6,
+    "recognition_score": 0.4524710476398468,
+    "final_score": 0.2714826285839081,
+    "semantic_density": 0.011311776190996171
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "house",
+    "target_probability": 0.4524710476398468,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.29050907492637634,
+    "top1_class": "house",
+    "top5": [
+      {
+        "class_name": "house",
+        "probability": 0.4524710476398468,
+        "cosine_similarity": 0.29050907492637634
+      },
+      {
+        "class_name": "fireplace",
+        "probability": 0.03354323282837868,
+        "cosine_similarity": 0.26449018716812134
+      },
+      {
+        "class_name": "barn",
+        "probability": 0.02393699623644352,
+        "cosine_similarity": 0.261116087436676
+      },
+      {
+        "class_name": "bowtie",
+        "probability": 0.02045394480228424,
+        "cosine_similarity": 0.25954359769821167
+      },
+      {
+        "class_name": "envelope",
+        "probability": 0.020366353914141655,
+        "cosine_similarity": 0.2595006823539734
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"roof\",\n    \"walls\",\n    \"door\",\n    \"window\",\n    \"chimney\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"roof\",\n    \"window\",\n    \"chimney\"\n  ]\n}\n```"
+  }
+}

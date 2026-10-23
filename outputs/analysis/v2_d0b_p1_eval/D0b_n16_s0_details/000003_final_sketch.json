@@ -1,0 +1,130 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n16_s0/bicycle/bicycle_1/bicycle_1_16_strokes_D0b_n16_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_d0b/D0b_n16_s0/bicycle/bicycle_1/bicycle_1_16_strokes_D0b_n16_s0/final_sketch.png",
+  "class_name": "bicycle",
+  "stroke_count": 16,
+  "commonsense_elements": [
+    "frame",
+    "wheel",
+    "handlebars",
+    "seat",
+    "pedals",
+    "chain",
+    "saddle",
+    "spokes",
+    "chainring",
+    "fork"
+  ],
+  "reference_visibility": {
+    "frame": 1.0,
+    "wheel": 1.0,
+    "handlebars": 1.0,
+    "seat": 1.0,
+    "pedals": 1.0,
+    "chain": 1.0,
+    "saddle": 1.0,
+    "spokes": 1.0,
+    "chainring": 0.0,
+    "fork": 1.0
+  },
+  "sketch_representation": {
+    "frame": 1.0,
+    "wheel": 1.0,
+    "handlebars": 1.0,
+    "seat": 1.0,
+    "pedals": 0.0,
+    "chain": 0.0,
+    "saddle": 0.0,
+    "spokes": 0.0,
+    "chainring": 0.0,
+    "fork": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "frame": "Selected as visually identifiable in the reference image.",
+      "wheel": "Selected as visually identifiable in the reference image.",
+      "handlebars": "Selected as visually identifiable in the reference image.",
+      "seat": "Selected as visually identifiable in the reference image.",
+      "pedals": "Selected as visually identifiable in the reference image.",
+      "chain": "Selected as visually identifiable in the reference image.",
+      "saddle": "Selected as visually identifiable in the reference image.",
+      "spokes": "Selected as visually identifiable in the reference image.",
+      "chainring": "Not selected; treated as not visible.",
+      "fork": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "frame": "Selected as visually represented.",
+      "wheel": "Selected as visually represented.",
+      "handlebars": "Selected as visually represented.",
+      "seat": "Selected as visually represented.",
+      "pedals": "Not selected; treated as not represented.",
+      "chain": "Not selected; treated as not represented.",
+      "saddle": "Not selected; treated as not represented.",
+      "spokes": "Not selected; treated as not represented.",
+      "chainring": "Not selected; treated as not represented.",
+      "fork": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.4444444444444444,
+    "weighted_element_coverage": 0.4444444444444444,
+    "recognition_score": 0.4363666772842407,
+    "final_score": 0.19394074545966253,
+    "semantic_density": 0.012121296591228908
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "bicycle",
+    "target_probability": 0.4363666772842407,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.27521559596061707,
+    "top1_class": "bicycle",
+    "top5": [
+      {
+        "class_name": "bicycle",
+        "probability": 0.4363666772842407,
+        "cosine_similarity": 0.27521559596061707
+      },
+      {
+        "class_name": "motorcycle",
+        "probability": 0.15862983465194702,
+        "cosine_similarity": 0.2650964856147766
+      },
+      {
+        "class_name": "keyboard",
+        "probability": 0.025014961138367653,
+        "cosine_similarity": 0.24662549793720245
+      },
+      {
+        "class_name": "pretzel",
+        "probability": 0.016208704560995102,
+        "cosine_similarity": 0.24228623509407043
+      },
+      {
+        "class_name": "dumbbell",
+        "probability": 0.011363579891622066,
+        "cosine_similarity": 0.2387348860502243
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"frame\",\n    \"wheel\",\n    \"handlebars\",\n    \"seat\",\n    \"pedals\",\n    \"chain\",\n    \"saddle\",\n    \"spokes\",\n    \"fork\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"frame\",\n    \"wheel\",\n    \"handlebars\",\n    \"seat\"\n  ]\n}\n```"
+  }
+}

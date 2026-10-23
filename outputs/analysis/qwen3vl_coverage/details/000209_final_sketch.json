@@ -1,0 +1,94 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s1/bicycle/bicycle_7/bicycle_7_24_strokes_KM_n24_s1/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s1/bicycle/bicycle_7/bicycle_7_24_strokes_KM_n24_s1/final_sketch.png",
+  "class_name": "bicycle",
+  "stroke_count": 24,
+  "commonsense_elements": [
+    "frame",
+    "wheel",
+    "handlebars",
+    "seat",
+    "pedals",
+    "chain",
+    "saddle",
+    "spokes",
+    "chainring",
+    "fork"
+  ],
+  "reference_visibility": {
+    "frame": 1.0,
+    "wheel": 1.0,
+    "handlebars": 1.0,
+    "seat": 1.0,
+    "pedals": 1.0,
+    "chain": 1.0,
+    "saddle": 1.0,
+    "spokes": 1.0,
+    "chainring": 1.0,
+    "fork": 1.0
+  },
+  "sketch_representation": {
+    "frame": 1.0,
+    "wheel": 1.0,
+    "handlebars": 1.0,
+    "seat": 1.0,
+    "pedals": 1.0,
+    "chain": 1.0,
+    "saddle": 1.0,
+    "spokes": 1.0,
+    "chainring": 1.0,
+    "fork": 1.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "frame": "Selected as visually identifiable in the reference image.",
+      "wheel": "Selected as visually identifiable in the reference image.",
+      "handlebars": "Selected as visually identifiable in the reference image.",
+      "seat": "Selected as visually identifiable in the reference image.",
+      "pedals": "Selected as visually identifiable in the reference image.",
+      "chain": "Selected as visually identifiable in the reference image.",
+      "saddle": "Selected as visually identifiable in the reference image.",
+      "spokes": "Selected as visually identifiable in the reference image.",
+      "chainring": "Selected as visually identifiable in the reference image.",
+      "fork": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "frame": "Selected as visually represented.",
+      "wheel": "Selected as visually represented.",
+      "handlebars": "Selected as visually represented.",
+      "seat": "Selected as visually represented.",
+      "pedals": "Selected as visually represented.",
+      "chain": "Selected as visually represented.",
+      "saddle": "Selected as visually represented.",
+      "spokes": "Selected as visually represented.",
+      "chainring": "Selected as visually represented.",
+      "fork": "Selected as visually represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 1.0,
+    "weighted_element_coverage": 1.0,
+    "recognition_score": 1.0,
+    "final_score": 1.0,
+    "semantic_density": 0.041666666666666664
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+    "representation_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+    "recognition_model": "disabled",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "raw_vlm_output": {
+    "visibility": "{\n  \"visible_elements\": [\n    \"frame\",\n    \"wheel\",\n    \"handlebars\",\n    \"seat\",\n    \"pedals\",\n    \"chain\",\n    \"saddle\",\n    \"spokes\",\n    \"chainring\",\n    \"fork\"\n  ]\n}",
+    "representation": "{\n  \"present_elements\": [\n    \"frame\",\n    \"wheel\",\n    \"handlebars\",\n    \"seat\",\n    \"pedals\",\n    \"chain\",\n    \"saddle\",\n    \"spokes\",\n    \"chainring\",\n    \"fork\"\n  ]\n}"
+  }
+}

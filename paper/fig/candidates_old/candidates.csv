@@ -1,0 +1,13 @@
+image_id,class_name,role,note,diff_n16,diff_n24,diff_n32,all_positive,abs_dev_from_target
+airplane_3,airplane,primary,eligible,0.154555,0.095829,0.100353,True,0.026631
+bicycle_4,bicycle,primary,eligible,0.198972,0.189611,0.179008,True,0.017786
+bicycle_2,bicycle,bicycle_extra,eligible,0.213257,0.164285,0.144524,True,0.03207
+bicycle_1,bicycle,bicycle_extra,eligible,0.224223,0.192837,0.183746,True,0.043037
+elephant_0,elephant,primary,eligible,0.181186,0.093075,0.081561,True,0.0
+fish_10,fish,primary,eligible,0.162838,0.057395,0.011272,True,0.018348
+flower_5,flower,primary,eligible,0.14664,0.046688,0.026159,True,0.034546
+guitar_0,guitar,primary,eligible,0.199937,0.205364,0.047541,True,0.01875
+horse_3,horse,primary,eligible,0.181763,0.045647,0.126606,True,0.000576
+house_27,house,primary,eligible,0.17607,0.222404,0.095519,True,0.005117
+rabbit_1,rabbit,primary,eligible,0.176219,0.152389,0.088171,True,0.004967
+teapot_3,teapot,primary,eligible,0.146056,0.01729,0.002837,True,0.03513

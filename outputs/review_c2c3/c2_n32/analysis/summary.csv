@@ -1,0 +1,4 @@
+cond,baseline,F4,P4,R4,Recognition,DreamSIM,MS-SSIM,skel_px,F4_diff,F4_se50,F4_p,P4_diff,P4_se50,P4_p,R4_diff,R4_se50,R4_p,Recognition_diff,Recognition_se50,Recognition_p,DreamSIM_diff,DreamSIM_se50,DreamSIM_p,MS-SSIM_diff,MS-SSIM_se50,MS-SSIM_p,skel_px_diff,skel_px_se50,skel_px_p
+proposed,,0.655,0.9392,0.5152,0.901,0.55,0.6375,3036.78,,,,,,,,,,,,,,,,,,,,,
+C2,,0.6573,0.9373,0.5178,0.8896,0.5486,0.6351,3099.28,,,,,,,,,,,,,,,,,,,,,
+C2,proposed,,,,,,,,0.0023,0.0029,0.79,-0.0019,0.0027,0.44,0.0026,0.0032,0.64,-0.0114,0.0161,0.39,-0.0014,0.0034,0.91,-0.0023,0.0027,0.33,62.5,27.0349,0.039

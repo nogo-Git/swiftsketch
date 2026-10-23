@@ -1,0 +1,140 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_betahi/D0b_b065_n24_s0/horse/horse_3/horse_3_24_strokes_D0b_b065_n24_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_betahi/D0b_b065_n24_s0/horse/horse_3/horse_3_24_strokes_D0b_b065_n24_s0/final_sketch.png",
+  "class_name": "horse",
+  "stroke_count": 24,
+  "commonsense_elements": [
+    "head",
+    "ears",
+    "eyes",
+    "muzzle",
+    "nostrils",
+    "neck",
+    "body",
+    "legs",
+    "hooves",
+    "tail",
+    "mane",
+    "mouth"
+  ],
+  "reference_visibility": {
+    "head": 1.0,
+    "ears": 1.0,
+    "eyes": 1.0,
+    "muzzle": 1.0,
+    "nostrils": 1.0,
+    "neck": 1.0,
+    "body": 1.0,
+    "legs": 1.0,
+    "hooves": 1.0,
+    "tail": 1.0,
+    "mane": 1.0,
+    "mouth": 0.0
+  },
+  "sketch_representation": {
+    "head": 1.0,
+    "ears": 1.0,
+    "eyes": 1.0,
+    "muzzle": 1.0,
+    "nostrils": 1.0,
+    "neck": 1.0,
+    "body": 1.0,
+    "legs": 1.0,
+    "hooves": 1.0,
+    "tail": 1.0,
+    "mane": 0.0,
+    "mouth": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "head": "Selected as visually identifiable in the reference image.",
+      "ears": "Selected as visually identifiable in the reference image.",
+      "eyes": "Selected as visually identifiable in the reference image.",
+      "muzzle": "Selected as visually identifiable in the reference image.",
+      "nostrils": "Selected as visually identifiable in the reference image.",
+      "neck": "Selected as visually identifiable in the reference image.",
+      "body": "Selected as visually identifiable in the reference image.",
+      "legs": "Selected as visually identifiable in the reference image.",
+      "hooves": "Selected as visually identifiable in the reference image.",
+      "tail": "Selected as visually identifiable in the reference image.",
+      "mane": "Selected as visually identifiable in the reference image.",
+      "mouth": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "head": "Selected as visually represented.",
+      "ears": "Selected as visually represented.",
+      "eyes": "Selected as visually represented.",
+      "muzzle": "Selected as visually represented.",
+      "nostrils": "Selected as visually represented.",
+      "neck": "Selected as visually represented.",
+      "body": "Selected as visually represented.",
+      "legs": "Selected as visually represented.",
+      "hooves": "Selected as visually represented.",
+      "tail": "Selected as visually represented.",
+      "mane": "Not selected; treated as not represented.",
+      "mouth": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.9090909090909091,
+    "weighted_element_coverage": 0.9090909090909091,
+    "recognition_score": 0.9811875224113464,
+    "final_score": 0.8919886567375876,
+    "semantic_density": 0.03716619403073282
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "horse",
+    "target_probability": 0.9811875224113464,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.30325940251350403,
+    "top1_class": "horse",
+    "top5": [
+      {
+        "class_name": "horse",
+        "probability": 0.9811875224113464,
+        "cosine_similarity": 0.30325940251350403
+      },
+      {
+        "class_name": "charger",
+        "probability": 0.002814789768308401,
+        "cosine_similarity": 0.24472065269947052
+      },
+      {
+        "class_name": "zebra",
+        "probability": 0.002174914116039872,
+        "cosine_similarity": 0.24214166402816772
+      },
+      {
+        "class_name": "camel",
+        "probability": 0.0016802811296656728,
+        "cosine_similarity": 0.23956137895584106
+      },
+      {
+        "class_name": "seahorse",
+        "probability": 0.0016275907400995493,
+        "cosine_similarity": 0.2392427921295166
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"head\",\n    \"ears\",\n    \"eyes\",\n    \"muzzle\",\n    \"nostrils\",\n    \"neck\",\n    \"body\",\n    \"legs\",\n    \"hooves\",\n    \"tail\",\n    \"mane\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"head\",\n    \"ears\",\n    \"eyes\",\n    \"muzzle\",\n    \"nostrils\",\n    \"neck\",\n    \"body\",\n    \"legs\",\n    \"hooves\",\n    \"tail\"\n  ]\n}\n```"
+  }
+}

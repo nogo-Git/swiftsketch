@@ -1,0 +1,477 @@
+{
+  "metadata": {
+    "dreamsim_type": "ensemble",
+    "dreamsim_direction": "lower_is_better",
+    "ms_ssim_direction": "higher_is_better",
+    "dreamsim_device": "cuda",
+    "ms_ssim_device": "cuda",
+    "image_size": 256,
+    "resize_mode": "stretch",
+    "xdog": {
+      "sigma": 0.5,
+      "k": 10.0,
+      "gamma": 0.98,
+      "epsilon": -0.1,
+      "phi": 200.0
+    }
+  },
+  "summary": {
+    "count": 50,
+    "mean_dreamsim_distance": 0.5588777273893356,
+    "mean_ms_ssim": 0.5831577843427658,
+    "by_class": {
+      "airplane": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.527859902381897,
+        "mean_ms_ssim": 0.7476457715034485
+      },
+      "bicycle": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.3522172927856445,
+        "mean_ms_ssim": 0.7291658818721771
+      },
+      "elephant": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.5718811333179474,
+        "mean_ms_ssim": 0.5053772807121277
+      },
+      "fish": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.6050420522689819,
+        "mean_ms_ssim": 0.5998589038848877
+      },
+      "flower": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.6739675045013428,
+        "mean_ms_ssim": 0.3565705597400665
+      },
+      "guitar": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.5497113108634949,
+        "mean_ms_ssim": 0.6739419221878051
+      },
+      "horse": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.5486131191253663,
+        "mean_ms_ssim": 0.6665925741195678
+      },
+      "house": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.6467053532600403,
+        "mean_ms_ssim": 0.34362955689430236
+      },
+      "rabbit": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.5808422267436981,
+        "mean_ms_ssim": 0.6314383983612061
+      },
+      "teapot": {
+        "count": 5,
+        "mean_dreamsim_distance": 0.5319373786449433,
+        "mean_ms_ssim": 0.5773569941520691
+      }
+    }
+  },
+  "results": [
+    {
+      "class_name": "airplane",
+      "sample_id": "airplane_0",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_0/airplane_0_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_0/airplane_0_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.4951850175857544,
+      "ms_ssim": 0.7601923942565918
+    },
+    {
+      "class_name": "airplane",
+      "sample_id": "airplane_3",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_3/airplane_3_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_3/airplane_3_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6618676781654358,
+      "ms_ssim": 0.6314119100570679
+    },
+    {
+      "class_name": "airplane",
+      "sample_id": "airplane_4",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_4/airplane_4_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_4/airplane_4_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6206865310668945,
+      "ms_ssim": 0.6718478798866272
+    },
+    {
+      "class_name": "airplane",
+      "sample_id": "airplane_5",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_5/airplane_5_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_5/airplane_5_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.4642239809036255,
+      "ms_ssim": 0.8328372836112976
+    },
+    {
+      "class_name": "airplane",
+      "sample_id": "airplane_7",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_7/airplane_7_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_7/airplane_7_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.39733630418777466,
+      "ms_ssim": 0.841939389705658
+    },
+    {
+      "class_name": "bicycle",
+      "sample_id": "bicycle_1",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_1/bicycle_1_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_1/bicycle_1_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5023773312568665,
+      "ms_ssim": 0.4859403669834137
+    },
+    {
+      "class_name": "bicycle",
+      "sample_id": "bicycle_10",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_10/bicycle_10_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_10/bicycle_10_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.4490962028503418,
+      "ms_ssim": 0.5985075235366821
+    },
+    {
+      "class_name": "bicycle",
+      "sample_id": "bicycle_2",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_2/bicycle_2_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_2/bicycle_2_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.2417147159576416,
+      "ms_ssim": 0.901802122592926
+    },
+    {
+      "class_name": "bicycle",
+      "sample_id": "bicycle_4",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_4/bicycle_4_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_4/bicycle_4_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.31879132986068726,
+      "ms_ssim": 0.8079386353492737
+    },
+    {
+      "class_name": "bicycle",
+      "sample_id": "bicycle_7",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_7/bicycle_7_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/bicycle/bicycle_7/bicycle_7_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.24910688400268555,
+      "ms_ssim": 0.8516407608985901
+    },
+    {
+      "class_name": "elephant",
+      "sample_id": "elephant_0",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_0/elephant_0_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_0/elephant_0_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5590934157371521,
+      "ms_ssim": 0.4362941384315491
+    },
+    {
+      "class_name": "elephant",
+      "sample_id": "elephant_2",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_2/elephant_2_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_2/elephant_2_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5423041582107544,
+      "ms_ssim": 0.560978353023529
+    },
+    {
+      "class_name": "elephant",
+      "sample_id": "elephant_3",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_3/elephant_3_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_3/elephant_3_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6082194149494171,
+      "ms_ssim": 0.6186606884002686
+    },
+    {
+      "class_name": "elephant",
+      "sample_id": "elephant_4",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_4/elephant_4_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_4/elephant_4_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5523117184638977,
+      "ms_ssim": 0.4439273774623871
+    },
+    {
+      "class_name": "elephant",
+      "sample_id": "elephant_5",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_5/elephant_5_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_5/elephant_5_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5974769592285156,
+      "ms_ssim": 0.46702584624290466
+    },
+    {
+      "class_name": "fish",
+      "sample_id": "fish_10",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_10/fish_10_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_10/fish_10_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6354030966758728,
+      "ms_ssim": 0.5345909595489502
+    },
+    {
+      "class_name": "fish",
+      "sample_id": "fish_12",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_12/fish_12_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_12/fish_12_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6427736282348633,
+      "ms_ssim": 0.6170404553413391
+    },
+    {
+      "class_name": "fish",
+      "sample_id": "fish_13",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_13/fish_13_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_13/fish_13_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6214159727096558,
+      "ms_ssim": 0.5717843174934387
+    },
+    {
+      "class_name": "fish",
+      "sample_id": "fish_5",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_5/fish_5_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_5/fish_5_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5658202171325684,
+      "ms_ssim": 0.6559579372406006
+    },
+    {
+      "class_name": "fish",
+      "sample_id": "fish_9",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_9/fish_9_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/fish/fish_9/fish_9_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5597973465919495,
+      "ms_ssim": 0.6199208498001099
+    },
+    {
+      "class_name": "flower",
+      "sample_id": "flower_0",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_0/flower_0_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_0/flower_0_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6937864422798157,
+      "ms_ssim": 0.22498181462287903
+    },
+    {
+      "class_name": "flower",
+      "sample_id": "flower_1",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_1/flower_1_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_1/flower_1_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.641571581363678,
+      "ms_ssim": 0.46342045068740845
+    },
+    {
+      "class_name": "flower",
+      "sample_id": "flower_5",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_5/flower_5_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_5/flower_5_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.7214553952217102,
+      "ms_ssim": 0.33479607105255127
+    },
+    {
+      "class_name": "flower",
+      "sample_id": "flower_7",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_7/flower_7_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_7/flower_7_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6758955419063568,
+      "ms_ssim": 0.429412305355072
+    },
+    {
+      "class_name": "flower",
+      "sample_id": "flower_9",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_9/flower_9_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/flower/flower_9/flower_9_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6371285617351532,
+      "ms_ssim": 0.3302421569824219
+    },
+    {
+      "class_name": "guitar",
+      "sample_id": "guitar_0",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_0/guitar_0_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_0/guitar_0_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6292726993560791,
+      "ms_ssim": 0.595401406288147
+    },
+    {
+      "class_name": "guitar",
+      "sample_id": "guitar_10",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_10/guitar_10_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_10/guitar_10_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.47482389211654663,
+      "ms_ssim": 0.7068443894386292
+    },
+    {
+      "class_name": "guitar",
+      "sample_id": "guitar_12",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_12/guitar_12_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_12/guitar_12_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.64253830909729,
+      "ms_ssim": 0.6664882302284241
+    },
+    {
+      "class_name": "guitar",
+      "sample_id": "guitar_3",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_3/guitar_3_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_3/guitar_3_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5034959316253662,
+      "ms_ssim": 0.8070200681686401
+    },
+    {
+      "class_name": "guitar",
+      "sample_id": "guitar_7",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_7/guitar_7_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/guitar/guitar_7/guitar_7_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.4984257221221924,
+      "ms_ssim": 0.5939555168151855
+    },
+    {
+      "class_name": "horse",
+      "sample_id": "horse_10",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_10/horse_10_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_10/horse_10_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5751566886901855,
+      "ms_ssim": 0.6466996073722839
+    },
+    {
+      "class_name": "horse",
+      "sample_id": "horse_14",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_14/horse_14_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_14/horse_14_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5509270429611206,
+      "ms_ssim": 0.5977189540863037
+    },
+    {
+      "class_name": "horse",
+      "sample_id": "horse_3",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_3/horse_3_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_3/horse_3_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5775550007820129,
+      "ms_ssim": 0.5711982250213623
+    },
+    {
+      "class_name": "horse",
+      "sample_id": "horse_8",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_8/horse_8_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_8/horse_8_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5469098687171936,
+      "ms_ssim": 0.7486706972122192
+    },
+    {
+      "class_name": "horse",
+      "sample_id": "horse_9",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_9/horse_9_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_9/horse_9_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.49251699447631836,
+      "ms_ssim": 0.7686753869056702
+    },
+    {
+      "class_name": "house",
+      "sample_id": "house_15",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_15/house_15_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_15/house_15_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.7033713459968567,
+      "ms_ssim": 0.2408079355955124
+    },
+    {
+      "class_name": "house",
+      "sample_id": "house_21",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_21/house_21_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_21/house_21_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5987542867660522,
+      "ms_ssim": 0.6569250822067261
+    },
+    {
+      "class_name": "house",
+      "sample_id": "house_24",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_24/house_24_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_24/house_24_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5717558264732361,
+      "ms_ssim": 0.6970895528793335
+    },
+    {
+      "class_name": "house",
+      "sample_id": "house_27",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_27/house_27_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_27/house_27_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6674135327339172,
+      "ms_ssim": 0.0
+    },
+    {
+      "class_name": "house",
+      "sample_id": "house_7",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_7/house_7_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/house/house_7/house_7_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.6922317743301392,
+      "ms_ssim": 0.12332521378993988
+    },
+    {
+      "class_name": "rabbit",
+      "sample_id": "rabbit_0",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_0/rabbit_0_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_0/rabbit_0_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5515973567962646,
+      "ms_ssim": 0.6540980935096741
+    },
+    {
+      "class_name": "rabbit",
+      "sample_id": "rabbit_1",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_1/rabbit_1_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_1/rabbit_1_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5885741114616394,
+      "ms_ssim": 0.6023175716400146
+    },
+    {
+      "class_name": "rabbit",
+      "sample_id": "rabbit_2",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_2/rabbit_2_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_2/rabbit_2_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.588720291852951,
+      "ms_ssim": 0.68244469165802
+    },
+    {
+      "class_name": "rabbit",
+      "sample_id": "rabbit_4",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_4/rabbit_4_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_4/rabbit_4_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.605538547039032,
+      "ms_ssim": 0.6171797513961792
+    },
+    {
+      "class_name": "rabbit",
+      "sample_id": "rabbit_5",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_5/rabbit_5_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/rabbit/rabbit_5/rabbit_5_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5697808265686035,
+      "ms_ssim": 0.6011518836021423
+    },
+    {
+      "class_name": "teapot",
+      "sample_id": "teapot_0",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_0/teapot_0_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_0/teapot_0_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5236950516700745,
+      "ms_ssim": 0.5998536944389343
+    },
+    {
+      "class_name": "teapot",
+      "sample_id": "teapot_1",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_1/teapot_1_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_1/teapot_1_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5610035061836243,
+      "ms_ssim": 0.5536884069442749
+    },
+    {
+      "class_name": "teapot",
+      "sample_id": "teapot_2",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_2/teapot_2_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_2/teapot_2_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.45858603715896606,
+      "ms_ssim": 0.6433435678482056
+    },
+    {
+      "class_name": "teapot",
+      "sample_id": "teapot_3",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_3/teapot_3_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_3/teapot_3_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.589353084564209,
+      "ms_ssim": 0.5186348557472229
+    },
+    {
+      "class_name": "teapot",
+      "sample_id": "teapot_4",
+      "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_4/teapot_4_24_strokes_KM_n24_s0/input.png",
+      "xdog_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/teapot/teapot_4/teapot_4_24_strokes_KM_n24_s0/final_sketch.png",
+      "dreamsim_distance": 0.5270492136478424,
+      "ms_ssim": 0.5712644457817078
+    }
+  ]
+}

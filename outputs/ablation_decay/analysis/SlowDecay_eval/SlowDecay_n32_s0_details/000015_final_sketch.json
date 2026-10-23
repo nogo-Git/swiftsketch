@@ -1,0 +1,145 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/outputs/ablation_decay/runs/SlowDecay_n32_s0/fish/fish_10/fish_10_32_strokes_SlowDecay_n32_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/outputs/ablation_decay/runs/SlowDecay_n32_s0/fish/fish_10/fish_10_32_strokes_SlowDecay_n32_s0/final_sketch.png",
+  "class_name": "fish",
+  "stroke_count": 32,
+  "commonsense_elements": [
+    "body",
+    "head",
+    "tail_fin",
+    "dorsal_fin",
+    "pectoral_fins",
+    "pelvic_fins",
+    "anal_fin",
+    "gills",
+    "eyes",
+    "mouth",
+    "scales",
+    "water_environment",
+    "markings"
+  ],
+  "reference_visibility": {
+    "body": 1.0,
+    "head": 1.0,
+    "tail_fin": 1.0,
+    "dorsal_fin": 1.0,
+    "pectoral_fins": 1.0,
+    "pelvic_fins": 1.0,
+    "anal_fin": 1.0,
+    "gills": 1.0,
+    "eyes": 1.0,
+    "mouth": 1.0,
+    "scales": 1.0,
+    "water_environment": 0.0,
+    "markings": 0.0
+  },
+  "sketch_representation": {
+    "body": 1.0,
+    "head": 1.0,
+    "tail_fin": 1.0,
+    "dorsal_fin": 1.0,
+    "pectoral_fins": 1.0,
+    "pelvic_fins": 1.0,
+    "anal_fin": 0.0,
+    "gills": 0.0,
+    "eyes": 1.0,
+    "mouth": 1.0,
+    "scales": 0.0,
+    "water_environment": 0.0,
+    "markings": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "body": "Selected as visually identifiable in the reference image.",
+      "head": "Selected as visually identifiable in the reference image.",
+      "tail_fin": "Selected as visually identifiable in the reference image.",
+      "dorsal_fin": "Selected as visually identifiable in the reference image.",
+      "pectoral_fins": "Selected as visually identifiable in the reference image.",
+      "pelvic_fins": "Selected as visually identifiable in the reference image.",
+      "anal_fin": "Selected as visually identifiable in the reference image.",
+      "gills": "Selected as visually identifiable in the reference image.",
+      "eyes": "Selected as visually identifiable in the reference image.",
+      "mouth": "Selected as visually identifiable in the reference image.",
+      "scales": "Selected as visually identifiable in the reference image.",
+      "water_environment": "Not selected; treated as not visible.",
+      "markings": "Not selected; treated as not visible."
+    },
+    "sketch_representation": {
+      "body": "Selected as visually represented.",
+      "head": "Selected as visually represented.",
+      "tail_fin": "Selected as visually represented.",
+      "dorsal_fin": "Selected as visually represented.",
+      "pectoral_fins": "Selected as visually represented.",
+      "pelvic_fins": "Selected as visually represented.",
+      "anal_fin": "Not selected; treated as not represented.",
+      "gills": "Not selected; treated as not represented.",
+      "eyes": "Selected as visually represented.",
+      "mouth": "Selected as visually represented.",
+      "scales": "Not selected; treated as not represented.",
+      "water_environment": "Not selected; treated as not represented.",
+      "markings": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.7272727272727273,
+    "weighted_element_coverage": 0.7272727272727273,
+    "recognition_score": 0.9725258350372314,
+    "final_score": 0.7072915163907137,
+    "semantic_density": 0.022102859887209805
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "fish",
+    "target_probability": 0.9725258350372314,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.3104066550731659,
+    "top1_class": "fish",
+    "top5": [
+      {
+        "class_name": "fish",
+        "probability": 0.9725258350372314,
+        "cosine_similarity": 0.3104066550731659
+      },
+      {
+        "class_name": "snorkel",
+        "probability": 0.008827216923236847,
+        "cosine_similarity": 0.263386070728302
+      },
+      {
+        "class_name": "crab",
+        "probability": 0.003651401726529002,
+        "cosine_similarity": 0.254558801651001
+      },
+      {
+        "class_name": "patrick_star",
+        "probability": 0.0014856489142403007,
+        "cosine_similarity": 0.2455662041902542
+      },
+      {
+        "class_name": "dolphin",
+        "probability": 0.001437168917618692,
+        "cosine_similarity": 0.2452344298362732
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"body\",\n    \"head\",\n    \"tail_fin\",\n    \"dorsal_fin\",\n    \"pectoral_fins\",\n    \"pelvic_fins\",\n    \"anal_fin\",\n    \"gills\",\n    \"eyes\",\n    \"mouth\",\n    \"scales\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"body\",\n    \"head\",\n    \"tail_fin\",\n    \"dorsal_fin\",\n    \"pectoral_fins\",\n    \"pelvic_fins\",\n    \"eyes\",\n    \"mouth\"\n  ]\n}\n```"
+  }
+}

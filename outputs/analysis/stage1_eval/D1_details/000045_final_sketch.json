@@ -1,0 +1,115 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage1/D1/teapot/teapot_0/teapot_0_16_strokes_D1/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_stage1/D1/teapot/teapot_0/teapot_0_16_strokes_D1/final_sketch.png",
+  "class_name": "teapot",
+  "stroke_count": 16,
+  "commonsense_elements": [
+    "body",
+    "spout",
+    "handle",
+    "lid",
+    "lid_knob",
+    "spout_tip",
+    "decorative_pattern"
+  ],
+  "reference_visibility": {
+    "body": 1.0,
+    "spout": 1.0,
+    "handle": 1.0,
+    "lid": 1.0,
+    "lid_knob": 1.0,
+    "spout_tip": 1.0,
+    "decorative_pattern": 1.0
+  },
+  "sketch_representation": {
+    "body": 1.0,
+    "spout": 1.0,
+    "handle": 1.0,
+    "lid": 1.0,
+    "lid_knob": 0.0,
+    "spout_tip": 0.0,
+    "decorative_pattern": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "body": "Selected as visually identifiable in the reference image.",
+      "spout": "Selected as visually identifiable in the reference image.",
+      "handle": "Selected as visually identifiable in the reference image.",
+      "lid": "Selected as visually identifiable in the reference image.",
+      "lid_knob": "Selected as visually identifiable in the reference image.",
+      "spout_tip": "Selected as visually identifiable in the reference image.",
+      "decorative_pattern": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "body": "Selected as visually represented.",
+      "spout": "Selected as visually represented.",
+      "handle": "Selected as visually represented.",
+      "lid": "Selected as visually represented.",
+      "lid_knob": "Not selected; treated as not represented.",
+      "spout_tip": "Not selected; treated as not represented.",
+      "decorative_pattern": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.5714285714285714,
+    "weighted_element_coverage": 0.5714285714285714,
+    "recognition_score": 0.9991708993911743,
+    "final_score": 0.5709547996520996,
+    "semantic_density": 0.035684674978256226
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "teapot",
+    "target_probability": 0.9991708993911743,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.35681891441345215,
+    "top1_class": "teapot",
+    "top5": [
+      {
+        "class_name": "teapot",
+        "probability": 0.9991708993911743,
+        "cosine_similarity": 0.35681891441345215
+      },
+      {
+        "class_name": "mug",
+        "probability": 0.0004706240142695606,
+        "cosine_similarity": 0.2802127003669739
+      },
+      {
+        "class_name": "bell",
+        "probability": 3.671876038424671e-05,
+        "cosine_similarity": 0.2547049820423126
+      },
+      {
+        "class_name": "vase",
+        "probability": 1.664697083469946e-05,
+        "cosine_similarity": 0.24679438769817352
+      },
+      {
+        "class_name": "trumpet",
+        "probability": 1.6531103028682992e-05,
+        "cosine_similarity": 0.24672454595565796
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"body\",\n    \"spout\",\n    \"handle\",\n    \"lid\",\n    \"lid_knob\",\n    \"spout_tip\",\n    \"decorative_pattern\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"body\",\n    \"spout\",\n    \"handle\",\n    \"lid\"\n  ]\n}\n```"
+  }
+}

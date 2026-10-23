@@ -1,0 +1,115 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_betahi/D0b_b100_n32_s0/teapot/teapot_2/teapot_2_32_strokes_D0b_b100_n32_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_betahi/D0b_b100_n32_s0/teapot/teapot_2/teapot_2_32_strokes_D0b_b100_n32_s0/final_sketch.png",
+  "class_name": "teapot",
+  "stroke_count": 32,
+  "commonsense_elements": [
+    "body",
+    "spout",
+    "handle",
+    "lid",
+    "lid_knob",
+    "spout_tip",
+    "decorative_pattern"
+  ],
+  "reference_visibility": {
+    "body": 1.0,
+    "spout": 1.0,
+    "handle": 1.0,
+    "lid": 1.0,
+    "lid_knob": 1.0,
+    "spout_tip": 1.0,
+    "decorative_pattern": 1.0
+  },
+  "sketch_representation": {
+    "body": 1.0,
+    "spout": 1.0,
+    "handle": 1.0,
+    "lid": 0.0,
+    "lid_knob": 0.0,
+    "spout_tip": 0.0,
+    "decorative_pattern": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "body": "Selected as visually identifiable in the reference image.",
+      "spout": "Selected as visually identifiable in the reference image.",
+      "handle": "Selected as visually identifiable in the reference image.",
+      "lid": "Selected as visually identifiable in the reference image.",
+      "lid_knob": "Selected as visually identifiable in the reference image.",
+      "spout_tip": "Selected as visually identifiable in the reference image.",
+      "decorative_pattern": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "body": "Selected as visually represented.",
+      "spout": "Selected as visually represented.",
+      "handle": "Selected as visually represented.",
+      "lid": "Not selected; treated as not represented.",
+      "lid_knob": "Not selected; treated as not represented.",
+      "spout_tip": "Not selected; treated as not represented.",
+      "decorative_pattern": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.42857142857142855,
+    "weighted_element_coverage": 0.42857142857142855,
+    "recognition_score": 0.975222647190094,
+    "final_score": 0.41795256308146883,
+    "semantic_density": 0.013061017596295901
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "teapot",
+    "target_probability": 0.975222647190094,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.3528479039669037,
+    "top1_class": "teapot",
+    "top5": [
+      {
+        "class_name": "teapot",
+        "probability": 0.975222647190094,
+        "cosine_similarity": 0.3528479039669037
+      },
+      {
+        "class_name": "vase",
+        "probability": 0.007412122096866369,
+        "cosine_similarity": 0.3040524125099182
+      },
+      {
+        "class_name": "bell",
+        "probability": 0.005575160030275583,
+        "cosine_similarity": 0.3012044429779053
+      },
+      {
+        "class_name": "bucket",
+        "probability": 0.003255493240430951,
+        "cosine_similarity": 0.29582467675209045
+      },
+      {
+        "class_name": "mug",
+        "probability": 0.0016705346060916781,
+        "cosine_similarity": 0.28915268182754517
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"body\",\n    \"spout\",\n    \"handle\",\n    \"lid\",\n    \"lid_knob\",\n    \"spout_tip\",\n    \"decorative_pattern\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"body\",\n    \"spout\",\n    \"handle\"\n  ]\n}\n```"
+  }
+}

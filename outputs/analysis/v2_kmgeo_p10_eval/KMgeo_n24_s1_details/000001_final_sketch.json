@@ -1,0 +1,130 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmgeo/KMgeo_n24_s1/airplane/airplane_3/airplane_3_24_strokes_KMgeo_n24_s1/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmgeo/KMgeo_n24_s1/airplane/airplane_3/airplane_3_24_strokes_KMgeo_n24_s1/final_sketch.png",
+  "class_name": "airplane",
+  "stroke_count": 24,
+  "commonsense_elements": [
+    "fuselage",
+    "wings",
+    "tail",
+    "vertical_stabilizer",
+    "horizontal_stabilizers",
+    "engines",
+    "cockpit",
+    "landing_gear",
+    "windows",
+    "nose"
+  ],
+  "reference_visibility": {
+    "fuselage": 1.0,
+    "wings": 1.0,
+    "tail": 1.0,
+    "vertical_stabilizer": 1.0,
+    "horizontal_stabilizers": 1.0,
+    "engines": 1.0,
+    "cockpit": 1.0,
+    "landing_gear": 1.0,
+    "windows": 1.0,
+    "nose": 1.0
+  },
+  "sketch_representation": {
+    "fuselage": 1.0,
+    "wings": 1.0,
+    "tail": 1.0,
+    "vertical_stabilizer": 1.0,
+    "horizontal_stabilizers": 1.0,
+    "engines": 0.0,
+    "cockpit": 0.0,
+    "landing_gear": 1.0,
+    "windows": 0.0,
+    "nose": 0.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "fuselage": "Selected as visually identifiable in the reference image.",
+      "wings": "Selected as visually identifiable in the reference image.",
+      "tail": "Selected as visually identifiable in the reference image.",
+      "vertical_stabilizer": "Selected as visually identifiable in the reference image.",
+      "horizontal_stabilizers": "Selected as visually identifiable in the reference image.",
+      "engines": "Selected as visually identifiable in the reference image.",
+      "cockpit": "Selected as visually identifiable in the reference image.",
+      "landing_gear": "Selected as visually identifiable in the reference image.",
+      "windows": "Selected as visually identifiable in the reference image.",
+      "nose": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "fuselage": "Selected as visually represented.",
+      "wings": "Selected as visually represented.",
+      "tail": "Selected as visually represented.",
+      "vertical_stabilizer": "Selected as visually represented.",
+      "horizontal_stabilizers": "Selected as visually represented.",
+      "engines": "Not selected; treated as not represented.",
+      "cockpit": "Not selected; treated as not represented.",
+      "landing_gear": "Selected as visually represented.",
+      "windows": "Not selected; treated as not represented.",
+      "nose": "Not selected; treated as not represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.6,
+    "weighted_element_coverage": 0.6,
+    "recognition_score": 0.9903284907341003,
+    "final_score": 0.5941970944404602,
+    "semantic_density": 0.02475821226835251
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "representation_vlm": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "recognition_model": "openai/clip-vit-large-patch14",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "recognition_details": {
+    "method": "clip_zero_shot_classification",
+    "num_candidate_classes": 300,
+    "target_class": "airplane",
+    "target_probability": 0.9903284907341003,
+    "target_rank": 1,
+    "target_cosine_similarity": 0.325741171836853,
+    "top1_class": "airplane",
+    "top5": [
+      {
+        "class_name": "airplane",
+        "probability": 0.9903284907341003,
+        "cosine_similarity": 0.325741171836853
+      },
+      {
+        "class_name": "helicopter",
+        "probability": 0.0060310461558401585,
+        "cosine_similarity": 0.27472999691963196
+      },
+      {
+        "class_name": "space_shuttle",
+        "probability": 0.0003419268177822232,
+        "cosine_similarity": 0.24602921307086945
+      },
+      {
+        "class_name": "blimp",
+        "probability": 0.000213103587157093,
+        "cosine_similarity": 0.2413010150194168
+      },
+      {
+        "class_name": "tractor",
+        "probability": 0.0001668517361395061,
+        "cosine_similarity": 0.2388542890548706
+      }
+    ]
+  },
+  "raw_vlm_output": {
+    "visibility": "```json\n{\n  \"visible_elements\": [\n    \"fuselage\",\n    \"wings\",\n    \"tail\",\n    \"vertical_stabilizer\",\n    \"horizontal_stabilizers\",\n    \"engines\",\n    \"cockpit\",\n    \"landing_gear\",\n    \"windows\",\n    \"nose\"\n  ]\n}\n```",
+    "representation": "```json\n{\n  \"present_elements\": [\n    \"fuselage\",\n    \"wings\",\n    \"tail\",\n    \"vertical_stabilizer\",\n    \"horizontal_stabilizers\",\n    \"landing_gear\"\n  ]\n}\n```"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "visibility_detail_count": 444,
+  "visibility_unique_images": 50,
+  "visibility_conflicting_images": 0,
+  "visibility_conflicting_details": 0,
+  "visibility_selection": "normal first, then lexicographic path",
+  "runs_root": "/home/takei/sketch/swiftsketch/ControlSketch/output_sketches/outputs_cov",
+  "visibility_root": "/home/takei/sketch/eval/outputs_eval_20260825",
+  "eval_root": "/home/takei/sketch/eval",
+  "run_images": 50,
+  "element_rows": 535,
+  "representation_detail_count": 2584,
+  "representation_output_roots": 35,
+  "representation_denominator": "all available output detail JSONs per class/element, including repeated experiments; not independent trials",
+  "visibility_threshold": 0.0,
+  "n_B_vis": 417,
+  "n_Bvis_not_A": 269,
+  "missing_ratio": 0.645083932853717,
+  "low_representation_missing_rows": 112
+}

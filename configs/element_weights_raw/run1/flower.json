@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "class": "flower",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-10-06",
+  "prompt_sha256": "4cf3ca4ece42062f3148ad39d31135a348e016c45b371d315259820973d67da9",
+  "reviewed": false,
+  "elements": {
+    "petal": {
+      "category": "part",
+      "weight": 26,
+      "include": true,
+      "raw_weight": 25.0
+    },
+    "stem": {
+      "category": "part",
+      "weight": 21,
+      "include": true,
+      "raw_weight": 20.0
+    },
+    "center": {
+      "category": "part",
+      "weight": 16,
+      "include": true,
+      "raw_weight": 15.0
+    },
+    "leaf": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "sepal": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "bud": {
+      "category": "part",
+      "weight": 10,
+      "include": true,
+      "raw_weight": 10.0
+    },
+    "stamen": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 5.0
+    },
+    "ground": {
+      "category": "region",
+      "weight": 0,
+      "include": true,
+      "raw_weight": 0.0
+    }
+  }
+}

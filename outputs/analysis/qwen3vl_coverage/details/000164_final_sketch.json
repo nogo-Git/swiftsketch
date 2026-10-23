@@ -1,0 +1,104 @@
+{
+  "reference_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_5/elephant_5_24_strokes_KM_n24_s0/input.png",
+  "sketch_image": "/home/takei/sketch/swiftsketch/ControlSketch/output_v2_kmeans/KM_n24_s0/elephant/elephant_5/elephant_5_24_strokes_KM_n24_s0/final_sketch.png",
+  "class_name": "elephant",
+  "stroke_count": 24,
+  "commonsense_elements": [
+    "head",
+    "trunk",
+    "ears",
+    "tusks",
+    "body",
+    "legs",
+    "tail",
+    "toes",
+    "eye",
+    "mouth",
+    "wrinkles",
+    "belly"
+  ],
+  "reference_visibility": {
+    "head": 1.0,
+    "trunk": 1.0,
+    "ears": 1.0,
+    "tusks": 1.0,
+    "body": 1.0,
+    "legs": 1.0,
+    "tail": 0.0,
+    "toes": 0.0,
+    "eye": 1.0,
+    "mouth": 1.0,
+    "wrinkles": 1.0,
+    "belly": 1.0
+  },
+  "sketch_representation": {
+    "head": 1.0,
+    "trunk": 1.0,
+    "ears": 1.0,
+    "tusks": 1.0,
+    "body": 0.0,
+    "legs": 1.0,
+    "tail": 0.0,
+    "toes": 0.0,
+    "eye": 1.0,
+    "mouth": 1.0,
+    "wrinkles": 1.0,
+    "belly": 1.0
+  },
+  "reasons": {
+    "reference_visibility": {
+      "head": "Selected as visually identifiable in the reference image.",
+      "trunk": "Selected as visually identifiable in the reference image.",
+      "ears": "Selected as visually identifiable in the reference image.",
+      "tusks": "Selected as visually identifiable in the reference image.",
+      "body": "Selected as visually identifiable in the reference image.",
+      "legs": "Selected as visually identifiable in the reference image.",
+      "tail": "Not selected; treated as not visible.",
+      "toes": "Not selected; treated as not visible.",
+      "eye": "Selected as visually identifiable in the reference image.",
+      "mouth": "Selected as visually identifiable in the reference image.",
+      "wrinkles": "Selected as visually identifiable in the reference image.",
+      "belly": "Selected as visually identifiable in the reference image."
+    },
+    "sketch_representation": {
+      "head": "Selected as visually represented.",
+      "trunk": "Selected as visually represented.",
+      "ears": "Selected as visually represented.",
+      "tusks": "Selected as visually represented.",
+      "body": "Not selected; treated as not represented.",
+      "legs": "Selected as visually represented.",
+      "tail": "Not selected; treated as not represented.",
+      "toes": "Not selected; treated as not represented.",
+      "eye": "Selected as visually represented.",
+      "mouth": "Selected as visually represented.",
+      "wrinkles": "Selected as visually represented.",
+      "belly": "Selected as visually represented."
+    }
+  },
+  "scores": {
+    "visible_element_coverage": 0.9,
+    "weighted_element_coverage": 0.9,
+    "recognition_score": 1.0,
+    "final_score": 0.9,
+    "semantic_density": 0.0375
+  },
+  "model_info": {
+    "visibility_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+    "representation_vlm": "Qwen/Qwen3-VL-8B-Instruct",
+    "recognition_model": "disabled",
+    "prompt_version": "v7-binary-reference-and-sketch",
+    "visibility_prompt_version": "v3-binary-visible-selection",
+    "representation_prompt_version": "v6-binary-element-selection"
+  },
+  "cache": {
+    "visibility_hit": true
+  },
+  "vlm_attempts": {
+    "visibility": 0,
+    "representation": 1
+  },
+  "raw_vlm_output": {
+    "visibility": "{\n  \"visible_elements\": [\n    \"head\",\n    \"trunk\",\n    \"ears\",\n    \"tusks\",\n    \"body\",\n    \"legs\",\n    \"eye\",\n    \"mouth\",\n    \"wrinkles\",\n    \"belly\"\n  ]\n}",
+    "representation": "{\n  \"present_elements\": [\n    \"head\",\n    \"trunk\",\n    \"ears\",\n    \"tusks\",\n    \"legs\",\n    \"eye\",\n    \"mouth\",\n    \"wrinkles\",\n    \"belly\"\n  ]\n}"
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "raw": "{\n  \"visible_elements\": [\n    \"fuselage\",\n    \"wings\",\n    \"tail\",\n    \"vertical_stabilizer\",\n    \"horizontal_stabilizers\",\n    \"engines\",\n    \"cockpit\",\n    \"landing_gear\",\n    \"windows\",\n    \"nose\"\n  ]\n}"
+}

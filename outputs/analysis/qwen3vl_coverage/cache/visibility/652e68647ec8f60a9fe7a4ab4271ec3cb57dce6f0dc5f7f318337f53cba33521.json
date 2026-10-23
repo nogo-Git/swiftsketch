@@ -1,0 +1,3 @@
+{
+  "raw": "{\n  \"visible_elements\": [\n    \"body\",\n    \"neck\",\n    \"headstock\",\n    \"strings\",\n    \"fretboard\",\n    \"frets\",\n    \"sound_hole\",\n    \"bridge\",\n    \"tuning_pegs\"\n  ]\n}"
+}

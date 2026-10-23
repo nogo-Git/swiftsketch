@@ -1,0 +1,3347 @@
+{
+  "airplane_0": {
+    "class": "airplane",
+    "sent": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "horizontal_stabilizers",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "present": [
+      "fuselage",
+      "wings",
+      "engines",
+      "landing_gear",
+      "windows"
+    ],
+    "retained": [
+      "fuselage",
+      "wings",
+      "engines",
+      "landing_gear",
+      "windows"
+    ],
+    "stage1_retained": [
+      "fuselage",
+      "wings",
+      "engines",
+      "landing_gear",
+      "windows"
+    ],
+    "weights": {
+      "fuselage": 0.36923076923076925,
+      "wings": 0.36923076923076925,
+      "engines": 0.12307692307692308,
+      "landing_gear": 0.09230769230769231,
+      "windows": 0.046153846153846156
+    },
+    "stage1_weights": {
+      "fuselage": 0.36923076923076925,
+      "wings": 0.36923076923076925,
+      "engines": 0.12307692307692308,
+      "landing_gear": 0.09230769230769231,
+      "windows": 0.046153846153846156
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "airplane_3": {
+    "class": "airplane",
+    "sent": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "horizontal_stabilizers",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "present": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "horizontal_stabilizers",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "retained": [
+      "fuselage",
+      "wings",
+      "tail",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "stage1_retained": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "weights": {
+      "fuselage": 0.27906976744186046,
+      "wings": 0.27906976744186046,
+      "tail": 0.11627906976744186,
+      "engines": 0.09302325581395349,
+      "cockpit": 0.08139534883720931,
+      "landing_gear": 0.06976744186046512,
+      "windows": 0.03488372093023256,
+      "nose": 0.046511627906976744
+    },
+    "stage1_weights": {
+      "fuselage": 0.2553191489361702,
+      "wings": 0.2553191489361702,
+      "tail": 0.10638297872340426,
+      "vertical_stabilizer": 0.0851063829787234,
+      "engines": 0.0851063829787234,
+      "cockpit": 0.07446808510638298,
+      "landing_gear": 0.06382978723404255,
+      "windows": 0.031914893617021274,
+      "nose": 0.0425531914893617
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "vertical_stabilizer",
+        "kept": "tail",
+        "iou": 0.989673,
+        "removed_score": 0.64453125,
+        "kept_score": 0.8125,
+        "kept_weight": 10.0,
+        "removed_weight": 8.0,
+        "applied_weight": 10.0
+      },
+      {
+        "removed": "horizontal_stabilizers",
+        "kept": "tail",
+        "iou": 0.994836,
+        "removed_score": 0.58203125,
+        "kept_score": 0.8125,
+        "kept_weight": 10.0,
+        "removed_weight": 6.0,
+        "applied_weight": 10.0
+      }
+    ]
+  },
+  "airplane_4": {
+    "class": "airplane",
+    "sent": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "horizontal_stabilizers",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "present": [
+      "fuselage",
+      "wings",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "retained": [
+      "fuselage",
+      "wings",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "stage1_retained": [
+      "fuselage",
+      "wings",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "weights": {
+      "fuselage": 0.3157894736842105,
+      "wings": 0.3157894736842105,
+      "engines": 0.10526315789473684,
+      "cockpit": 0.09210526315789473,
+      "landing_gear": 0.07894736842105263,
+      "windows": 0.039473684210526314,
+      "nose": 0.05263157894736842
+    },
+    "stage1_weights": {
+      "fuselage": 0.3157894736842105,
+      "wings": 0.3157894736842105,
+      "engines": 0.10526315789473684,
+      "cockpit": 0.09210526315789473,
+      "landing_gear": 0.07894736842105263,
+      "windows": 0.039473684210526314,
+      "nose": 0.05263157894736842
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "airplane_5": {
+    "class": "airplane",
+    "sent": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "horizontal_stabilizers",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "present": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "horizontal_stabilizers",
+      "engines",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "retained": [
+      "fuselage",
+      "wings",
+      "tail",
+      "engines",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "stage1_retained": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "engines",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "weights": {
+      "fuselage": 0.3037974683544304,
+      "wings": 0.3037974683544304,
+      "tail": 0.12658227848101267,
+      "engines": 0.10126582278481013,
+      "landing_gear": 0.0759493670886076,
+      "windows": 0.0379746835443038,
+      "nose": 0.05063291139240506
+    },
+    "stage1_weights": {
+      "fuselage": 0.27586206896551724,
+      "wings": 0.27586206896551724,
+      "tail": 0.11494252873563218,
+      "vertical_stabilizer": 0.09195402298850575,
+      "engines": 0.09195402298850575,
+      "landing_gear": 0.06896551724137931,
+      "windows": 0.034482758620689655,
+      "nose": 0.04597701149425287
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "vertical_stabilizer",
+        "kept": "tail",
+        "iou": 0.994211,
+        "removed_score": 0.75390625,
+        "kept_score": 0.8515625,
+        "kept_weight": 10.0,
+        "removed_weight": 8.0,
+        "applied_weight": 10.0
+      },
+      {
+        "removed": "horizontal_stabilizers",
+        "kept": "tail",
+        "iou": 0.998553,
+        "removed_score": 0.63671875,
+        "kept_score": 0.8515625,
+        "kept_weight": 10.0,
+        "removed_weight": 6.0,
+        "applied_weight": 10.0
+      }
+    ]
+  },
+  "airplane_7": {
+    "class": "airplane",
+    "sent": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "horizontal_stabilizers",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "present": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "horizontal_stabilizers",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "retained": [
+      "fuselage",
+      "wings",
+      "tail",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "stage1_retained": [
+      "fuselage",
+      "wings",
+      "tail",
+      "vertical_stabilizer",
+      "engines",
+      "cockpit",
+      "landing_gear",
+      "windows",
+      "nose"
+    ],
+    "weights": {
+      "fuselage": 0.27906976744186046,
+      "wings": 0.27906976744186046,
+      "tail": 0.11627906976744186,
+      "engines": 0.09302325581395349,
+      "cockpit": 0.08139534883720931,
+      "landing_gear": 0.06976744186046512,
+      "windows": 0.03488372093023256,
+      "nose": 0.046511627906976744
+    },
+    "stage1_weights": {
+      "fuselage": 0.2553191489361702,
+      "wings": 0.2553191489361702,
+      "tail": 0.10638297872340426,
+      "vertical_stabilizer": 0.0851063829787234,
+      "engines": 0.0851063829787234,
+      "cockpit": 0.07446808510638298,
+      "landing_gear": 0.06382978723404255,
+      "windows": 0.031914893617021274,
+      "nose": 0.0425531914893617
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "vertical_stabilizer",
+        "kept": "tail",
+        "iou": 0.995556,
+        "removed_score": 0.462890625,
+        "kept_score": 0.69921875,
+        "kept_weight": 10.0,
+        "removed_weight": 8.0,
+        "applied_weight": 10.0
+      },
+      {
+        "removed": "horizontal_stabilizers",
+        "kept": "tail",
+        "iou": 1.0,
+        "removed_score": 0.408203125,
+        "kept_score": 0.69921875,
+        "kept_weight": 10.0,
+        "removed_weight": 6.0,
+        "applied_weight": 10.0
+      }
+    ]
+  },
+  "bicycle_1": {
+    "class": "bicycle",
+    "sent": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "chain",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "present": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "spokes"
+    ],
+    "retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "spokes"
+    ],
+    "stage1_retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "spokes"
+    ],
+    "weights": {
+      "frame": 0.2891566265060241,
+      "wheel": 0.3132530120481928,
+      "handlebars": 0.1566265060240964,
+      "seat": 0.0963855421686747,
+      "pedals": 0.08433734939759036,
+      "spokes": 0.060240963855421686
+    },
+    "stage1_weights": {
+      "frame": 0.27586206896551724,
+      "wheel": 0.2988505747126437,
+      "handlebars": 0.14942528735632185,
+      "seat": 0.09195402298850575,
+      "pedals": 0.08045977011494253,
+      "saddle": 0.04597701149425287,
+      "spokes": 0.05747126436781609
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "saddle",
+        "kept": "seat",
+        "iou": 1.0,
+        "removed_score": 0.89453125,
+        "kept_score": 0.93359375,
+        "kept_weight": 8.0,
+        "removed_weight": 4.0,
+        "applied_weight": 8.0
+      }
+    ]
+  },
+  "bicycle_10": {
+    "class": "bicycle",
+    "sent": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "chain",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "present": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "stage1_retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "weights": {
+      "frame": 0.2608695652173913,
+      "wheel": 0.2826086956521739,
+      "handlebars": 0.14130434782608695,
+      "seat": 0.08695652173913043,
+      "pedals": 0.07608695652173914,
+      "spokes": 0.05434782608695652,
+      "chainring": 0.043478260869565216,
+      "fork": 0.05434782608695652
+    },
+    "stage1_weights": {
+      "frame": 0.25,
+      "wheel": 0.2708333333333333,
+      "handlebars": 0.13541666666666666,
+      "seat": 0.08333333333333333,
+      "pedals": 0.07291666666666667,
+      "saddle": 0.041666666666666664,
+      "spokes": 0.052083333333333336,
+      "chainring": 0.041666666666666664,
+      "fork": 0.052083333333333336
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "saddle",
+        "kept": "seat",
+        "iou": 0.999148,
+        "removed_score": 0.84765625,
+        "kept_score": 0.93359375,
+        "kept_weight": 8.0,
+        "removed_weight": 4.0,
+        "applied_weight": 8.0
+      }
+    ]
+  },
+  "bicycle_2": {
+    "class": "bicycle",
+    "sent": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "chain",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "present": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "spokes",
+      "chainring"
+    ],
+    "retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "spokes",
+      "chainring"
+    ],
+    "stage1_retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "spokes",
+      "chainring"
+    ],
+    "weights": {
+      "frame": 0.27586206896551724,
+      "wheel": 0.2988505747126437,
+      "handlebars": 0.14942528735632185,
+      "seat": 0.09195402298850575,
+      "pedals": 0.08045977011494253,
+      "spokes": 0.05747126436781609,
+      "chainring": 0.04597701149425287
+    },
+    "stage1_weights": {
+      "frame": 0.26373626373626374,
+      "wheel": 0.2857142857142857,
+      "handlebars": 0.14285714285714285,
+      "seat": 0.08791208791208792,
+      "pedals": 0.07692307692307693,
+      "saddle": 0.04395604395604396,
+      "spokes": 0.054945054945054944,
+      "chainring": 0.04395604395604396
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "saddle",
+        "kept": "seat",
+        "iou": 1.0,
+        "removed_score": 0.5234375,
+        "kept_score": 0.79296875,
+        "kept_weight": 8.0,
+        "removed_weight": 4.0,
+        "applied_weight": 8.0
+      }
+    ]
+  },
+  "bicycle_4": {
+    "class": "bicycle",
+    "sent": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "chain",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "present": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "stage1_retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "weights": {
+      "frame": 0.2608695652173913,
+      "wheel": 0.2826086956521739,
+      "handlebars": 0.14130434782608695,
+      "seat": 0.08695652173913043,
+      "pedals": 0.07608695652173914,
+      "spokes": 0.05434782608695652,
+      "chainring": 0.043478260869565216,
+      "fork": 0.05434782608695652
+    },
+    "stage1_weights": {
+      "frame": 0.25,
+      "wheel": 0.2708333333333333,
+      "handlebars": 0.13541666666666666,
+      "seat": 0.08333333333333333,
+      "pedals": 0.07291666666666667,
+      "saddle": 0.041666666666666664,
+      "spokes": 0.052083333333333336,
+      "chainring": 0.041666666666666664,
+      "fork": 0.052083333333333336
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "saddle",
+        "kept": "seat",
+        "iou": 0.984414,
+        "removed_score": 0.7265625,
+        "kept_score": 0.87109375,
+        "kept_weight": 8.0,
+        "removed_weight": 4.0,
+        "applied_weight": 8.0
+      }
+    ]
+  },
+  "bicycle_7": {
+    "class": "bicycle",
+    "sent": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "chain",
+      "saddle",
+      "spokes",
+      "chainring",
+      "fork"
+    ],
+    "present": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "chainring",
+      "fork"
+    ],
+    "retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "chainring",
+      "fork"
+    ],
+    "stage1_retained": [
+      "frame",
+      "wheel",
+      "handlebars",
+      "seat",
+      "pedals",
+      "saddle",
+      "chainring",
+      "fork"
+    ],
+    "weights": {
+      "frame": 0.27586206896551724,
+      "wheel": 0.2988505747126437,
+      "handlebars": 0.14942528735632185,
+      "seat": 0.09195402298850575,
+      "pedals": 0.08045977011494253,
+      "chainring": 0.04597701149425287,
+      "fork": 0.05747126436781609
+    },
+    "stage1_weights": {
+      "frame": 0.26373626373626374,
+      "wheel": 0.2857142857142857,
+      "handlebars": 0.14285714285714285,
+      "seat": 0.08791208791208792,
+      "pedals": 0.07692307692307693,
+      "saddle": 0.04395604395604396,
+      "chainring": 0.04395604395604396,
+      "fork": 0.054945054945054944
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "saddle",
+        "kept": "seat",
+        "iou": 0.991968,
+        "removed_score": 0.84375,
+        "kept_score": 0.9375,
+        "kept_weight": 8.0,
+        "removed_weight": 4.0,
+        "applied_weight": 8.0
+      }
+    ]
+  },
+  "elephant_0": {
+    "class": "elephant",
+    "sent": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "wrinkles",
+      "belly"
+    ],
+    "present": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "belly"
+    ],
+    "retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "belly"
+    ],
+    "stage1_retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "belly"
+    ],
+    "weights": {
+      "head": 0.1326530612244898,
+      "trunk": 0.21428571428571427,
+      "ears": 0.19387755102040816,
+      "tusks": 0.08163265306122448,
+      "body": 0.12244897959183673,
+      "legs": 0.10204081632653061,
+      "tail": 0.030612244897959183,
+      "toes": 0.02040816326530612,
+      "eye": 0.05102040816326531,
+      "mouth": 0.02040816326530612,
+      "belly": 0.030612244897959183
+    },
+    "stage1_weights": {
+      "head": 0.1326530612244898,
+      "trunk": 0.21428571428571427,
+      "ears": 0.19387755102040816,
+      "tusks": 0.08163265306122448,
+      "body": 0.12244897959183673,
+      "legs": 0.10204081632653061,
+      "tail": 0.030612244897959183,
+      "toes": 0.02040816326530612,
+      "eye": 0.05102040816326531,
+      "mouth": 0.02040816326530612,
+      "belly": 0.030612244897959183
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "elephant_2": {
+    "class": "elephant",
+    "sent": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "wrinkles",
+      "belly"
+    ],
+    "present": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye",
+      "mouth"
+    ],
+    "retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye",
+      "mouth"
+    ],
+    "weights": {
+      "head": 0.14130434782608695,
+      "trunk": 0.22826086956521738,
+      "ears": 0.20652173913043478,
+      "tusks": 0.08695652173913043,
+      "body": 0.13043478260869565,
+      "legs": 0.10869565217391304,
+      "toes": 0.021739130434782608,
+      "eye": 0.05434782608695652,
+      "mouth": 0.021739130434782608
+    },
+    "stage1_weights": {
+      "head": 0.14130434782608695,
+      "trunk": 0.22826086956521738,
+      "ears": 0.20652173913043478,
+      "tusks": 0.08695652173913043,
+      "body": 0.13043478260869565,
+      "legs": 0.10869565217391304,
+      "toes": 0.021739130434782608,
+      "eye": 0.05434782608695652,
+      "mouth": 0.021739130434782608
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "elephant_3": {
+    "class": "elephant",
+    "sent": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "wrinkles",
+      "belly"
+    ],
+    "present": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "belly"
+    ],
+    "retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "belly"
+    ],
+    "stage1_retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "belly"
+    ],
+    "weights": {
+      "head": 0.1326530612244898,
+      "trunk": 0.21428571428571427,
+      "ears": 0.19387755102040816,
+      "tusks": 0.08163265306122448,
+      "body": 0.12244897959183673,
+      "legs": 0.10204081632653061,
+      "tail": 0.030612244897959183,
+      "toes": 0.02040816326530612,
+      "eye": 0.05102040816326531,
+      "mouth": 0.02040816326530612,
+      "belly": 0.030612244897959183
+    },
+    "stage1_weights": {
+      "head": 0.1326530612244898,
+      "trunk": 0.21428571428571427,
+      "ears": 0.19387755102040816,
+      "tusks": 0.08163265306122448,
+      "body": 0.12244897959183673,
+      "legs": 0.10204081632653061,
+      "tail": 0.030612244897959183,
+      "toes": 0.02040816326530612,
+      "eye": 0.05102040816326531,
+      "mouth": 0.02040816326530612,
+      "belly": 0.030612244897959183
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "elephant_4": {
+    "class": "elephant",
+    "sent": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "wrinkles",
+      "belly"
+    ],
+    "present": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye",
+      "mouth"
+    ],
+    "retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye"
+    ],
+    "stage1_retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye",
+      "mouth"
+    ],
+    "weights": {
+      "head": 0.14444444444444443,
+      "trunk": 0.23333333333333334,
+      "ears": 0.2111111111111111,
+      "tusks": 0.08888888888888889,
+      "body": 0.13333333333333333,
+      "legs": 0.1111111111111111,
+      "toes": 0.022222222222222223,
+      "eye": 0.05555555555555555
+    },
+    "stage1_weights": {
+      "head": 0.14130434782608695,
+      "trunk": 0.22826086956521738,
+      "ears": 0.20652173913043478,
+      "tusks": 0.08695652173913043,
+      "body": 0.13043478260869565,
+      "legs": 0.10869565217391304,
+      "toes": 0.021739130434782608,
+      "eye": 0.05434782608695652,
+      "mouth": 0.021739130434782608
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "mouth",
+        "kept": "tusks",
+        "iou": 0.953384,
+        "removed_score": 0.6484375,
+        "kept_score": 0.92578125,
+        "kept_weight": 8.0,
+        "removed_weight": 2.0,
+        "applied_weight": 8.0
+      }
+    ]
+  },
+  "elephant_5": {
+    "class": "elephant",
+    "sent": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "tail",
+      "toes",
+      "eye",
+      "mouth",
+      "wrinkles",
+      "belly"
+    ],
+    "present": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye",
+      "mouth",
+      "belly"
+    ],
+    "retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye",
+      "belly"
+    ],
+    "stage1_retained": [
+      "head",
+      "trunk",
+      "ears",
+      "tusks",
+      "body",
+      "legs",
+      "toes",
+      "eye",
+      "mouth",
+      "belly"
+    ],
+    "weights": {
+      "head": 0.13978494623655913,
+      "trunk": 0.22580645161290322,
+      "ears": 0.20430107526881722,
+      "tusks": 0.08602150537634409,
+      "body": 0.12903225806451613,
+      "legs": 0.10752688172043011,
+      "toes": 0.021505376344086023,
+      "eye": 0.053763440860215055,
+      "belly": 0.03225806451612903
+    },
+    "stage1_weights": {
+      "head": 0.1368421052631579,
+      "trunk": 0.22105263157894736,
+      "ears": 0.2,
+      "tusks": 0.08421052631578947,
+      "body": 0.12631578947368421,
+      "legs": 0.10526315789473684,
+      "toes": 0.021052631578947368,
+      "eye": 0.05263157894736842,
+      "mouth": 0.021052631578947368,
+      "belly": 0.031578947368421054
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "mouth",
+        "kept": "tusks",
+        "iou": 0.965714,
+        "removed_score": 0.65234375,
+        "kept_score": 0.94140625,
+        "kept_weight": 8.0,
+        "removed_weight": 2.0,
+        "applied_weight": 8.0
+      }
+    ]
+  },
+  "fish_10": {
+    "class": "fish",
+    "sent": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "gills",
+      "eyes",
+      "mouth",
+      "markings"
+    ],
+    "present": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "weights": {
+      "body": 0.23333333333333334,
+      "head": 0.1,
+      "tail_fin": 0.2111111111111111,
+      "dorsal_fin": 0.12222222222222222,
+      "pectoral_fins": 0.08888888888888889,
+      "pelvic_fins": 0.044444444444444446,
+      "anal_fin": 0.044444444444444446,
+      "eyes": 0.1111111111111111,
+      "mouth": 0.044444444444444446
+    },
+    "stage1_weights": {
+      "body": 0.23333333333333334,
+      "head": 0.1,
+      "tail_fin": 0.2111111111111111,
+      "dorsal_fin": 0.12222222222222222,
+      "pectoral_fins": 0.08888888888888889,
+      "pelvic_fins": 0.044444444444444446,
+      "anal_fin": 0.044444444444444446,
+      "eyes": 0.1111111111111111,
+      "mouth": 0.044444444444444446
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "fish_12": {
+    "class": "fish",
+    "sent": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "gills",
+      "eyes",
+      "mouth",
+      "markings"
+    ],
+    "present": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "eyes",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "weights": {
+      "body": 0.2441860465116279,
+      "head": 0.10465116279069768,
+      "tail_fin": 0.22093023255813954,
+      "dorsal_fin": 0.12790697674418605,
+      "pectoral_fins": 0.09302325581395349,
+      "pelvic_fins": 0.046511627906976744,
+      "eyes": 0.11627906976744186,
+      "mouth": 0.046511627906976744
+    },
+    "stage1_weights": {
+      "body": 0.23333333333333334,
+      "head": 0.1,
+      "tail_fin": 0.2111111111111111,
+      "dorsal_fin": 0.12222222222222222,
+      "pectoral_fins": 0.08888888888888889,
+      "pelvic_fins": 0.044444444444444446,
+      "anal_fin": 0.044444444444444446,
+      "eyes": 0.1111111111111111,
+      "mouth": 0.044444444444444446
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "anal_fin",
+        "kept": "pelvic_fins",
+        "iou": 0.983608,
+        "removed_score": 0.75,
+        "kept_score": 0.8984375,
+        "kept_weight": 4.0,
+        "removed_weight": 4.0,
+        "applied_weight": 4.0
+      }
+    ]
+  },
+  "fish_13": {
+    "class": "fish",
+    "sent": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "gills",
+      "eyes",
+      "mouth",
+      "markings"
+    ],
+    "present": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "weights": {
+      "body": 0.23333333333333334,
+      "head": 0.1,
+      "tail_fin": 0.2111111111111111,
+      "dorsal_fin": 0.12222222222222222,
+      "pectoral_fins": 0.08888888888888889,
+      "pelvic_fins": 0.044444444444444446,
+      "anal_fin": 0.044444444444444446,
+      "eyes": 0.1111111111111111,
+      "mouth": 0.044444444444444446
+    },
+    "stage1_weights": {
+      "body": 0.23333333333333334,
+      "head": 0.1,
+      "tail_fin": 0.2111111111111111,
+      "dorsal_fin": 0.12222222222222222,
+      "pectoral_fins": 0.08888888888888889,
+      "pelvic_fins": 0.044444444444444446,
+      "anal_fin": 0.044444444444444446,
+      "eyes": 0.1111111111111111,
+      "mouth": 0.044444444444444446
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "fish_5": {
+    "class": "fish",
+    "sent": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "gills",
+      "eyes",
+      "mouth",
+      "markings"
+    ],
+    "present": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "eyes",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "weights": {
+      "body": 0.2441860465116279,
+      "head": 0.10465116279069768,
+      "tail_fin": 0.22093023255813954,
+      "dorsal_fin": 0.12790697674418605,
+      "pectoral_fins": 0.09302325581395349,
+      "pelvic_fins": 0.046511627906976744,
+      "eyes": 0.11627906976744186,
+      "mouth": 0.046511627906976744
+    },
+    "stage1_weights": {
+      "body": 0.23333333333333334,
+      "head": 0.1,
+      "tail_fin": 0.2111111111111111,
+      "dorsal_fin": 0.12222222222222222,
+      "pectoral_fins": 0.08888888888888889,
+      "pelvic_fins": 0.044444444444444446,
+      "anal_fin": 0.044444444444444446,
+      "eyes": 0.1111111111111111,
+      "mouth": 0.044444444444444446
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "anal_fin",
+        "kept": "dorsal_fin",
+        "iou": 0.985691,
+        "removed_score": 0.58984375,
+        "kept_score": 0.94921875,
+        "kept_weight": 11.0,
+        "removed_weight": 4.0,
+        "applied_weight": 11.0
+      }
+    ]
+  },
+  "fish_9": {
+    "class": "fish",
+    "sent": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "gills",
+      "eyes",
+      "mouth",
+      "markings"
+    ],
+    "present": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "body",
+      "head",
+      "tail_fin",
+      "dorsal_fin",
+      "pectoral_fins",
+      "pelvic_fins",
+      "anal_fin",
+      "eyes",
+      "mouth"
+    ],
+    "weights": {
+      "body": 0.2441860465116279,
+      "head": 0.10465116279069768,
+      "tail_fin": 0.22093023255813954,
+      "dorsal_fin": 0.12790697674418605,
+      "pelvic_fins": 0.09302325581395349,
+      "anal_fin": 0.046511627906976744,
+      "eyes": 0.11627906976744186,
+      "mouth": 0.046511627906976744
+    },
+    "stage1_weights": {
+      "body": 0.23333333333333334,
+      "head": 0.1,
+      "tail_fin": 0.2111111111111111,
+      "dorsal_fin": 0.12222222222222222,
+      "pectoral_fins": 0.08888888888888889,
+      "pelvic_fins": 0.044444444444444446,
+      "anal_fin": 0.044444444444444446,
+      "eyes": 0.1111111111111111,
+      "mouth": 0.044444444444444446
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "pectoral_fins",
+        "kept": "pelvic_fins",
+        "iou": 0.900781,
+        "removed_score": 0.92578125,
+        "kept_score": 0.94921875,
+        "kept_weight": 4.0,
+        "removed_weight": 8.0,
+        "applied_weight": 8.0
+      }
+    ]
+  },
+  "flower_0": {
+    "class": "flower",
+    "sent": [
+      "petal",
+      "stem",
+      "center",
+      "leaf",
+      "sepal",
+      "bud",
+      "stamen"
+    ],
+    "present": [
+      "stem",
+      "center"
+    ],
+    "retained": [
+      "stem",
+      "center"
+    ],
+    "stage1_retained": [
+      "stem",
+      "center"
+    ],
+    "weights": {
+      "stem": 0.5263157894736842,
+      "center": 0.47368421052631576
+    },
+    "stage1_weights": {
+      "stem": 0.5263157894736842,
+      "center": 0.47368421052631576
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "flower_1": {
+    "class": "flower",
+    "sent": [
+      "petal",
+      "stem",
+      "center",
+      "leaf",
+      "sepal",
+      "bud",
+      "stamen"
+    ],
+    "present": [
+      "petal",
+      "stem",
+      "center"
+    ],
+    "retained": [
+      "petal",
+      "stem",
+      "center"
+    ],
+    "stage1_retained": [
+      "petal",
+      "stem",
+      "center"
+    ],
+    "weights": {
+      "petal": 0.4722222222222222,
+      "stem": 0.2777777777777778,
+      "center": 0.25
+    },
+    "stage1_weights": {
+      "petal": 0.4722222222222222,
+      "stem": 0.2777777777777778,
+      "center": 0.25
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "flower_5": {
+    "class": "flower",
+    "sent": [
+      "petal",
+      "stem",
+      "center",
+      "leaf",
+      "sepal",
+      "bud",
+      "stamen"
+    ],
+    "present": [
+      "petal",
+      "center",
+      "stamen"
+    ],
+    "retained": [
+      "petal",
+      "center"
+    ],
+    "stage1_retained": [
+      "petal",
+      "center"
+    ],
+    "weights": {
+      "petal": 0.6538461538461539,
+      "center": 0.34615384615384615
+    },
+    "stage1_weights": {
+      "petal": 0.6538461538461539,
+      "center": 0.34615384615384615
+    },
+    "changed": false,
+    "duplicates_removed": [
+      {
+        "removed": "stamen",
+        "kept": "center",
+        "iou": 0.994103,
+        "removed_score": 0.51171875,
+        "kept_score": 0.94140625,
+        "kept_weight": 18.0,
+        "removed_weight": 5.0,
+        "applied_weight": 18.0
+      }
+    ]
+  },
+  "flower_7": {
+    "class": "flower",
+    "sent": [
+      "petal",
+      "stem",
+      "center",
+      "leaf",
+      "sepal",
+      "bud",
+      "stamen"
+    ],
+    "present": [
+      "petal",
+      "stem",
+      "center",
+      "leaf",
+      "sepal",
+      "stamen"
+    ],
+    "retained": [
+      "petal",
+      "stem",
+      "center",
+      "leaf"
+    ],
+    "stage1_retained": [
+      "petal",
+      "stem",
+      "center",
+      "leaf",
+      "sepal"
+    ],
+    "weights": {
+      "petal": 0.40476190476190477,
+      "stem": 0.23809523809523808,
+      "center": 0.21428571428571427,
+      "leaf": 0.14285714285714285
+    },
+    "stage1_weights": {
+      "petal": 0.37777777777777777,
+      "stem": 0.2222222222222222,
+      "center": 0.2,
+      "leaf": 0.13333333333333333,
+      "sepal": 0.06666666666666667
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "sepal",
+        "kept": "leaf",
+        "iou": 0.940469,
+        "removed_score": 0.5234375,
+        "kept_score": 0.81640625,
+        "kept_weight": 12.0,
+        "removed_weight": 6.0,
+        "applied_weight": 12.0
+      },
+      {
+        "removed": "stamen",
+        "kept": "center",
+        "iou": 0.973062,
+        "removed_score": 0.3046875,
+        "kept_score": 0.78515625,
+        "kept_weight": 18.0,
+        "removed_weight": 5.0,
+        "applied_weight": 18.0
+      }
+    ]
+  },
+  "flower_9": {
+    "class": "flower",
+    "sent": [
+      "petal",
+      "stem",
+      "center",
+      "leaf",
+      "sepal",
+      "bud",
+      "stamen"
+    ],
+    "present": [
+      "petal",
+      "stem",
+      "center",
+      "stamen"
+    ],
+    "retained": [
+      "petal",
+      "stem",
+      "center"
+    ],
+    "stage1_retained": [
+      "petal",
+      "stem",
+      "center"
+    ],
+    "weights": {
+      "petal": 0.4722222222222222,
+      "stem": 0.2777777777777778,
+      "center": 0.25
+    },
+    "stage1_weights": {
+      "petal": 0.4722222222222222,
+      "stem": 0.2777777777777778,
+      "center": 0.25
+    },
+    "changed": false,
+    "duplicates_removed": [
+      {
+        "removed": "stamen",
+        "kept": "center",
+        "iou": 0.943505,
+        "removed_score": 0.390625,
+        "kept_score": 0.77734375,
+        "kept_weight": 18.0,
+        "removed_weight": 5.0,
+        "applied_weight": 18.0
+      }
+    ]
+  },
+  "guitar_0": {
+    "class": "guitar",
+    "sent": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "frets",
+      "sound_hole",
+      "bridge"
+    ],
+    "present": [
+      "body",
+      "neck",
+      "fretboard",
+      "bridge"
+    ],
+    "retained": [
+      "body",
+      "neck",
+      "fretboard",
+      "bridge"
+    ],
+    "stage1_retained": [
+      "body",
+      "neck",
+      "fretboard",
+      "bridge"
+    ],
+    "weights": {
+      "body": 0.4642857142857143,
+      "neck": 0.32142857142857145,
+      "fretboard": 0.14285714285714285,
+      "bridge": 0.07142857142857142
+    },
+    "stage1_weights": {
+      "body": 0.4642857142857143,
+      "neck": 0.32142857142857145,
+      "fretboard": 0.14285714285714285,
+      "bridge": 0.07142857142857142
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "guitar_10": {
+    "class": "guitar",
+    "sent": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "frets",
+      "sound_hole",
+      "bridge"
+    ],
+    "present": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "sound_hole",
+      "bridge"
+    ],
+    "retained": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "sound_hole",
+      "bridge"
+    ],
+    "stage1_retained": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "sound_hole",
+      "bridge"
+    ],
+    "weights": {
+      "body": 0.325,
+      "neck": 0.225,
+      "headstock": 0.125,
+      "strings": 0.125,
+      "sound_hole": 0.15,
+      "bridge": 0.05
+    },
+    "stage1_weights": {
+      "body": 0.29545454545454547,
+      "neck": 0.20454545454545456,
+      "headstock": 0.11363636363636363,
+      "strings": 0.11363636363636363,
+      "fretboard": 0.09090909090909091,
+      "sound_hole": 0.13636363636363635,
+      "bridge": 0.045454545454545456
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "fretboard",
+        "kept": "neck",
+        "iou": 0.985597,
+        "removed_score": 0.5703125,
+        "kept_score": 0.73046875,
+        "kept_weight": 18.0,
+        "removed_weight": 8.0,
+        "applied_weight": 18.0
+      }
+    ]
+  },
+  "guitar_12": {
+    "class": "guitar",
+    "sent": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "frets",
+      "sound_hole",
+      "bridge"
+    ],
+    "present": [
+      "body",
+      "neck",
+      "strings",
+      "fretboard",
+      "bridge"
+    ],
+    "retained": [
+      "body",
+      "strings",
+      "fretboard",
+      "bridge"
+    ],
+    "stage1_retained": [
+      "body",
+      "neck",
+      "strings",
+      "fretboard",
+      "bridge"
+    ],
+    "weights": {
+      "body": 0.4482758620689655,
+      "strings": 0.1724137931034483,
+      "fretboard": 0.3103448275862069,
+      "bridge": 0.06896551724137931
+    },
+    "stage1_weights": {
+      "body": 0.3939393939393939,
+      "neck": 0.2727272727272727,
+      "strings": 0.15151515151515152,
+      "fretboard": 0.12121212121212122,
+      "bridge": 0.06060606060606061
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "neck",
+        "kept": "fretboard",
+        "iou": 0.987307,
+        "removed_score": 0.6015625,
+        "kept_score": 0.796875,
+        "kept_weight": 8.0,
+        "removed_weight": 18.0,
+        "applied_weight": 18.0
+      }
+    ]
+  },
+  "guitar_3": {
+    "class": "guitar",
+    "sent": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "frets",
+      "sound_hole",
+      "bridge"
+    ],
+    "present": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "sound_hole",
+      "bridge"
+    ],
+    "retained": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "sound_hole",
+      "bridge"
+    ],
+    "stage1_retained": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "sound_hole",
+      "bridge"
+    ],
+    "weights": {
+      "body": 0.325,
+      "neck": 0.225,
+      "headstock": 0.125,
+      "strings": 0.125,
+      "sound_hole": 0.15,
+      "bridge": 0.05
+    },
+    "stage1_weights": {
+      "body": 0.29545454545454547,
+      "neck": 0.20454545454545456,
+      "headstock": 0.11363636363636363,
+      "strings": 0.11363636363636363,
+      "fretboard": 0.09090909090909091,
+      "sound_hole": 0.13636363636363635,
+      "bridge": 0.045454545454545456
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "fretboard",
+        "kept": "neck",
+        "iou": 0.986582,
+        "removed_score": 0.6171875,
+        "kept_score": 0.75,
+        "kept_weight": 18.0,
+        "removed_weight": 8.0,
+        "applied_weight": 18.0
+      }
+    ]
+  },
+  "guitar_7": {
+    "class": "guitar",
+    "sent": [
+      "body",
+      "neck",
+      "headstock",
+      "strings",
+      "fretboard",
+      "frets",
+      "sound_hole",
+      "bridge"
+    ],
+    "present": [
+      "body",
+      "neck",
+      "fretboard",
+      "bridge"
+    ],
+    "retained": [
+      "body",
+      "fretboard",
+      "bridge"
+    ],
+    "stage1_retained": [
+      "body",
+      "neck",
+      "fretboard",
+      "bridge"
+    ],
+    "weights": {
+      "body": 0.5416666666666666,
+      "fretboard": 0.375,
+      "bridge": 0.08333333333333333
+    },
+    "stage1_weights": {
+      "body": 0.4642857142857143,
+      "neck": 0.32142857142857145,
+      "fretboard": 0.14285714285714285,
+      "bridge": 0.07142857142857142
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "neck",
+        "kept": "fretboard",
+        "iou": 0.998887,
+        "removed_score": 0.71875,
+        "kept_score": 0.80859375,
+        "kept_weight": 8.0,
+        "removed_weight": 18.0,
+        "applied_weight": 18.0
+      }
+    ]
+  },
+  "horse_10": {
+    "class": "horse",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth",
+      "nose"
+    ],
+    "present": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth",
+      "nose"
+    ],
+    "retained": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth",
+      "nose"
+    ],
+    "stage1_retained": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth",
+      "nose"
+    ],
+    "weights": {
+      "head": 0.14,
+      "ears": 0.06,
+      "eyes": 0.25,
+      "muzzle": 0.05,
+      "nostrils": 0.02,
+      "neck": 0.11,
+      "body": 0.12,
+      "legs": 0.14,
+      "hooves": 0.03,
+      "tail": 0.04,
+      "mane": 0.03,
+      "mouth": 0.01,
+      "nose": 0.0
+    },
+    "stage1_weights": {
+      "head": 0.14,
+      "ears": 0.06,
+      "eyes": 0.25,
+      "muzzle": 0.05,
+      "nostrils": 0.02,
+      "neck": 0.11,
+      "body": 0.12,
+      "legs": 0.14,
+      "hooves": 0.03,
+      "tail": 0.04,
+      "mane": 0.03,
+      "mouth": 0.01,
+      "nose": 0.0
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "horse_14": {
+    "class": "horse",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "present": [
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "retained": [
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "weights": {
+      "ears": 0.06976744186046512,
+      "eyes": 0.29069767441860467,
+      "muzzle": 0.05813953488372093,
+      "nostrils": 0.023255813953488372,
+      "neck": 0.12790697674418605,
+      "body": 0.13953488372093023,
+      "legs": 0.16279069767441862,
+      "hooves": 0.03488372093023256,
+      "tail": 0.046511627906976744,
+      "mane": 0.03488372093023256,
+      "mouth": 0.011627906976744186
+    },
+    "stage1_weights": {
+      "ears": 0.06976744186046512,
+      "eyes": 0.29069767441860467,
+      "muzzle": 0.05813953488372093,
+      "nostrils": 0.023255813953488372,
+      "neck": 0.12790697674418605,
+      "body": 0.13953488372093023,
+      "legs": 0.16279069767441862,
+      "hooves": 0.03488372093023256,
+      "tail": 0.046511627906976744,
+      "mane": 0.03488372093023256,
+      "mouth": 0.011627906976744186
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "horse_3": {
+    "class": "horse",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "present": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "retained": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "weights": {
+      "head": 0.14285714285714285,
+      "ears": 0.061224489795918366,
+      "eyes": 0.25510204081632654,
+      "muzzle": 0.05102040816326531,
+      "neck": 0.11224489795918367,
+      "body": 0.12244897959183673,
+      "legs": 0.14285714285714285,
+      "hooves": 0.030612244897959183,
+      "tail": 0.04081632653061224,
+      "mane": 0.030612244897959183,
+      "mouth": 0.01020408163265306
+    },
+    "stage1_weights": {
+      "head": 0.14285714285714285,
+      "ears": 0.061224489795918366,
+      "eyes": 0.25510204081632654,
+      "muzzle": 0.05102040816326531,
+      "neck": 0.11224489795918367,
+      "body": 0.12244897959183673,
+      "legs": 0.14285714285714285,
+      "hooves": 0.030612244897959183,
+      "tail": 0.04081632653061224,
+      "mane": 0.030612244897959183,
+      "mouth": 0.01020408163265306
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "horse_8": {
+    "class": "horse",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "present": [
+      "ears",
+      "eyes",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "retained": [
+      "ears",
+      "eyes",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "ears",
+      "eyes",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "weights": {
+      "ears": 0.0759493670886076,
+      "eyes": 0.31645569620253167,
+      "neck": 0.13924050632911392,
+      "body": 0.1518987341772152,
+      "legs": 0.17721518987341772,
+      "hooves": 0.0379746835443038,
+      "tail": 0.05063291139240506,
+      "mane": 0.0379746835443038,
+      "mouth": 0.012658227848101266
+    },
+    "stage1_weights": {
+      "ears": 0.0759493670886076,
+      "eyes": 0.31645569620253167,
+      "neck": 0.13924050632911392,
+      "body": 0.1518987341772152,
+      "legs": 0.17721518987341772,
+      "hooves": 0.0379746835443038,
+      "tail": 0.05063291139240506,
+      "mane": 0.0379746835443038,
+      "mouth": 0.012658227848101266
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "horse_9": {
+    "class": "horse",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "muzzle",
+      "nostrils",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "present": [
+      "ears",
+      "eyes",
+      "muzzle",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "retained": [
+      "ears",
+      "eyes",
+      "muzzle",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "stage1_retained": [
+      "ears",
+      "eyes",
+      "muzzle",
+      "neck",
+      "body",
+      "legs",
+      "hooves",
+      "tail",
+      "mane",
+      "mouth"
+    ],
+    "weights": {
+      "ears": 0.07142857142857142,
+      "eyes": 0.2976190476190476,
+      "muzzle": 0.05952380952380952,
+      "neck": 0.13095238095238096,
+      "body": 0.14285714285714285,
+      "legs": 0.16666666666666666,
+      "hooves": 0.03571428571428571,
+      "tail": 0.047619047619047616,
+      "mane": 0.03571428571428571,
+      "mouth": 0.011904761904761904
+    },
+    "stage1_weights": {
+      "ears": 0.07142857142857142,
+      "eyes": 0.2976190476190476,
+      "muzzle": 0.05952380952380952,
+      "neck": 0.13095238095238096,
+      "body": 0.14285714285714285,
+      "legs": 0.16666666666666666,
+      "hooves": 0.03571428571428571,
+      "tail": 0.047619047619047616,
+      "mane": 0.03571428571428571,
+      "mouth": 0.011904761904761904
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "house_15": {
+    "class": "house",
+    "sent": [
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "garage",
+      "door_knob",
+      "attic_window"
+    ],
+    "present": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "retained": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "stage1_retained": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "weights": {
+      "roof": 0.45454545454545453,
+      "door": 0.22727272727272727,
+      "window": 0.21212121212121213,
+      "chimney": 0.10606060606060606
+    },
+    "stage1_weights": {
+      "roof": 0.45454545454545453,
+      "door": 0.22727272727272727,
+      "window": 0.21212121212121213,
+      "chimney": 0.10606060606060606
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "house_21": {
+    "class": "house",
+    "sent": [
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "garage",
+      "door_knob",
+      "attic_window"
+    ],
+    "present": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "retained": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "stage1_retained": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "weights": {
+      "roof": 0.45454545454545453,
+      "door": 0.22727272727272727,
+      "window": 0.21212121212121213,
+      "chimney": 0.10606060606060606
+    },
+    "stage1_weights": {
+      "roof": 0.45454545454545453,
+      "door": 0.22727272727272727,
+      "window": 0.21212121212121213,
+      "chimney": 0.10606060606060606
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "house_24": {
+    "class": "house",
+    "sent": [
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "garage",
+      "door_knob",
+      "attic_window"
+    ],
+    "present": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "retained": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "stage1_retained": [
+      "roof",
+      "door",
+      "window",
+      "chimney"
+    ],
+    "weights": {
+      "roof": 0.45454545454545453,
+      "door": 0.22727272727272727,
+      "window": 0.21212121212121213,
+      "chimney": 0.10606060606060606
+    },
+    "stage1_weights": {
+      "roof": 0.45454545454545453,
+      "door": 0.22727272727272727,
+      "window": 0.21212121212121213,
+      "chimney": 0.10606060606060606
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "house_27": {
+    "class": "house",
+    "sent": [
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "garage",
+      "door_knob",
+      "attic_window"
+    ],
+    "present": [
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "attic_window"
+    ],
+    "retained": [
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "attic_window"
+    ],
+    "stage1_retained": [
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "attic_window"
+    ],
+    "weights": {
+      "roof": 0.42857142857142855,
+      "door": 0.21428571428571427,
+      "window": 0.2,
+      "chimney": 0.1,
+      "attic_window": 0.05714285714285714
+    },
+    "stage1_weights": {
+      "roof": 0.42857142857142855,
+      "door": 0.21428571428571427,
+      "window": 0.2,
+      "chimney": 0.1,
+      "attic_window": 0.05714285714285714
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "house_7": {
+    "class": "house",
+    "sent": [
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "garage",
+      "door_knob",
+      "attic_window"
+    ],
+    "present": [
+      "roof",
+      "door",
+      "window"
+    ],
+    "retained": [
+      "roof",
+      "door",
+      "window"
+    ],
+    "stage1_retained": [
+      "roof",
+      "door",
+      "window"
+    ],
+    "weights": {
+      "roof": 0.5084745762711864,
+      "door": 0.2542372881355932,
+      "window": 0.23728813559322035
+    },
+    "stage1_weights": {
+      "roof": 0.5084745762711864,
+      "door": 0.2542372881355932,
+      "window": 0.23728813559322035
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "rabbit_0": {
+    "class": "rabbit",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "tail",
+      "paws"
+    ],
+    "present": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "legs",
+      "paws"
+    ],
+    "retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "legs",
+      "paws"
+    ],
+    "stage1_retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "legs",
+      "paws"
+    ],
+    "weights": {
+      "head": 0.17721518987341772,
+      "ears": 0.27848101265822783,
+      "eyes": 0.31645569620253167,
+      "nose": 0.05063291139240506,
+      "mouth": 0.0379746835443038,
+      "legs": 0.0759493670886076,
+      "paws": 0.06329113924050633
+    },
+    "stage1_weights": {
+      "head": 0.17721518987341772,
+      "ears": 0.27848101265822783,
+      "eyes": 0.31645569620253167,
+      "nose": 0.05063291139240506,
+      "mouth": 0.0379746835443038,
+      "legs": 0.0759493670886076,
+      "paws": 0.06329113924050633
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "rabbit_1": {
+    "class": "rabbit",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "tail",
+      "paws"
+    ],
+    "present": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "stage1_retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "weights": {
+      "head": 0.14736842105263157,
+      "ears": 0.23157894736842105,
+      "eyes": 0.2631578947368421,
+      "nose": 0.042105263157894736,
+      "mouth": 0.031578947368421054,
+      "body": 0.16842105263157894,
+      "legs": 0.06315789473684211,
+      "paws": 0.05263157894736842
+    },
+    "stage1_weights": {
+      "head": 0.14736842105263157,
+      "ears": 0.23157894736842105,
+      "eyes": 0.2631578947368421,
+      "nose": 0.042105263157894736,
+      "mouth": 0.031578947368421054,
+      "body": 0.16842105263157894,
+      "legs": 0.06315789473684211,
+      "paws": 0.05263157894736842
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "rabbit_2": {
+    "class": "rabbit",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "tail",
+      "paws"
+    ],
+    "present": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "stage1_retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "weights": {
+      "head": 0.14736842105263157,
+      "ears": 0.23157894736842105,
+      "eyes": 0.2631578947368421,
+      "nose": 0.042105263157894736,
+      "mouth": 0.031578947368421054,
+      "body": 0.16842105263157894,
+      "legs": 0.06315789473684211,
+      "paws": 0.05263157894736842
+    },
+    "stage1_weights": {
+      "head": 0.14736842105263157,
+      "ears": 0.23157894736842105,
+      "eyes": 0.2631578947368421,
+      "nose": 0.042105263157894736,
+      "mouth": 0.031578947368421054,
+      "body": 0.16842105263157894,
+      "legs": 0.06315789473684211,
+      "paws": 0.05263157894736842
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "rabbit_4": {
+    "class": "rabbit",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "tail",
+      "paws"
+    ],
+    "present": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "stage1_retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "weights": {
+      "head": 0.14736842105263157,
+      "ears": 0.23157894736842105,
+      "eyes": 0.2631578947368421,
+      "nose": 0.042105263157894736,
+      "mouth": 0.031578947368421054,
+      "body": 0.16842105263157894,
+      "legs": 0.06315789473684211,
+      "paws": 0.05263157894736842
+    },
+    "stage1_weights": {
+      "head": 0.14736842105263157,
+      "ears": 0.23157894736842105,
+      "eyes": 0.2631578947368421,
+      "nose": 0.042105263157894736,
+      "mouth": 0.031578947368421054,
+      "body": 0.16842105263157894,
+      "legs": 0.06315789473684211,
+      "paws": 0.05263157894736842
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "rabbit_5": {
+    "class": "rabbit",
+    "sent": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "tail",
+      "paws"
+    ],
+    "present": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "stage1_retained": [
+      "head",
+      "ears",
+      "eyes",
+      "nose",
+      "mouth",
+      "body",
+      "legs",
+      "paws"
+    ],
+    "weights": {
+      "head": 0.14736842105263157,
+      "ears": 0.23157894736842105,
+      "eyes": 0.2631578947368421,
+      "nose": 0.042105263157894736,
+      "mouth": 0.031578947368421054,
+      "body": 0.16842105263157894,
+      "legs": 0.06315789473684211,
+      "paws": 0.05263157894736842
+    },
+    "stage1_weights": {
+      "head": 0.14736842105263157,
+      "ears": 0.23157894736842105,
+      "eyes": 0.2631578947368421,
+      "nose": 0.042105263157894736,
+      "mouth": 0.031578947368421054,
+      "body": 0.16842105263157894,
+      "legs": 0.06315789473684211,
+      "paws": 0.05263157894736842
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "teapot_0": {
+    "class": "teapot",
+    "sent": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "present": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "stage1_retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "stage1_weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "teapot_1": {
+    "class": "teapot",
+    "sent": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "present": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "stage1_retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "stage1_weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "teapot_2": {
+    "class": "teapot",
+    "sent": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "present": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob"
+    ],
+    "stage1_retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "weights": {
+      "body": 0.3404255319148936,
+      "spout": 0.2553191489361702,
+      "handle": 0.23404255319148937,
+      "lid": 0.1276595744680851,
+      "lid_knob": 0.0425531914893617
+    },
+    "stage1_weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "changed": true,
+    "duplicates_removed": [
+      {
+        "removed": "spout_tip",
+        "kept": "spout",
+        "iou": 0.947917,
+        "removed_score": 0.376953125,
+        "kept_score": 0.859375,
+        "kept_weight": 24.0,
+        "removed_weight": 3.0,
+        "applied_weight": 24.0
+      }
+    ]
+  },
+  "teapot_3": {
+    "class": "teapot",
+    "sent": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "present": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "stage1_retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "stage1_weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "changed": false,
+    "duplicates_removed": []
+  },
+  "teapot_4": {
+    "class": "teapot",
+    "sent": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "present": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "stage1_retained": [
+      "body",
+      "spout",
+      "handle",
+      "lid",
+      "lid_knob",
+      "spout_tip"
+    ],
+    "weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "stage1_weights": {
+      "body": 0.32989690721649484,
+      "spout": 0.24742268041237114,
+      "handle": 0.2268041237113402,
+      "lid": 0.12371134020618557,
+      "lid_knob": 0.041237113402061855,
+      "spout_tip": 0.030927835051546393
+    },
+    "changed": false,
+    "duplicates_removed": []
+  }
+}

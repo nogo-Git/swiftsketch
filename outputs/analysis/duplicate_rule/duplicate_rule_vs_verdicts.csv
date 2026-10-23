@@ -1,0 +1,11 @@
+class_name,image_id,old_removed,old_kept,iou,element_score,target_score,rule_keeps
+airplane,airplane_0,horizontal_stabilizers,vertical_stabilizer,,0.0,0.0,neither
+airplane,airplane_3,horizontal_stabilizers,vertical_stabilizer,0.995,0.582,0.645,neither
+airplane,airplane_4,horizontal_stabilizers,vertical_stabilizer,,0.0,0.0,neither
+airplane,airplane_5,horizontal_stabilizers,vertical_stabilizer,0.996,0.637,0.754,neither
+airplane,airplane_7,horizontal_stabilizers,vertical_stabilizer,0.996,0.408,0.463,neither
+flower,flower_0,stamen,center,,0.0,0.742,center
+flower,flower_1,stamen,center,,0.0,0.414,center
+flower,flower_5,stamen,center,0.994,0.512,0.941,center
+flower,flower_7,stamen,center,0.973,0.305,0.785,center
+flower,flower_9,stamen,center,0.944,0.391,0.777,center

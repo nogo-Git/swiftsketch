@@ -1,0 +1,9 @@
+{
+  "n_images": 50,
+  "n_reframed": 39,
+  "edge_source": "precomputed",
+  "sigma": 4.0,
+  "threshold": 0.25,
+  "coverage_mean": 0.4747350227270592,
+  "note": "Continuous black-on-white TEED inverted, bilinear upsampled, then saved reframe applied; thresholded without additional thinning (Task 0-b)."
+}
