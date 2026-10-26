@@ -1,0 +1,101 @@
+{
+  "sample": "flower_7",
+  "class": "flower",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,petal,stem,center,leaf",
+  "weights_text": "outline=1.0,petal=0.25000000,stem=0.25000000,center=0.25000000,leaf=0.25000000",
+  "K": 4,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "petal",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 6,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "stem",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "center",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 5,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "leaf",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 5,
+      "in_reference": true,
+      "reference_weight": 0.75
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "petal": 0.25,
+    "stem": 0.25,
+    "center": 0.25,
+    "leaf": 0.25
+  },
+  "n_strokes": {
+    "outline": 16,
+    "petal": 6,
+    "stem": 0,
+    "center": 5,
+    "leaf": 5
+  },
+  "duplicates_removed": [
+    {
+      "removed": "sepal",
+      "kept": "leaf",
+      "iou": 0.940469,
+      "removed_score": 0.5234375,
+      "kept_score": 0.81640625,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    },
+    {
+      "removed": "stamen",
+      "kept": "center",
+      "iou": 0.973062,
+      "removed_score": 0.3046875,
+      "kept_score": 0.78515625,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [
+    "bud"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=edef64b7cb04cc2698d4c2896dc0614cdee22e4bf485544f899a149cd59a24eb",
+    "[semantic_segmenter] dropped parts: bud",
+    "[semantic_segmenter] duplicate: dropped sepal (score 0.523) for leaf (score 0.816), IoU 0.940, weight 1",
+    "[semantic_segmenter] duplicate: dropped stamen (score 0.305) for center (score 0.785), IoU 0.973, weight 1",
+    "[semantic_cache] hit=edef64b7cb04cc2698d4c2896dc0614cdee22e4bf485544f899a149cd59a24eb seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,petal,stem,center,leaf",
+    "[semantic_vlm] weights=outline=1.0,petal=0.25000000,stem=0.25000000,center=0.25000000,leaf=0.25000000"
+  ]
+}

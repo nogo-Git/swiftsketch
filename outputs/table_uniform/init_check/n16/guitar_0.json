@@ -1,0 +1,81 @@
+{
+  "sample": "guitar_0",
+  "class": "guitar",
+  "n": 16,
+  "device": "cpu",
+  "parts_text": "outline,body,neck,fretboard,bridge",
+  "weights_text": "outline=1.0,body=0.25000000,neck=0.25000000,fretboard=0.25000000,bridge=0.25000000",
+  "K": 4,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "body",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "neck",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "fretboard",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "bridge",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.75
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "body": 0.25,
+    "neck": 0.25,
+    "fretboard": 0.25,
+    "bridge": 0.25
+  },
+  "n_strokes": {
+    "outline": 8,
+    "body": 2,
+    "neck": 2,
+    "fretboard": 2,
+    "bridge": 2
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "headstock",
+    "strings",
+    "frets",
+    "sound_hole"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=5549a51cfe9b29e24cb9ba55041afa794e1d068bd5c15b9026fa26a6d019cfdf",
+    "[semantic_segmenter] dropped parts: headstock,strings,frets,sound_hole",
+    "[semantic_cache] hit=5549a51cfe9b29e24cb9ba55041afa794e1d068bd5c15b9026fa26a6d019cfdf seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,body,neck,fretboard,bridge",
+    "[semantic_vlm] weights=outline=1.0,body=0.25000000,neck=0.25000000,fretboard=0.25000000,bridge=0.25000000"
+  ]
+}

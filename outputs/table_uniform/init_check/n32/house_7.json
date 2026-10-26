@@ -1,0 +1,71 @@
+{
+  "sample": "house_7",
+  "class": "house",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,roof,door,window",
+  "weights_text": "outline=1.0,roof=0.33333333,door=0.33333333,window=0.33333333",
+  "K": 3,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "roof",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 6,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    },
+    {
+      "name": "door",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 5,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    },
+    {
+      "name": "window",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 5,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "roof": 0.33333333,
+    "door": 0.33333333,
+    "window": 0.33333333
+  },
+  "n_strokes": {
+    "outline": 16,
+    "roof": 6,
+    "door": 5,
+    "window": 5
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "chimney",
+    "garage",
+    "door_knob",
+    "attic_window"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=9af7818304af28e9650659c026d5b814dd193a07df3330215155e40a85b605e5",
+    "[semantic_segmenter] dropped parts: chimney,garage,door_knob,attic_window",
+    "[semantic_cache] hit=9af7818304af28e9650659c026d5b814dd193a07df3330215155e40a85b605e5 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,roof,door,window",
+    "[semantic_vlm] weights=outline=1.0,roof=0.33333333,door=0.33333333,window=0.33333333"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "sample": "house_21",
+  "class": "house",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,roof,door,window,chimney",
+  "weights_text": "outline=1.0,roof=0.25000000,door=0.25000000,window=0.25000000,chimney=0.25000000",
+  "K": 4,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "roof",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 6,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "door",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 5,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "window",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 5,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "chimney",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.75
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "roof": 0.25,
+    "door": 0.25,
+    "window": 0.25,
+    "chimney": 0.25
+  },
+  "n_strokes": {
+    "outline": 16,
+    "roof": 6,
+    "door": 5,
+    "window": 5,
+    "chimney": 0
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "garage",
+    "door_knob",
+    "attic_window"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=12b9abbaa4ecdfc7c5ba46171b4c4978b4280550464bd64dd63d3960b903ff79",
+    "[semantic_segmenter] dropped parts: garage,door_knob,attic_window",
+    "[semantic_cache] hit=12b9abbaa4ecdfc7c5ba46171b4c4978b4280550464bd64dd63d3960b903ff79 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,roof,door,window,chimney",
+    "[semantic_vlm] weights=outline=1.0,roof=0.25000000,door=0.25000000,window=0.25000000,chimney=0.25000000"
+  ]
+}

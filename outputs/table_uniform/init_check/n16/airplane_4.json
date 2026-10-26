@@ -1,0 +1,110 @@
+{
+  "sample": "airplane_4",
+  "class": "airplane",
+  "n": 16,
+  "device": "cpu",
+  "parts_text": "outline,fuselage,wings,engines,cockpit,landing_gear,windows,nose",
+  "weights_text": "outline=1.0,fuselage=0.14285714,wings=0.14285714,engines=0.14285714,cockpit=0.14285714,landing_gear=0.14285714,windows=0.14285714,nose=0.14285714",
+  "K": 7,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "fuselage",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "wings",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "engines",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "cockpit",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "landing_gear",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "windows",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "nose",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "fuselage": 0.14285714,
+    "wings": 0.14285714,
+    "engines": 0.14285714,
+    "cockpit": 0.14285714,
+    "landing_gear": 0.14285714,
+    "windows": 0.14285714,
+    "nose": 0.14285714
+  },
+  "n_strokes": {
+    "outline": 8,
+    "fuselage": 2,
+    "wings": 2,
+    "engines": 1,
+    "cockpit": 1,
+    "landing_gear": 0,
+    "windows": 1,
+    "nose": 1
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "tail",
+    "vertical_stabilizer",
+    "horizontal_stabilizers"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=c83b07fe9aa43dcf5f03dae06907660ceeb58e0d577486c84671c076b5e72fe4",
+    "[semantic_segmenter] dropped parts: tail,vertical_stabilizer,horizontal_stabilizers",
+    "[semantic_cache] hit=c83b07fe9aa43dcf5f03dae06907660ceeb58e0d577486c84671c076b5e72fe4 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,fuselage,wings,engines,cockpit,landing_gear,windows,nose",
+    "[semantic_vlm] weights=outline=1.0,fuselage=0.14285714,wings=0.14285714,engines=0.14285714,cockpit=0.14285714,landing_gear=0.14285714,windows=0.14285714,nose=0.14285714"
+  ]
+}

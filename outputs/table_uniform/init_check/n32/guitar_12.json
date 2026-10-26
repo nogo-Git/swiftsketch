@@ -1,0 +1,92 @@
+{
+  "sample": "guitar_12",
+  "class": "guitar",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,body,strings,fretboard,bridge",
+  "weights_text": "outline=1.0,body=0.25000000,strings=0.25000000,fretboard=0.25000000,bridge=0.25000000",
+  "K": 4,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "body",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "strings",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "fretboard",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.75
+    },
+    {
+      "name": "bridge",
+      "weight": 0.25,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.75
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "body": 0.25,
+    "strings": 0.25,
+    "fretboard": 0.25,
+    "bridge": 0.25
+  },
+  "n_strokes": {
+    "outline": 16,
+    "body": 4,
+    "strings": 4,
+    "fretboard": 4,
+    "bridge": 4
+  },
+  "duplicates_removed": [
+    {
+      "removed": "neck",
+      "kept": "fretboard",
+      "iou": 0.987307,
+      "removed_score": 0.6015625,
+      "kept_score": 0.796875,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [
+    "headstock",
+    "frets",
+    "sound_hole"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=ac2672fe7eea56837e86c151cc7577254f8d9a8186c661e805c6cce48508a6d2",
+    "[semantic_segmenter] dropped parts: headstock,frets,sound_hole",
+    "[semantic_segmenter] duplicate: dropped neck (score 0.602) for fretboard (score 0.797), IoU 0.987, weight 1",
+    "[semantic_cache] hit=ac2672fe7eea56837e86c151cc7577254f8d9a8186c661e805c6cce48508a6d2 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,body,strings,fretboard,bridge",
+    "[semantic_vlm] weights=outline=1.0,body=0.25000000,strings=0.25000000,fretboard=0.25000000,bridge=0.25000000"
+  ]
+}

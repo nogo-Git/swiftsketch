@@ -1,0 +1,62 @@
+{
+  "sample": "flower_0",
+  "class": "flower",
+  "n": 16,
+  "device": "cpu",
+  "parts_text": "outline,stem,center",
+  "weights_text": "outline=1.0,stem=0.50000000,center=0.50000000",
+  "K": 2,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "stem",
+      "weight": 0.5,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 1.5
+    },
+    {
+      "name": "center",
+      "weight": 0.5,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 1.5
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "stem": 0.5,
+    "center": 0.5
+  },
+  "n_strokes": {
+    "outline": 8,
+    "stem": 4,
+    "center": 4
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "petal",
+    "leaf",
+    "sepal",
+    "bud",
+    "stamen"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=33bd2827d1e3afa1315502a926ff9819b76456f4ff385f9bdb9d57bed25d8e4f",
+    "[semantic_segmenter] dropped parts: petal,leaf,sepal,bud,stamen",
+    "[semantic_cache] hit=33bd2827d1e3afa1315502a926ff9819b76456f4ff385f9bdb9d57bed25d8e4f seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,stem,center",
+    "[semantic_vlm] weights=outline=1.0,stem=0.50000000,center=0.50000000"
+  ]
+}

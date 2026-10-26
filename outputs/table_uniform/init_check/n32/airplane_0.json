@@ -1,0 +1,92 @@
+{
+  "sample": "airplane_0",
+  "class": "airplane",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,fuselage,wings,engines,landing_gear,windows",
+  "weights_text": "outline=1.0,fuselage=0.20000000,wings=0.20000000,engines=0.20000000,landing_gear=0.20000000,windows=0.20000000",
+  "K": 5,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "fuselage",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "wings",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "engines",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "landing_gear",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "windows",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "fuselage": 0.20000000000000004,
+    "wings": 0.20000000000000004,
+    "engines": 0.20000000000000004,
+    "landing_gear": 0.20000000000000004,
+    "windows": 0.20000000000000004
+  },
+  "n_strokes": {
+    "outline": 16,
+    "fuselage": 4,
+    "wings": 4,
+    "engines": 4,
+    "landing_gear": 0,
+    "windows": 4
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "tail",
+    "vertical_stabilizer",
+    "horizontal_stabilizers",
+    "cockpit",
+    "nose"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=b5bebde7d0e0879aa388f5df3461b433330b8d08d3b387acdae056f192acb722",
+    "[semantic_segmenter] dropped parts: tail,vertical_stabilizer,horizontal_stabilizers,cockpit,nose",
+    "[semantic_cache] hit=b5bebde7d0e0879aa388f5df3461b433330b8d08d3b387acdae056f192acb722 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,fuselage,wings,engines,landing_gear,windows",
+    "[semantic_vlm] weights=outline=1.0,fuselage=0.20000000,wings=0.20000000,engines=0.20000000,landing_gear=0.20000000,windows=0.20000000"
+  ]
+}

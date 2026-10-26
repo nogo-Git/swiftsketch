@@ -1,0 +1,73 @@
+{
+  "sample": "flower_5",
+  "class": "flower",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,petal,center",
+  "weights_text": "outline=1.0,petal=0.50000000,center=0.50000000",
+  "K": 2,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "petal",
+      "weight": 0.5,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 1.5
+    },
+    {
+      "name": "center",
+      "weight": 0.5,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 1.5
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "petal": 0.5,
+    "center": 0.5
+  },
+  "n_strokes": {
+    "outline": 16,
+    "petal": 8,
+    "center": 8
+  },
+  "duplicates_removed": [
+    {
+      "removed": "stamen",
+      "kept": "center",
+      "iou": 0.994103,
+      "removed_score": 0.51171875,
+      "kept_score": 0.94140625,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [
+    "stem",
+    "leaf",
+    "sepal",
+    "bud"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=c9ec5b995de34a353365bb5f14dfed39c30630a0c2b21bdd76134e25c17cf09c",
+    "[semantic_segmenter] dropped parts: stem,leaf,sepal,bud",
+    "[semantic_segmenter] duplicate: dropped stamen (score 0.512) for center (score 0.941), IoU 0.994, weight 1",
+    "[semantic_cache] hit=c9ec5b995de34a353365bb5f14dfed39c30630a0c2b21bdd76134e25c17cf09c seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,petal,center",
+    "[semantic_vlm] weights=outline=1.0,petal=0.50000000,center=0.50000000"
+  ]
+}

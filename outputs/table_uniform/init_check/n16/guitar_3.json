@@ -1,0 +1,110 @@
+{
+  "sample": "guitar_3",
+  "class": "guitar",
+  "n": 16,
+  "device": "cpu",
+  "parts_text": "outline,body,neck,headstock,strings,sound_hole,bridge",
+  "weights_text": "outline=1.0,body=0.16666667,neck=0.16666667,headstock=0.16666667,strings=0.16666667,sound_hole=0.16666667,bridge=0.16666667",
+  "K": 6,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "body",
+      "weight": 0.16666667,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.5000000099999999
+    },
+    {
+      "name": "neck",
+      "weight": 0.16666667,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.5000000099999999
+    },
+    {
+      "name": "headstock",
+      "weight": 0.16666667,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.5000000099999999
+    },
+    {
+      "name": "strings",
+      "weight": 0.16666667,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.5000000099999999
+    },
+    {
+      "name": "sound_hole",
+      "weight": 0.16666667,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.5000000099999999
+    },
+    {
+      "name": "bridge",
+      "weight": 0.16666667,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.5000000099999999
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "body": 0.16666667,
+    "neck": 0.16666667,
+    "headstock": 0.16666667,
+    "strings": 0.16666667,
+    "sound_hole": 0.16666667,
+    "bridge": 0.16666667
+  },
+  "n_strokes": {
+    "outline": 8,
+    "body": 2,
+    "neck": 2,
+    "headstock": 0,
+    "strings": 2,
+    "sound_hole": 1,
+    "bridge": 1
+  },
+  "duplicates_removed": [
+    {
+      "removed": "fretboard",
+      "kept": "neck",
+      "iou": 0.986582,
+      "removed_score": 0.6171875,
+      "kept_score": 0.75,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [
+    "frets"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=ef141869c2c1ce72bcf40990a9554ddcbceea5f161a0d6276e4782e950080469",
+    "[semantic_segmenter] dropped parts: frets",
+    "[semantic_segmenter] duplicate: dropped fretboard (score 0.617) for neck (score 0.750), IoU 0.987, weight 1",
+    "[semantic_cache] hit=ef141869c2c1ce72bcf40990a9554ddcbceea5f161a0d6276e4782e950080469 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,body,neck,headstock,strings,sound_hole,bridge",
+    "[semantic_vlm] weights=outline=1.0,body=0.16666667,neck=0.16666667,headstock=0.16666667,strings=0.16666667,sound_hole=0.16666667,bridge=0.16666667"
+  ]
+}

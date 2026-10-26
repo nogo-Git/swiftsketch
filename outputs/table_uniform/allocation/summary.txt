@@ -1,0 +1,19 @@
+n = 16: 50 images
+  images with a removed (Qwen-only) element: 1
+  removed elements (class/element: images): horse/nose: 1
+  images with an element C2 lacks: 0
+  images with missing masks: 0
+  images whose allocation differs: 0 / 50
+  strokes moved per image: mean 0.00, over the differing ones 0.00, max 0, total 0
+  histogram of moved: 0: 50
+  K: C2 mean 6.80, TU mean 6.78
+
+n = 32: 50 images
+  images with a removed (Qwen-only) element: 1
+  removed elements (class/element: images): horse/nose: 1
+  images with an element C2 lacks: 0
+  images with missing masks: 0
+  images whose allocation differs: 1 / 50
+  strokes moved per image: mean 0.02, over the differing ones 1.00, max 1, total 1
+  histogram of moved: 0: 49, 1: 1
+  K: C2 mean 6.80, TU mean 6.78

@@ -1,0 +1,131 @@
+{
+  "sample": "fish_5",
+  "class": "fish",
+  "n": 16,
+  "device": "cpu",
+  "parts_text": "outline,body,head,tail_fin,dorsal_fin,pectoral_fins,pelvic_fins,eyes,mouth",
+  "weights_text": "outline=1.0,body=0.12500000,head=0.12500000,tail_fin=0.12500000,dorsal_fin=0.12500000,pectoral_fins=0.12500000,pelvic_fins=0.12500000,eyes=0.12500000,mouth=0.12500000",
+  "K": 8,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "body",
+      "weight": 0.125,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.375
+    },
+    {
+      "name": "head",
+      "weight": 0.125,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.375
+    },
+    {
+      "name": "tail_fin",
+      "weight": 0.125,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.375
+    },
+    {
+      "name": "dorsal_fin",
+      "weight": 0.125,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.375
+    },
+    {
+      "name": "pectoral_fins",
+      "weight": 0.125,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.375
+    },
+    {
+      "name": "pelvic_fins",
+      "weight": 0.125,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.375
+    },
+    {
+      "name": "eyes",
+      "weight": 0.125,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.375
+    },
+    {
+      "name": "mouth",
+      "weight": 0.125,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.375
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "body": 0.125,
+    "head": 0.125,
+    "tail_fin": 0.125,
+    "dorsal_fin": 0.125,
+    "pectoral_fins": 0.125,
+    "pelvic_fins": 0.125,
+    "eyes": 0.125,
+    "mouth": 0.125
+  },
+  "n_strokes": {
+    "outline": 8,
+    "body": 1,
+    "head": 1,
+    "tail_fin": 1,
+    "dorsal_fin": 1,
+    "pectoral_fins": 1,
+    "pelvic_fins": 1,
+    "eyes": 1,
+    "mouth": 1
+  },
+  "duplicates_removed": [
+    {
+      "removed": "anal_fin",
+      "kept": "dorsal_fin",
+      "iou": 0.985691,
+      "removed_score": 0.58984375,
+      "kept_score": 0.94921875,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [
+    "gills",
+    "markings"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=d790c3460cbab29cbfcc59e2a9843cf78c0ac7957b6ebfc782d3148cbdba1dfe",
+    "[semantic_segmenter] dropped parts: gills,markings",
+    "[semantic_segmenter] duplicate: dropped anal_fin (score 0.590) for dorsal_fin (score 0.949), IoU 0.986, weight 1",
+    "[semantic_cache] hit=d790c3460cbab29cbfcc59e2a9843cf78c0ac7957b6ebfc782d3148cbdba1dfe seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,body,head,tail_fin,dorsal_fin,pectoral_fins,pelvic_fins,eyes,mouth",
+    "[semantic_vlm] weights=outline=1.0,body=0.12500000,head=0.12500000,tail_fin=0.12500000,dorsal_fin=0.12500000,pectoral_fins=0.12500000,pelvic_fins=0.12500000,eyes=0.12500000,mouth=0.12500000"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "sample": "bicycle_7",
+  "class": "bicycle",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,frame,wheel,handlebars,seat,pedals,chainring,fork",
+  "weights_text": "outline=1.0,frame=0.14285714,wheel=0.14285714,handlebars=0.14285714,seat=0.14285714,pedals=0.14285714,chainring=0.14285714,fork=0.14285714",
+  "K": 7,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "frame",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "wheel",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "handlebars",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "seat",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "pedals",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "chainring",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "fork",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "frame": 0.14285714,
+    "wheel": 0.14285714,
+    "handlebars": 0.14285714,
+    "seat": 0.14285714,
+    "pedals": 0.14285714,
+    "chainring": 0.14285714,
+    "fork": 0.14285714
+  },
+  "n_strokes": {
+    "outline": 16,
+    "frame": 8,
+    "wheel": 8,
+    "handlebars": 0,
+    "seat": 0,
+    "pedals": 0,
+    "chainring": 0,
+    "fork": 0
+  },
+  "duplicates_removed": [
+    {
+      "removed": "saddle",
+      "kept": "seat",
+      "iou": 0.991968,
+      "removed_score": 0.84375,
+      "kept_score": 0.9375,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [
+    "chain",
+    "spokes"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=3c5bff83b2ae5b72a26cb0c63648ad30bef0a85e80096807e566ac43a6bf952a",
+    "[semantic_segmenter] dropped parts: chain,spokes",
+    "[semantic_segmenter] duplicate: dropped saddle (score 0.844) for seat (score 0.938), IoU 0.992, weight 1",
+    "[semantic_cache] hit=3c5bff83b2ae5b72a26cb0c63648ad30bef0a85e80096807e566ac43a6bf952a seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,frame,wheel,handlebars,seat,pedals,chainring,fork",
+    "[semantic_vlm] weights=outline=1.0,frame=0.14285714,wheel=0.14285714,handlebars=0.14285714,seat=0.14285714,pedals=0.14285714,chainring=0.14285714,fork=0.14285714"
+  ]
+}

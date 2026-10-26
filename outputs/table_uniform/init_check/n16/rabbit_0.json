@@ -1,0 +1,109 @@
+{
+  "sample": "rabbit_0",
+  "class": "rabbit",
+  "n": 16,
+  "device": "cpu",
+  "parts_text": "outline,head,ears,eyes,nose,mouth,legs,paws",
+  "weights_text": "outline=1.0,head=0.14285714,ears=0.14285714,eyes=0.14285714,nose=0.14285714,mouth=0.14285714,legs=0.14285714,paws=0.14285714",
+  "K": 7,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "head",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "ears",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "eyes",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "nose",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "mouth",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "legs",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    },
+    {
+      "name": "paws",
+      "weight": 0.14285714,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.42857142
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "head": 0.14285714,
+    "ears": 0.14285714,
+    "eyes": 0.14285714,
+    "nose": 0.14285714,
+    "mouth": 0.14285714,
+    "legs": 0.14285714,
+    "paws": 0.14285714
+  },
+  "n_strokes": {
+    "outline": 8,
+    "head": 2,
+    "ears": 1,
+    "eyes": 1,
+    "nose": 1,
+    "mouth": 1,
+    "legs": 1,
+    "paws": 1
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "body",
+    "tail"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=f8ab6b5cae1ef4a261e0b24f740a49371d458494603136ed927bbb64141c1383",
+    "[semantic_segmenter] dropped parts: body,tail",
+    "[semantic_cache] hit=f8ab6b5cae1ef4a261e0b24f740a49371d458494603136ed927bbb64141c1383 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,head,ears,eyes,nose,mouth,legs,paws",
+    "[semantic_vlm] weights=outline=1.0,head=0.14285714,ears=0.14285714,eyes=0.14285714,nose=0.14285714,mouth=0.14285714,legs=0.14285714,paws=0.14285714"
+  ]
+}

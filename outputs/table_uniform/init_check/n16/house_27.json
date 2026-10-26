@@ -1,0 +1,89 @@
+{
+  "sample": "house_27",
+  "class": "house",
+  "n": 16,
+  "device": "cpu",
+  "parts_text": "outline,roof,door,window,chimney,attic_window",
+  "weights_text": "outline=1.0,roof=0.20000000,door=0.20000000,window=0.20000000,chimney=0.20000000,attic_window=0.20000000",
+  "K": 5,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "roof",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "door",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "window",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "chimney",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "attic_window",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "roof": 0.20000000000000004,
+    "door": 0.20000000000000004,
+    "window": 0.20000000000000004,
+    "chimney": 0.20000000000000004,
+    "attic_window": 0.20000000000000004
+  },
+  "n_strokes": {
+    "outline": 8,
+    "roof": 2,
+    "door": 2,
+    "window": 2,
+    "chimney": 0,
+    "attic_window": 2
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "garage",
+    "door_knob"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=c6018f280dbaa4e18baf7191e76b29b35facf87dd023979f30f9c28c10922210",
+    "[semantic_segmenter] dropped parts: garage,door_knob",
+    "[semantic_cache] hit=c6018f280dbaa4e18baf7191e76b29b35facf87dd023979f30f9c28c10922210 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,roof,door,window,chimney,attic_window",
+    "[semantic_vlm] weights=outline=1.0,roof=0.20000000,door=0.20000000,window=0.20000000,chimney=0.20000000,attic_window=0.20000000"
+  ]
+}

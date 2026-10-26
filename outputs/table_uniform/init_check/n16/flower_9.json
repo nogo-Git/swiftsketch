@@ -1,0 +1,82 @@
+{
+  "sample": "flower_9",
+  "class": "flower",
+  "n": 16,
+  "device": "cpu",
+  "parts_text": "outline,petal,stem,center",
+  "weights_text": "outline=1.0,petal=0.33333333,stem=0.33333333,center=0.33333333",
+  "K": 3,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 8,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "petal",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 3,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    },
+    {
+      "name": "stem",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 3,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    },
+    {
+      "name": "center",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "petal": 0.33333333,
+    "stem": 0.33333333,
+    "center": 0.33333333
+  },
+  "n_strokes": {
+    "outline": 8,
+    "petal": 3,
+    "stem": 3,
+    "center": 2
+  },
+  "duplicates_removed": [
+    {
+      "removed": "stamen",
+      "kept": "center",
+      "iou": 0.943505,
+      "removed_score": 0.390625,
+      "kept_score": 0.77734375,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [
+    "leaf",
+    "sepal",
+    "bud"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=97bb55481ef12db83e3bb3bde6d1d6aa66cb214b96eb5b0c826579df0690b548",
+    "[semantic_segmenter] dropped parts: leaf,sepal,bud",
+    "[semantic_segmenter] duplicate: dropped stamen (score 0.391) for center (score 0.777), IoU 0.944, weight 1",
+    "[semantic_cache] hit=97bb55481ef12db83e3bb3bde6d1d6aa66cb214b96eb5b0c826579df0690b548 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,petal,stem,center",
+    "[semantic_vlm] weights=outline=1.0,petal=0.33333333,stem=0.33333333,center=0.33333333"
+  ]
+}

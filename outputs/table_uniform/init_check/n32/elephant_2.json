@@ -1,0 +1,130 @@
+{
+  "sample": "elephant_2",
+  "class": "elephant",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,head,trunk,ears,tusks,body,legs,toes,eye,mouth",
+  "weights_text": "outline=1.0,head=0.11111111,trunk=0.11111111,ears=0.11111111,tusks=0.11111111,body=0.11111111,legs=0.11111111,toes=0.11111111,eye=0.11111111,mouth=0.11111111",
+  "K": 9,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "head",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "trunk",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "ears",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "tusks",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "body",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "legs",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "toes",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "eye",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "mouth",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "head": 0.11111111,
+    "trunk": 0.11111111,
+    "ears": 0.11111111,
+    "tusks": 0.11111111,
+    "body": 0.11111111,
+    "legs": 0.11111111,
+    "toes": 0.11111111,
+    "eye": 0.11111111,
+    "mouth": 0.11111111
+  },
+  "n_strokes": {
+    "outline": 16,
+    "head": 2,
+    "trunk": 2,
+    "ears": 2,
+    "tusks": 2,
+    "body": 2,
+    "legs": 2,
+    "toes": 2,
+    "eye": 1,
+    "mouth": 1
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "tail",
+    "wrinkles",
+    "belly"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=36a97405af177141a192f7519eecc60a12075ca6d64c083a7da13d33e1a58111",
+    "[semantic_segmenter] dropped parts: tail,wrinkles,belly",
+    "[semantic_cache] hit=36a97405af177141a192f7519eecc60a12075ca6d64c083a7da13d33e1a58111 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,head,trunk,ears,tusks,body,legs,toes,eye,mouth",
+    "[semantic_vlm] weights=outline=1.0,head=0.11111111,trunk=0.11111111,ears=0.11111111,tusks=0.11111111,body=0.11111111,legs=0.11111111,toes=0.11111111,eye=0.11111111,mouth=0.11111111"
+  ]
+}

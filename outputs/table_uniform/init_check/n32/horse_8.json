@@ -1,0 +1,130 @@
+{
+  "sample": "horse_8",
+  "class": "horse",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,ears,eyes,neck,body,legs,hooves,tail,mane,mouth",
+  "weights_text": "outline=1.0,ears=0.11111111,eyes=0.11111111,neck=0.11111111,body=0.11111111,legs=0.11111111,hooves=0.11111111,tail=0.11111111,mane=0.11111111,mouth=0.11111111",
+  "K": 9,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "ears",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "eyes",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "neck",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "body",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "legs",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "hooves",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "tail",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 2,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "mane",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    },
+    {
+      "name": "mouth",
+      "weight": 0.11111111,
+      "has_mask": true,
+      "n_strokes": 1,
+      "in_reference": true,
+      "reference_weight": 0.33333333
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "ears": 0.11111111,
+    "eyes": 0.11111111,
+    "neck": 0.11111111,
+    "body": 0.11111111,
+    "legs": 0.11111111,
+    "hooves": 0.11111111,
+    "tail": 0.11111111,
+    "mane": 0.11111111,
+    "mouth": 0.11111111
+  },
+  "n_strokes": {
+    "outline": 16,
+    "ears": 2,
+    "eyes": 2,
+    "neck": 2,
+    "body": 2,
+    "legs": 2,
+    "hooves": 2,
+    "tail": 2,
+    "mane": 1,
+    "mouth": 1
+  },
+  "duplicates_removed": [],
+  "sam_dropped_parts": [
+    "head",
+    "muzzle",
+    "nostrils"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=98e2b84e79804119870a24d9a735187e931a935602e6063e250a807f8e23f6e0",
+    "[semantic_segmenter] dropped parts: head,muzzle,nostrils",
+    "[semantic_cache] hit=98e2b84e79804119870a24d9a735187e931a935602e6063e250a807f8e23f6e0 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,ears,eyes,neck,body,legs,hooves,tail,mane,mouth",
+    "[semantic_vlm] weights=outline=1.0,ears=0.11111111,eyes=0.11111111,neck=0.11111111,body=0.11111111,legs=0.11111111,hooves=0.11111111,tail=0.11111111,mane=0.11111111,mouth=0.11111111"
+  ]
+}

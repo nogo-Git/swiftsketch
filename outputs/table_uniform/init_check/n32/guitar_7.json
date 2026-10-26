@@ -1,0 +1,83 @@
+{
+  "sample": "guitar_7",
+  "class": "guitar",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,body,fretboard,bridge",
+  "weights_text": "outline=1.0,body=0.33333333,fretboard=0.33333333,bridge=0.33333333",
+  "K": 3,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "body",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 6,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    },
+    {
+      "name": "fretboard",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 5,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    },
+    {
+      "name": "bridge",
+      "weight": 0.33333333,
+      "has_mask": true,
+      "n_strokes": 5,
+      "in_reference": true,
+      "reference_weight": 0.99999999
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "body": 0.33333333,
+    "fretboard": 0.33333333,
+    "bridge": 0.33333333
+  },
+  "n_strokes": {
+    "outline": 16,
+    "body": 6,
+    "fretboard": 5,
+    "bridge": 5
+  },
+  "duplicates_removed": [
+    {
+      "removed": "neck",
+      "kept": "fretboard",
+      "iou": 0.998887,
+      "removed_score": 0.71875,
+      "kept_score": 0.80859375,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [
+    "headstock",
+    "strings",
+    "frets",
+    "sound_hole"
+  ],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=245f937a45c53263c3aea3533c243005fae0c3ceae08ca6fb9381e5640311f92",
+    "[semantic_segmenter] dropped parts: headstock,strings,frets,sound_hole",
+    "[semantic_segmenter] duplicate: dropped neck (score 0.719) for fretboard (score 0.809), IoU 0.999, weight 1",
+    "[semantic_cache] hit=245f937a45c53263c3aea3533c243005fae0c3ceae08ca6fb9381e5640311f92 seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,body,fretboard,bridge",
+    "[semantic_vlm] weights=outline=1.0,body=0.33333333,fretboard=0.33333333,bridge=0.33333333"
+  ]
+}

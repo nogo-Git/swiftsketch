@@ -1,0 +1,97 @@
+{
+  "sample": "teapot_2",
+  "class": "teapot",
+  "n": 32,
+  "device": "cpu",
+  "parts_text": "outline,body,spout,handle,lid,lid_knob",
+  "weights_text": "outline=1.0,body=0.20000000,spout=0.20000000,handle=0.20000000,lid=0.20000000,lid_knob=0.20000000",
+  "K": 5,
+  "effective_parts": [
+    {
+      "name": "outline",
+      "weight": 1.0,
+      "has_mask": true,
+      "n_strokes": 16,
+      "in_reference": true,
+      "reference_weight": 3.0
+    },
+    {
+      "name": "body",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "spout",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "handle",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 0,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "lid",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    },
+    {
+      "name": "lid_knob",
+      "weight": 0.2,
+      "has_mask": true,
+      "n_strokes": 4,
+      "in_reference": true,
+      "reference_weight": 0.6000000000000001
+    }
+  ],
+  "gamma": {
+    "outline": 1.0,
+    "body": 0.20000000000000004,
+    "spout": 0.20000000000000004,
+    "handle": 0.20000000000000004,
+    "lid": 0.20000000000000004,
+    "lid_knob": 0.20000000000000004
+  },
+  "n_strokes": {
+    "outline": 16,
+    "body": 4,
+    "spout": 4,
+    "handle": 0,
+    "lid": 4,
+    "lid_knob": 4
+  },
+  "duplicates_removed": [
+    {
+      "removed": "spout_tip",
+      "kept": "spout",
+      "iou": 0.947917,
+      "removed_score": 0.376953125,
+      "kept_score": 0.859375,
+      "kept_weight": 1.0,
+      "removed_weight": 1.0,
+      "applied_weight": 1.0
+    }
+  ],
+  "sam_dropped_parts": [],
+  "missing_masks": [],
+  "log_tail": [
+    "[table_uniform] cached Qwen enumeration ignored",
+    "[semantic_cache] vlm_hit=42dfd9085fcfeb3d5aac647432513739897ef1bbbb8205f861012efaec71f37a",
+    "[semantic_segmenter] duplicate: dropped spout_tip (score 0.377) for spout (score 0.859), IoU 0.948, weight 1",
+    "[semantic_cache] hit=42dfd9085fcfeb3d5aac647432513739897ef1bbbb8205f861012efaec71f37a seg=778e7eb705edeaf14fa9f85b segmented=0",
+    "[semantic_vlm] parts=outline,body,spout,handle,lid,lid_knob",
+    "[semantic_vlm] weights=outline=1.0,body=0.20000000,spout=0.20000000,handle=0.20000000,lid=0.20000000,lid_knob=0.20000000"
+  ]
+}
