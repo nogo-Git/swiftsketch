@@ -1,0 +1,292 @@
+{
+  "sample": "cat_1018",
+  "class": "cat",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/cat/cat_1018.npz",
+  "cache_hash": "1c7f2dcae0c5abfab927be2ede1dc8e3dd8079c9409b2db0a3cf263524c0dc44",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "cat head",
+      "sam3_score": 0.79296875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.550706,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "cat ears",
+      "sam3_score": 0.8515625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.071068,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "cat eyes",
+      "sam3_score": 0.91015625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.019765,
+      "rejected": []
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "cat nose",
+      "sam3_score": 0.85546875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.004071,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "cat mouth",
+      "sam3_score": 0.50390625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.003364,
+      "rejected": []
+    },
+    {
+      "element_id": "whiskers",
+      "noun_phrase": "cat whiskers",
+      "sam3_score": 0.41796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.046142,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "cat body",
+      "sam3_score": 0.8046875,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.8046875,
+          "area": 83212,
+          "area_ratio": 0.965191
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "cat legs",
+      "sam3_score": 0.63671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.072332,
+      "rejected": []
+    },
+    {
+      "element_id": "paws",
+      "noun_phrase": "cat paws",
+      "sam3_score": 0.82421875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.063018,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "cat tail",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fur",
+      "noun_phrase": "cat fur",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "claws",
+      "noun_phrase": "cat claws",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "whisker_pads",
+      "noun_phrase": "cat whisker pads",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fur_markings",
+      "noun_phrase": "cat fur markings",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "bowtie",
+      "noun_phrase": "cat bowtie",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "allocation": {
+    "16": {
+      "segmented": false,
+      "duplicates_removed": [],
+      "retained": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "legs",
+        "paws"
+      ],
+      "after_outline_4px": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "legs",
+        "paws"
+      ],
+      "K": 7,
+      "n_strokes": {
+        "head": 2,
+        "ears": 1,
+        "eyes": 1,
+        "nose": 1,
+        "mouth": 1,
+        "legs": 1,
+        "paws": 1
+      },
+      "zero_in_K": [],
+      "outline_strokes": 8
+    },
+    "24": {
+      "segmented": false,
+      "duplicates_removed": [],
+      "retained": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "legs",
+        "paws"
+      ],
+      "after_outline_4px": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "legs",
+        "paws"
+      ],
+      "K": 7,
+      "n_strokes": {
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 2,
+        "legs": 1,
+        "paws": 1
+      },
+      "zero_in_K": [],
+      "outline_strokes": 12
+    },
+    "32": {
+      "segmented": false,
+      "duplicates_removed": [],
+      "retained": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "legs",
+        "paws"
+      ],
+      "after_outline_4px": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "legs",
+        "paws"
+      ],
+      "K": 7,
+      "n_strokes": {
+        "head": 3,
+        "ears": 3,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 2,
+        "legs": 2,
+        "paws": 2
+      },
+      "zero_in_K": [],
+      "outline_strokes": 16
+    }
+  },
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-86a93892-0ccb-5c40-b0f1-86b997ef328a",
+    "model": "A4000"
+  },
+  "seconds": 47.5
+}

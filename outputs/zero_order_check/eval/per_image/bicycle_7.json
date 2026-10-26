@@ -1,0 +1,132 @@
+{
+  "sample": "bicycle_7",
+  "class": "bicycle",
+  "allocation": {
+    "16_table": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "frame": 4,
+        "wheel": 4
+      },
+      "zero": [],
+      "length": {
+        "frame": 27.9,
+        "wheel": 22.7
+      },
+      "before": {
+        "frame": 1309.0,
+        "wheel": 5542.6
+      },
+      "ratio": {
+        "frame": 0.0213,
+        "wheel": 0.0041
+      }
+    },
+    "16_length": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "frame": 4,
+        "wheel": 4
+      },
+      "zero": [],
+      "length": {
+        "frame": 27.9,
+        "wheel": 22.7
+      },
+      "before": {
+        "frame": 1309.0,
+        "wheel": 5542.6
+      },
+      "ratio": {
+        "frame": 0.0213,
+        "wheel": 0.0041
+      }
+    },
+    "16_interior": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "frame": 4,
+        "wheel": 4
+      },
+      "zero": [],
+      "length": {
+        "frame": 27.9,
+        "wheel": 22.7
+      },
+      "before": {
+        "frame": 1309.0,
+        "wheel": 5542.6
+      },
+      "ratio": {
+        "frame": 0.0213,
+        "wheel": 0.0041
+      }
+    },
+    "32_table": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "frame": 8,
+        "wheel": 8
+      },
+      "zero": [],
+      "length": {
+        "frame": 27.9,
+        "wheel": 22.7
+      },
+      "before": {
+        "frame": 1309.0,
+        "wheel": 5542.6
+      },
+      "ratio": {
+        "frame": 0.0213,
+        "wheel": 0.0041
+      }
+    },
+    "32_length": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "frame": 8,
+        "wheel": 8
+      },
+      "zero": [],
+      "length": {
+        "frame": 27.9,
+        "wheel": 22.7
+      },
+      "before": {
+        "frame": 1309.0,
+        "wheel": 5542.6
+      },
+      "ratio": {
+        "frame": 0.0213,
+        "wheel": 0.0041
+      }
+    },
+    "32_interior": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "frame": 8,
+        "wheel": 8
+      },
+      "zero": [],
+      "length": {
+        "frame": 27.9,
+        "wheel": 22.7
+      },
+      "before": {
+        "frame": 1309.0,
+        "wheel": 5542.6
+      },
+      "ratio": {
+        "frame": 0.0213,
+        "wheel": 0.0041
+      }
+    }
+  }
+}

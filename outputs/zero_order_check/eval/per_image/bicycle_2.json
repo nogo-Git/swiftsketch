@@ -1,0 +1,180 @@
+{
+  "sample": "bicycle_2",
+  "class": "bicycle",
+  "allocation": {
+    "16_table": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "frame": 2,
+        "wheel": 2,
+        "spokes": 2,
+        "chainring": 2
+      },
+      "zero": [],
+      "length": {
+        "frame": 81.8,
+        "wheel": 86.4,
+        "spokes": 39.6,
+        "chainring": 25.0
+      },
+      "before": {
+        "frame": 1621.1,
+        "wheel": 2933.8,
+        "spokes": 990.0,
+        "chainring": 213.8
+      },
+      "ratio": {
+        "frame": 0.0504,
+        "wheel": 0.0295,
+        "spokes": 0.04,
+        "chainring": 0.1168
+      }
+    },
+    "16_length": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "frame": 2,
+        "wheel": 2,
+        "spokes": 2,
+        "chainring": 2
+      },
+      "zero": [],
+      "length": {
+        "frame": 81.8,
+        "wheel": 86.4,
+        "spokes": 39.6,
+        "chainring": 25.0
+      },
+      "before": {
+        "frame": 1621.1,
+        "wheel": 2933.8,
+        "spokes": 990.0,
+        "chainring": 213.8
+      },
+      "ratio": {
+        "frame": 0.0504,
+        "wheel": 0.0295,
+        "spokes": 0.04,
+        "chainring": 0.1168
+      }
+    },
+    "16_interior": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "frame": 2,
+        "wheel": 2,
+        "spokes": 2,
+        "chainring": 2
+      },
+      "zero": [],
+      "length": {
+        "frame": 81.8,
+        "wheel": 86.4,
+        "spokes": 39.6,
+        "chainring": 25.0
+      },
+      "before": {
+        "frame": 1621.1,
+        "wheel": 2933.8,
+        "spokes": 990.0,
+        "chainring": 213.8
+      },
+      "ratio": {
+        "frame": 0.0504,
+        "wheel": 0.0295,
+        "spokes": 0.04,
+        "chainring": 0.1168
+      }
+    },
+    "32_table": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "frame": 4,
+        "wheel": 4,
+        "spokes": 4,
+        "chainring": 4
+      },
+      "zero": [],
+      "length": {
+        "frame": 81.8,
+        "wheel": 86.4,
+        "spokes": 39.6,
+        "chainring": 25.0
+      },
+      "before": {
+        "frame": 1621.1,
+        "wheel": 2933.8,
+        "spokes": 990.0,
+        "chainring": 213.8
+      },
+      "ratio": {
+        "frame": 0.0504,
+        "wheel": 0.0295,
+        "spokes": 0.04,
+        "chainring": 0.1168
+      }
+    },
+    "32_length": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "frame": 4,
+        "wheel": 4,
+        "spokes": 4,
+        "chainring": 4
+      },
+      "zero": [],
+      "length": {
+        "frame": 81.8,
+        "wheel": 86.4,
+        "spokes": 39.6,
+        "chainring": 25.0
+      },
+      "before": {
+        "frame": 1621.1,
+        "wheel": 2933.8,
+        "spokes": 990.0,
+        "chainring": 213.8
+      },
+      "ratio": {
+        "frame": 0.0504,
+        "wheel": 0.0295,
+        "spokes": 0.04,
+        "chainring": 0.1168
+      }
+    },
+    "32_interior": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "frame": 4,
+        "wheel": 4,
+        "spokes": 4,
+        "chainring": 4
+      },
+      "zero": [],
+      "length": {
+        "frame": 81.8,
+        "wheel": 86.4,
+        "spokes": 39.6,
+        "chainring": 25.0
+      },
+      "before": {
+        "frame": 1621.1,
+        "wheel": 2933.8,
+        "spokes": 990.0,
+        "chainring": 213.8
+      },
+      "ratio": {
+        "frame": 0.0504,
+        "wheel": 0.0295,
+        "spokes": 0.04,
+        "chainring": 0.1168
+      }
+    }
+  }
+}

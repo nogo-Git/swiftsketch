@@ -1,0 +1,132 @@
+{
+  "sample": "flower_5",
+  "class": "flower",
+  "allocation": {
+    "16_table": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "petal": 4,
+        "center": 4
+      },
+      "zero": [],
+      "length": {
+        "petal": 581.7,
+        "center": 452.5
+      },
+      "before": {
+        "petal": 1109.7,
+        "center": 453.5
+      },
+      "ratio": {
+        "petal": 0.5242,
+        "center": 0.9978
+      }
+    },
+    "16_length": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "petal": 4,
+        "center": 4
+      },
+      "zero": [],
+      "length": {
+        "petal": 581.7,
+        "center": 452.5
+      },
+      "before": {
+        "petal": 1109.7,
+        "center": 453.5
+      },
+      "ratio": {
+        "petal": 0.5242,
+        "center": 0.9978
+      }
+    },
+    "16_interior": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "petal": 4,
+        "center": 4
+      },
+      "zero": [],
+      "length": {
+        "petal": 581.7,
+        "center": 452.5
+      },
+      "before": {
+        "petal": 1109.7,
+        "center": 453.5
+      },
+      "ratio": {
+        "petal": 0.5242,
+        "center": 0.9978
+      }
+    },
+    "32_table": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "petal": 8,
+        "center": 8
+      },
+      "zero": [],
+      "length": {
+        "petal": 581.7,
+        "center": 452.5
+      },
+      "before": {
+        "petal": 1109.7,
+        "center": 453.5
+      },
+      "ratio": {
+        "petal": 0.5242,
+        "center": 0.9978
+      }
+    },
+    "32_length": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "petal": 8,
+        "center": 8
+      },
+      "zero": [],
+      "length": {
+        "petal": 581.7,
+        "center": 452.5
+      },
+      "before": {
+        "petal": 1109.7,
+        "center": 453.5
+      },
+      "ratio": {
+        "petal": 0.5242,
+        "center": 0.9978
+      }
+    },
+    "32_interior": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "petal": 8,
+        "center": 8
+      },
+      "zero": [],
+      "length": {
+        "petal": 581.7,
+        "center": 452.5
+      },
+      "before": {
+        "petal": 1109.7,
+        "center": 453.5
+      },
+      "ratio": {
+        "petal": 0.5242,
+        "center": 0.9978
+      }
+    }
+  }
+}

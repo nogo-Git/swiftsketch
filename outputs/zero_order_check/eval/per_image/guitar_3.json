@@ -1,0 +1,204 @@
+{
+  "sample": "guitar_3",
+  "class": "guitar",
+  "allocation": {
+    "16_table": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "neck": 2,
+        "strings": 2,
+        "sound_hole": 1,
+        "bridge": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 176.0,
+        "neck": 74.0,
+        "strings": 170.2,
+        "sound_hole": 307.0,
+        "bridge": 132.1
+      },
+      "before": {
+        "body": 873.7,
+        "neck": 363.3,
+        "strings": 464.2,
+        "sound_hole": 309.0,
+        "bridge": 133.1
+      },
+      "ratio": {
+        "body": 0.2014,
+        "neck": 0.2036,
+        "strings": 0.3667,
+        "sound_hole": 0.9935,
+        "bridge": 0.9925
+      }
+    },
+    "16_length": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "neck": 2,
+        "strings": 2,
+        "sound_hole": 1,
+        "bridge": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 176.0,
+        "neck": 74.0,
+        "strings": 170.2,
+        "sound_hole": 307.0,
+        "bridge": 132.1
+      },
+      "before": {
+        "body": 873.7,
+        "neck": 363.3,
+        "strings": 464.2,
+        "sound_hole": 309.0,
+        "bridge": 133.1
+      },
+      "ratio": {
+        "body": 0.2014,
+        "neck": 0.2036,
+        "strings": 0.3667,
+        "sound_hole": 0.9935,
+        "bridge": 0.9925
+      }
+    },
+    "16_interior": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "neck": 2,
+        "strings": 2,
+        "sound_hole": 1,
+        "bridge": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 176.0,
+        "neck": 74.0,
+        "strings": 170.2,
+        "sound_hole": 307.0,
+        "bridge": 132.1
+      },
+      "before": {
+        "body": 873.7,
+        "neck": 363.3,
+        "strings": 464.2,
+        "sound_hole": 309.0,
+        "bridge": 133.1
+      },
+      "ratio": {
+        "body": 0.2014,
+        "neck": 0.2036,
+        "strings": 0.3667,
+        "sound_hole": 0.9935,
+        "bridge": 0.9925
+      }
+    },
+    "32_table": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "neck": 3,
+        "strings": 3,
+        "sound_hole": 3,
+        "bridge": 3
+      },
+      "zero": [],
+      "length": {
+        "body": 176.0,
+        "neck": 74.0,
+        "strings": 170.2,
+        "sound_hole": 307.0,
+        "bridge": 132.1
+      },
+      "before": {
+        "body": 873.7,
+        "neck": 363.3,
+        "strings": 464.2,
+        "sound_hole": 309.0,
+        "bridge": 133.1
+      },
+      "ratio": {
+        "body": 0.2014,
+        "neck": 0.2036,
+        "strings": 0.3667,
+        "sound_hole": 0.9935,
+        "bridge": 0.9925
+      }
+    },
+    "32_length": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "neck": 3,
+        "strings": 3,
+        "sound_hole": 3,
+        "bridge": 3
+      },
+      "zero": [],
+      "length": {
+        "body": 176.0,
+        "neck": 74.0,
+        "strings": 170.2,
+        "sound_hole": 307.0,
+        "bridge": 132.1
+      },
+      "before": {
+        "body": 873.7,
+        "neck": 363.3,
+        "strings": 464.2,
+        "sound_hole": 309.0,
+        "bridge": 133.1
+      },
+      "ratio": {
+        "body": 0.2014,
+        "neck": 0.2036,
+        "strings": 0.3667,
+        "sound_hole": 0.9935,
+        "bridge": 0.9925
+      }
+    },
+    "32_interior": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "neck": 3,
+        "strings": 3,
+        "sound_hole": 3,
+        "bridge": 3
+      },
+      "zero": [],
+      "length": {
+        "body": 176.0,
+        "neck": 74.0,
+        "strings": 170.2,
+        "sound_hole": 307.0,
+        "bridge": 132.1
+      },
+      "before": {
+        "body": 873.7,
+        "neck": 363.3,
+        "strings": 464.2,
+        "sound_hole": 309.0,
+        "bridge": 133.1
+      },
+      "ratio": {
+        "body": 0.2014,
+        "neck": 0.2036,
+        "strings": 0.3667,
+        "sound_hole": 0.9935,
+        "bridge": 0.9925
+      }
+    }
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "sample": "cat_1029",
+  "class": "cat",
+  "allocation": {
+    "16_table": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "head": 1,
+        "ears": 1,
+        "eyes": 1,
+        "nose": 1,
+        "mouth": 1,
+        "legs": 1,
+        "paws": 1,
+        "tail": 1
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    },
+    "16_length": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "head": 1,
+        "ears": 1,
+        "eyes": 1,
+        "nose": 1,
+        "mouth": 1,
+        "legs": 1,
+        "paws": 1,
+        "tail": 1
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    },
+    "16_interior": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "head": 1,
+        "ears": 1,
+        "eyes": 1,
+        "nose": 1,
+        "mouth": 1,
+        "legs": 1,
+        "paws": 1,
+        "tail": 1
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    },
+    "24_table": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 12,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 1,
+        "legs": 1,
+        "paws": 1,
+        "tail": 1
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    },
+    "24_length": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 12,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 1,
+        "legs": 1,
+        "paws": 1,
+        "tail": 1
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    },
+    "24_interior": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 12,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 1,
+        "legs": 1,
+        "paws": 1,
+        "tail": 1
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    },
+    "32_table": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 2,
+        "legs": 2,
+        "paws": 2,
+        "tail": 2
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    },
+    "32_length": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 2,
+        "legs": 2,
+        "paws": 2,
+        "tail": 2
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    },
+    "32_interior": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 2,
+        "legs": 2,
+        "paws": 2,
+        "tail": 2
+      },
+      "zero": [],
+      "length": {
+        "head": 244.8,
+        "ears": 107.5,
+        "eyes": 102.4,
+        "nose": 41.4,
+        "mouth": 78.8,
+        "legs": 280.8,
+        "paws": 165.2,
+        "tail": 32.2
+      },
+      "before": {
+        "head": 642.3,
+        "ears": 301.2,
+        "eyes": 104.4,
+        "nose": 42.4,
+        "mouth": 79.8,
+        "legs": 524.3,
+        "paws": 350.9,
+        "tail": 440.8
+      },
+      "ratio": {
+        "head": 0.3812,
+        "ears": 0.3568,
+        "eyes": 0.9808,
+        "nose": 0.9764,
+        "mouth": 0.9875,
+        "legs": 0.5355,
+        "paws": 0.4707,
+        "tail": 0.0731
+      }
+    }
+  }
+}

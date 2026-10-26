@@ -1,0 +1,276 @@
+{
+  "sample": "fish_5",
+  "class": "fish",
+  "allocation": {
+    "16_table": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "body": 1,
+        "head": 1,
+        "tail_fin": 1,
+        "dorsal_fin": 1,
+        "pectoral_fins": 1,
+        "pelvic_fins": 1,
+        "eyes": 1,
+        "mouth": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 610.2,
+        "head": 177.1,
+        "tail_fin": 55.0,
+        "dorsal_fin": 412.5,
+        "pectoral_fins": 348.2,
+        "pelvic_fins": 261.6,
+        "eyes": 77.2,
+        "mouth": 192.3
+      },
+      "before": {
+        "body": 845.8,
+        "head": 423.8,
+        "tail_fin": 520.0,
+        "dorsal_fin": 1407.0,
+        "pectoral_fins": 1303.9,
+        "pelvic_fins": 1711.6,
+        "eyes": 78.2,
+        "mouth": 325.8
+      },
+      "ratio": {
+        "body": 0.7214,
+        "head": 0.4178,
+        "tail_fin": 0.1057,
+        "dorsal_fin": 0.2932,
+        "pectoral_fins": 0.2671,
+        "pelvic_fins": 0.1528,
+        "eyes": 0.9872,
+        "mouth": 0.5903
+      }
+    },
+    "16_length": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "body": 1,
+        "head": 1,
+        "tail_fin": 1,
+        "dorsal_fin": 1,
+        "pectoral_fins": 1,
+        "pelvic_fins": 1,
+        "eyes": 1,
+        "mouth": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 610.2,
+        "head": 177.1,
+        "tail_fin": 55.0,
+        "dorsal_fin": 412.5,
+        "pectoral_fins": 348.2,
+        "pelvic_fins": 261.6,
+        "eyes": 77.2,
+        "mouth": 192.3
+      },
+      "before": {
+        "body": 845.8,
+        "head": 423.8,
+        "tail_fin": 520.0,
+        "dorsal_fin": 1407.0,
+        "pectoral_fins": 1303.9,
+        "pelvic_fins": 1711.6,
+        "eyes": 78.2,
+        "mouth": 325.8
+      },
+      "ratio": {
+        "body": 0.7214,
+        "head": 0.4178,
+        "tail_fin": 0.1057,
+        "dorsal_fin": 0.2932,
+        "pectoral_fins": 0.2671,
+        "pelvic_fins": 0.1528,
+        "eyes": 0.9872,
+        "mouth": 0.5903
+      }
+    },
+    "16_interior": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "body": 1,
+        "head": 1,
+        "tail_fin": 1,
+        "dorsal_fin": 1,
+        "pectoral_fins": 1,
+        "pelvic_fins": 1,
+        "eyes": 1,
+        "mouth": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 610.2,
+        "head": 177.1,
+        "tail_fin": 55.0,
+        "dorsal_fin": 412.5,
+        "pectoral_fins": 348.2,
+        "pelvic_fins": 261.6,
+        "eyes": 77.2,
+        "mouth": 192.3
+      },
+      "before": {
+        "body": 845.8,
+        "head": 423.8,
+        "tail_fin": 520.0,
+        "dorsal_fin": 1407.0,
+        "pectoral_fins": 1303.9,
+        "pelvic_fins": 1711.6,
+        "eyes": 78.2,
+        "mouth": 325.8
+      },
+      "ratio": {
+        "body": 0.7214,
+        "head": 0.4178,
+        "tail_fin": 0.1057,
+        "dorsal_fin": 0.2932,
+        "pectoral_fins": 0.2671,
+        "pelvic_fins": 0.1528,
+        "eyes": 0.9872,
+        "mouth": 0.5903
+      }
+    },
+    "32_table": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "body": 2,
+        "head": 2,
+        "tail_fin": 2,
+        "dorsal_fin": 2,
+        "pectoral_fins": 2,
+        "pelvic_fins": 2,
+        "eyes": 2,
+        "mouth": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 610.2,
+        "head": 177.1,
+        "tail_fin": 55.0,
+        "dorsal_fin": 412.5,
+        "pectoral_fins": 348.2,
+        "pelvic_fins": 261.6,
+        "eyes": 77.2,
+        "mouth": 192.3
+      },
+      "before": {
+        "body": 845.8,
+        "head": 423.8,
+        "tail_fin": 520.0,
+        "dorsal_fin": 1407.0,
+        "pectoral_fins": 1303.9,
+        "pelvic_fins": 1711.6,
+        "eyes": 78.2,
+        "mouth": 325.8
+      },
+      "ratio": {
+        "body": 0.7214,
+        "head": 0.4178,
+        "tail_fin": 0.1057,
+        "dorsal_fin": 0.2932,
+        "pectoral_fins": 0.2671,
+        "pelvic_fins": 0.1528,
+        "eyes": 0.9872,
+        "mouth": 0.5903
+      }
+    },
+    "32_length": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "body": 2,
+        "head": 2,
+        "tail_fin": 2,
+        "dorsal_fin": 2,
+        "pectoral_fins": 2,
+        "pelvic_fins": 2,
+        "eyes": 2,
+        "mouth": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 610.2,
+        "head": 177.1,
+        "tail_fin": 55.0,
+        "dorsal_fin": 412.5,
+        "pectoral_fins": 348.2,
+        "pelvic_fins": 261.6,
+        "eyes": 77.2,
+        "mouth": 192.3
+      },
+      "before": {
+        "body": 845.8,
+        "head": 423.8,
+        "tail_fin": 520.0,
+        "dorsal_fin": 1407.0,
+        "pectoral_fins": 1303.9,
+        "pelvic_fins": 1711.6,
+        "eyes": 78.2,
+        "mouth": 325.8
+      },
+      "ratio": {
+        "body": 0.7214,
+        "head": 0.4178,
+        "tail_fin": 0.1057,
+        "dorsal_fin": 0.2932,
+        "pectoral_fins": 0.2671,
+        "pelvic_fins": 0.1528,
+        "eyes": 0.9872,
+        "mouth": 0.5903
+      }
+    },
+    "32_interior": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "body": 2,
+        "head": 2,
+        "tail_fin": 2,
+        "dorsal_fin": 2,
+        "pectoral_fins": 2,
+        "pelvic_fins": 2,
+        "eyes": 2,
+        "mouth": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 610.2,
+        "head": 177.1,
+        "tail_fin": 55.0,
+        "dorsal_fin": 412.5,
+        "pectoral_fins": 348.2,
+        "pelvic_fins": 261.6,
+        "eyes": 77.2,
+        "mouth": 192.3
+      },
+      "before": {
+        "body": 845.8,
+        "head": 423.8,
+        "tail_fin": 520.0,
+        "dorsal_fin": 1407.0,
+        "pectoral_fins": 1303.9,
+        "pelvic_fins": 1711.6,
+        "eyes": 78.2,
+        "mouth": 325.8
+      },
+      "ratio": {
+        "body": 0.7214,
+        "head": 0.4178,
+        "tail_fin": 0.1057,
+        "dorsal_fin": 0.2932,
+        "pectoral_fins": 0.2671,
+        "pelvic_fins": 0.1528,
+        "eyes": 0.9872,
+        "mouth": 0.5903
+      }
+    }
+  }
+}

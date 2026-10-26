@@ -1,0 +1,317 @@
+{
+  "sample": "dog_1010",
+  "class": "dog",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/dog/dog_1010.npz",
+  "cache_hash": "0674962901ea780ca2d33b78aac32f9f20434d098ce11796188f94cd1a2dbd62",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.537109375,
+    "original_center_y": 0.5322265625,
+    "scale_w": 0.8014705882352942,
+    "scale_h": 0.8050314465408805
+  },
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "dog head",
+      "sam3_score": 0.79296875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.295979,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "dog ears",
+      "sam3_score": 0.9140625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.115016,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "dog eyes",
+      "sam3_score": 0.8203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.006617,
+      "rejected": []
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "dog nose",
+      "sam3_score": 0.91015625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.013133,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "dog mouth",
+      "sam3_score": 0.5625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.01206,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "dog body",
+      "sam3_score": 0.83203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.554483,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.83203125,
+          "area": 47944,
+          "area_ratio": 0.970153
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "dog legs",
+      "sam3_score": 0.6328125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.12044,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "dog tail",
+      "sam3_score": 0.4375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.007386,
+      "rejected": []
+    },
+    {
+      "element_id": "paws",
+      "noun_phrase": "dog paws",
+      "sam3_score": 0.51953125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.019284,
+      "rejected": []
+    },
+    {
+      "element_id": "tongue",
+      "noun_phrase": "dog tongue",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fur",
+      "noun_phrase": "dog fur",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "collar",
+      "noun_phrase": "dog collar",
+      "sam3_score": 0.90625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.03181,
+      "rejected": []
+    },
+    {
+      "element_id": "whiskers",
+      "noun_phrase": "dog whiskers",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "teeth",
+      "noun_phrase": "dog teeth",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fur_markings",
+      "noun_phrase": "dog fur markings",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "allocation": {
+    "16": {
+      "segmented": false,
+      "duplicates_removed": [],
+      "retained": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "body",
+        "legs",
+        "tail",
+        "paws"
+      ],
+      "after_outline_4px": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "body",
+        "legs",
+        "tail",
+        "paws"
+      ],
+      "K": 9,
+      "n_strokes": {
+        "head": 1,
+        "ears": 1,
+        "eyes": 1,
+        "nose": 1,
+        "mouth": 1,
+        "body": 1,
+        "legs": 1,
+        "tail": 1,
+        "paws": 0
+      },
+      "zero_in_K": [
+        "paws"
+      ],
+      "outline_strokes": 8
+    },
+    "24": {
+      "segmented": false,
+      "duplicates_removed": [],
+      "retained": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "body",
+        "legs",
+        "tail",
+        "paws"
+      ],
+      "after_outline_4px": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "body",
+        "legs",
+        "tail",
+        "paws"
+      ],
+      "K": 9,
+      "n_strokes": {
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 1,
+        "mouth": 1,
+        "body": 1,
+        "legs": 1,
+        "tail": 1,
+        "paws": 1
+      },
+      "zero_in_K": [],
+      "outline_strokes": 12
+    },
+    "32": {
+      "segmented": false,
+      "duplicates_removed": [],
+      "retained": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "body",
+        "legs",
+        "tail",
+        "paws"
+      ],
+      "after_outline_4px": [
+        "head",
+        "ears",
+        "eyes",
+        "nose",
+        "mouth",
+        "body",
+        "legs",
+        "tail",
+        "paws"
+      ],
+      "K": 9,
+      "n_strokes": {
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 2,
+        "body": 2,
+        "legs": 2,
+        "tail": 1,
+        "paws": 1
+      },
+      "zero_in_K": [],
+      "outline_strokes": 16
+    }
+  },
+  "gpu": {
+    "host": "npalgpu09",
+    "uuid": "GPU-e22c0683-1d54-509c-509a-d5c5eb7a8bc5",
+    "model": "A5000"
+  },
+  "seconds": 47.9
+}

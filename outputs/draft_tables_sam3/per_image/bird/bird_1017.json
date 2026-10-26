@@ -1,0 +1,405 @@
+{
+  "sample": "bird_1017",
+  "class": "bird",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/bird/bird_1017.npz",
+  "cache_hash": "8cb9e5d484be83495e16e4ad944cd197ebdef665a91760acfca9b52aeec4ee37",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "bird head",
+      "sam3_score": 0.6953125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.132304,
+      "rejected": []
+    },
+    {
+      "element_id": "beak",
+      "noun_phrase": "bird beak",
+      "sam3_score": 0.91015625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.019924,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "bird eyes",
+      "sam3_score": 0.8203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.006022,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "bird body",
+      "sam3_score": 0.75,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 2,
+      "area_ratio": 0.589814,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.75,
+          "area": 43134,
+          "area_ratio": 0.965615
+        }
+      ]
+    },
+    {
+      "element_id": "wings",
+      "noun_phrase": "bird wings",
+      "sam3_score": 0.82421875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.213029,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "bird tail",
+      "sam3_score": 0.671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.01726,
+      "rejected": []
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "bird legs",
+      "sam3_score": 0.8984375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.063779,
+      "rejected": []
+    },
+    {
+      "element_id": "feet",
+      "noun_phrase": "bird feet",
+      "sam3_score": 0.89453125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.044303,
+      "rejected": []
+    },
+    {
+      "element_id": "feathers",
+      "noun_phrase": "bird feathers",
+      "sam3_score": 0.423828125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.213342,
+      "rejected": []
+    },
+    {
+      "element_id": "branch",
+      "noun_phrase": "branch",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "crest",
+      "noun_phrase": "bird crest",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "wing_feathers",
+      "noun_phrase": "bird wing feathers",
+      "sam3_score": 0.796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.21238,
+      "rejected": []
+    },
+    {
+      "element_id": "tail_feathers",
+      "noun_phrase": "bird tail feathers",
+      "sam3_score": 0.388671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.01717,
+      "rejected": []
+    },
+    {
+      "element_id": "flying_pose",
+      "noun_phrase": "bird flying pose",
+      "sam3_score": 0.80859375,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.80859375,
+          "area": 43697,
+          "area_ratio": 0.978218
+        }
+      ]
+    },
+    {
+      "element_id": "standing_pose",
+      "noun_phrase": "bird standing pose",
+      "sam3_score": 0.8125,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.8125,
+          "area": 43615,
+          "area_ratio": 0.976382
+        }
+      ]
+    }
+  ],
+  "allocation": {
+    "16": {
+      "segmented": false,
+      "duplicates_removed": [
+        {
+          "removed": "wing_feathers",
+          "kept": "wings",
+          "iou": 0.996533,
+          "removed_score": 0.796875,
+          "kept_score": 0.82421875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        },
+        {
+          "removed": "feathers",
+          "kept": "wings",
+          "iou": 0.991218,
+          "removed_score": 0.423828125,
+          "kept_score": 0.82421875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        },
+        {
+          "removed": "tail_feathers",
+          "kept": "tail",
+          "iou": 0.994812,
+          "removed_score": 0.388671875,
+          "kept_score": 0.671875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        }
+      ],
+      "retained": [
+        "head",
+        "beak",
+        "eyes",
+        "body",
+        "wings",
+        "tail",
+        "legs",
+        "feet"
+      ],
+      "after_outline_4px": [
+        "head",
+        "beak",
+        "eyes",
+        "body",
+        "wings",
+        "tail",
+        "legs"
+      ],
+      "K": 7,
+      "n_strokes": {
+        "head": 2,
+        "beak": 1,
+        "eyes": 1,
+        "body": 1,
+        "wings": 1,
+        "tail": 1,
+        "legs": 1,
+        "feet": 0
+      },
+      "zero_in_K": [],
+      "outline_strokes": 8
+    },
+    "24": {
+      "segmented": false,
+      "duplicates_removed": [
+        {
+          "removed": "wing_feathers",
+          "kept": "wings",
+          "iou": 0.996533,
+          "removed_score": 0.796875,
+          "kept_score": 0.82421875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        },
+        {
+          "removed": "feathers",
+          "kept": "wings",
+          "iou": 0.991218,
+          "removed_score": 0.423828125,
+          "kept_score": 0.82421875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        },
+        {
+          "removed": "tail_feathers",
+          "kept": "tail",
+          "iou": 0.994812,
+          "removed_score": 0.388671875,
+          "kept_score": 0.671875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        }
+      ],
+      "retained": [
+        "head",
+        "beak",
+        "eyes",
+        "body",
+        "wings",
+        "tail",
+        "legs",
+        "feet"
+      ],
+      "after_outline_4px": [
+        "head",
+        "beak",
+        "eyes",
+        "body",
+        "wings",
+        "tail",
+        "legs"
+      ],
+      "K": 7,
+      "n_strokes": {
+        "head": 2,
+        "beak": 2,
+        "eyes": 2,
+        "body": 2,
+        "wings": 2,
+        "tail": 1,
+        "legs": 1,
+        "feet": 0
+      },
+      "zero_in_K": [],
+      "outline_strokes": 12
+    },
+    "32": {
+      "segmented": false,
+      "duplicates_removed": [
+        {
+          "removed": "wing_feathers",
+          "kept": "wings",
+          "iou": 0.996533,
+          "removed_score": 0.796875,
+          "kept_score": 0.82421875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        },
+        {
+          "removed": "feathers",
+          "kept": "wings",
+          "iou": 0.991218,
+          "removed_score": 0.423828125,
+          "kept_score": 0.82421875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        },
+        {
+          "removed": "tail_feathers",
+          "kept": "tail",
+          "iou": 0.994812,
+          "removed_score": 0.388671875,
+          "kept_score": 0.671875,
+          "kept_weight": 1.0,
+          "removed_weight": 1.0,
+          "applied_weight": 1.0
+        }
+      ],
+      "retained": [
+        "head",
+        "beak",
+        "eyes",
+        "body",
+        "wings",
+        "tail",
+        "legs",
+        "feet"
+      ],
+      "after_outline_4px": [
+        "head",
+        "beak",
+        "eyes",
+        "body",
+        "wings",
+        "tail",
+        "legs"
+      ],
+      "K": 7,
+      "n_strokes": {
+        "head": 3,
+        "beak": 3,
+        "eyes": 2,
+        "body": 2,
+        "wings": 2,
+        "tail": 2,
+        "legs": 2,
+        "feet": 0
+      },
+      "zero_in_K": [],
+      "outline_strokes": 16
+    }
+  },
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-83066028-775f-4110-fdfe-c205d9b6b955",
+    "model": "A6000"
+  },
+  "seconds": 72.6
+}

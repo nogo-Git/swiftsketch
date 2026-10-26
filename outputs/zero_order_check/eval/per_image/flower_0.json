@@ -1,0 +1,132 @@
+{
+  "sample": "flower_0",
+  "class": "flower",
+  "allocation": {
+    "16_table": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "stem": 4,
+        "center": 4
+      },
+      "zero": [],
+      "length": {
+        "stem": 25.0,
+        "center": 342.1
+      },
+      "before": {
+        "stem": 162.3,
+        "center": 343.1
+      },
+      "ratio": {
+        "stem": 0.1539,
+        "center": 0.9971
+      }
+    },
+    "16_length": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "stem": 4,
+        "center": 4
+      },
+      "zero": [],
+      "length": {
+        "stem": 25.0,
+        "center": 342.1
+      },
+      "before": {
+        "stem": 162.3,
+        "center": 343.1
+      },
+      "ratio": {
+        "stem": 0.1539,
+        "center": 0.9971
+      }
+    },
+    "16_interior": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 8,
+        "stem": 4,
+        "center": 4
+      },
+      "zero": [],
+      "length": {
+        "stem": 25.0,
+        "center": 342.1
+      },
+      "before": {
+        "stem": 162.3,
+        "center": 343.1
+      },
+      "ratio": {
+        "stem": 0.1539,
+        "center": 0.9971
+      }
+    },
+    "32_table": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "stem": 8,
+        "center": 8
+      },
+      "zero": [],
+      "length": {
+        "stem": 25.0,
+        "center": 342.1
+      },
+      "before": {
+        "stem": 162.3,
+        "center": 343.1
+      },
+      "ratio": {
+        "stem": 0.1539,
+        "center": 0.9971
+      }
+    },
+    "32_length": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "stem": 8,
+        "center": 8
+      },
+      "zero": [],
+      "length": {
+        "stem": 25.0,
+        "center": 342.1
+      },
+      "before": {
+        "stem": 162.3,
+        "center": 343.1
+      },
+      "ratio": {
+        "stem": 0.1539,
+        "center": 0.9971
+      }
+    },
+    "32_interior": {
+      "K": 2,
+      "n_strokes": {
+        "outline": 16,
+        "stem": 8,
+        "center": 8
+      },
+      "zero": [],
+      "length": {
+        "stem": 25.0,
+        "center": 342.1
+      },
+      "before": {
+        "stem": 162.3,
+        "center": 343.1
+      },
+      "ratio": {
+        "stem": 0.1539,
+        "center": 0.9971
+      }
+    }
+  }
+}

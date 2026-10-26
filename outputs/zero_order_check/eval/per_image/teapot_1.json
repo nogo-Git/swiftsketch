@@ -1,0 +1,204 @@
+{
+  "sample": "teapot_1",
+  "class": "teapot",
+  "allocation": {
+    "16_table": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "spout": 2,
+        "handle": 2,
+        "lid": 1,
+        "lid_knob": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 414.2,
+        "spout": 85.8,
+        "handle": 28.4,
+        "lid": 131.7,
+        "lid_knob": 19.4
+      },
+      "before": {
+        "body": 874.3,
+        "spout": 387.3,
+        "handle": 690.5,
+        "lid": 413.2,
+        "lid_knob": 128.5
+      },
+      "ratio": {
+        "body": 0.4737,
+        "spout": 0.2216,
+        "handle": 0.0411,
+        "lid": 0.3188,
+        "lid_knob": 0.1511
+      }
+    },
+    "16_length": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "spout": 2,
+        "handle": 2,
+        "lid": 1,
+        "lid_knob": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 414.2,
+        "spout": 85.8,
+        "handle": 28.4,
+        "lid": 131.7,
+        "lid_knob": 19.4
+      },
+      "before": {
+        "body": 874.3,
+        "spout": 387.3,
+        "handle": 690.5,
+        "lid": 413.2,
+        "lid_knob": 128.5
+      },
+      "ratio": {
+        "body": 0.4737,
+        "spout": 0.2216,
+        "handle": 0.0411,
+        "lid": 0.3188,
+        "lid_knob": 0.1511
+      }
+    },
+    "16_interior": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "spout": 2,
+        "handle": 2,
+        "lid": 1,
+        "lid_knob": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 414.2,
+        "spout": 85.8,
+        "handle": 28.4,
+        "lid": 131.7,
+        "lid_knob": 19.4
+      },
+      "before": {
+        "body": 874.3,
+        "spout": 387.3,
+        "handle": 690.5,
+        "lid": 413.2,
+        "lid_knob": 128.5
+      },
+      "ratio": {
+        "body": 0.4737,
+        "spout": 0.2216,
+        "handle": 0.0411,
+        "lid": 0.3188,
+        "lid_knob": 0.1511
+      }
+    },
+    "32_table": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "spout": 3,
+        "handle": 3,
+        "lid": 3,
+        "lid_knob": 3
+      },
+      "zero": [],
+      "length": {
+        "body": 414.2,
+        "spout": 85.8,
+        "handle": 28.4,
+        "lid": 131.7,
+        "lid_knob": 19.4
+      },
+      "before": {
+        "body": 874.3,
+        "spout": 387.3,
+        "handle": 690.5,
+        "lid": 413.2,
+        "lid_knob": 128.5
+      },
+      "ratio": {
+        "body": 0.4737,
+        "spout": 0.2216,
+        "handle": 0.0411,
+        "lid": 0.3188,
+        "lid_knob": 0.1511
+      }
+    },
+    "32_length": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "spout": 3,
+        "handle": 3,
+        "lid": 3,
+        "lid_knob": 3
+      },
+      "zero": [],
+      "length": {
+        "body": 414.2,
+        "spout": 85.8,
+        "handle": 28.4,
+        "lid": 131.7,
+        "lid_knob": 19.4
+      },
+      "before": {
+        "body": 874.3,
+        "spout": 387.3,
+        "handle": 690.5,
+        "lid": 413.2,
+        "lid_knob": 128.5
+      },
+      "ratio": {
+        "body": 0.4737,
+        "spout": 0.2216,
+        "handle": 0.0411,
+        "lid": 0.3188,
+        "lid_knob": 0.1511
+      }
+    },
+    "32_interior": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "spout": 3,
+        "handle": 3,
+        "lid": 3,
+        "lid_knob": 3
+      },
+      "zero": [],
+      "length": {
+        "body": 414.2,
+        "spout": 85.8,
+        "handle": 28.4,
+        "lid": 131.7,
+        "lid_knob": 19.4
+      },
+      "before": {
+        "body": 874.3,
+        "spout": 387.3,
+        "handle": 690.5,
+        "lid": 413.2,
+        "lid_knob": 128.5
+      },
+      "ratio": {
+        "body": 0.4737,
+        "spout": 0.2216,
+        "handle": 0.0411,
+        "lid": 0.3188,
+        "lid_knob": 0.1511
+      }
+    }
+  }
+}

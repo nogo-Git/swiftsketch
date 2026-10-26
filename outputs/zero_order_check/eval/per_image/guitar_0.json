@@ -1,0 +1,180 @@
+{
+  "sample": "guitar_0",
+  "class": "guitar",
+  "allocation": {
+    "16_table": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "neck": 2,
+        "fretboard": 2,
+        "bridge": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 156.1,
+        "neck": 116.6,
+        "fretboard": 238.5,
+        "bridge": 159.8
+      },
+      "before": {
+        "body": 999.6,
+        "neck": 737.6,
+        "fretboard": 403.0,
+        "bridge": 160.8
+      },
+      "ratio": {
+        "body": 0.1561,
+        "neck": 0.1581,
+        "fretboard": 0.5917,
+        "bridge": 0.9938
+      }
+    },
+    "16_length": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "neck": 2,
+        "fretboard": 2,
+        "bridge": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 156.1,
+        "neck": 116.6,
+        "fretboard": 238.5,
+        "bridge": 159.8
+      },
+      "before": {
+        "body": 999.6,
+        "neck": 737.6,
+        "fretboard": 403.0,
+        "bridge": 160.8
+      },
+      "ratio": {
+        "body": 0.1561,
+        "neck": 0.1581,
+        "fretboard": 0.5917,
+        "bridge": 0.9938
+      }
+    },
+    "16_interior": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "neck": 2,
+        "fretboard": 2,
+        "bridge": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 156.1,
+        "neck": 116.6,
+        "fretboard": 238.5,
+        "bridge": 159.8
+      },
+      "before": {
+        "body": 999.6,
+        "neck": 737.6,
+        "fretboard": 403.0,
+        "bridge": 160.8
+      },
+      "ratio": {
+        "body": 0.1561,
+        "neck": 0.1581,
+        "fretboard": 0.5917,
+        "bridge": 0.9938
+      }
+    },
+    "32_table": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "neck": 4,
+        "fretboard": 4,
+        "bridge": 4
+      },
+      "zero": [],
+      "length": {
+        "body": 156.1,
+        "neck": 116.6,
+        "fretboard": 238.5,
+        "bridge": 159.8
+      },
+      "before": {
+        "body": 999.6,
+        "neck": 737.6,
+        "fretboard": 403.0,
+        "bridge": 160.8
+      },
+      "ratio": {
+        "body": 0.1561,
+        "neck": 0.1581,
+        "fretboard": 0.5917,
+        "bridge": 0.9938
+      }
+    },
+    "32_length": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "neck": 4,
+        "fretboard": 4,
+        "bridge": 4
+      },
+      "zero": [],
+      "length": {
+        "body": 156.1,
+        "neck": 116.6,
+        "fretboard": 238.5,
+        "bridge": 159.8
+      },
+      "before": {
+        "body": 999.6,
+        "neck": 737.6,
+        "fretboard": 403.0,
+        "bridge": 160.8
+      },
+      "ratio": {
+        "body": 0.1561,
+        "neck": 0.1581,
+        "fretboard": 0.5917,
+        "bridge": 0.9938
+      }
+    },
+    "32_interior": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "neck": 4,
+        "fretboard": 4,
+        "bridge": 4
+      },
+      "zero": [],
+      "length": {
+        "body": 156.1,
+        "neck": 116.6,
+        "fretboard": 238.5,
+        "bridge": 159.8
+      },
+      "before": {
+        "body": 999.6,
+        "neck": 737.6,
+        "fretboard": 403.0,
+        "bridge": 160.8
+      },
+      "ratio": {
+        "body": 0.1561,
+        "neck": 0.1581,
+        "fretboard": 0.5917,
+        "bridge": 0.9938
+      }
+    }
+  }
+}

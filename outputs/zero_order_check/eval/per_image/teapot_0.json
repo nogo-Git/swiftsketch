@@ -1,0 +1,228 @@
+{
+  "sample": "teapot_0",
+  "class": "teapot",
+  "allocation": {
+    "16_table": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "spout": 2,
+        "handle": 1,
+        "lid": 1,
+        "lid_knob": 1,
+        "spout_tip": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 408.6,
+        "spout": 74.7,
+        "handle": 68.9,
+        "lid": 137.9,
+        "lid_knob": 22.8,
+        "spout_tip": 19.3
+      },
+      "before": {
+        "body": 691.4,
+        "spout": 372.1,
+        "handle": 627.6,
+        "lid": 430.7,
+        "lid_knob": 156.4,
+        "spout_tip": 84.4
+      },
+      "ratio": {
+        "body": 0.591,
+        "spout": 0.2008,
+        "handle": 0.1099,
+        "lid": 0.3201,
+        "lid_knob": 0.146,
+        "spout_tip": 0.2288
+      }
+    },
+    "16_length": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "spout": 2,
+        "handle": 1,
+        "lid": 1,
+        "lid_knob": 1,
+        "spout_tip": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 408.6,
+        "spout": 74.7,
+        "handle": 68.9,
+        "lid": 137.9,
+        "lid_knob": 22.8,
+        "spout_tip": 19.3
+      },
+      "before": {
+        "body": 691.4,
+        "spout": 372.1,
+        "handle": 627.6,
+        "lid": 430.7,
+        "lid_knob": 156.4,
+        "spout_tip": 84.4
+      },
+      "ratio": {
+        "body": 0.591,
+        "spout": 0.2008,
+        "handle": 0.1099,
+        "lid": 0.3201,
+        "lid_knob": 0.146,
+        "spout_tip": 0.2288
+      }
+    },
+    "16_interior": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "spout": 2,
+        "handle": 1,
+        "lid": 1,
+        "lid_knob": 1,
+        "spout_tip": 1
+      },
+      "zero": [],
+      "length": {
+        "body": 408.6,
+        "spout": 74.7,
+        "handle": 68.9,
+        "lid": 137.9,
+        "lid_knob": 22.8,
+        "spout_tip": 19.3
+      },
+      "before": {
+        "body": 691.4,
+        "spout": 372.1,
+        "handle": 627.6,
+        "lid": 430.7,
+        "lid_knob": 156.4,
+        "spout_tip": 84.4
+      },
+      "ratio": {
+        "body": 0.591,
+        "spout": 0.2008,
+        "handle": 0.1099,
+        "lid": 0.3201,
+        "lid_knob": 0.146,
+        "spout_tip": 0.2288
+      }
+    },
+    "32_table": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 16,
+        "body": 3,
+        "spout": 3,
+        "handle": 3,
+        "lid": 3,
+        "lid_knob": 2,
+        "spout_tip": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 408.6,
+        "spout": 74.7,
+        "handle": 68.9,
+        "lid": 137.9,
+        "lid_knob": 22.8,
+        "spout_tip": 19.3
+      },
+      "before": {
+        "body": 691.4,
+        "spout": 372.1,
+        "handle": 627.6,
+        "lid": 430.7,
+        "lid_knob": 156.4,
+        "spout_tip": 84.4
+      },
+      "ratio": {
+        "body": 0.591,
+        "spout": 0.2008,
+        "handle": 0.1099,
+        "lid": 0.3201,
+        "lid_knob": 0.146,
+        "spout_tip": 0.2288
+      }
+    },
+    "32_length": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 16,
+        "body": 3,
+        "spout": 3,
+        "handle": 3,
+        "lid": 3,
+        "lid_knob": 2,
+        "spout_tip": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 408.6,
+        "spout": 74.7,
+        "handle": 68.9,
+        "lid": 137.9,
+        "lid_knob": 22.8,
+        "spout_tip": 19.3
+      },
+      "before": {
+        "body": 691.4,
+        "spout": 372.1,
+        "handle": 627.6,
+        "lid": 430.7,
+        "lid_knob": 156.4,
+        "spout_tip": 84.4
+      },
+      "ratio": {
+        "body": 0.591,
+        "spout": 0.2008,
+        "handle": 0.1099,
+        "lid": 0.3201,
+        "lid_knob": 0.146,
+        "spout_tip": 0.2288
+      }
+    },
+    "32_interior": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 16,
+        "body": 3,
+        "spout": 3,
+        "handle": 3,
+        "lid": 3,
+        "lid_knob": 2,
+        "spout_tip": 2
+      },
+      "zero": [],
+      "length": {
+        "body": 408.6,
+        "spout": 74.7,
+        "handle": 68.9,
+        "lid": 137.9,
+        "lid_knob": 22.8,
+        "spout_tip": 19.3
+      },
+      "before": {
+        "body": 691.4,
+        "spout": 372.1,
+        "handle": 627.6,
+        "lid": 430.7,
+        "lid_knob": 156.4,
+        "spout_tip": 84.4
+      },
+      "ratio": {
+        "body": 0.591,
+        "spout": 0.2008,
+        "handle": 0.1099,
+        "lid": 0.3201,
+        "lid_knob": 0.146,
+        "spout_tip": 0.2288
+      }
+    }
+  }
+}

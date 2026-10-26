@@ -1,0 +1,156 @@
+{
+  "sample": "house_7",
+  "class": "house",
+  "allocation": {
+    "16_table": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "roof": 3,
+        "door": 3,
+        "window": 2
+      },
+      "zero": [],
+      "length": {
+        "roof": 304.9,
+        "door": 146.0,
+        "window": 397.8
+      },
+      "before": {
+        "roof": 596.7,
+        "door": 147.0,
+        "window": 401.6
+      },
+      "ratio": {
+        "roof": 0.5109,
+        "door": 0.9932,
+        "window": 0.9905
+      }
+    },
+    "16_length": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "roof": 3,
+        "door": 3,
+        "window": 2
+      },
+      "zero": [],
+      "length": {
+        "roof": 304.9,
+        "door": 146.0,
+        "window": 397.8
+      },
+      "before": {
+        "roof": 596.7,
+        "door": 147.0,
+        "window": 401.6
+      },
+      "ratio": {
+        "roof": 0.5109,
+        "door": 0.9932,
+        "window": 0.9905
+      }
+    },
+    "16_interior": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "roof": 3,
+        "door": 3,
+        "window": 2
+      },
+      "zero": [],
+      "length": {
+        "roof": 304.9,
+        "door": 146.0,
+        "window": 397.8
+      },
+      "before": {
+        "roof": 596.7,
+        "door": 147.0,
+        "window": 401.6
+      },
+      "ratio": {
+        "roof": 0.5109,
+        "door": 0.9932,
+        "window": 0.9905
+      }
+    },
+    "32_table": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "roof": 6,
+        "door": 5,
+        "window": 5
+      },
+      "zero": [],
+      "length": {
+        "roof": 304.9,
+        "door": 146.0,
+        "window": 397.8
+      },
+      "before": {
+        "roof": 596.7,
+        "door": 147.0,
+        "window": 401.6
+      },
+      "ratio": {
+        "roof": 0.5109,
+        "door": 0.9932,
+        "window": 0.9905
+      }
+    },
+    "32_length": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "roof": 6,
+        "door": 5,
+        "window": 5
+      },
+      "zero": [],
+      "length": {
+        "roof": 304.9,
+        "door": 146.0,
+        "window": 397.8
+      },
+      "before": {
+        "roof": 596.7,
+        "door": 147.0,
+        "window": 401.6
+      },
+      "ratio": {
+        "roof": 0.5109,
+        "door": 0.9932,
+        "window": 0.9905
+      }
+    },
+    "32_interior": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "roof": 6,
+        "door": 5,
+        "window": 5
+      },
+      "zero": [],
+      "length": {
+        "roof": 304.9,
+        "door": 146.0,
+        "window": 397.8
+      },
+      "before": {
+        "roof": 596.7,
+        "door": 147.0,
+        "window": 401.6
+      },
+      "ratio": {
+        "roof": 0.5109,
+        "door": 0.9932,
+        "window": 0.9905
+      }
+    }
+  }
+}

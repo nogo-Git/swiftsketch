@@ -1,0 +1,156 @@
+{
+  "sample": "flower_7",
+  "class": "flower",
+  "allocation": {
+    "16_table": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "petal": 3,
+        "center": 3,
+        "leaf": 2
+      },
+      "zero": [],
+      "length": {
+        "petal": 237.8,
+        "center": 372.0,
+        "leaf": 22.1
+      },
+      "before": {
+        "petal": 602.2,
+        "center": 373.4,
+        "leaf": 654.3
+      },
+      "ratio": {
+        "petal": 0.3948,
+        "center": 0.9962,
+        "leaf": 0.0337
+      }
+    },
+    "16_length": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "petal": 3,
+        "center": 3,
+        "leaf": 2
+      },
+      "zero": [],
+      "length": {
+        "petal": 237.8,
+        "center": 372.0,
+        "leaf": 22.1
+      },
+      "before": {
+        "petal": 602.2,
+        "center": 373.4,
+        "leaf": 654.3
+      },
+      "ratio": {
+        "petal": 0.3948,
+        "center": 0.9962,
+        "leaf": 0.0337
+      }
+    },
+    "16_interior": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "petal": 3,
+        "center": 3,
+        "leaf": 2
+      },
+      "zero": [],
+      "length": {
+        "petal": 237.8,
+        "center": 372.0,
+        "leaf": 22.1
+      },
+      "before": {
+        "petal": 602.2,
+        "center": 373.4,
+        "leaf": 654.3
+      },
+      "ratio": {
+        "petal": 0.3948,
+        "center": 0.9962,
+        "leaf": 0.0337
+      }
+    },
+    "32_table": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "petal": 6,
+        "center": 5,
+        "leaf": 5
+      },
+      "zero": [],
+      "length": {
+        "petal": 237.8,
+        "center": 372.0,
+        "leaf": 22.1
+      },
+      "before": {
+        "petal": 602.2,
+        "center": 373.4,
+        "leaf": 654.3
+      },
+      "ratio": {
+        "petal": 0.3948,
+        "center": 0.9962,
+        "leaf": 0.0337
+      }
+    },
+    "32_length": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "petal": 6,
+        "center": 5,
+        "leaf": 5
+      },
+      "zero": [],
+      "length": {
+        "petal": 237.8,
+        "center": 372.0,
+        "leaf": 22.1
+      },
+      "before": {
+        "petal": 602.2,
+        "center": 373.4,
+        "leaf": 654.3
+      },
+      "ratio": {
+        "petal": 0.3948,
+        "center": 0.9962,
+        "leaf": 0.0337
+      }
+    },
+    "32_interior": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "petal": 6,
+        "center": 5,
+        "leaf": 5
+      },
+      "zero": [],
+      "length": {
+        "petal": 237.8,
+        "center": 372.0,
+        "leaf": 22.1
+      },
+      "before": {
+        "petal": 602.2,
+        "center": 373.4,
+        "leaf": 654.3
+      },
+      "ratio": {
+        "petal": 0.3948,
+        "center": 0.9962,
+        "leaf": 0.0337
+      }
+    }
+  }
+}

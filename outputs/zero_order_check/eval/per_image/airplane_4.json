@@ -1,0 +1,228 @@
+{
+  "sample": "airplane_4",
+  "class": "airplane",
+  "allocation": {
+    "16_table": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 8,
+        "fuselage": 2,
+        "wings": 2,
+        "engines": 1,
+        "cockpit": 1,
+        "windows": 1,
+        "nose": 1
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 195.3,
+        "wings": 184.5,
+        "engines": 71.3,
+        "cockpit": 103.6,
+        "windows": 124.6,
+        "nose": 337.8
+      },
+      "before": {
+        "fuselage": 666.3,
+        "wings": 855.6,
+        "engines": 465.1,
+        "cockpit": 241.1,
+        "windows": 200.9,
+        "nose": 354.9
+      },
+      "ratio": {
+        "fuselage": 0.293,
+        "wings": 0.2156,
+        "engines": 0.1533,
+        "cockpit": 0.4296,
+        "windows": 0.6204,
+        "nose": 0.9519
+      }
+    },
+    "16_length": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 8,
+        "fuselage": 2,
+        "wings": 2,
+        "engines": 1,
+        "cockpit": 1,
+        "windows": 1,
+        "nose": 1
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 195.3,
+        "wings": 184.5,
+        "engines": 71.3,
+        "cockpit": 103.6,
+        "windows": 124.6,
+        "nose": 337.8
+      },
+      "before": {
+        "fuselage": 666.3,
+        "wings": 855.6,
+        "engines": 465.1,
+        "cockpit": 241.1,
+        "windows": 200.9,
+        "nose": 354.9
+      },
+      "ratio": {
+        "fuselage": 0.293,
+        "wings": 0.2156,
+        "engines": 0.1533,
+        "cockpit": 0.4296,
+        "windows": 0.6204,
+        "nose": 0.9519
+      }
+    },
+    "16_interior": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 8,
+        "fuselage": 2,
+        "wings": 2,
+        "engines": 1,
+        "cockpit": 1,
+        "windows": 1,
+        "nose": 1
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 195.3,
+        "wings": 184.5,
+        "engines": 71.3,
+        "cockpit": 103.6,
+        "windows": 124.6,
+        "nose": 337.8
+      },
+      "before": {
+        "fuselage": 666.3,
+        "wings": 855.6,
+        "engines": 465.1,
+        "cockpit": 241.1,
+        "windows": 200.9,
+        "nose": 354.9
+      },
+      "ratio": {
+        "fuselage": 0.293,
+        "wings": 0.2156,
+        "engines": 0.1533,
+        "cockpit": 0.4296,
+        "windows": 0.6204,
+        "nose": 0.9519
+      }
+    },
+    "32_table": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 16,
+        "fuselage": 3,
+        "wings": 3,
+        "engines": 3,
+        "cockpit": 3,
+        "windows": 2,
+        "nose": 2
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 195.3,
+        "wings": 184.5,
+        "engines": 71.3,
+        "cockpit": 103.6,
+        "windows": 124.6,
+        "nose": 337.8
+      },
+      "before": {
+        "fuselage": 666.3,
+        "wings": 855.6,
+        "engines": 465.1,
+        "cockpit": 241.1,
+        "windows": 200.9,
+        "nose": 354.9
+      },
+      "ratio": {
+        "fuselage": 0.293,
+        "wings": 0.2156,
+        "engines": 0.1533,
+        "cockpit": 0.4296,
+        "windows": 0.6204,
+        "nose": 0.9519
+      }
+    },
+    "32_length": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 16,
+        "fuselage": 3,
+        "wings": 3,
+        "engines": 3,
+        "cockpit": 3,
+        "windows": 2,
+        "nose": 2
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 195.3,
+        "wings": 184.5,
+        "engines": 71.3,
+        "cockpit": 103.6,
+        "windows": 124.6,
+        "nose": 337.8
+      },
+      "before": {
+        "fuselage": 666.3,
+        "wings": 855.6,
+        "engines": 465.1,
+        "cockpit": 241.1,
+        "windows": 200.9,
+        "nose": 354.9
+      },
+      "ratio": {
+        "fuselage": 0.293,
+        "wings": 0.2156,
+        "engines": 0.1533,
+        "cockpit": 0.4296,
+        "windows": 0.6204,
+        "nose": 0.9519
+      }
+    },
+    "32_interior": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 16,
+        "fuselage": 3,
+        "wings": 3,
+        "engines": 3,
+        "cockpit": 3,
+        "windows": 2,
+        "nose": 2
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 195.3,
+        "wings": 184.5,
+        "engines": 71.3,
+        "cockpit": 103.6,
+        "windows": 124.6,
+        "nose": 337.8
+      },
+      "before": {
+        "fuselage": 666.3,
+        "wings": 855.6,
+        "engines": 465.1,
+        "cockpit": 241.1,
+        "windows": 200.9,
+        "nose": 354.9
+      },
+      "ratio": {
+        "fuselage": 0.293,
+        "wings": 0.2156,
+        "engines": 0.1533,
+        "cockpit": 0.4296,
+        "windows": 0.6204,
+        "nose": 0.9519
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+class,element,category,include_draft,images,detected_0.3,mask_kept,mean_score,rejected_examples
+bird,head,region,True,20,20,20,0.781,
+bird,beak,part,True,20,20,20,0.867,
+bird,eyes,part,True,20,20,20,0.778,"{'reason': 'min_area', 'score': 0.302734375, 'area': 41, 'area_ratio': 0.001954}|{'reason': 'min_area', 'score': 0.6328125, 'area': 21, 'area_ratio': 0.000344}|{'reason': 'min_area', 'score': 0.63671875, 'area': 25, 'area_ratio': 0.000409}"
+bird,body,region,True,20,20,14,0.778,"{'reason': 'max_part_area_ratio', 'score': 0.7265625, 'area': 59456, 'area_ratio': 0.973587}|{'reason': 'max_part_area_ratio', 'score': 0.75, 'area': 26244, 'area_ratio': 0.966025}|{'reason': 'max_part_area_ratio', 'score': 0.75, 'area': 43134, 'area_ratio': 0.965615}"
+bird,wings,part,True,20,20,20,0.772,
+bird,tail,part,True,20,20,20,0.875,
+bird,legs,part,True,20,20,20,0.838,
+bird,feet,part,True,20,20,20,0.782,
+bird,feathers,pattern,False,20,16,16,0.317,"{'reason': 'max_part_area_ratio', 'score': 0.310546875, 'area': 20648, 'area_ratio': 0.934976}"
+bird,branch,context,False,20,1,1,0.042,
+bird,crest,part,True,20,0,0,0.000,
+bird,wing_feathers,part,False,20,20,20,0.751,
+bird,tail_feathers,part,False,20,20,20,0.500,
+bird,flying_pose,convention,False,20,20,4,0.859,"{'reason': 'max_part_area_ratio', 'score': 0.59375, 'area': 16336, 'area_ratio': 0.972786}|{'reason': 'max_part_area_ratio', 'score': 0.73046875, 'area': 29724, 'area_ratio': 0.97696}|{'reason': 'max_part_area_ratio', 'score': 0.7890625, 'area': 35544, 'area_ratio': 0.975171}"
+bird,standing_pose,convention,False,20,20,4,0.863,"{'reason': 'max_part_area_ratio', 'score': 0.72265625, 'area': 35477, 'area_ratio': 0.973333}|{'reason': 'max_part_area_ratio', 'score': 0.7578125, 'area': 16305, 'area_ratio': 0.97094}|{'reason': 'max_part_area_ratio', 'score': 0.78515625, 'area': 29290, 'area_ratio': 0.97051}"
+cat,head,region,True,20,20,20,0.858,
+cat,ears,part,True,20,20,20,0.809,
+cat,eyes,part,True,20,20,20,0.853,
+cat,nose,part,True,20,20,19,0.824,"{'reason': 'min_area', 'score': 0.78125, 'area': 48, 'area_ratio': 0.001306}"
+cat,mouth,part,True,20,20,18,0.462,"{'reason': 'min_area', 'score': 0.302734375, 'area': 39, 'area_ratio': 0.000384}|{'reason': 'min_area', 'score': 0.41796875, 'area': 48, 'area_ratio': 0.001107}"
+cat,whiskers,convention,False,20,16,16,0.322,
+cat,body,region,True,20,20,1,0.763,"{'reason': 'max_part_area_ratio', 'score': 0.72265625, 'area': 35183, 'area_ratio': 0.957569}|{'reason': 'max_part_area_ratio', 'score': 0.72265625, 'area': 57706, 'area_ratio': 0.972365}|{'reason': 'max_part_area_ratio', 'score': 0.73046875, 'area': 46757, 'area_ratio': 0.968194}"
+cat,legs,part,True,20,16,16,0.477,
+cat,paws,part,True,20,17,17,0.726,
+cat,tail,part,True,20,14,14,0.640,
+cat,fur,convention,False,20,0,0,0.000,
+cat,claws,part,False,20,5,5,0.107,
+cat,whisker_pads,part,True,20,0,0,0.000,
+cat,fur_markings,pattern,False,20,0,0,0.000,
+cat,bowtie,context,False,20,0,0,0.000,
+dog,head,region,True,20,20,20,0.784,
+dog,ears,part,True,20,20,20,0.919,
+dog,eyes,part,True,20,20,20,0.710,"{'reason': 'min_area', 'score': 0.498046875, 'area': 29, 'area_ratio': 0.000835}|{'reason': 'min_area', 'score': 0.63671875, 'area': 41, 'area_ratio': 0.000959}"
+dog,nose,part,True,20,20,20,0.859,
+dog,mouth,part,True,20,20,20,0.676,
+dog,body,region,True,20,20,6,0.873,"{'reason': 'max_part_area_ratio', 'score': 0.83203125, 'area': 47944, 'area_ratio': 0.970153}|{'reason': 'max_part_area_ratio', 'score': 0.84375, 'area': 41381, 'area_ratio': 0.968203}|{'reason': 'max_part_area_ratio', 'score': 0.8515625, 'area': 35166, 'area_ratio': 0.960583}"
+dog,legs,part,True,20,18,18,0.570,
+dog,tail,part,True,20,10,10,0.397,
+dog,paws,part,True,20,17,17,0.635,
+dog,tongue,part,True,20,10,10,0.288,
+dog,fur,convention,False,20,9,1,0.247,"{'reason': 'max_part_area_ratio', 'score': 0.33203125, 'area': 39503, 'area_ratio': 0.968258}|{'reason': 'max_part_area_ratio', 'score': 0.390625, 'area': 48536, 'area_ratio': 0.977248}|{'reason': 'max_part_area_ratio', 'score': 0.423828125, 'area': 71853, 'area_ratio': 0.919107}"
+dog,collar,context,False,20,10,10,0.442,
+dog,whiskers,convention,False,20,0,0,0.000,
+dog,teeth,part,True,20,2,0,0.034,"{'reason': 'min_area', 'score': 0.33203125, 'area': 33, 'area_ratio': 0.000818}|{'reason': 'min_area', 'score': 0.349609375, 'area': 48, 'area_ratio': 0.000966}"
+dog,fur_markings,pattern,False,20,2,1,0.033,"{'reason': 'max_part_area_ratio', 'score': 0.328125, 'area': 39435, 'area_ratio': 0.966591}"
+lion,head,region,True,20,20,20,0.802,"{'reason': 'max_part_area_ratio', 'score': 0.306640625, 'area': 52893, 'area_ratio': 0.969535}|{'reason': 'max_part_area_ratio', 'score': 0.330078125, 'area': 54663, 'area_ratio': 0.970958}|{'reason': 'max_part_area_ratio', 'score': 0.37109375, 'area': 50305, 'area_ratio': 0.970671}"
+lion,mane,part,True,20,20,20,0.757,"{'reason': 'max_part_area_ratio', 'score': 0.3125, 'area': 47364, 'area_ratio': 0.980479}|{'reason': 'max_part_area_ratio', 'score': 0.33203125, 'area': 50901, 'area_ratio': 0.982171}|{'reason': 'max_part_area_ratio', 'score': 0.353515625, 'area': 69011, 'area_ratio': 0.977064}"
+lion,eyes,part,True,20,20,20,0.712,"{'reason': 'min_area', 'score': 0.54296875, 'area': 16, 'area_ratio': 0.000331}|{'reason': 'min_area', 'score': 0.56640625, 'area': 24, 'area_ratio': 0.00055}|{'reason': 'min_area', 'score': 0.61328125, 'area': 51, 'area_ratio': 0.000906}"
+lion,nose,part,True,20,20,20,0.826,
+lion,mouth,part,True,20,20,20,0.674,
+lion,ears,part,True,20,20,20,0.802,
+lion,body,region,True,20,20,18,0.761,"{'reason': 'max_part_area_ratio', 'score': 0.6484375, 'area': 37502, 'area_ratio': 0.97799}|{'reason': 'max_part_area_ratio', 'score': 0.69921875, 'area': 51841, 'area_ratio': 0.950252}|{'reason': 'max_part_area_ratio', 'score': 0.71875, 'area': 52203, 'area_ratio': 0.96225}"
+lion,legs,part,True,20,20,20,0.755,
+lion,paws,part,True,20,20,20,0.822,
+lion,tail,part,True,20,18,18,0.751,
+lion,tail_tuft,part,False,20,17,17,0.546,
+lion,claws,part,False,20,16,16,0.363,
+lion,whiskers,convention,False,20,13,13,0.245,
+lion,jaw,part,True,20,11,11,0.230,
+lion,ground,context,False,20,0,0,0.000,

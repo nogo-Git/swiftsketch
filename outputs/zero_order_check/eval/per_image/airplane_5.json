@@ -1,0 +1,204 @@
+{
+  "sample": "airplane_5",
+  "class": "airplane",
+  "allocation": {
+    "16_table": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "fuselage": 2,
+        "wings": 2,
+        "engines": 2,
+        "landing_gear": 1,
+        "windows": 1
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 114.5,
+        "wings": 138.4,
+        "engines": 10.2,
+        "landing_gear": 10.2,
+        "windows": 50.1
+      },
+      "before": {
+        "fuselage": 410.0,
+        "wings": 880.2,
+        "engines": 273.7,
+        "landing_gear": 132.8,
+        "windows": 58.5
+      },
+      "ratio": {
+        "fuselage": 0.2794,
+        "wings": 0.1573,
+        "engines": 0.0374,
+        "landing_gear": 0.0771,
+        "windows": 0.8561
+      }
+    },
+    "16_length": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "fuselage": 2,
+        "wings": 2,
+        "engines": 2,
+        "landing_gear": 1,
+        "windows": 1
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 114.5,
+        "wings": 138.4,
+        "engines": 10.2,
+        "landing_gear": 10.2,
+        "windows": 50.1
+      },
+      "before": {
+        "fuselage": 410.0,
+        "wings": 880.2,
+        "engines": 273.7,
+        "landing_gear": 132.8,
+        "windows": 58.5
+      },
+      "ratio": {
+        "fuselage": 0.2794,
+        "wings": 0.1573,
+        "engines": 0.0374,
+        "landing_gear": 0.0771,
+        "windows": 0.8561
+      }
+    },
+    "16_interior": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "fuselage": 2,
+        "wings": 2,
+        "engines": 2,
+        "landing_gear": 1,
+        "windows": 1
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 114.5,
+        "wings": 138.4,
+        "engines": 10.2,
+        "landing_gear": 10.2,
+        "windows": 50.1
+      },
+      "before": {
+        "fuselage": 410.0,
+        "wings": 880.2,
+        "engines": 273.7,
+        "landing_gear": 132.8,
+        "windows": 58.5
+      },
+      "ratio": {
+        "fuselage": 0.2794,
+        "wings": 0.1573,
+        "engines": 0.0374,
+        "landing_gear": 0.0771,
+        "windows": 0.8561
+      }
+    },
+    "32_table": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "fuselage": 4,
+        "wings": 3,
+        "engines": 3,
+        "landing_gear": 3,
+        "windows": 3
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 114.5,
+        "wings": 138.4,
+        "engines": 10.2,
+        "landing_gear": 10.2,
+        "windows": 50.1
+      },
+      "before": {
+        "fuselage": 410.0,
+        "wings": 880.2,
+        "engines": 273.7,
+        "landing_gear": 132.8,
+        "windows": 58.5
+      },
+      "ratio": {
+        "fuselage": 0.2794,
+        "wings": 0.1573,
+        "engines": 0.0374,
+        "landing_gear": 0.0771,
+        "windows": 0.8561
+      }
+    },
+    "32_length": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "fuselage": 4,
+        "wings": 3,
+        "engines": 3,
+        "landing_gear": 3,
+        "windows": 3
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 114.5,
+        "wings": 138.4,
+        "engines": 10.2,
+        "landing_gear": 10.2,
+        "windows": 50.1
+      },
+      "before": {
+        "fuselage": 410.0,
+        "wings": 880.2,
+        "engines": 273.7,
+        "landing_gear": 132.8,
+        "windows": 58.5
+      },
+      "ratio": {
+        "fuselage": 0.2794,
+        "wings": 0.1573,
+        "engines": 0.0374,
+        "landing_gear": 0.0771,
+        "windows": 0.8561
+      }
+    },
+    "32_interior": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "fuselage": 4,
+        "wings": 3,
+        "engines": 3,
+        "landing_gear": 3,
+        "windows": 3
+      },
+      "zero": [],
+      "length": {
+        "fuselage": 114.5,
+        "wings": 138.4,
+        "engines": 10.2,
+        "landing_gear": 10.2,
+        "windows": 50.1
+      },
+      "before": {
+        "fuselage": 410.0,
+        "wings": 880.2,
+        "engines": 273.7,
+        "landing_gear": 132.8,
+        "windows": 58.5
+      },
+      "ratio": {
+        "fuselage": 0.2794,
+        "wings": 0.1573,
+        "engines": 0.0374,
+        "landing_gear": 0.0771,
+        "windows": 0.8561
+      }
+    }
+  }
+}

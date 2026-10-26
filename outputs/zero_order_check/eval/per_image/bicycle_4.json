@@ -1,0 +1,156 @@
+{
+  "sample": "bicycle_4",
+  "class": "bicycle",
+  "allocation": {
+    "16_table": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "wheel": 3,
+        "pedals": 3,
+        "chainring": 2
+      },
+      "zero": [],
+      "length": {
+        "wheel": 20.7,
+        "pedals": 34.4,
+        "chainring": 62.9
+      },
+      "before": {
+        "wheel": 5559.5,
+        "pedals": 190.4,
+        "chainring": 189.5
+      },
+      "ratio": {
+        "wheel": 0.0037,
+        "pedals": 0.1806,
+        "chainring": 0.3317
+      }
+    },
+    "16_length": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "wheel": 3,
+        "pedals": 3,
+        "chainring": 2
+      },
+      "zero": [],
+      "length": {
+        "wheel": 20.7,
+        "pedals": 34.4,
+        "chainring": 62.9
+      },
+      "before": {
+        "wheel": 5559.5,
+        "pedals": 190.4,
+        "chainring": 189.5
+      },
+      "ratio": {
+        "wheel": 0.0037,
+        "pedals": 0.1806,
+        "chainring": 0.3317
+      }
+    },
+    "16_interior": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "wheel": 3,
+        "pedals": 3,
+        "chainring": 2
+      },
+      "zero": [],
+      "length": {
+        "wheel": 20.7,
+        "pedals": 34.4,
+        "chainring": 62.9
+      },
+      "before": {
+        "wheel": 5559.5,
+        "pedals": 190.4,
+        "chainring": 189.5
+      },
+      "ratio": {
+        "wheel": 0.0037,
+        "pedals": 0.1806,
+        "chainring": 0.3317
+      }
+    },
+    "32_table": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "wheel": 6,
+        "pedals": 5,
+        "chainring": 5
+      },
+      "zero": [],
+      "length": {
+        "wheel": 20.7,
+        "pedals": 34.4,
+        "chainring": 62.9
+      },
+      "before": {
+        "wheel": 5559.5,
+        "pedals": 190.4,
+        "chainring": 189.5
+      },
+      "ratio": {
+        "wheel": 0.0037,
+        "pedals": 0.1806,
+        "chainring": 0.3317
+      }
+    },
+    "32_length": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "wheel": 6,
+        "pedals": 5,
+        "chainring": 5
+      },
+      "zero": [],
+      "length": {
+        "wheel": 20.7,
+        "pedals": 34.4,
+        "chainring": 62.9
+      },
+      "before": {
+        "wheel": 5559.5,
+        "pedals": 190.4,
+        "chainring": 189.5
+      },
+      "ratio": {
+        "wheel": 0.0037,
+        "pedals": 0.1806,
+        "chainring": 0.3317
+      }
+    },
+    "32_interior": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "wheel": 6,
+        "pedals": 5,
+        "chainring": 5
+      },
+      "zero": [],
+      "length": {
+        "wheel": 20.7,
+        "pedals": 34.4,
+        "chainring": 62.9
+      },
+      "before": {
+        "wheel": 5559.5,
+        "pedals": 190.4,
+        "chainring": 189.5
+      },
+      "ratio": {
+        "wheel": 0.0037,
+        "pedals": 0.1806,
+        "chainring": 0.3317
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "sample": "airplane_7",
+  "class": "airplane",
+  "allocation": {
+    "16_table": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "cockpit": 3,
+        "windows": 3,
+        "nose": 2
+      },
+      "zero": [],
+      "length": {
+        "cockpit": 93.6,
+        "windows": 53.3,
+        "nose": 129.1
+      },
+      "before": {
+        "cockpit": 103.2,
+        "windows": 55.3,
+        "nose": 132.5
+      },
+      "ratio": {
+        "cockpit": 0.9064,
+        "windows": 0.9638,
+        "nose": 0.9742
+      }
+    },
+    "16_length": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "cockpit": 3,
+        "windows": 3,
+        "nose": 2
+      },
+      "zero": [],
+      "length": {
+        "cockpit": 93.6,
+        "windows": 53.3,
+        "nose": 129.1
+      },
+      "before": {
+        "cockpit": 103.2,
+        "windows": 55.3,
+        "nose": 132.5
+      },
+      "ratio": {
+        "cockpit": 0.9064,
+        "windows": 0.9638,
+        "nose": 0.9742
+      }
+    },
+    "16_interior": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 8,
+        "cockpit": 3,
+        "windows": 3,
+        "nose": 2
+      },
+      "zero": [],
+      "length": {
+        "cockpit": 93.6,
+        "windows": 53.3,
+        "nose": 129.1
+      },
+      "before": {
+        "cockpit": 103.2,
+        "windows": 55.3,
+        "nose": 132.5
+      },
+      "ratio": {
+        "cockpit": 0.9064,
+        "windows": 0.9638,
+        "nose": 0.9742
+      }
+    },
+    "32_table": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "cockpit": 6,
+        "windows": 5,
+        "nose": 5
+      },
+      "zero": [],
+      "length": {
+        "cockpit": 93.6,
+        "windows": 53.3,
+        "nose": 129.1
+      },
+      "before": {
+        "cockpit": 103.2,
+        "windows": 55.3,
+        "nose": 132.5
+      },
+      "ratio": {
+        "cockpit": 0.9064,
+        "windows": 0.9638,
+        "nose": 0.9742
+      }
+    },
+    "32_length": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "cockpit": 6,
+        "windows": 5,
+        "nose": 5
+      },
+      "zero": [],
+      "length": {
+        "cockpit": 93.6,
+        "windows": 53.3,
+        "nose": 129.1
+      },
+      "before": {
+        "cockpit": 103.2,
+        "windows": 55.3,
+        "nose": 132.5
+      },
+      "ratio": {
+        "cockpit": 0.9064,
+        "windows": 0.9638,
+        "nose": 0.9742
+      }
+    },
+    "32_interior": {
+      "K": 3,
+      "n_strokes": {
+        "outline": 16,
+        "cockpit": 6,
+        "windows": 5,
+        "nose": 5
+      },
+      "zero": [],
+      "length": {
+        "cockpit": 93.6,
+        "windows": 53.3,
+        "nose": 129.1
+      },
+      "before": {
+        "cockpit": 103.2,
+        "windows": 55.3,
+        "nose": 132.5
+      },
+      "ratio": {
+        "cockpit": 0.9064,
+        "windows": 0.9638,
+        "nose": 0.9742
+      }
+    }
+  }
+}

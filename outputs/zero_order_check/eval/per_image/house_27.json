@@ -1,0 +1,180 @@
+{
+  "sample": "house_27",
+  "class": "house",
+  "allocation": {
+    "16_table": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "roof": 2,
+        "door": 2,
+        "window": 2,
+        "attic_window": 2
+      },
+      "zero": [],
+      "length": {
+        "roof": 536.9,
+        "door": 266.7,
+        "window": 288.8,
+        "attic_window": 194.1
+      },
+      "before": {
+        "roof": 801.8,
+        "door": 294.8,
+        "window": 292.8,
+        "attic_window": 197.1
+      },
+      "ratio": {
+        "roof": 0.6696,
+        "door": 0.9048,
+        "window": 0.9863,
+        "attic_window": 0.9848
+      }
+    },
+    "16_length": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "roof": 2,
+        "door": 2,
+        "window": 2,
+        "attic_window": 2
+      },
+      "zero": [],
+      "length": {
+        "roof": 536.9,
+        "door": 266.7,
+        "window": 288.8,
+        "attic_window": 194.1
+      },
+      "before": {
+        "roof": 801.8,
+        "door": 294.8,
+        "window": 292.8,
+        "attic_window": 197.1
+      },
+      "ratio": {
+        "roof": 0.6696,
+        "door": 0.9048,
+        "window": 0.9863,
+        "attic_window": 0.9848
+      }
+    },
+    "16_interior": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "roof": 2,
+        "door": 2,
+        "window": 2,
+        "attic_window": 2
+      },
+      "zero": [],
+      "length": {
+        "roof": 536.9,
+        "door": 266.7,
+        "window": 288.8,
+        "attic_window": 194.1
+      },
+      "before": {
+        "roof": 801.8,
+        "door": 294.8,
+        "window": 292.8,
+        "attic_window": 197.1
+      },
+      "ratio": {
+        "roof": 0.6696,
+        "door": 0.9048,
+        "window": 0.9863,
+        "attic_window": 0.9848
+      }
+    },
+    "32_table": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "roof": 4,
+        "door": 4,
+        "window": 4,
+        "attic_window": 4
+      },
+      "zero": [],
+      "length": {
+        "roof": 536.9,
+        "door": 266.7,
+        "window": 288.8,
+        "attic_window": 194.1
+      },
+      "before": {
+        "roof": 801.8,
+        "door": 294.8,
+        "window": 292.8,
+        "attic_window": 197.1
+      },
+      "ratio": {
+        "roof": 0.6696,
+        "door": 0.9048,
+        "window": 0.9863,
+        "attic_window": 0.9848
+      }
+    },
+    "32_length": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "roof": 4,
+        "door": 4,
+        "window": 4,
+        "attic_window": 4
+      },
+      "zero": [],
+      "length": {
+        "roof": 536.9,
+        "door": 266.7,
+        "window": 288.8,
+        "attic_window": 194.1
+      },
+      "before": {
+        "roof": 801.8,
+        "door": 294.8,
+        "window": 292.8,
+        "attic_window": 197.1
+      },
+      "ratio": {
+        "roof": 0.6696,
+        "door": 0.9048,
+        "window": 0.9863,
+        "attic_window": 0.9848
+      }
+    },
+    "32_interior": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "roof": 4,
+        "door": 4,
+        "window": 4,
+        "attic_window": 4
+      },
+      "zero": [],
+      "length": {
+        "roof": 536.9,
+        "door": 266.7,
+        "window": 288.8,
+        "attic_window": 194.1
+      },
+      "before": {
+        "roof": 801.8,
+        "door": 294.8,
+        "window": 292.8,
+        "attic_window": 197.1
+      },
+      "ratio": {
+        "roof": 0.6696,
+        "door": 0.9048,
+        "window": 0.9863,
+        "attic_window": 0.9848
+      }
+    }
+  }
+}
