@@ -1,0 +1,68 @@
+{
+  "sample": "airplane_3",
+  "class": "airplane",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "fuselage": 2,
+        "wings": 1,
+        "tail": 0,
+        "engines": 1,
+        "cockpit": 1,
+        "landing_gear": 1,
+        "windows": 1,
+        "nose": 1
+      },
+      "zero": [
+        "tail"
+      ],
+      "no_contour": [
+        "tail"
+      ]
+    },
+    "24": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 12,
+        "fuselage": 2,
+        "wings": 2,
+        "tail": 0,
+        "engines": 2,
+        "cockpit": 2,
+        "landing_gear": 2,
+        "windows": 1,
+        "nose": 1
+      },
+      "zero": [
+        "tail"
+      ],
+      "no_contour": [
+        "tail"
+      ]
+    },
+    "32": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "fuselage": 3,
+        "wings": 3,
+        "tail": 0,
+        "engines": 2,
+        "cockpit": 2,
+        "landing_gear": 2,
+        "windows": 2,
+        "nose": 2
+      },
+      "zero": [
+        "tail"
+      ],
+      "no_contour": [
+        "tail"
+      ]
+    }
+  },
+  "zero_order": null
+}

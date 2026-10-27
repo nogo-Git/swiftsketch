@@ -1,0 +1,74 @@
+{
+  "sample": "bicycle_1",
+  "class": "bicycle",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 8,
+        "frame": 3,
+        "wheel": 3,
+        "handlebars": 0,
+        "seat": 0,
+        "pedals": 0,
+        "spokes": 2
+      },
+      "zero": [
+        "handlebars",
+        "seat",
+        "pedals"
+      ],
+      "no_contour": [
+        "handlebars",
+        "seat",
+        "pedals"
+      ]
+    },
+    "24": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 12,
+        "frame": 4,
+        "wheel": 4,
+        "handlebars": 0,
+        "seat": 0,
+        "pedals": 0,
+        "spokes": 4
+      },
+      "zero": [
+        "handlebars",
+        "seat",
+        "pedals"
+      ],
+      "no_contour": [
+        "handlebars",
+        "seat",
+        "pedals"
+      ]
+    },
+    "32": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 16,
+        "frame": 6,
+        "wheel": 5,
+        "handlebars": 0,
+        "seat": 0,
+        "pedals": 0,
+        "spokes": 5
+      },
+      "zero": [
+        "handlebars",
+        "seat",
+        "pedals"
+      ],
+      "no_contour": [
+        "handlebars",
+        "seat",
+        "pedals"
+      ]
+    }
+  },
+  "zero_order": null
+}

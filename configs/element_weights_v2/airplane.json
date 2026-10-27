@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "class": "airplane",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "b3d5efcd87be4c68cce049e9e301da98f5600d59ef8bbd70172b2c7e82fff224",
+  "reviewed": true,
+  "elements": {
+    "fuselage": {
+      "category": "region",
+      "weight": 24,
+      "include": true,
+      "raw_weight": 25.0,
+      "thin": false
+    },
+    "wings": {
+      "category": "part",
+      "weight": 24,
+      "include": true,
+      "raw_weight": 20.0,
+      "thin": false
+    },
+    "tail": {
+      "category": "part",
+      "weight": 10,
+      "include": true,
+      "raw_weight": 15.0,
+      "thin": false
+    },
+    "vertical_stabilizer": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "horizontal_stabilizers": {
+      "category": "part",
+      "weight": 6,
+      "include": false,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "engines": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "cockpit": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "landing_gear": {
+      "category": "part",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "windows": {
+      "category": "part",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    },
+    "nose": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights/airplane.json. See configs/element_weights_v2/README.md.",
+    "weight: the reviewed Qwen weight of the source, unchanged (the table-uniform runs ignore it).",
+    "fuselage: include=true; 含める（検出 20/20、マスク 20/20、面積の上限で除かれた 15/20）",
+    "wings: include=true; 含める（検出 20/20、マスク 20/20）",
+    "tail: include=true; 含める（検出 17/20、マスク 17/20）",
+    "vertical_stabilizer: include=true; 含める（検出 15/20、マスク 15/20）",
+    "horizontal_stabilizers: include=false; 原則 1：tail とのマスクの IoU が 0.9 以上の画像が 11/20。マスクが取れた枚数 horizontal_stabilizers 16、tail 17。マスクが取れた枚数が多い方として tail を残す。目視でも垂直尾翼を返していた",
+    "engines: include=true; 含める（検出 20/20、マスク 20/20）",
+    "cockpit: include=true; 含める（検出 12/20、マスク 12/20、面積の上限で除かれた 1/20）",
+    "landing_gear: include=true; 含める（検出 19/20、マスク 19/20）",
+    "windows: include=true; 含める（検出 20/20、マスク 17/20）",
+    "nose: include=true; 含める（検出 20/20、マスク 20/20）"
+  ]
+}

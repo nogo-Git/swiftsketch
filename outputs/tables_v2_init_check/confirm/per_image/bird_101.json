@@ -1,0 +1,65 @@
+{
+  "sample": "bird_101",
+  "class": "bird",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 7,
+      "n_strokes": {
+        "outline": 8,
+        "head": 2,
+        "beak": 2,
+        "eyes": 1,
+        "wings": 1,
+        "tail": 1,
+        "legs": 1,
+        "feet": 0
+      },
+      "zero": [
+        "feet"
+      ],
+      "no_contour": [
+        "feet"
+      ]
+    },
+    "24": {
+      "K": 7,
+      "n_strokes": {
+        "outline": 12,
+        "head": 2,
+        "beak": 2,
+        "eyes": 2,
+        "wings": 2,
+        "tail": 2,
+        "legs": 2,
+        "feet": 0
+      },
+      "zero": [
+        "feet"
+      ],
+      "no_contour": [
+        "feet"
+      ]
+    },
+    "32": {
+      "K": 7,
+      "n_strokes": {
+        "outline": 16,
+        "head": 3,
+        "beak": 3,
+        "eyes": 3,
+        "wings": 3,
+        "tail": 2,
+        "legs": 2,
+        "feet": 0
+      },
+      "zero": [
+        "feet"
+      ],
+      "no_contour": [
+        "feet"
+      ]
+    }
+  },
+  "zero_order": "interior"
+}

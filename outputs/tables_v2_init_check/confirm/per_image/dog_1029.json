@@ -1,0 +1,71 @@
+{
+  "sample": "dog_1029",
+  "class": "dog",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 9,
+      "n_strokes": {
+        "outline": 8,
+        "head": 1,
+        "ears": 1,
+        "eyes": 1,
+        "nose": 1,
+        "mouth": 1,
+        "legs": 1,
+        "tail": 1,
+        "paws": 1,
+        "tongue": 0
+      },
+      "zero": [
+        "tongue"
+      ],
+      "no_contour": [
+        "tongue"
+      ]
+    },
+    "24": {
+      "K": 9,
+      "n_strokes": {
+        "outline": 12,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 1,
+        "legs": 1,
+        "tail": 1,
+        "paws": 1,
+        "tongue": 0
+      },
+      "zero": [
+        "tongue"
+      ],
+      "no_contour": [
+        "tongue"
+      ]
+    },
+    "32": {
+      "K": 9,
+      "n_strokes": {
+        "outline": 16,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 2,
+        "legs": 2,
+        "tail": 2,
+        "paws": 2,
+        "tongue": 0
+      },
+      "zero": [
+        "tongue"
+      ],
+      "no_contour": [
+        "tongue"
+      ]
+    }
+  },
+  "zero_order": "interior"
+}

@@ -1,0 +1,46 @@
+{
+  "sample": "house_15",
+  "class": "house",
+  "missing_masks": [
+    "walls"
+  ],
+  "allocation": {
+    "16": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "roof": 2,
+        "door": 2,
+        "window": 2,
+        "chimney": 2
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "24": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 12,
+        "roof": 3,
+        "door": 3,
+        "window": 3,
+        "chimney": 3
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "32": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "roof": 4,
+        "door": 4,
+        "window": 4,
+        "chimney": 4
+      },
+      "zero": [],
+      "no_contour": []
+    }
+  },
+  "zero_order": "interior"
+}

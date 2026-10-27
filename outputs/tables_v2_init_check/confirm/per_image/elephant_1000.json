@@ -1,0 +1,53 @@
+{
+  "sample": "elephant_1000",
+  "class": "elephant",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 7,
+      "n_strokes": {
+        "outline": 8,
+        "head": 2,
+        "trunk": 1,
+        "ears": 1,
+        "tusks": 1,
+        "legs": 1,
+        "toes": 1,
+        "eye": 1
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "24": {
+      "K": 7,
+      "n_strokes": {
+        "outline": 12,
+        "head": 2,
+        "trunk": 2,
+        "ears": 2,
+        "tusks": 2,
+        "legs": 2,
+        "toes": 1,
+        "eye": 1
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "32": {
+      "K": 7,
+      "n_strokes": {
+        "outline": 16,
+        "head": 3,
+        "trunk": 3,
+        "ears": 2,
+        "tusks": 2,
+        "legs": 2,
+        "toes": 2,
+        "eye": 2
+      },
+      "zero": [],
+      "no_contour": []
+    }
+  },
+  "zero_order": "interior"
+}

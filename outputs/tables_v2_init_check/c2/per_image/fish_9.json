@@ -1,0 +1,56 @@
+{
+  "sample": "fish_9",
+  "class": "fish",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "body": 1,
+        "head": 1,
+        "tail_fin": 1,
+        "dorsal_fin": 1,
+        "pelvic_fins": 1,
+        "anal_fin": 1,
+        "eyes": 1,
+        "mouth": 1
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "24": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 12,
+        "body": 2,
+        "head": 2,
+        "tail_fin": 2,
+        "dorsal_fin": 2,
+        "pelvic_fins": 1,
+        "anal_fin": 1,
+        "eyes": 1,
+        "mouth": 1
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "32": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "body": 2,
+        "head": 2,
+        "tail_fin": 2,
+        "dorsal_fin": 2,
+        "pelvic_fins": 2,
+        "anal_fin": 2,
+        "eyes": 2,
+        "mouth": 2
+      },
+      "zero": [],
+      "no_contour": []
+    }
+  },
+  "zero_order": null
+}

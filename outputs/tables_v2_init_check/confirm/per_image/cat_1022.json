@@ -1,0 +1,47 @@
+{
+  "sample": "cat_1022",
+  "class": "cat",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 8,
+        "head": 2,
+        "ears": 2,
+        "eyes": 2,
+        "nose": 1,
+        "mouth": 1
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "24": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 12,
+        "head": 3,
+        "ears": 3,
+        "eyes": 2,
+        "nose": 2,
+        "mouth": 2
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "32": {
+      "K": 5,
+      "n_strokes": {
+        "outline": 16,
+        "head": 4,
+        "ears": 3,
+        "eyes": 3,
+        "nose": 3,
+        "mouth": 3
+      },
+      "zero": [],
+      "no_contour": []
+    }
+  },
+  "zero_order": "interior"
+}

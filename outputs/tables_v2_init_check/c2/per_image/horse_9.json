@@ -1,0 +1,80 @@
+{
+  "sample": "horse_9",
+  "class": "horse",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 10,
+      "n_strokes": {
+        "outline": 8,
+        "ears": 1,
+        "eyes": 1,
+        "muzzle": 1,
+        "neck": 1,
+        "body": 1,
+        "legs": 1,
+        "hooves": 0,
+        "tail": 1,
+        "mane": 1,
+        "mouth": 0
+      },
+      "zero": [
+        "hooves",
+        "mouth"
+      ],
+      "no_contour": [
+        "hooves",
+        "mouth"
+      ]
+    },
+    "24": {
+      "K": 10,
+      "n_strokes": {
+        "outline": 12,
+        "ears": 2,
+        "eyes": 2,
+        "muzzle": 2,
+        "neck": 2,
+        "body": 1,
+        "legs": 1,
+        "hooves": 0,
+        "tail": 1,
+        "mane": 1,
+        "mouth": 0
+      },
+      "zero": [
+        "hooves",
+        "mouth"
+      ],
+      "no_contour": [
+        "hooves",
+        "mouth"
+      ]
+    },
+    "32": {
+      "K": 10,
+      "n_strokes": {
+        "outline": 16,
+        "ears": 2,
+        "eyes": 2,
+        "muzzle": 2,
+        "neck": 2,
+        "body": 2,
+        "legs": 2,
+        "hooves": 0,
+        "tail": 2,
+        "mane": 2,
+        "mouth": 0
+      },
+      "zero": [
+        "hooves",
+        "mouth"
+      ],
+      "no_contour": [
+        "hooves",
+        "mouth"
+      ]
+    }
+  },
+  "zero_order": null
+}

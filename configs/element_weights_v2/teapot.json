@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "class": "teapot",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "eb55e0fc89400b55ee00bb5d20571b58a8cbf941565c280b4b8b23d835dfe40d",
+  "reviewed": true,
+  "elements": {
+    "body": {
+      "category": "region",
+      "weight": 32,
+      "include": true,
+      "raw_weight": 25.0,
+      "thin": false
+    },
+    "spout": {
+      "category": "part",
+      "weight": 24,
+      "include": true,
+      "raw_weight": 15.0,
+      "thin": false
+    },
+    "handle": {
+      "category": "part",
+      "weight": 22,
+      "include": true,
+      "raw_weight": 15.0,
+      "thin": false
+    },
+    "lid": {
+      "category": "part",
+      "weight": 12,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "lid_knob": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    },
+    "spout_tip": {
+      "category": "part",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    },
+    "decorative_pattern": {
+      "category": "pattern",
+      "weight": 3,
+      "include": false,
+      "raw_weight": 10.0,
+      "thin": true
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights/teapot.json. See configs/element_weights_v2/README.md.",
+    "weight: the reviewed Qwen weight of the source, unchanged (the table-uniform runs ignore it).",
+    "body: include=true; 含める（検出 20/20、マスク 20/20、面積の上限で除かれた 15/20）",
+    "spout: include=true; 含める（検出 20/20、マスク 20/20）",
+    "handle: include=true; 含める（検出 20/20、マスク 20/20）",
+    "lid: include=true; 含める（検出 20/20、マスク 20/20）",
+    "lid_knob: include=true; 含める（検出 19/20、マスク 19/20）",
+    "spout_tip: include=true; 含める（検出 19/20、マスク 19/20）",
+    "decorative_pattern: include=false; 原則 2：category pattern（質感）（検出 20/20、マスク 8/20、面積の上限で除かれた 15/20）"
+  ]
+}

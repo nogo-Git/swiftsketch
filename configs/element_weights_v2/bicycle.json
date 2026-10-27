@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "class": "bicycle",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "29c0509df96d4561974c7e255df0cda8961cb69ef00c4050db3a9e14d00e6a33",
+  "reviewed": true,
+  "elements": {
+    "frame": {
+      "category": "part",
+      "weight": 24,
+      "include": true,
+      "raw_weight": 25.0,
+      "thin": false
+    },
+    "wheel": {
+      "category": "part",
+      "weight": 26,
+      "include": true,
+      "raw_weight": 20.0,
+      "thin": false
+    },
+    "handlebars": {
+      "category": "part",
+      "weight": 13,
+      "include": true,
+      "raw_weight": 15.0,
+      "thin": false
+    },
+    "seat": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "pedals": {
+      "category": "part",
+      "weight": 7,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "chain": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": true
+    },
+    "saddle": {
+      "category": "part",
+      "weight": 4,
+      "include": false,
+      "raw_weight": 5.0,
+      "thin": false
+    },
+    "spokes": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": true
+    },
+    "chainring": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    },
+    "fork": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights/bicycle.json. See configs/element_weights_v2/README.md.",
+    "weight: the reviewed Qwen weight of the source, unchanged (the table-uniform runs ignore it).",
+    "frame: include=true; 含める（検出 20/20、マスク 20/20、面積の上限で除かれた 10/20）",
+    "wheel: include=true; 含める（検出 20/20、マスク 20/20）",
+    "handlebars: include=true; 含める（検出 19/20、マスク 19/20）",
+    "seat: include=true; 含める（検出 20/20、マスク 20/20）",
+    "pedals: include=true; 含める（検出 20/20、マスク 20/20）",
+    "chain: include=true; 含める（検出 4/20、マスク 4/20）",
+    "saddle: include=false; 原則 1：seat とのマスクの IoU が 0.9 以上の画像が 19/20。マスクが取れた枚数 saddle 19、seat 20。マスクが取れた枚数が多い方（別名どうし。枚数の差だけで決めた）として seat を残す",
+    "spokes: include=true; 含める（検出 12/20、マスク 12/20）",
+    "chainring: include=true; 含める（検出 8/20、マスク 8/20）",
+    "fork: include=true; 含める（検出 15/20、マスク 15/20）"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "class": "lion",
+  "generated_by": "manual draft (no VLM)",
+  "generated_at": "2026-10-26",
+  "prompt_sha256": null,
+  "reviewed": true,
+  "elements": {
+    "head": {
+      "category": "region",
+      "weight": 10,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "mane": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "eyes": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "nose": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "mouth": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "ears": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "body": {
+      "category": "region",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "legs": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "paws": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "tail": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "tail_tuft": {
+      "category": "part",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": false
+    },
+    "claws": {
+      "category": "part",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": false
+    },
+    "whiskers": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    },
+    "jaw": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "ground": {
+      "category": "context",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights_draft/lion.json. See configs/element_weights_v2/README.md.",
+    "weight: placeholder, 100 split evenly over the included elements (the table-uniform runs ignore it).",
+    "head: include=true; 含める（検出 20/20、マスク 20/20、面積の上限で除かれた 5/20）",
+    "mane: include=true; 目視確認：含める（部位。マスクが体全体になる画像は実行時に面積の上限で除かれる）（検出 20/20、マスク 20/20、面積の上限で除かれた 14/20）",
+    "eyes: include=true; 含める（検出 20/20、マスク 20/20）",
+    "nose: include=true; 含める（検出 20/20、マスク 20/20）",
+    "mouth: include=true; 含める（検出 20/20、マスク 20/20）",
+    "ears: include=true; 含める（検出 20/20、マスク 20/20）",
+    "body: include=true; 含める（検出 20/20、マスク 18/20、面積の上限で除かれた 19/20）",
+    "legs: include=true; 含める（検出 20/20、マスク 20/20）",
+    "paws: include=true; 含める（検出 20/20、マスク 20/20）",
+    "tail: include=true; 含める（検出 18/20、マスク 18/20）",
+    "tail_tuft: include=false; 原則 1：tail とのマスクの IoU が 0.9 以上の画像が 14/20。マスクが取れた枚数 tail_tuft 17、tail 18。マスクが取れた枚数が多い方として tail を残す。目視でも尾全体を返していた",
+    "claws: include=false; 原則 1：paws とのマスクの IoU が 0.9 以上の画像が 13/20。マスクが取れた枚数 claws 18、paws 20。マスクが取れた枚数が多い方として paws を残す",
+    "whiskers: include=false; 原則 3：category convention。線状で SAM 3 の領域にならない（検出 13/20、マスク 13/20）",
+    "jaw: include=true; 目視確認：含める（検出 11/20、マスク 11/20）",
+    "ground: include=false; 原則 3：category context（検出 0/20、マスク 0/20）"
+  ]
+}

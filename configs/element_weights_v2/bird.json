@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "class": "bird",
+  "generated_by": "manual draft (no VLM)",
+  "generated_at": "2026-10-26",
+  "prompt_sha256": null,
+  "reviewed": true,
+  "elements": {
+    "head": {
+      "category": "region",
+      "weight": 12,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "beak": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "eyes": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "body": {
+      "category": "region",
+      "weight": 11,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "wings": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "tail": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "legs": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "feet": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "feathers": {
+      "category": "pattern",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    },
+    "branch": {
+      "category": "context",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    },
+    "crest": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "wing_feathers": {
+      "category": "part",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": false
+    },
+    "tail_feathers": {
+      "category": "part",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": false
+    },
+    "flying_pose": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    },
+    "standing_pose": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights_draft/bird.json. See configs/element_weights_v2/README.md.",
+    "weight: placeholder, 100 split evenly over the included elements (the table-uniform runs ignore it).",
+    "head: include=true; 含める（検出 20/20、マスク 20/20）",
+    "beak: include=true; 含める（検出 20/20、マスク 20/20）",
+    "eyes: include=true; 含める（検出 20/20、マスク 20/20）",
+    "body: include=true; 含める（検出 20/20、マスク 14/20、面積の上限で除かれた 16/20）",
+    "wings: include=true; 含める（検出 20/20、マスク 20/20）",
+    "tail: include=true; 含める（検出 20/20、マスク 20/20）",
+    "legs: include=true; 含める（検出 20/20、マスク 20/20）",
+    "feet: include=true; 目視確認：含める（検出 20/20、マスク 20/20）",
+    "feathers: include=false; 原則 2：category pattern（質感）（検出 16/20、マスク 16/20、面積の上限で除かれた 1/20）",
+    "branch: include=false; 原則 3：category context（検出 1/20、マスク 1/20）",
+    "crest: include=true; 含める：ほぼ検出されないが、マスクがなければ配分に影響しない（検出 0/20、マスク 0/20）",
+    "wing_feathers: include=false; 原則 1：wings とのマスクの IoU が 0.9 以上の画像が 18/20。マスクが取れた枚数 wing_feathers 20、wings 20。同じ枚数で、名前のより一般的な方として wings を残す",
+    "tail_feathers: include=false; 原則 1：tail とのマスクの IoU が 0.9 以上の画像が 17/20。マスクが取れた枚数 tail_feathers 20、tail 20。同じ枚数で、名前のより一般的な方として tail を残す",
+    "flying_pose: include=false; 原則 3：category convention（検出 20/20、マスク 4/20、面積の上限で除かれた 16/20）",
+    "standing_pose: include=false; 原則 3：category convention（検出 20/20、マスク 4/20、面積の上限で除かれた 16/20）"
+  ]
+}

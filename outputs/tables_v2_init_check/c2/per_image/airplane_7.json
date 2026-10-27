@@ -1,0 +1,92 @@
+{
+  "sample": "airplane_7",
+  "class": "airplane",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 8,
+        "fuselage": 0,
+        "wings": 0,
+        "tail": 0,
+        "engines": 0,
+        "cockpit": 3,
+        "landing_gear": 0,
+        "windows": 3,
+        "nose": 2
+      },
+      "zero": [
+        "fuselage",
+        "wings",
+        "tail",
+        "engines",
+        "landing_gear"
+      ],
+      "no_contour": [
+        "fuselage",
+        "wings",
+        "tail",
+        "engines",
+        "landing_gear"
+      ]
+    },
+    "24": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 12,
+        "fuselage": 0,
+        "wings": 0,
+        "tail": 0,
+        "engines": 0,
+        "cockpit": 4,
+        "landing_gear": 0,
+        "windows": 4,
+        "nose": 4
+      },
+      "zero": [
+        "fuselage",
+        "wings",
+        "tail",
+        "engines",
+        "landing_gear"
+      ],
+      "no_contour": [
+        "fuselage",
+        "wings",
+        "tail",
+        "engines",
+        "landing_gear"
+      ]
+    },
+    "32": {
+      "K": 8,
+      "n_strokes": {
+        "outline": 16,
+        "fuselage": 0,
+        "wings": 0,
+        "tail": 0,
+        "engines": 0,
+        "cockpit": 6,
+        "landing_gear": 0,
+        "windows": 5,
+        "nose": 5
+      },
+      "zero": [
+        "fuselage",
+        "wings",
+        "tail",
+        "engines",
+        "landing_gear"
+      ],
+      "no_contour": [
+        "fuselage",
+        "wings",
+        "tail",
+        "engines",
+        "landing_gear"
+      ]
+    }
+  },
+  "zero_order": null
+}

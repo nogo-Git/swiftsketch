@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "class": "fish",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "a25b85457799dbc06a575b7528ea12abcb117d66818d7c2db3d467faac9db1e5",
+  "reviewed": true,
+  "elements": {
+    "body": {
+      "category": "region",
+      "weight": 21,
+      "include": true,
+      "raw_weight": 25.0,
+      "thin": false
+    },
+    "head": {
+      "category": "region",
+      "weight": 9,
+      "include": true,
+      "raw_weight": 20.0,
+      "thin": false
+    },
+    "tail_fin": {
+      "category": "part",
+      "weight": 19,
+      "include": true,
+      "raw_weight": 15.0,
+      "thin": false
+    },
+    "dorsal_fin": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "pectoral_fins": {
+      "category": "part",
+      "weight": 8,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "pelvic_fins": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "anal_fin": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "gills": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "eyes": {
+      "category": "part",
+      "weight": 10,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "mouth": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "scales": {
+      "category": "pattern",
+      "weight": 3,
+      "include": false,
+      "raw_weight": 10.0,
+      "thin": true
+    },
+    "water_environment": {
+      "category": "context",
+      "weight": 0,
+      "include": false,
+      "raw_weight": 0.0,
+      "thin": true
+    },
+    "markings": {
+      "category": "pattern",
+      "weight": 3,
+      "include": false,
+      "raw_weight": 10.0,
+      "thin": true
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights_draft/fish.json. See configs/element_weights_v2/README.md.",
+    "weight: the reviewed Qwen weight of the source, unchanged (the table-uniform runs ignore it).",
+    "body: include=true; 含める（検出 20/20、マスク 19/20、面積の上限で除かれた 19/20）",
+    "head: include=true; 含める（検出 20/20、マスク 20/20）",
+    "tail_fin: include=true; 含める（検出 19/20、マスク 19/20）",
+    "dorsal_fin: include=true; 含める（検出 20/20、マスク 20/20）",
+    "pectoral_fins: include=true; 含める（検出 20/20、マスク 20/20）",
+    "pelvic_fins: include=true; 含める（検出 20/20、マスク 20/20）",
+    "anal_fin: include=true; 含める（検出 20/20、マスク 20/20）",
+    "gills: include=true; 含める（検出 1/20、マスク 1/20）",
+    "eyes: include=true; 含める（検出 20/20、マスク 20/20）",
+    "mouth: include=true; 含める（検出 20/20、マスク 20/20）",
+    "scales: include=false; 原則 2：category pattern（質感）（検出 20/20、マスク 20/20、面積の上限で除かれた 19/20）",
+    "water_environment: include=false; 原則 3：category context（検出 0/20、マスク 0/20）",
+    "markings: include=false; 原則 2：category pattern（質感）（検出 0/20、マスク 0/20）"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "sample": "teapot_1",
+  "class": "teapot",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "spout": 2,
+        "handle": 2,
+        "lid": 1,
+        "lid_knob": 1,
+        "spout_tip": 0
+      },
+      "zero": [
+        "spout_tip"
+      ],
+      "no_contour": [
+        "spout_tip"
+      ]
+    },
+    "24": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 12,
+        "body": 3,
+        "spout": 3,
+        "handle": 2,
+        "lid": 2,
+        "lid_knob": 2,
+        "spout_tip": 0
+      },
+      "zero": [
+        "spout_tip"
+      ],
+      "no_contour": [
+        "spout_tip"
+      ]
+    },
+    "32": {
+      "K": 6,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "spout": 3,
+        "handle": 3,
+        "lid": 3,
+        "lid_knob": 3,
+        "spout_tip": 0
+      },
+      "zero": [
+        "spout_tip"
+      ],
+      "no_contour": [
+        "spout_tip"
+      ]
+    }
+  },
+  "zero_order": null
+}

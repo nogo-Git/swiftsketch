@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "class": "cat",
+  "generated_by": "manual draft (no VLM)",
+  "generated_at": "2026-10-26",
+  "prompt_sha256": null,
+  "reviewed": true,
+  "elements": {
+    "head": {
+      "category": "region",
+      "weight": 10,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "ears": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "eyes": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "nose": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "mouth": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "whiskers": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    },
+    "body": {
+      "category": "region",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "legs": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "paws": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "tail": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "fur": {
+      "category": "convention",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    },
+    "claws": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "whisker_pads": {
+      "category": "part",
+      "weight": 9,
+      "include": true,
+      "raw_weight": null,
+      "thin": false
+    },
+    "fur_markings": {
+      "category": "pattern",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    },
+    "bowtie": {
+      "category": "context",
+      "weight": 0,
+      "include": false,
+      "raw_weight": null,
+      "thin": true
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights_draft/cat.json. See configs/element_weights_v2/README.md.",
+    "weight: placeholder, 100 split evenly over the included elements (the table-uniform runs ignore it).",
+    "head: include=true; 含める（検出 20/20、マスク 20/20）",
+    "ears: include=true; 含める（検出 20/20、マスク 20/20）",
+    "eyes: include=true; 含める（検出 20/20、マスク 20/20）",
+    "nose: include=true; 含める（検出 20/20、マスク 19/20）",
+    "mouth: include=true; 含める（検出 20/20、マスク 18/20）",
+    "whiskers: include=false; 原則 3：category convention。線状で SAM 3 の領域にならない（検出 16/20、マスク 16/20）",
+    "body: include=true; 含める（検出 20/20、マスク 1/20、面積の上限で除かれた 20/20）",
+    "legs: include=true; 含める（検出 16/20、マスク 16/20）",
+    "paws: include=true; 含める（検出 17/20、マスク 17/20）",
+    "tail: include=true; 含める（検出 14/20、マスク 14/20）",
+    "fur: include=false; 原則 3：category convention（検出 0/20、マスク 0/20）",
+    "claws: include=true; 含める（検出 5/20、マスク 5/20）",
+    "whisker_pads: include=true; 含める：ほぼ検出されないが、マスクがなければ配分に影響しない（検出 0/20、マスク 0/20）",
+    "fur_markings: include=false; 原則 2：category pattern（質感）（検出 0/20、マスク 0/20）",
+    "bowtie: include=false; 原則 3：category context（検出 0/20、マスク 0/20）"
+  ]
+}

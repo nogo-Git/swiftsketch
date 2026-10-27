@@ -1,0 +1,164 @@
+class,element,category,include,principle,reason,source_include
+bird,head,region,True,,含める（検出 20/20、マスク 20/20）,True
+bird,beak,part,True,,含める（検出 20/20、マスク 20/20）,True
+bird,eyes,part,True,,含める（検出 20/20、マスク 20/20）,True
+bird,body,region,True,,含める（検出 20/20、マスク 14/20、面積の上限で除かれた 16/20）,True
+bird,wings,part,True,,含める（検出 20/20、マスク 20/20）,True
+bird,tail,part,True,,含める（検出 20/20、マスク 20/20）,True
+bird,legs,part,True,,含める（検出 20/20、マスク 20/20）,True
+bird,feet,part,True,,目視確認：含める（検出 20/20、マスク 20/20）,True
+bird,feathers,pattern,False,2,原則 2：category pattern（質感）（検出 16/20、マスク 16/20、面積の上限で除かれた 1/20）,False
+bird,branch,context,False,3,原則 3：category context（検出 1/20、マスク 1/20）,False
+bird,crest,part,True,,含める：ほぼ検出されないが、マスクがなければ配分に影響しない（検出 0/20、マスク 0/20）,True
+bird,wing_feathers,part,False,1,原則 1：wings とのマスクの IoU が 0.9 以上の画像が 18/20。マスクが取れた枚数 wing_feathers 20、wings 20。同じ枚数で、名前のより一般的な方として wings を残す,False
+bird,tail_feathers,part,False,1,原則 1：tail とのマスクの IoU が 0.9 以上の画像が 17/20。マスクが取れた枚数 tail_feathers 20、tail 20。同じ枚数で、名前のより一般的な方として tail を残す,False
+bird,flying_pose,convention,False,3,原則 3：category convention（検出 20/20、マスク 4/20、面積の上限で除かれた 16/20）,False
+bird,standing_pose,convention,False,3,原則 3：category convention（検出 20/20、マスク 4/20、面積の上限で除かれた 16/20）,False
+cat,head,region,True,,含める（検出 20/20、マスク 20/20）,True
+cat,ears,part,True,,含める（検出 20/20、マスク 20/20）,True
+cat,eyes,part,True,,含める（検出 20/20、マスク 20/20）,True
+cat,nose,part,True,,含める（検出 20/20、マスク 19/20）,True
+cat,mouth,part,True,,含める（検出 20/20、マスク 18/20）,True
+cat,whiskers,convention,False,3,原則 3：category convention。線状で SAM 3 の領域にならない（検出 16/20、マスク 16/20）,False
+cat,body,region,True,,含める（検出 20/20、マスク 1/20、面積の上限で除かれた 20/20）,True
+cat,legs,part,True,,含める（検出 16/20、マスク 16/20）,True
+cat,paws,part,True,,含める（検出 17/20、マスク 17/20）,True
+cat,tail,part,True,,含める（検出 14/20、マスク 14/20）,True
+cat,fur,convention,False,3,原則 3：category convention（検出 0/20、マスク 0/20）,False
+cat,claws,part,True,,含める（検出 5/20、マスク 5/20）,False
+cat,whisker_pads,part,True,,含める：ほぼ検出されないが、マスクがなければ配分に影響しない（検出 0/20、マスク 0/20）,True
+cat,fur_markings,pattern,False,2,原則 2：category pattern（質感）（検出 0/20、マスク 0/20）,False
+cat,bowtie,context,False,3,原則 3：category context（検出 0/20、マスク 0/20）,False
+dog,head,region,True,,含める（検出 20/20、マスク 20/20）,True
+dog,ears,part,True,,含める（検出 20/20、マスク 20/20）,True
+dog,eyes,part,True,,含める（検出 20/20、マスク 20/20）,True
+dog,nose,part,True,,含める（検出 20/20、マスク 20/20）,True
+dog,mouth,part,True,,含める（検出 20/20、マスク 20/20）,True
+dog,body,region,True,,含める（検出 20/20、マスク 6/20、面積の上限で除かれた 19/20）,True
+dog,legs,part,True,,含める（検出 18/20、マスク 18/20）,True
+dog,tail,part,True,,含める（検出 10/20、マスク 10/20）,True
+dog,paws,part,True,,含める（検出 17/20、マスク 17/20）,True
+dog,tongue,part,True,,目視確認：含める（検出 10/20、マスク 10/20）,True
+dog,fur,convention,False,3,原則 3：category convention（検出 9/20、マスク 1/20、面積の上限で除かれた 8/20）,False
+dog,collar,context,False,3,原則 3：category context（検出 11/20、マスク 11/20）,False
+dog,whiskers,convention,False,3,原則 3：category convention。線状で SAM 3 の領域にならない（検出 0/20、マスク 0/20）,False
+dog,teeth,part,True,,含める：ほぼ検出されないが、マスクがなければ配分に影響しない（検出 2/20、マスク 0/20）,True
+dog,fur_markings,pattern,False,2,原則 2：category pattern（質感）（検出 2/20、マスク 1/20、面積の上限で除かれた 1/20）,False
+lion,head,region,True,,含める（検出 20/20、マスク 20/20、面積の上限で除かれた 5/20）,True
+lion,mane,part,True,,目視確認：含める（部位。マスクが体全体になる画像は実行時に面積の上限で除かれる）（検出 20/20、マスク 20/20、面積の上限で除かれた 14/20）,True
+lion,eyes,part,True,,含める（検出 20/20、マスク 20/20）,True
+lion,nose,part,True,,含める（検出 20/20、マスク 20/20）,True
+lion,mouth,part,True,,含める（検出 20/20、マスク 20/20）,True
+lion,ears,part,True,,含める（検出 20/20、マスク 20/20）,True
+lion,body,region,True,,含める（検出 20/20、マスク 18/20、面積の上限で除かれた 19/20）,True
+lion,legs,part,True,,含める（検出 20/20、マスク 20/20）,True
+lion,paws,part,True,,含める（検出 20/20、マスク 20/20）,True
+lion,tail,part,True,,含める（検出 18/20、マスク 18/20）,True
+lion,tail_tuft,part,False,1,原則 1：tail とのマスクの IoU が 0.9 以上の画像が 14/20。マスクが取れた枚数 tail_tuft 17、tail 18。マスクが取れた枚数が多い方として tail を残す。目視でも尾全体を返していた,False
+lion,claws,part,False,1,原則 1：paws とのマスクの IoU が 0.9 以上の画像が 13/20。マスクが取れた枚数 claws 18、paws 20。マスクが取れた枚数が多い方として paws を残す,False
+lion,whiskers,convention,False,3,原則 3：category convention。線状で SAM 3 の領域にならない（検出 13/20、マスク 13/20）,False
+lion,jaw,part,True,,目視確認：含める（検出 11/20、マスク 11/20）,True
+lion,ground,context,False,3,原則 3：category context（検出 0/20、マスク 0/20）,False
+elephant,head,region,True,,含める（検出 20/20、マスク 20/20）,True
+elephant,trunk,part,True,,含める（検出 20/20、マスク 20/20）,True
+elephant,ears,part,True,,含める（検出 20/20、マスク 20/20）,True
+elephant,tusks,part,True,,含める（検出 20/20、マスク 20/20）,True
+elephant,body,region,True,,含める（検出 20/20、マスク 18/20、面積の上限で除かれた 18/20）,True
+elephant,legs,part,True,,含める（検出 20/20、マスク 20/20）,True
+elephant,tail,part,True,,含める（検出 7/20、マスク 7/20）,True
+elephant,toes,part,True,,含める（検出 19/20、マスク 19/20）,True
+elephant,eye,part,True,,含める（検出 20/20、マスク 20/20）,True
+elephant,mouth,part,True,,含める（検出 20/20、マスク 20/20）,True
+elephant,wrinkles,pattern,False,2,原則 2：category pattern（質感）（検出 0/20、マスク 0/20）,False
+elephant,belly,region,False,目視,目視確認：腹ではなく胴の側面を返す（検出 9/20、マスク 9/20）,True
+fish,body,region,True,,含める（検出 20/20、マスク 19/20、面積の上限で除かれた 19/20）,True
+fish,head,region,True,,含める（検出 20/20、マスク 20/20）,True
+fish,tail_fin,part,True,,含める（検出 19/20、マスク 19/20）,True
+fish,dorsal_fin,part,True,,含める（検出 20/20、マスク 20/20）,True
+fish,pectoral_fins,part,True,,含める（検出 20/20、マスク 20/20）,True
+fish,pelvic_fins,part,True,,含める（検出 20/20、マスク 20/20）,True
+fish,anal_fin,part,True,,含める（検出 20/20、マスク 20/20）,True
+fish,gills,part,True,,含める（検出 1/20、マスク 1/20）,True
+fish,eyes,part,True,,含める（検出 20/20、マスク 20/20）,True
+fish,mouth,part,True,,含める（検出 20/20、マスク 20/20）,True
+fish,scales,pattern,False,2,原則 2：category pattern（質感）（検出 20/20、マスク 20/20、面積の上限で除かれた 19/20）,False
+fish,water_environment,context,False,3,原則 3：category context（検出 0/20、マスク 0/20）,False
+fish,markings,pattern,False,2,原則 2：category pattern（質感）（検出 0/20、マスク 0/20）,False
+airplane,fuselage,region,True,,含める（検出 20/20、マスク 20/20、面積の上限で除かれた 15/20）,True
+airplane,wings,part,True,,含める（検出 20/20、マスク 20/20）,True
+airplane,tail,part,True,,含める（検出 17/20、マスク 17/20）,True
+airplane,vertical_stabilizer,part,True,,含める（検出 15/20、マスク 15/20）,True
+airplane,horizontal_stabilizers,part,False,1,原則 1：tail とのマスクの IoU が 0.9 以上の画像が 11/20。マスクが取れた枚数 horizontal_stabilizers 16、tail 17。マスクが取れた枚数が多い方として tail を残す。目視でも垂直尾翼を返していた,True
+airplane,engines,part,True,,含める（検出 20/20、マスク 20/20）,True
+airplane,cockpit,part,True,,含める（検出 12/20、マスク 12/20、面積の上限で除かれた 1/20）,True
+airplane,landing_gear,part,True,,含める（検出 19/20、マスク 19/20）,True
+airplane,windows,part,True,,含める（検出 20/20、マスク 17/20）,True
+airplane,nose,part,True,,含める（検出 20/20、マスク 20/20）,True
+bicycle,frame,part,True,,含める（検出 20/20、マスク 20/20、面積の上限で除かれた 10/20）,True
+bicycle,wheel,part,True,,含める（検出 20/20、マスク 20/20）,True
+bicycle,handlebars,part,True,,含める（検出 19/20、マスク 19/20）,True
+bicycle,seat,part,True,,含める（検出 20/20、マスク 20/20）,True
+bicycle,pedals,part,True,,含める（検出 20/20、マスク 20/20）,True
+bicycle,chain,part,True,,含める（検出 4/20、マスク 4/20）,True
+bicycle,saddle,part,False,1,原則 1：seat とのマスクの IoU が 0.9 以上の画像が 19/20。マスクが取れた枚数 saddle 19、seat 20。マスクが取れた枚数が多い方（別名どうし。枚数の差だけで決めた）として seat を残す,True
+bicycle,spokes,part,True,,含める（検出 12/20、マスク 12/20）,True
+bicycle,chainring,part,True,,含める（検出 8/20、マスク 8/20）,True
+bicycle,fork,part,True,,含める（検出 15/20、マスク 15/20）,True
+flower,petal,part,True,,含める（検出 18/20、マスク 18/20）,True
+flower,stem,part,True,,含める（検出 15/20、マスク 15/20）,True
+flower,center,part,True,,含める（検出 20/20、マスク 20/20）,True
+flower,leaf,part,True,,含める（検出 5/20、マスク 5/20）,True
+flower,sepal,part,True,,含める（検出 5/20、マスク 5/20）,True
+flower,bud,part,True,,含める（検出 2/20、マスク 2/20）,True
+flower,stamen,part,False,1,原則 1：center とのマスクの IoU が 0.9 以上の画像が 15/20。マスクが取れた枚数 stamen 15、center 20。マスクが取れた枚数が多い方として center を残す,True
+flower,ground,context,False,3,原則 3：category context（検出 0/20、マスク 0/20）,False
+guitar,body,region,True,,含める（検出 20/20、マスク 20/20、面積の上限で除かれた 10/20）,True
+guitar,neck,part,True,,含める（検出 20/20、マスク 20/20）,True
+guitar,headstock,part,True,,含める（検出 10/20、マスク 10/20）,True
+guitar,strings,part,True,,含める（検出 8/20、マスク 8/20）,True
+guitar,fretboard,part,False,1,原則 1：neck とのマスクの IoU が 0.9 以上の画像が 18/20。マスクが取れた枚数 fretboard 20、neck 20。同じ枚数で、名前のより一般的な方として neck を残す,True
+guitar,frets,part,True,,含める（検出 0/20、マスク 0/20）,True
+guitar,sound_hole,part,True,,含める（検出 15/20、マスク 15/20）,True
+guitar,bridge,part,True,,含める（検出 18/20、マスク 18/20）,True
+guitar,tuning_pegs,part,False,目視,目視確認：ヘッドが画面の外か小さく、正しいマスクか確かめられない（検出 8/20、マスク 5/20）,True
+guitar,pickguard,part,False,目視,目視確認：ボディ全体を返す画像が多い（検出 11/20、マスク 11/20）,True
+horse,head,region,True,,含める（検出 7/20、マスク 7/20）,True
+horse,ears,part,True,,含める（検出 20/20、マスク 20/20）,True
+horse,eyes,part,True,,含める（検出 20/20、マスク 17/20）,True
+horse,muzzle,part,True,,含める（検出 19/20、マスク 19/20）,True
+horse,nostrils,part,True,,含める（検出 16/20、マスク 16/20）,True
+horse,neck,part,True,,含める（検出 20/20、マスク 20/20）,True
+horse,body,region,True,,含める（検出 20/20、マスク 20/20、面積の上限で除かれた 20/20）,True
+horse,legs,part,True,,含める（検出 20/20、マスク 20/20）,True
+horse,hooves,part,True,,含める（検出 19/20、マスク 19/20）,True
+horse,tail,part,True,,含める（検出 19/20、マスク 19/20）,True
+horse,mane,part,True,,含める（検出 20/20、マスク 20/20）,True
+horse,mouth,part,True,,含める（検出 18/20、マスク 18/20）,True
+house,roof,part,True,,含める（検出 20/20、マスク 20/20）,True
+house,walls,region,True,,目視確認：確認用の画像では壁面を正しく返す（研究会のときの unreliable から変更）（検出 15/20、マスク 15/20）,True
+house,door,part,True,,含める（検出 20/20、マスク 20/20）,True
+house,window,part,True,,含める（検出 20/20、マスク 20/20）,True
+house,chimney,part,True,,含める（検出 10/20、マスク 10/20）,True
+house,garage,part,True,,含める：ほぼ検出されないが、マスクがなければ配分に影響しない（検出 0/20、マスク 0/20）,True
+house,door_knob,part,True,,含める：ほぼ検出されないが、マスクがなければ配分に影響しない（検出 0/20、マスク 0/20）,True
+house,attic_window,part,True,,含める（検出 3/20、マスク 3/20）,True
+rabbit,head,region,True,,含める（検出 20/20、マスク 20/20）,True
+rabbit,ears,part,True,,含める（検出 20/20、マスク 20/20）,True
+rabbit,eyes,part,True,,含める（検出 20/20、マスク 20/20）,True
+rabbit,nose,part,True,,含める（検出 20/20、マスク 20/20）,True
+rabbit,mouth,part,True,,含める（検出 20/20、マスク 20/20）,True
+rabbit,body,region,True,,含める（検出 20/20、マスク 20/20、面積の上限で除かれた 18/20）,True
+rabbit,legs,part,True,,含める（検出 20/20、マスク 20/20）,True
+rabbit,tail,part,True,,含める（検出 1/20、マスク 1/20）,True
+rabbit,whiskers,convention,False,3,原則 3：category convention。線状で SAM 3 の領域にならない（検出 1/20、マスク 1/20）,False
+rabbit,paws,part,True,,含める（検出 17/20、マスク 17/20）,True
+rabbit,fur,convention,False,3,原則 3：category convention（検出 18/20、マスク 1/20、面積の上限で除かれた 17/20）,False
+rabbit,hopping_motion,convention,False,3,原則 3：category convention（検出 0/20、マスク 0/20）,False
+rabbit,carrot,context,False,3,原則 3：category context（検出 0/20、マスク 0/20）,False
+teapot,body,region,True,,含める（検出 20/20、マスク 20/20、面積の上限で除かれた 15/20）,True
+teapot,spout,part,True,,含める（検出 20/20、マスク 20/20）,True
+teapot,handle,part,True,,含める（検出 20/20、マスク 20/20）,True
+teapot,lid,part,True,,含める（検出 20/20、マスク 20/20）,True
+teapot,lid_knob,part,True,,含める（検出 19/20、マスク 19/20）,True
+teapot,spout_tip,part,True,,含める（検出 19/20、マスク 19/20）,True
+teapot,decorative_pattern,pattern,False,2,原則 2：category pattern（質感）（検出 20/20、マスク 8/20、面積の上限で除かれた 15/20）,True

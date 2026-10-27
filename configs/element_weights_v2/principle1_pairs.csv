@@ -1,0 +1,9 @@
+class,pair,iou_ge_0.9,masks_a,masks_b,kept,removed,how
+bird,wings / wing_feathers,18,20,20,wings,wing_feathers,同じ枚数で、名前のより一般的な方
+bird,tail / tail_feathers,17,20,20,tail,tail_feathers,同じ枚数で、名前のより一般的な方
+lion,paws / claws,13,20,18,paws,claws,マスクが取れた枚数が多い方
+lion,tail / tail_tuft,14,18,17,tail,tail_tuft,マスクが取れた枚数が多い方
+airplane,tail / horizontal_stabilizers,11,17,16,tail,horizontal_stabilizers,マスクが取れた枚数が多い方
+bicycle,seat / saddle,19,20,19,seat,saddle,マスクが取れた枚数が多い方（別名どうし。枚数の差だけで決めた）
+flower,center / stamen,15,20,15,center,stamen,マスクが取れた枚数が多い方
+guitar,neck / fretboard,18,20,20,neck,fretboard,同じ枚数で、名前のより一般的な方

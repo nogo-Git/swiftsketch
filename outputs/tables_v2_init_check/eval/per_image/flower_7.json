@@ -1,0 +1,56 @@
+{
+  "sample": "flower_7",
+  "class": "flower",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "petal": 3,
+        "stem": 0,
+        "center": 3,
+        "leaf": 2
+      },
+      "zero": [
+        "stem"
+      ],
+      "no_contour": [
+        "stem"
+      ]
+    },
+    "24": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 12,
+        "petal": 4,
+        "stem": 0,
+        "center": 4,
+        "leaf": 4
+      },
+      "zero": [
+        "stem"
+      ],
+      "no_contour": [
+        "stem"
+      ]
+    },
+    "32": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "petal": 6,
+        "stem": 0,
+        "center": 5,
+        "leaf": 5
+      },
+      "zero": [
+        "stem"
+      ],
+      "no_contour": [
+        "stem"
+      ]
+    }
+  },
+  "zero_order": "interior"
+}

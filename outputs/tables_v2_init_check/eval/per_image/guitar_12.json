@@ -1,0 +1,44 @@
+{
+  "sample": "guitar_12",
+  "class": "guitar",
+  "missing_masks": [],
+  "allocation": {
+    "16": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 8,
+        "body": 2,
+        "neck": 2,
+        "strings": 2,
+        "bridge": 2
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "24": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 12,
+        "body": 3,
+        "neck": 3,
+        "strings": 3,
+        "bridge": 3
+      },
+      "zero": [],
+      "no_contour": []
+    },
+    "32": {
+      "K": 4,
+      "n_strokes": {
+        "outline": 16,
+        "body": 4,
+        "neck": 4,
+        "strings": 4,
+        "bridge": 4
+      },
+      "zero": [],
+      "no_contour": []
+    }
+  },
+  "zero_order": "interior"
+}

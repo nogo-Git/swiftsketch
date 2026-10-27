@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "class": "horse",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "3f74c3a9c5409c09b7bd8dc944a77213d1100c64d14f7a580889a635d05a82e9",
+  "reviewed": true,
+  "elements": {
+    "head": {
+      "category": "region",
+      "weight": 14,
+      "include": true,
+      "raw_weight": 0.0,
+      "thin": false
+    },
+    "ears": {
+      "category": "part",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 30.0,
+      "thin": false
+    },
+    "eyes": {
+      "category": "part",
+      "weight": 25,
+      "include": true,
+      "raw_weight": 25.0,
+      "thin": false
+    },
+    "muzzle": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 15.0,
+      "thin": false
+    },
+    "nostrils": {
+      "category": "part",
+      "weight": 2,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "neck": {
+      "category": "part",
+      "weight": 11,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "body": {
+      "category": "region",
+      "weight": 12,
+      "include": true,
+      "raw_weight": 15.0,
+      "thin": false
+    },
+    "legs": {
+      "category": "part",
+      "weight": 14,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "hooves": {
+      "category": "part",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    },
+    "tail": {
+      "category": "part",
+      "weight": 4,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    },
+    "mane": {
+      "category": "part",
+      "weight": 3,
+      "include": true,
+      "raw_weight": 0.0,
+      "thin": false
+    },
+    "mouth": {
+      "category": "part",
+      "weight": 1,
+      "include": true,
+      "raw_weight": 5.0,
+      "thin": false
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights/horse.json. See configs/element_weights_v2/README.md.",
+    "weight: the reviewed Qwen weight of the source, unchanged (the table-uniform runs ignore it).",
+    "head: include=true; 含める（検出 7/20、マスク 7/20）",
+    "ears: include=true; 含める（検出 20/20、マスク 20/20）",
+    "eyes: include=true; 含める（検出 20/20、マスク 17/20）",
+    "muzzle: include=true; 含める（検出 19/20、マスク 19/20）",
+    "nostrils: include=true; 含める（検出 16/20、マスク 16/20）",
+    "neck: include=true; 含める（検出 20/20、マスク 20/20）",
+    "body: include=true; 含める（検出 20/20、マスク 20/20、面積の上限で除かれた 20/20）",
+    "legs: include=true; 含める（検出 20/20、マスク 20/20）",
+    "hooves: include=true; 含める（検出 19/20、マスク 19/20）",
+    "tail: include=true; 含める（検出 19/20、マスク 19/20）",
+    "mane: include=true; 含める（検出 20/20、マスク 20/20）",
+    "mouth: include=true; 含める（検出 18/20、マスク 18/20）"
+  ]
+}

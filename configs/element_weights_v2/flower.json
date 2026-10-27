@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "class": "flower",
+  "generated_by": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated_at": "2026-09-09",
+  "prompt_sha256": "4cf3ca4ece42062f3148ad39d31135a348e016c45b371d315259820973d67da9",
+  "reviewed": true,
+  "elements": {
+    "petal": {
+      "category": "part",
+      "weight": 34,
+      "include": true,
+      "raw_weight": 25.0,
+      "thin": false
+    },
+    "stem": {
+      "category": "part",
+      "weight": 20,
+      "include": true,
+      "raw_weight": 20.0,
+      "thin": false
+    },
+    "center": {
+      "category": "part",
+      "weight": 18,
+      "include": true,
+      "raw_weight": 15.0,
+      "thin": false
+    },
+    "leaf": {
+      "category": "part",
+      "weight": 12,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "sepal": {
+      "category": "part",
+      "weight": 6,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "bud": {
+      "category": "part",
+      "weight": 5,
+      "include": true,
+      "raw_weight": 10.0,
+      "thin": false
+    },
+    "stamen": {
+      "category": "part",
+      "weight": 5,
+      "include": false,
+      "raw_weight": 5.0,
+      "thin": false
+    },
+    "ground": {
+      "category": "context",
+      "weight": 0,
+      "include": false,
+      "raw_weight": 0.0,
+      "thin": true
+    }
+  },
+  "review_notes": [
+    "v2 (2026-10-27): include fixed from the SAM3 check on the 20 confirmation images of the class (outputs/confirm_tables_sam3) and the visual check of their overlays; the evaluation images were not used. Source: configs/element_weights/flower.json. See configs/element_weights_v2/README.md.",
+    "weight: the reviewed Qwen weight of the source, unchanged (the table-uniform runs ignore it).",
+    "petal: include=true; 含める（検出 18/20、マスク 18/20）",
+    "stem: include=true; 含める（検出 15/20、マスク 15/20）",
+    "center: include=true; 含める（検出 20/20、マスク 20/20）",
+    "leaf: include=true; 含める（検出 5/20、マスク 5/20）",
+    "sepal: include=true; 含める（検出 5/20、マスク 5/20）",
+    "bud: include=true; 含める（検出 2/20、マスク 2/20）",
+    "stamen: include=false; 原則 1：center とのマスクの IoU が 0.9 以上の画像が 15/20。マスクが取れた枚数 stamen 15、center 20。マスクが取れた枚数が多い方として center を残す",
+    "ground: include=false; 原則 3：category context（検出 0/20、マスク 0/20）"
+  ]
+}
