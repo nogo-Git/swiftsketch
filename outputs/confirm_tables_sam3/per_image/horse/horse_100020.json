@@ -1,0 +1,163 @@
+{
+  "sample": "horse_100020",
+  "class": "horse",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/horse/horse_100020.npz",
+  "cache_hash": "fcfb84ecf838e92dc2bd2da6c2b0e72607a234a98ecda1c87af10958b8627eae",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "horse head",
+      "sam3_score": 0.3125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.111458,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "horse ears",
+      "sam3_score": 0.91015625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.013929,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "horse eyes",
+      "sam3_score": 0.72265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 2,
+      "area_ratio": 0.002458,
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.4765625,
+          "area": 23,
+          "area_ratio": 0.000509
+        }
+      ]
+    },
+    {
+      "element_id": "muzzle",
+      "noun_phrase": "horse muzzle",
+      "sam3_score": 0.75390625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.01486,
+      "rejected": []
+    },
+    {
+      "element_id": "nostrils",
+      "noun_phrase": "horse nostrils",
+      "sam3_score": 0.498046875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.014638,
+      "rejected": []
+    },
+    {
+      "element_id": "neck",
+      "noun_phrase": "horse neck",
+      "sam3_score": 0.52734375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.066924,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "horse body",
+      "sam3_score": 0.734375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 2,
+      "area_ratio": 0.412924,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.734375,
+          "area": 43935,
+          "area_ratio": 0.97296
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "horse legs",
+      "sam3_score": 0.921875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.23421,
+      "rejected": []
+    },
+    {
+      "element_id": "hooves",
+      "noun_phrase": "horse hooves",
+      "sam3_score": 0.78515625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.022278,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "horse tail",
+      "sam3_score": 0.8046875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.059106,
+      "rejected": []
+    },
+    {
+      "element_id": "mane",
+      "noun_phrase": "horse mane",
+      "sam3_score": 0.79296875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.167021,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "horse mouth",
+      "sam3_score": 0.61328125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.015015,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu03",
+    "uuid": "GPU-23ec533d-39da-7b52-0275-6e34f3fb53ce",
+    "model": "A5000"
+  },
+  "seconds": 29.1
+}

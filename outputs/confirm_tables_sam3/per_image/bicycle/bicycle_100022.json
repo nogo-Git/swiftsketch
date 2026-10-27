@@ -1,0 +1,132 @@
+{
+  "sample": "bicycle_100022",
+  "class": "bicycle",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/bicycle/bicycle_100022.npz",
+  "cache_hash": "4a1273c379f5bc42753b95e65f5bdd7d1c8358995fbc5c9321b428342413b7f8",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.5009765625,
+    "original_center_y": 0.541015625,
+    "scale_w": 0.757396449704142,
+    "scale_h": 0.754950495049505
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "frame",
+      "noun_phrase": "bicycle frame",
+      "sam3_score": 0.8359375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.18702,
+      "rejected": []
+    },
+    {
+      "element_id": "wheel",
+      "noun_phrase": "bicycle wheel",
+      "sam3_score": 0.94921875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.541765,
+      "rejected": []
+    },
+    {
+      "element_id": "handlebars",
+      "noun_phrase": "bicycle handlebars",
+      "sam3_score": 0.70703125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.03597,
+      "rejected": []
+    },
+    {
+      "element_id": "seat",
+      "noun_phrase": "bicycle seat",
+      "sam3_score": 0.84765625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.025801,
+      "rejected": []
+    },
+    {
+      "element_id": "pedals",
+      "noun_phrase": "bicycle pedals",
+      "sam3_score": 0.859375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.022738,
+      "rejected": []
+    },
+    {
+      "element_id": "chain",
+      "noun_phrase": "bicycle chain",
+      "sam3_score": 0.3359375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.014085,
+      "rejected": []
+    },
+    {
+      "element_id": "saddle",
+      "noun_phrase": "bicycle saddle",
+      "sam3_score": 0.78125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.025959,
+      "rejected": []
+    },
+    {
+      "element_id": "spokes",
+      "noun_phrase": "bicycle spokes",
+      "sam3_score": 0.333984375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.139113,
+      "rejected": []
+    },
+    {
+      "element_id": "chainring",
+      "noun_phrase": "bicycle chainring",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fork",
+      "noun_phrase": "bicycle front fork",
+      "sam3_score": 0.453125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.050245,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu03",
+    "uuid": "GPU-a3bd4abd-f87f-a993-a043-146d26396dc3",
+    "model": "A6000"
+  },
+  "seconds": 26.3
+}

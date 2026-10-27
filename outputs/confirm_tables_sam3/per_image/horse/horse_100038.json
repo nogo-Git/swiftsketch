@@ -1,0 +1,156 @@
+{
+  "sample": "horse_100038",
+  "class": "horse",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/horse/horse_100038.npz",
+  "cache_hash": "2f0acbeb9e7517ad54eedac289a1edf8e815ecf966063862bc12534cc8dd8f23",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "horse head",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "horse ears",
+      "sam3_score": 0.89453125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.005851,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "horse eyes",
+      "sam3_score": 0.7734375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.001558,
+      "rejected": []
+    },
+    {
+      "element_id": "muzzle",
+      "noun_phrase": "horse muzzle",
+      "sam3_score": 0.423828125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.011224,
+      "rejected": []
+    },
+    {
+      "element_id": "nostrils",
+      "noun_phrase": "horse nostrils",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "neck",
+      "noun_phrase": "horse neck",
+      "sam3_score": 0.65234375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.030336,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "horse body",
+      "sam3_score": 0.7109375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 2,
+      "area_ratio": 0.398478,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.7109375,
+          "area": 47498,
+          "area_ratio": 0.948575
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "horse legs",
+      "sam3_score": 0.796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.145188,
+      "rejected": []
+    },
+    {
+      "element_id": "hooves",
+      "noun_phrase": "horse hooves",
+      "sam3_score": 0.73828125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.01382,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "horse tail",
+      "sam3_score": 0.90625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.140954,
+      "rejected": []
+    },
+    {
+      "element_id": "mane",
+      "noun_phrase": "horse mane",
+      "sam3_score": 0.890625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.14365,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "horse mouth",
+      "sam3_score": 0.35546875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.002936,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu03",
+    "uuid": "GPU-a3bd4abd-f87f-a993-a043-146d26396dc3",
+    "model": "A6000"
+  },
+  "seconds": 28.8
+}

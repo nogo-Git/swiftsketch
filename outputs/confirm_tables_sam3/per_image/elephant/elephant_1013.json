@@ -1,0 +1,161 @@
+{
+  "sample": "elephant_1013",
+  "class": "elephant",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/elephant/elephant_1013.npz",
+  "cache_hash": "4bf692adb196a885186da85a1341d7ab13901e160ffc6e64a6858d3365f05f6f",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.509765625,
+    "original_center_y": 0.4951171875,
+    "scale_w": 0.8106796116504854,
+    "scale_h": 0.8118393234672304
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "elephant head",
+      "sam3_score": 0.9375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.642752,
+      "rejected": []
+    },
+    {
+      "element_id": "trunk",
+      "noun_phrase": "elephant trunk",
+      "sam3_score": 0.703125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.101116,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "elephant ears",
+      "sam3_score": 0.94140625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.339193,
+      "rejected": []
+    },
+    {
+      "element_id": "tusks",
+      "noun_phrase": "elephant tusks",
+      "sam3_score": 0.94921875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.01982,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "elephant body",
+      "sam3_score": 0.78125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.32069,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.78125,
+          "area": 69955,
+          "area_ratio": 0.979858
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "elephant legs",
+      "sam3_score": 0.765625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.21638,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "elephant tail",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "toes",
+      "noun_phrase": "elephant toes",
+      "sam3_score": 0.875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.028602,
+      "rejected": []
+    },
+    {
+      "element_id": "eye",
+      "noun_phrase": "elephant eye",
+      "sam3_score": 0.67578125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.007046,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "elephant mouth",
+      "sam3_score": 0.58203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.117897,
+      "rejected": []
+    },
+    {
+      "element_id": "wrinkles",
+      "noun_phrase": "elephant wrinkles",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "belly",
+      "noun_phrase": "elephant belly",
+      "sam3_score": 0.3515625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.010071,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu09",
+    "uuid": "GPU-9badce25-677f-6e96-8c47-5cadd9fb330a",
+    "model": "RTX6000Ada"
+  },
+  "seconds": 26.6
+}

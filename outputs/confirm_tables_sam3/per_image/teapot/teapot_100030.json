@@ -1,0 +1,115 @@
+{
+  "sample": "teapot_100030",
+  "class": "teapot",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/teapot/teapot_100030.npz",
+  "cache_hash": "624544f042a55ea16c07adbcf256907c94434c1ea89ea03b87b2867c55fe1ba9",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "body",
+      "noun_phrase": "teapot body",
+      "sam3_score": 0.78125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.656873,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.48828125,
+          "area": 46462,
+          "area_ratio": 0.9682
+        }
+      ]
+    },
+    {
+      "element_id": "spout",
+      "noun_phrase": "teapot spout",
+      "sam3_score": 0.86328125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.096795,
+      "rejected": []
+    },
+    {
+      "element_id": "handle",
+      "noun_phrase": "teapot handle",
+      "sam3_score": 0.91015625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.108069,
+      "rejected": []
+    },
+    {
+      "element_id": "lid",
+      "noun_phrase": "teapot lid",
+      "sam3_score": 0.76953125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.089939,
+      "rejected": []
+    },
+    {
+      "element_id": "lid_knob",
+      "noun_phrase": "teapot lid knob",
+      "sam3_score": 0.671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.030112,
+      "rejected": []
+    },
+    {
+      "element_id": "spout_tip",
+      "noun_phrase": "teapot spout tip",
+      "sam3_score": 0.443359375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.002084,
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.361328125,
+          "area": 32,
+          "area_ratio": 0.000667
+        }
+      ]
+    },
+    {
+      "element_id": "decorative_pattern",
+      "noun_phrase": "teapot decorative pattern",
+      "sam3_score": 0.6328125,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.6328125,
+          "area": 46287,
+          "area_ratio": 0.964554
+        }
+      ]
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-83066028-775f-4110-fdfe-c205d9b6b955",
+    "model": "A6000"
+  },
+  "seconds": 22.7
+}

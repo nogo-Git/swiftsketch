@@ -1,0 +1,208 @@
+{
+  "sample": "dog_100",
+  "class": "dog",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/dog/dog_100.npz",
+  "cache_hash": "3c0a139d8502bd2cca821a3f64298b880f0869799a8964e380e035036415d912",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.4462890625,
+    "original_center_y": 0.5068359375,
+    "scale_w": 0.941747572815534,
+    "scale_h": 0.9434889434889435
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "dog head",
+      "sam3_score": 0.87109375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.159003,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "dog ears",
+      "sam3_score": 0.89453125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.046252,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "dog eyes",
+      "sam3_score": 0.57421875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.002721,
+      "rejected": []
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "dog nose",
+      "sam3_score": 0.80859375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.005098,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "dog mouth",
+      "sam3_score": 0.59375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.012623,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "dog body",
+      "sam3_score": 0.90625,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.90625,
+          "area": 39153,
+          "area_ratio": 0.959679
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "dog legs",
+      "sam3_score": 0.70703125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.289794,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "dog tail",
+      "sam3_score": 0.87109375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.01429,
+      "rejected": []
+    },
+    {
+      "element_id": "paws",
+      "noun_phrase": "dog paws",
+      "sam3_score": 0.765625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.038531,
+      "rejected": []
+    },
+    {
+      "element_id": "tongue",
+      "noun_phrase": "dog tongue",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fur",
+      "noun_phrase": "dog fur",
+      "sam3_score": 0.33203125,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.33203125,
+          "area": 39503,
+          "area_ratio": 0.968258
+        }
+      ]
+    },
+    {
+      "element_id": "collar",
+      "noun_phrase": "dog collar",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "whiskers",
+      "noun_phrase": "dog whiskers",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "teeth",
+      "noun_phrase": "dog teeth",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fur_markings",
+      "noun_phrase": "dog fur markings",
+      "sam3_score": 0.328125,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.328125,
+          "area": 39435,
+          "area_ratio": 0.966591
+        }
+      ]
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01",
+    "model": "A6000"
+  },
+  "seconds": 25.2
+}

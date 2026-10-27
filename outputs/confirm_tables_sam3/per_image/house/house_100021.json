@@ -1,0 +1,110 @@
+{
+  "sample": "house_100021",
+  "class": "house",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/house/house_100021.npz",
+  "cache_hash": "67c9ebf12869556a9d38abde379d9ba7494f13d045013a587a7a1e3f1710bea7",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.51953125,
+    "original_center_y": 0.482421875,
+    "scale_w": 0.9142857142857143,
+    "scale_h": 0.914179104477612
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "roof",
+      "noun_phrase": "house roof",
+      "sam3_score": 0.58984375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.074479,
+      "rejected": []
+    },
+    {
+      "element_id": "walls",
+      "noun_phrase": "house walls",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "door",
+      "noun_phrase": "house door",
+      "sam3_score": 0.7265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.020467,
+      "rejected": []
+    },
+    {
+      "element_id": "window",
+      "noun_phrase": "house window",
+      "sam3_score": 0.83203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.014718,
+      "rejected": []
+    },
+    {
+      "element_id": "chimney",
+      "noun_phrase": "house chimney",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "garage",
+      "noun_phrase": "house garage",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "door_knob",
+      "noun_phrase": "house door knob",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "attic_window",
+      "noun_phrase": "house attic window",
+      "sam3_score": 0.50390625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.016227,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu09",
+    "uuid": "GPU-9badce25-677f-6e96-8c47-5cadd9fb330a",
+    "model": "RTX6000Ada"
+  },
+  "seconds": 19.1
+}

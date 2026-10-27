@@ -1,0 +1,179 @@
+{
+  "sample": "fish_1034",
+  "class": "fish",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/fish/fish_1034.npz",
+  "cache_hash": "a2cd18961734703568274e1d2956dfa64baabda7fb746f9bfaaa9375d0fbe02c",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.4931640625,
+    "original_center_y": 0.4921875,
+    "scale_w": 0.7917525773195876,
+    "scale_h": 0.7911392405063291
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "body",
+      "noun_phrase": "fish body",
+      "sam3_score": 0.79296875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.160893,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.79296875,
+          "area": 78577,
+          "area_ratio": 0.974296
+        }
+      ]
+    },
+    {
+      "element_id": "head",
+      "noun_phrase": "fish head",
+      "sam3_score": 0.90234375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.253751,
+      "rejected": []
+    },
+    {
+      "element_id": "tail_fin",
+      "noun_phrase": "fish tail fin",
+      "sam3_score": 0.9296875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.141302,
+      "rejected": []
+    },
+    {
+      "element_id": "dorsal_fin",
+      "noun_phrase": "fish dorsal fin",
+      "sam3_score": 0.953125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.389783,
+      "rejected": []
+    },
+    {
+      "element_id": "pectoral_fins",
+      "noun_phrase": "fish pectoral fins",
+      "sam3_score": 0.94140625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.314272,
+      "rejected": []
+    },
+    {
+      "element_id": "pelvic_fins",
+      "noun_phrase": "fish pelvic fins",
+      "sam3_score": 0.91796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.219764,
+      "rejected": []
+    },
+    {
+      "element_id": "anal_fin",
+      "noun_phrase": "fish anal fin",
+      "sam3_score": 0.43359375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.311618,
+      "rejected": []
+    },
+    {
+      "element_id": "gills",
+      "noun_phrase": "fish gills",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "fish eyes",
+      "sam3_score": 0.7578125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.018512,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "fish mouth",
+      "sam3_score": 0.76171875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.088208,
+      "rejected": []
+    },
+    {
+      "element_id": "scales",
+      "noun_phrase": "fish scales",
+      "sam3_score": 0.625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 2,
+      "area_ratio": 0.180136,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.447265625,
+          "area": 79403,
+          "area_ratio": 0.984538
+        }
+      ]
+    },
+    {
+      "element_id": "water_environment",
+      "noun_phrase": "water",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "markings",
+      "noun_phrase": "fish markings",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu03",
+    "uuid": "GPU-a3bd4abd-f87f-a993-a043-146d26396dc3",
+    "model": "A6000"
+  },
+  "seconds": 30.1
+}

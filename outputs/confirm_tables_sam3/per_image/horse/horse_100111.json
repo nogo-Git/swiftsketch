@@ -1,0 +1,163 @@
+{
+  "sample": "horse_100111",
+  "class": "horse",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/horse/horse_100111.npz",
+  "cache_hash": "0e31e196b5d19fdce7be50dcf19d52369b125576c968726b07745a936ef20b35",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "horse head",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "horse ears",
+      "sam3_score": 0.81640625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.005453,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "horse eyes",
+      "sam3_score": 0.64453125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.001381,
+      "rejected": []
+    },
+    {
+      "element_id": "muzzle",
+      "noun_phrase": "horse muzzle",
+      "sam3_score": 0.56640625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.008572,
+      "rejected": []
+    },
+    {
+      "element_id": "nostrils",
+      "noun_phrase": "horse nostrils",
+      "sam3_score": 0.373046875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.007977,
+      "rejected": []
+    },
+    {
+      "element_id": "neck",
+      "noun_phrase": "horse neck",
+      "sam3_score": 0.75390625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.039811,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "horse body",
+      "sam3_score": 0.75,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 2,
+      "area_ratio": 0.447855,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.75,
+          "area": 40733,
+          "area_ratio": 0.96988
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "horse legs",
+      "sam3_score": 0.8671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.168151,
+      "rejected": []
+    },
+    {
+      "element_id": "hooves",
+      "noun_phrase": "horse hooves",
+      "sam3_score": 0.79296875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 3,
+      "area_ratio": 0.011096,
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.41796875,
+          "area": 49,
+          "area_ratio": 0.001167
+        }
+      ]
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "horse tail",
+      "sam3_score": 0.84765625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.06267,
+      "rejected": []
+    },
+    {
+      "element_id": "mane",
+      "noun_phrase": "horse mane",
+      "sam3_score": 0.8984375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.138102,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "horse mouth",
+      "sam3_score": 0.46875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.008286,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu01",
+    "uuid": "GPU-5f6db825-0153-9223-5455-95f53dff4be8",
+    "model": "A6000"
+  },
+  "seconds": 16.9
+}

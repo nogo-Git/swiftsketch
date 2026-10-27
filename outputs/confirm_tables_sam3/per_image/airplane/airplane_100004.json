@@ -1,0 +1,164 @@
+{
+  "sample": "airplane_100004",
+  "class": "airplane",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/airplane/airplane_100004.npz",
+  "cache_hash": "83e6a37757796439e54fbb58dad432d3a94e2ae1a98e7c86f2d2f7aefcca8216",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.5322265625,
+    "original_center_y": 0.4384765625,
+    "scale_w": 0.8050314465408805,
+    "scale_h": 0.8047337278106509
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "fuselage",
+      "noun_phrase": "airplane fuselage",
+      "sam3_score": 0.50390625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.332974,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.404296875,
+          "area": 19803,
+          "area_ratio": 0.96969
+        }
+      ]
+    },
+    {
+      "element_id": "wings",
+      "noun_phrase": "airplane wings",
+      "sam3_score": 0.609375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.180981,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "airplane tail",
+      "sam3_score": 0.8515625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.094408,
+      "rejected": []
+    },
+    {
+      "element_id": "vertical_stabilizer",
+      "noun_phrase": "airplane vertical stabilizer",
+      "sam3_score": 0.51171875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.093967,
+      "rejected": []
+    },
+    {
+      "element_id": "horizontal_stabilizers",
+      "noun_phrase": "airplane tailplane",
+      "sam3_score": 0.63671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.09431,
+      "rejected": []
+    },
+    {
+      "element_id": "engines",
+      "noun_phrase": "airplane engines",
+      "sam3_score": 0.875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.19386,
+      "rejected": []
+    },
+    {
+      "element_id": "cockpit",
+      "noun_phrase": "airplane cockpit",
+      "sam3_score": 0.361328125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.016257,
+      "rejected": []
+    },
+    {
+      "element_id": "landing_gear",
+      "noun_phrase": "airplane landing gear",
+      "sam3_score": 0.60546875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.026001,
+      "rejected": []
+    },
+    {
+      "element_id": "windows",
+      "noun_phrase": "airplane windows",
+      "sam3_score": 0.68359375,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 4,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.609375,
+          "area": 21,
+          "area_ratio": 0.001028
+        },
+        {
+          "reason": "min_area",
+          "score": 0.65234375,
+          "area": 21,
+          "area_ratio": 0.001028
+        },
+        {
+          "reason": "min_area",
+          "score": 0.65625,
+          "area": 21,
+          "area_ratio": 0.001028
+        },
+        {
+          "reason": "min_area",
+          "score": 0.60546875,
+          "area": 20,
+          "area_ratio": 0.000979
+        }
+      ]
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "airplane nose",
+      "sam3_score": 0.546875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.0142,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01",
+    "model": "A6000"
+  },
+  "seconds": 24.6
+}

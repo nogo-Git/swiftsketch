@@ -1,0 +1,132 @@
+{
+  "sample": "guitar_100035",
+  "class": "guitar",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/guitar/guitar_100035.npz",
+  "cache_hash": "014a88cbbb3279483d8f1e5a4364e0d8906a184ec712aef3afb25d3c302b88a2",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.46484375,
+    "original_center_y": 0.4609375,
+    "scale_w": 0.8132530120481928,
+    "scale_h": 0.8135593220338984
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "body",
+      "noun_phrase": "guitar body",
+      "sam3_score": 0.8671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.668166,
+      "rejected": []
+    },
+    {
+      "element_id": "neck",
+      "noun_phrase": "guitar neck",
+      "sam3_score": 0.78515625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.082426,
+      "rejected": []
+    },
+    {
+      "element_id": "headstock",
+      "noun_phrase": "guitar headstock",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "strings",
+      "noun_phrase": "guitar strings",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fretboard",
+      "noun_phrase": "guitar fretboard",
+      "sam3_score": 0.80859375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.080854,
+      "rejected": []
+    },
+    {
+      "element_id": "frets",
+      "noun_phrase": "guitar frets",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "sound_hole",
+      "noun_phrase": "guitar sound hole",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "bridge",
+      "noun_phrase": "guitar bridge",
+      "sam3_score": 0.44140625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.083457,
+      "rejected": []
+    },
+    {
+      "element_id": "tuning_pegs",
+      "noun_phrase": "guitar tuning pegs",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "pickguard",
+      "noun_phrase": "guitar pickguard",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-83066028-775f-4110-fdfe-c205d9b6b955",
+    "model": "A6000"
+  },
+  "seconds": 21.1
+}

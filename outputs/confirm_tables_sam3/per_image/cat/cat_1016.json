@@ -1,0 +1,194 @@
+{
+  "sample": "cat_1016",
+  "class": "cat",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/cat/cat_1016.npz",
+  "cache_hash": "759eaf336f34631e3314ec78fc7aaf810230a0df6bf6dca67912d9dad38dbe9c",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.3662109375,
+    "original_center_y": 0.5361328125,
+    "scale_w": 0.9560439560439561,
+    "scale_h": 0.9576059850374065
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "cat head",
+      "sam3_score": 0.890625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.208952,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "cat ears",
+      "sam3_score": 0.796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.043643,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "cat eyes",
+      "sam3_score": 0.83984375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.009711,
+      "rejected": []
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "cat nose",
+      "sam3_score": 0.83984375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.002939,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "cat mouth",
+      "sam3_score": 0.45703125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.020668,
+      "rejected": []
+    },
+    {
+      "element_id": "whiskers",
+      "noun_phrase": "cat whiskers",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "cat body",
+      "sam3_score": 0.7421875,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.7421875,
+          "area": 51147,
+          "area_ratio": 0.951501
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "cat legs",
+      "sam3_score": 0.57421875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.210663,
+      "rejected": []
+    },
+    {
+      "element_id": "paws",
+      "noun_phrase": "cat paws",
+      "sam3_score": 0.87890625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.04489,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "cat tail",
+      "sam3_score": 0.92578125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.047327,
+      "rejected": []
+    },
+    {
+      "element_id": "fur",
+      "noun_phrase": "cat fur",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "claws",
+      "noun_phrase": "cat claws",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "whisker_pads",
+      "noun_phrase": "cat whisker pads",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "fur_markings",
+      "noun_phrase": "cat fur markings",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "bowtie",
+      "noun_phrase": "cat bowtie",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01",
+    "model": "A6000"
+  },
+  "seconds": 25.4
+}

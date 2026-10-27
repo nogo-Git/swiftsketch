@@ -1,0 +1,174 @@
+{
+  "sample": "rabbit_100025",
+  "class": "rabbit",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/rabbit/rabbit_100025.npz",
+  "cache_hash": "c97e2692e04c10a8ba350617ff0c54809baff21ba069ade414d4b5b8e199a6e7",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "rabbit head",
+      "sam3_score": 0.56640625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.376652,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "rabbit ears",
+      "sam3_score": 0.86328125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.161955,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "rabbit eyes",
+      "sam3_score": 0.8203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.006114,
+      "rejected": []
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "rabbit nose",
+      "sam3_score": 0.72265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.011,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "rabbit mouth",
+      "sam3_score": 0.53125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.035232,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "rabbit body",
+      "sam3_score": 0.7109375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.528369,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.7109375,
+          "area": 69394,
+          "area_ratio": 0.97992
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "rabbit legs",
+      "sam3_score": 0.71875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.069603,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "rabbit tail",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "whiskers",
+      "noun_phrase": "rabbit whiskers",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "paws",
+      "noun_phrase": "rabbit paws",
+      "sam3_score": 0.6875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.054973,
+      "rejected": []
+    },
+    {
+      "element_id": "fur",
+      "noun_phrase": "rabbit fur",
+      "sam3_score": 0.70703125,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.70703125,
+          "area": 69010,
+          "area_ratio": 0.974497
+        }
+      ]
+    },
+    {
+      "element_id": "hopping_motion",
+      "noun_phrase": "rabbit motion lines",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "carrot",
+      "noun_phrase": "carrot",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-83066028-775f-4110-fdfe-c205d9b6b955",
+    "model": "A6000"
+  },
+  "seconds": 25.1
+}

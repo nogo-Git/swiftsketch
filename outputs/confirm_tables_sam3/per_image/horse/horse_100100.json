@@ -1,0 +1,168 @@
+{
+  "sample": "horse_100100",
+  "class": "horse",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/horse/horse_100100.npz",
+  "cache_hash": "ade6a3e0219b712a670d09b27fa76372333b48cdb1622d54fbfa264e9a7b810c",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.54296875,
+    "original_center_y": 0.4990234375,
+    "scale_w": 0.8034682080924855,
+    "scale_h": 0.8050314465408805
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "horse head",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "horse ears",
+      "sam3_score": 0.91796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.01283,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "horse eyes",
+      "sam3_score": 0.796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 2,
+      "area_ratio": 0.002727,
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.5625,
+          "area": 28,
+          "area_ratio": 0.000549
+        }
+      ]
+    },
+    {
+      "element_id": "muzzle",
+      "noun_phrase": "horse muzzle",
+      "sam3_score": 0.59375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.016067,
+      "rejected": []
+    },
+    {
+      "element_id": "nostrils",
+      "noun_phrase": "horse nostrils",
+      "sam3_score": 0.609375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.004728,
+      "rejected": []
+    },
+    {
+      "element_id": "neck",
+      "noun_phrase": "horse neck",
+      "sam3_score": 0.72265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.160889,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "horse body",
+      "sam3_score": 0.76171875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 2,
+      "area_ratio": 0.354874,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.76171875,
+          "area": 49384,
+          "area_ratio": 0.968827
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "horse legs",
+      "sam3_score": 0.91796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.224217,
+      "rejected": []
+    },
+    {
+      "element_id": "hooves",
+      "noun_phrase": "horse hooves",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "horse tail",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "mane",
+      "noun_phrase": "horse mane",
+      "sam3_score": 0.7109375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.090048,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "horse mouth",
+      "sam3_score": 0.4765625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.013909,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu01",
+    "uuid": "GPU-5f6db825-0153-9223-5455-95f53dff4be8",
+    "model": "A6000"
+  },
+  "seconds": 68.7
+}

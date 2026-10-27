@@ -1,0 +1,201 @@
+{
+  "sample": "lion_1053",
+  "class": "lion",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/lion/lion_1053.npz",
+  "cache_hash": "d75d7b4b4e1c42a5ae67255856f953cce5075c7ff64678c0ed78dfb9575d64ad",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.3720703125,
+    "original_center_y": 0.5146484375,
+    "scale_w": 0.8498659517426274,
+    "scale_h": 0.8514412416851441
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "lion head",
+      "sam3_score": 0.828125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.541857,
+      "rejected": []
+    },
+    {
+      "element_id": "mane",
+      "noun_phrase": "lion mane",
+      "sam3_score": 0.8046875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.44838,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.490234375,
+          "area": 59872,
+          "area_ratio": 0.979117
+        }
+      ]
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "lion eyes",
+      "sam3_score": 0.74609375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.003908,
+      "rejected": []
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "lion nose",
+      "sam3_score": 0.875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.003778,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "lion mouth",
+      "sam3_score": 0.80078125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.002682,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "lion ears",
+      "sam3_score": 0.8359375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.026967,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "lion body",
+      "sam3_score": 0.78515625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.167116,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.78515625,
+          "area": 59301,
+          "area_ratio": 0.969779
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "lion legs",
+      "sam3_score": 0.8203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.186119,
+      "rejected": []
+    },
+    {
+      "element_id": "paws",
+      "noun_phrase": "lion paws",
+      "sam3_score": 0.82421875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.056436,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "lion tail",
+      "sam3_score": 0.9140625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.018839,
+      "rejected": []
+    },
+    {
+      "element_id": "tail_tuft",
+      "noun_phrase": "lion tail tuft",
+      "sam3_score": 0.63671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.018447,
+      "rejected": []
+    },
+    {
+      "element_id": "claws",
+      "noun_phrase": "lion claws",
+      "sam3_score": 0.40625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.053672,
+      "rejected": []
+    },
+    {
+      "element_id": "whiskers",
+      "noun_phrase": "lion whiskers",
+      "sam3_score": 0.322265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.009403,
+      "rejected": []
+    },
+    {
+      "element_id": "jaw",
+      "noun_phrase": "lion jaw",
+      "sam3_score": 0.322265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.010662,
+      "rejected": []
+    },
+    {
+      "element_id": "ground",
+      "noun_phrase": "ground",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu09",
+    "uuid": "GPU-9badce25-677f-6e96-8c47-5cadd9fb330a",
+    "model": "RTX6000Ada"
+  },
+  "seconds": 27.9
+}

@@ -1,0 +1,139 @@
+{
+  "sample": "airplane_100016",
+  "class": "airplane",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/airplane/airplane_100016.npz",
+  "cache_hash": "68b5f0ef28121901a49dc791b57679ee8935c8c74c84a4d555b1af9b9719d8f8",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.4990234375,
+    "original_center_y": 0.630859375,
+    "scale_w": 0.7514677103718199,
+    "scale_h": 0.75
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "fuselage",
+      "noun_phrase": "airplane fuselage",
+      "sam3_score": 0.57421875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.46558,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.33203125,
+          "area": 12601,
+          "area_ratio": 0.977959
+        }
+      ]
+    },
+    {
+      "element_id": "wings",
+      "noun_phrase": "airplane wings",
+      "sam3_score": 0.60546875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.191851,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "airplane tail",
+      "sam3_score": 0.73828125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.035235,
+      "rejected": []
+    },
+    {
+      "element_id": "vertical_stabilizer",
+      "noun_phrase": "airplane vertical stabilizer",
+      "sam3_score": 0.4375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.035002,
+      "rejected": []
+    },
+    {
+      "element_id": "horizontal_stabilizers",
+      "noun_phrase": "airplane tailplane",
+      "sam3_score": 0.4375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.035235,
+      "rejected": []
+    },
+    {
+      "element_id": "engines",
+      "noun_phrase": "airplane engines",
+      "sam3_score": 0.87890625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.161583,
+      "rejected": []
+    },
+    {
+      "element_id": "cockpit",
+      "noun_phrase": "airplane cockpit",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "landing_gear",
+      "noun_phrase": "airplane landing gear",
+      "sam3_score": 0.7265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.076445,
+      "rejected": []
+    },
+    {
+      "element_id": "windows",
+      "noun_phrase": "airplane windows",
+      "sam3_score": 0.73828125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.037951,
+      "rejected": []
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "airplane nose",
+      "sam3_score": 0.5703125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.059139,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu09",
+    "uuid": "GPU-9badce25-677f-6e96-8c47-5cadd9fb330a",
+    "model": "RTX6000Ada"
+  },
+  "seconds": 20.5
+}

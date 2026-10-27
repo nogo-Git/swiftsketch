@@ -1,0 +1,158 @@
+{
+  "sample": "airplane_100034",
+  "class": "airplane",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/airplane/airplane_100034.npz",
+  "cache_hash": "04df328f38c4e97edbbbfa0ef12d8d0a5573eb80732aac48179c7027b8ffa68f",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.55078125,
+    "original_center_y": 0.6484375,
+    "scale_w": 0.8384279475982532,
+    "scale_h": 0.8333333333333334
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "fuselage",
+      "noun_phrase": "airplane fuselage",
+      "sam3_score": 0.546875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.666501,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.451171875,
+          "area": 21517,
+          "area_ratio": 0.974325
+        }
+      ]
+    },
+    {
+      "element_id": "wings",
+      "noun_phrase": "airplane wings",
+      "sam3_score": 0.79296875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.078337,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "airplane tail",
+      "sam3_score": 0.51953125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.050987,
+      "rejected": []
+    },
+    {
+      "element_id": "vertical_stabilizer",
+      "noun_phrase": "airplane vertical stabilizer",
+      "sam3_score": 0.416015625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.011683,
+      "rejected": []
+    },
+    {
+      "element_id": "horizontal_stabilizers",
+      "noun_phrase": "airplane tailplane",
+      "sam3_score": 0.375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.011728,
+      "rejected": []
+    },
+    {
+      "element_id": "engines",
+      "noun_phrase": "airplane engines",
+      "sam3_score": 0.77734375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.072496,
+      "rejected": []
+    },
+    {
+      "element_id": "cockpit",
+      "noun_phrase": "airplane cockpit",
+      "sam3_score": 0.51171875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.026988,
+      "rejected": []
+    },
+    {
+      "element_id": "landing_gear",
+      "noun_phrase": "airplane landing gear",
+      "sam3_score": 0.7265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.05307,
+      "rejected": []
+    },
+    {
+      "element_id": "windows",
+      "noun_phrase": "airplane windows",
+      "sam3_score": 0.81640625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 1,
+      "area_ratio": 0.004664,
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.396484375,
+          "area": 29,
+          "area_ratio": 0.001313
+        },
+        {
+          "reason": "min_area",
+          "score": 0.41796875,
+          "area": 41,
+          "area_ratio": 0.001857
+        },
+        {
+          "reason": "min_area",
+          "score": 0.44140625,
+          "area": 38,
+          "area_ratio": 0.001721
+        }
+      ]
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "airplane nose",
+      "sam3_score": 0.90234375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.049176,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu03",
+    "uuid": "GPU-a3bd4abd-f87f-a993-a043-146d26396dc3",
+    "model": "A6000"
+  },
+  "seconds": 27.9
+}

@@ -1,0 +1,105 @@
+{
+  "sample": "flower_100010",
+  "class": "flower",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/flower/flower_100010.npz",
+  "cache_hash": "e0ab430502368bc070740acdfb90165e45acdf9706ba6648f24c20ee2bb339e2",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "petal",
+      "noun_phrase": "flower petal",
+      "sam3_score": 0.7890625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.122316,
+      "rejected": []
+    },
+    {
+      "element_id": "stem",
+      "noun_phrase": "flower stem",
+      "sam3_score": 0.91015625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.034441,
+      "rejected": []
+    },
+    {
+      "element_id": "center",
+      "noun_phrase": "flower center",
+      "sam3_score": 0.77734375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.132311,
+      "rejected": []
+    },
+    {
+      "element_id": "leaf",
+      "noun_phrase": "flower leaf",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "sepal",
+      "noun_phrase": "flower sepal",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "bud",
+      "noun_phrase": "flower bud",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "stamen",
+      "noun_phrase": "flower stamen",
+      "sam3_score": 0.31640625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.133109,
+      "rejected": []
+    },
+    {
+      "element_id": "ground",
+      "noun_phrase": "ground",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu03",
+    "uuid": "GPU-23ec533d-39da-7b52-0275-6e34f3fb53ce",
+    "model": "A5000"
+  },
+  "seconds": 21.1
+}

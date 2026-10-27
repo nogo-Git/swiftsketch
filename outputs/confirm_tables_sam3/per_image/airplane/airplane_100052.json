@@ -1,0 +1,158 @@
+{
+  "sample": "airplane_100052",
+  "class": "airplane",
+  "target": "/home/takei/sketch/swiftsketch/confirm_data/airplane/airplane_100052.npz",
+  "cache_hash": "b0f5ca85281f44581b0b660229efcd28a4f80aaa9862041a7bfea7f9572a1ae5",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.4541015625,
+    "original_center_y": 0.5,
+    "scale_w": 0.8258064516129032,
+    "scale_h": 0.8235294117647058
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "fuselage",
+      "noun_phrase": "airplane fuselage",
+      "sam3_score": 0.734375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.478335,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.322265625,
+          "area": 22627,
+          "area_ratio": 0.963097
+        }
+      ]
+    },
+    {
+      "element_id": "wings",
+      "noun_phrase": "airplane wings",
+      "sam3_score": 0.89453125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.343918,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "airplane tail",
+      "sam3_score": 0.578125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.1099,
+      "rejected": []
+    },
+    {
+      "element_id": "vertical_stabilizer",
+      "noun_phrase": "airplane vertical stabilizer",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "horizontal_stabilizers",
+      "noun_phrase": "airplane tailplane",
+      "sam3_score": 0.37109375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.108155,
+      "rejected": []
+    },
+    {
+      "element_id": "engines",
+      "noun_phrase": "airplane engines",
+      "sam3_score": 0.7578125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.084362,
+      "rejected": []
+    },
+    {
+      "element_id": "cockpit",
+      "noun_phrase": "airplane cockpit",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "landing_gear",
+      "noun_phrase": "airplane landing gear",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "windows",
+      "noun_phrase": "airplane windows",
+      "sam3_score": 0.5859375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 1,
+      "area_ratio": 0.01328,
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.328125,
+          "area": 23,
+          "area_ratio": 0.000979
+        },
+        {
+          "reason": "min_area",
+          "score": 0.302734375,
+          "area": 24,
+          "area_ratio": 0.001022
+        },
+        {
+          "reason": "min_area",
+          "score": 0.322265625,
+          "area": 18,
+          "area_ratio": 0.000766
+        }
+      ]
+    },
+    {
+      "element_id": "nose",
+      "noun_phrase": "airplane nose",
+      "sam3_score": 0.388671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.006895,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-83066028-775f-4110-fdfe-c205d9b6b955",
+    "model": "A6000"
+  },
+  "seconds": 6.0
+}

@@ -1,0 +1,221 @@
+{
+  "sample": "bird_1047",
+  "class": "bird",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/bird/bird_1047.npz",
+  "cache_hash": "50387d13a54430b007d64fdd21bce6cfd0c4740ec3d295c6fd4251b29e74d0df",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.505859375,
+    "original_center_y": 0.462890625,
+    "scale_w": 0.803347280334728,
+    "scale_h": 0.8033175355450237
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "bird head",
+      "sam3_score": 0.8046875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.017832,
+      "rejected": []
+    },
+    {
+      "element_id": "beak",
+      "noun_phrase": "bird beak",
+      "sam3_score": 0.83203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.001588,
+      "rejected": []
+    },
+    {
+      "element_id": "eyes",
+      "noun_phrase": "bird eyes",
+      "sam3_score": 0.63671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 1,
+      "area_ratio": 0.000884,
+      "rejected": [
+        {
+          "reason": "min_area",
+          "score": 0.6328125,
+          "area": 21,
+          "area_ratio": 0.000344
+        },
+        {
+          "reason": "min_area",
+          "score": 0.63671875,
+          "area": 25,
+          "area_ratio": 0.000409
+        }
+      ]
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "bird body",
+      "sam3_score": 0.7265625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.103866,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.7265625,
+          "area": 59458,
+          "area_ratio": 0.97362
+        }
+      ]
+    },
+    {
+      "element_id": "wings",
+      "noun_phrase": "bird wings",
+      "sam3_score": 0.89453125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.787797,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "bird tail",
+      "sam3_score": 0.94140625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.078157,
+      "rejected": []
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "bird legs",
+      "sam3_score": 0.61328125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.033831,
+      "rejected": []
+    },
+    {
+      "element_id": "feet",
+      "noun_phrase": "bird feet",
+      "sam3_score": 0.486328125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.016653,
+      "rejected": []
+    },
+    {
+      "element_id": "feathers",
+      "noun_phrase": "bird feathers",
+      "sam3_score": 0.345703125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.770849,
+      "rejected": []
+    },
+    {
+      "element_id": "branch",
+      "noun_phrase": "branch",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "crest",
+      "noun_phrase": "bird crest",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "wing_feathers",
+      "noun_phrase": "bird wing feathers",
+      "sam3_score": 0.88671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.781853,
+      "rejected": []
+    },
+    {
+      "element_id": "tail_feathers",
+      "noun_phrase": "bird tail feathers",
+      "sam3_score": 0.59375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.078059,
+      "rejected": []
+    },
+    {
+      "element_id": "flying_pose",
+      "noun_phrase": "bird flying pose",
+      "sam3_score": 0.9296875,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.9296875,
+          "area": 59548,
+          "area_ratio": 0.975094
+        }
+      ]
+    },
+    {
+      "element_id": "standing_pose",
+      "noun_phrase": "bird standing pose",
+      "sam3_score": 0.83984375,
+      "sam3_detected": true,
+      "sam3_present": false,
+      "n_detections": 1,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.83984375,
+          "area": 59381,
+          "area_ratio": 0.972359
+        }
+      ]
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu09",
+    "uuid": "GPU-9badce25-677f-6e96-8c47-5cadd9fb330a",
+    "model": "RTX6000Ada"
+  },
+  "seconds": 28.1
+}

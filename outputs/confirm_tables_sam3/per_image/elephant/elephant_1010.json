@@ -1,0 +1,156 @@
+{
+  "sample": "elephant_1010",
+  "class": "elephant",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/elephant/elephant_1010.npz",
+  "cache_hash": "6f885cc712b14b7f779c669212defc02f37253b3c7c6bf697ceb156be8d51927",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {},
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "elephant head",
+      "sam3_score": 0.8984375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.725061,
+      "rejected": []
+    },
+    {
+      "element_id": "trunk",
+      "noun_phrase": "elephant trunk",
+      "sam3_score": 0.671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.163328,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "elephant ears",
+      "sam3_score": 0.93359375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.386945,
+      "rejected": []
+    },
+    {
+      "element_id": "tusks",
+      "noun_phrase": "elephant tusks",
+      "sam3_score": 0.9140625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.015992,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "elephant body",
+      "sam3_score": 0.80859375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.245055,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.80859375,
+          "area": 61893,
+          "area_ratio": 0.977078
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "elephant legs",
+      "sam3_score": 0.796875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.223159,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "elephant tail",
+      "sam3_score": 0.546875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.014871,
+      "rejected": []
+    },
+    {
+      "element_id": "toes",
+      "noun_phrase": "elephant toes",
+      "sam3_score": 0.83203125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.033373,
+      "rejected": []
+    },
+    {
+      "element_id": "eye",
+      "noun_phrase": "elephant eye",
+      "sam3_score": 0.75,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.006425,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "elephant mouth",
+      "sam3_score": 0.5546875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.016765,
+      "rejected": []
+    },
+    {
+      "element_id": "wrinkles",
+      "noun_phrase": "elephant wrinkles",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "belly",
+      "noun_phrase": "elephant belly",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu09",
+    "uuid": "GPU-9badce25-677f-6e96-8c47-5cadd9fb330a",
+    "model": "RTX6000Ada"
+  },
+  "seconds": 27.5
+}

@@ -1,0 +1,161 @@
+{
+  "sample": "elephant_1008",
+  "class": "elephant",
+  "target": "/home/takei/sketch/swiftsketch-controlsketch/controlsketch_var_data/train/elephant/elephant_1008.npz",
+  "cache_hash": "3677b0cac38f17cc8b131d22c8489eaca30d0b6b164cb38ae669dcf4364e8a03",
+  "segmentation_key": "778e7eb705edeaf14fa9f85b",
+  "frame": {
+    "original_center_x": 0.515625,
+    "original_center_y": 0.505859375,
+    "scale_w": 0.8568075117370892,
+    "scale_h": 0.8571428571428571
+  },
+  "not_segmented": [],
+  "elements": [
+    {
+      "element_id": "head",
+      "noun_phrase": "elephant head",
+      "sam3_score": 0.9140625,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 1,
+      "n_instances": 1,
+      "area_ratio": 0.715943,
+      "rejected": []
+    },
+    {
+      "element_id": "trunk",
+      "noun_phrase": "elephant trunk",
+      "sam3_score": 0.58984375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.186398,
+      "rejected": []
+    },
+    {
+      "element_id": "ears",
+      "noun_phrase": "elephant ears",
+      "sam3_score": 0.90234375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.371505,
+      "rejected": []
+    },
+    {
+      "element_id": "tusks",
+      "noun_phrase": "elephant tusks",
+      "sam3_score": 0.9609375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 3,
+      "n_instances": 3,
+      "area_ratio": 0.035181,
+      "rejected": []
+    },
+    {
+      "element_id": "body",
+      "noun_phrase": "elephant body",
+      "sam3_score": 0.73828125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 1,
+      "area_ratio": 0.241489,
+      "rejected": [
+        {
+          "reason": "max_part_area_ratio",
+          "score": 0.73828125,
+          "area": 76574,
+          "area_ratio": 0.978556
+        }
+      ]
+    },
+    {
+      "element_id": "legs",
+      "noun_phrase": "elephant legs",
+      "sam3_score": 0.578125,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.195279,
+      "rejected": []
+    },
+    {
+      "element_id": "tail",
+      "noun_phrase": "elephant tail",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "toes",
+      "noun_phrase": "elephant toes",
+      "sam3_score": 0.65234375,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.029213,
+      "rejected": []
+    },
+    {
+      "element_id": "eye",
+      "noun_phrase": "elephant eye",
+      "sam3_score": 0.671875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 4,
+      "n_instances": 4,
+      "area_ratio": 0.006454,
+      "rejected": []
+    },
+    {
+      "element_id": "mouth",
+      "noun_phrase": "elephant mouth",
+      "sam3_score": 0.76171875,
+      "sam3_detected": true,
+      "sam3_present": true,
+      "n_detections": 2,
+      "n_instances": 2,
+      "area_ratio": 0.036152,
+      "rejected": []
+    },
+    {
+      "element_id": "wrinkles",
+      "noun_phrase": "elephant wrinkles",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    },
+    {
+      "element_id": "belly",
+      "noun_phrase": "elephant belly",
+      "sam3_score": 0.0,
+      "sam3_detected": false,
+      "sam3_present": false,
+      "n_detections": 0,
+      "n_instances": 0,
+      "area_ratio": 0.0,
+      "rejected": []
+    }
+  ],
+  "gpu": {
+    "host": "npalgpu02",
+    "uuid": "GPU-83066028-775f-4110-fdfe-c205d9b6b955",
+    "model": "A6000"
+  },
+  "seconds": 20.2
+}

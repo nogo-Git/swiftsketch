@@ -1,0 +1,50 @@
+class,element,principle,evidence
+bird,wings,1,feathers との IoU が 0.9 以上の画像 11/16（両方にマスクがある画像、全 20 枚）、IoU 平均 0.84
+bird,wing_feathers,1,wings との IoU が 0.9 以上の画像 18/20（両方にマスクがある画像、全 20 枚）、IoU 平均 0.95
+bird,tail_feathers,1,tail との IoU が 0.9 以上の画像 17/20（両方にマスクがある画像、全 20 枚）、IoU 平均 0.96
+bird,wing_feathers,1,feathers との IoU が 0.9 以上の画像 11/16（両方にマスクがある画像、全 20 枚）、IoU 平均 0.85
+bird,body,1,flying_pose との IoU が 0.9 以上の画像 4/4（両方にマスクがある画像、全 20 枚）、IoU 平均 0.98
+bird,body,1,standing_pose との IoU が 0.9 以上の画像 4/4（両方にマスクがある画像、全 20 枚）、IoU 平均 0.98
+bird,standing_pose,1,flying_pose との IoU が 0.9 以上の画像 4/4（両方にマスクがある画像、全 20 枚）、IoU 平均 1.00
+bird,feathers,2,pattern（質感）。検出 16/20、マスク 16/20、物体を覆う割合 平均 0.41、面積の上限で除かれた 1/20
+bird,branch,3,context（表で include false）。検出 1/20、マスク 1/20、物体を覆う割合 平均 0.32
+bird,flying_pose,3,convention（表で include false）。検出 20/20、マスク 4/20、物体を覆う割合 平均 0.64、面積の上限で除かれた 16/20
+bird,standing_pose,3,convention（表で include false）。検出 20/20、マスク 4/20、物体を覆う割合 平均 0.64、面積の上限で除かれた 16/20
+cat,claws,1,paws との IoU が 0.9 以上の画像 3/5（両方にマスクがある画像、全 20 枚）、IoU 平均 0.73
+cat,whiskers,3,convention（表で include false）。線状で SAM 3 の領域にならない。検出 16/20、マスク 16/20、物体を覆う割合 平均 0.02
+cat,fur,3,convention（表で include false）。検出 0/20、マスク 0/20
+cat,fur_markings,2,pattern（質感）。検出 0/20、マスク 0/20
+cat,bowtie,3,context（表で include false）。検出 0/20、マスク 0/20
+dog,body,1,fur との IoU が 0.9 以上の画像 1/1（両方にマスクがある画像、全 20 枚）、IoU 平均 0.98
+dog,body,1,fur_markings との IoU が 0.9 以上の画像 1/1（両方にマスクがある画像、全 20 枚）、IoU 平均 0.98
+dog,fur_markings,1,fur との IoU が 0.9 以上の画像 1/1（両方にマスクがある画像、全 20 枚）、IoU 平均 0.98
+dog,fur,3,convention（表で include false）。検出 9/20、マスク 1/20、物体を覆う割合 平均 0.90、面積の上限で除かれた 8/20
+dog,collar,3,context（表で include false）。検出 11/20、マスク 11/20、物体を覆う割合 平均 0.03
+dog,whiskers,3,convention（表で include false）。線状で SAM 3 の領域にならない。検出 0/20、マスク 0/20
+dog,fur_markings,2,pattern（質感）。検出 2/20、マスク 1/20、物体を覆う割合 平均 0.89、面積の上限で除かれた 1/20
+lion,claws,1,paws との IoU が 0.9 以上の画像 13/18（両方にマスクがある画像、全 20 枚）、IoU 平均 0.87
+lion,tail_tuft,1,tail との IoU が 0.9 以上の画像 14/17（両方にマスクがある画像、全 20 枚）、IoU 平均 0.93
+lion,mane,2,体全体に近い。検出 20/20、マスク 20/20、物体を覆う割合 平均 0.42、面積の上限で除かれた 14/20
+lion,whiskers,3,convention（表で include false）。線状で SAM 3 の領域にならない。検出 13/20、マスク 13/20、物体を覆う割合 平均 0.04
+lion,ground,3,context（表で include false）。検出 0/20、マスク 0/20
+elephant,wrinkles,2,pattern（質感）。検出 0/20、マスク 0/20
+fish,pectoral_fins,1,gills との IoU が 0.9 以上の画像 1/1（両方にマスクがある画像、全 20 枚）、IoU 平均 0.99
+fish,pelvic_fins,1,gills との IoU が 0.9 以上の画像 1/1（両方にマスクがある画像、全 20 枚）、IoU 平均 0.99
+fish,scales,2,pattern（質感）。検出 20/20、マスク 20/20、物体を覆う割合 平均 0.29、面積の上限で除かれた 19/20
+fish,water_environment,3,context（表で include false）。検出 0/20、マスク 0/20
+fish,markings,2,pattern（質感）。検出 0/20、マスク 0/20
+airplane,vertical_stabilizer,1,tail との IoU が 0.9 以上の画像 8/15（両方にマスクがある画像、全 20 枚）、IoU 平均 0.73
+airplane,horizontal_stabilizers,1,tail との IoU が 0.9 以上の画像 11/16（両方にマスクがある画像、全 20 枚）、IoU 平均 0.87
+airplane,horizontal_stabilizers,1,vertical_stabilizer との IoU が 0.9 以上の画像 10/14（両方にマスクがある画像、全 20 枚）、IoU 平均 0.83
+bicycle,saddle,1,seat との IoU が 0.9 以上の画像 19/19（両方にマスクがある画像、全 20 枚）、IoU 平均 0.99
+flower,stamen,1,center との IoU が 0.9 以上の画像 15/15（両方にマスクがある画像、全 20 枚）、IoU 平均 0.99
+flower,sepal,1,leaf との IoU が 0.9 以上の画像 3/5（両方にマスクがある画像、全 20 枚）、IoU 平均 0.72
+flower,ground,3,context（表で include false）。検出 0/20、マスク 0/20
+guitar,fretboard,1,neck との IoU が 0.9 以上の画像 18/20（両方にマスクがある画像、全 20 枚）、IoU 平均 0.95
+rabbit,body,1,fur との IoU が 0.9 以上の画像 1/1（両方にマスクがある画像、全 20 枚）、IoU 平均 0.99
+rabbit,whiskers,3,convention（表で include false）。線状で SAM 3 の領域にならない。検出 1/20、マスク 1/20、物体を覆う割合 平均 0.02
+rabbit,fur,3,convention（表で include false）。検出 18/20、マスク 1/20、物体を覆う割合 平均 0.49、面積の上限で除かれた 17/20
+rabbit,hopping_motion,3,convention（表で include false）。検出 0/20、マスク 0/20
+rabbit,carrot,3,context（表で include false）。検出 0/20、マスク 0/20
+teapot,body,1,decorative_pattern との IoU が 0.9 以上の画像 7/8（両方にマスクがある画像、全 20 枚）、IoU 平均 0.94
+teapot,decorative_pattern,2,pattern（質感）。検出 20/20、マスク 8/20、物体を覆う割合 平均 0.70、面積の上限で除かれた 15/20

@@ -1,0 +1,13 @@
+# host idx label uuid  SDXL 用の候補（メモリ 48 GB、Blackwell を除く）
+npalgpu01 0 RTX6000Ada GPU-1962d456-2ae3-bf5e-36e3-af847867aa0b
+npalgpu01 1 A6000 GPU-5f6db825-0153-9223-5455-95f53dff4be8
+npalgpu02 2 A6000 GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01
+npalgpu02 3 A6000 GPU-83066028-775f-4110-fdfe-c205d9b6b955
+npalgpu03 1 A6000 GPU-e56c86e4-a6f2-1a26-99f5-d533ee7c9ddd
+npalgpu03 2 A6000 GPU-a3bd4abd-f87f-a993-a043-146d26396dc3
+npalgpu08 0 A6000 GPU-b9daad14-d158-3e6e-d57d-4fd60d060b17
+npalgpu08 2 A6000 GPU-0c891803-f5fb-05d6-d1a9-f5f0f0202593
+npalgpu09 1 RTX6000Ada GPU-4a4787ae-3842-0668-44a2-8a4d1b1e038f
+npalgpu09 2 RTX6000Ada GPU-9badce25-677f-6e96-8c47-5cadd9fb330a
+npalgpu06 2 QuadroRTX8000 GPU-08055e96-2f7a-63f7-3972-46d5aad167a9
+npalgpu06 3 QuadroRTX8000 GPU-f921110d-23e3-d926-1cd6-2534a6e93f0e

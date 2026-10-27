@@ -1,0 +1,32 @@
+host	gpu	model	uuid	result	failed	result_no_margin	failed_no_margin	stage1	sds0	pos	geo	sds	seconds	attempt	shared_with
+npalgpu01	0	RTX6000Ada	GPU-1962d456-2ae3-bf5e-36e3-af847867aa0b	合格		合格		一致	-0.5956	0.059	0.060	0.097	514	1	
+npalgpu01	1	A6000	GPU-5f6db825-0153-9223-5455-95f53dff4be8	合格		合格		一致	-0.5955	0.043	0.044	0.166	656	1	
+npalgpu01	2	RTXPRO6000Blackwell	GPU-3d873382-0cfa-90c0-c232-f7574cd5813d	除外（sm_120、今の環境の torch が非対応）											
+npalgpu01	3	RTXPRO6000Blackwell	GPU-182ed67e-b513-a555-7786-32adccae4f67	除外（sm_120、今の環境の torch が非対応）											
+npalgpu02	0	A4000	GPU-86a93892-0ccb-5c40-b0f1-86b997ef328a	合格		合格		一致	-0.5966	0.145	0.148	0.106	1229	1	
+npalgpu02	1	A4000	GPU-0fff9bda-003d-9cc6-00e3-af73af92dee3	合格		合格		一致	-0.5966	0.083	0.085	0.042	1257	1	
+npalgpu02	2	A6000	GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01	合格		合格		一致	-0.5949	0.083	0.084	0.150	861	1	
+npalgpu02	3	A6000	GPU-83066028-775f-4110-fdfe-c205d9b6b955	合格		合格		一致	-0.5949	0.098	0.098	0.067	780	1	
+npalgpu03	0	A4000	GPU-ac1e4bab-0c04-767c-6641-6dc5f79cf1fd	除外（前回不合格）											
+npalgpu03	1	A6000	GPU-e56c86e4-a6f2-1a26-99f5-d533ee7c9ddd	合格		合格		一致	-0.5955	0.047	0.048	0.084	735	1	
+npalgpu03	2	A6000	GPU-a3bd4abd-f87f-a993-a043-146d26396dc3	合格		合格		一致	-0.5955	0.052	0.054	0.047	838	1	
+npalgpu03	3	A5000	GPU-23ec533d-39da-7b52-0275-6e34f3fb53ce	未確認（メモリの取り合い：2 回ともメモリ不足）										2	
+npalgpu05	0	QuadroRTX6000	GPU-aea05017-947c-796b-addc-7de01cf68dcc	未確認（他の人が全 GPU を使用）											
+npalgpu05	1	QuadroRTX6000	GPU-1ef4982b-911b-b64c-90bb-243a3c91d0ce	未確認（他の人が全 GPU を使用）											
+npalgpu05	2	QuadroRTX6000	GPU-0c7b5f8c-964c-852e-6b2c-e92a63214b33	未確認（他の人が全 GPU を使用）											
+npalgpu05	3	QuadroRTX6000	GPU-afc6801e-6f98-2c08-d335-c86f3d4a0ccb	未確認（他の人が全 GPU を使用）											
+npalgpu06	0	RTX2080Ti	GPU-bd3b4f18-3b18-e586-dd84-258765c46892	未確認（他の人が全 GPU を使用）											
+npalgpu06	1	RTX2080Ti	GPU-ea830016-bdf5-511c-f9d0-c82f520e48a4	未確認（他の人が全 GPU を使用）											
+npalgpu06	2	QuadroRTX8000	GPU-08055e96-2f7a-63f7-3972-46d5aad167a9	未確認（他の人が全 GPU を使用）											
+npalgpu06	3	QuadroRTX8000	GPU-f921110d-23e3-d926-1cd6-2534a6e93f0e	未確認（他の人が全 GPU を使用）											
+npalgpu07	0	A5000	GPU-a3e6b0c3-69fc-0df5-9e0c-7b53787ba5a1	未確認（メモリの取り合い：2 回ともメモリ不足）										2	
+npalgpu07	1	A5000	GPU-e01a743a-b3f2-7282-66ef-bbcf69c433e0	合格		合格		一致	-0.5960	0.064	0.063	0.065	909	1	
+npalgpu07	2	A5000	GPU-eabd64b2-f545-4ff9-ddc9-d588f4f25d8e	除外（前回不合格）											
+npalgpu07	3	A4000	GPU-9f120cb4-3941-dc84-ce93-582c3dcf1e8e	合格		合格		一致	-0.5964	0.070	0.064	0.142	1087	1	
+npalgpu08	0	A6000	GPU-b9daad14-d158-3e6e-d57d-4fd60d060b17	合格		合格		一致	-0.5955	0.055	0.054	0.094	855	1	
+npalgpu08	1	A5000	GPU-2b87b0eb-64cb-e307-fc1e-e31872e28bb8	未確認（メモリの取り合い：1 回目はメモリ不足、2 回目はメモリ不足の後に停止）										2	
+npalgpu08	2	A6000	GPU-0c891803-f5fb-05d6-d1a9-f5f0f0202593	合格		合格		一致	-0.5955	0.074	0.072	0.082	715	1	
+npalgpu09	0	A4000	GPU-9d90a5b8-0339-d796-28a3-d3d939cb9936	合格		合格		一致	-0.5964	0.138	0.137	0.151	1260	1	
+npalgpu09	1	RTX6000Ada	GPU-4a4787ae-3842-0668-44a2-8a4d1b1e038f	合格		合格		一致	-0.5956	0.038	0.038	0.113	521	1	
+npalgpu09	2	RTX6000Ada	GPU-9badce25-677f-6e96-8c47-5cadd9fb330a	合格		合格		一致	-0.5956	0.061	0.060	0.138	679	1	
+npalgpu09	3	A5000	GPU-e22c0683-1d54-509c-509a-d5c5eb7a8bc5	合格		合格		一致	-0.5960	0.035	0.031	0.077	862	1	uwe
