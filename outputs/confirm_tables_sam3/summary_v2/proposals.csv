@@ -1,0 +1,33 @@
+class,element,principle,partner,evidence
+bird,wings,1,wing_feathers,wing_feathers との IoU が 0.9 以上の画像 18/20（両方にマスク 20 枚、IoU 平均 0.95、平均の面積 wings 15101 < wing_feathers 15383 px）
+bird,tail_feathers,1,tail,tail との IoU が 0.9 以上の画像 17/20（両方にマスク 20 枚、IoU 平均 0.96、平均の面積 tail_feathers 4247 < tail 4507 px）
+bird,feathers,2,,category pattern（質感）
+bird,branch,3,,category context
+bird,flying_pose,3,,category convention
+bird,standing_pose,3,,category convention
+cat,fur_markings,2,,category pattern（質感）
+cat,whiskers,3,,category convention。線状で SAM 3 の領域にならない
+cat,fur,3,,category convention
+cat,bowtie,3,,category context
+dog,fur_markings,2,,category pattern（質感）
+dog,fur,3,,category convention
+dog,collar,3,,category context
+dog,whiskers,3,,category convention。線状で SAM 3 の領域にならない
+lion,claws,1,paws,paws との IoU が 0.9 以上の画像 13/20（両方にマスク 18 枚、IoU 平均 0.87、平均の面積 claws 2824 < paws 3149 px）
+lion,tail_tuft,1,tail,tail との IoU が 0.9 以上の画像 14/20（両方にマスク 17 枚、IoU 平均 0.93、平均の面積 tail_tuft 1790 < tail 1899 px）
+lion,whiskers,3,,category convention。線状で SAM 3 の領域にならない
+lion,ground,3,,category context
+elephant,wrinkles,2,,category pattern（質感）
+fish,scales,2,,category pattern（質感）
+fish,markings,2,,category pattern（質感）
+fish,water_environment,3,,category context
+airplane,horizontal_stabilizers,1,tail,tail との IoU が 0.9 以上の画像 11/20（両方にマスク 16 枚、IoU 平均 0.87、平均の面積 horizontal_stabilizers 1588 < tail 1807 px）
+bicycle,saddle,1,seat,seat との IoU が 0.9 以上の画像 19/20（両方にマスク 19 枚、IoU 平均 0.99、平均の面積 saddle 1256 < seat 1264 px）
+flower,center,1,stamen,stamen との IoU が 0.9 以上の画像 15/20（両方にマスク 15 枚、IoU 平均 0.99、平均の面積 center 8309 < stamen 8318 px）
+flower,ground,3,,category context
+guitar,fretboard,1,neck,neck との IoU が 0.9 以上の画像 18/20（両方にマスク 20 枚、IoU 平均 0.95、平均の面積 fretboard 5763 < neck 6018 px）
+rabbit,whiskers,3,,category convention。線状で SAM 3 の領域にならない
+rabbit,fur,3,,category convention
+rabbit,hopping_motion,3,,category convention
+rabbit,carrot,3,,category context
+teapot,decorative_pattern,2,,category pattern（質感）
