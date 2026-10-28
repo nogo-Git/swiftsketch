@@ -1,0 +1,13 @@
+image,method,border_paths,edges,mask_top_px,mask_bottom_px,mask_left_px,mask_right_px
+house_7,V2,2,bottom|left,0,512,399,148
+house_7,C2,2,bottom|left,0,512,399,148
+house_7,D0b,2,bottom|left,0,512,399,148
+house_7,CS,2,bottom|bottom,0,512,399,148
+house_15,V2,1,bottom,0,512,156,238
+house_15,C2,1,bottom,0,512,156,238
+house_15,D0b,1,bottom,0,512,156,238
+house_15,CS,3,bottom|bottom|bottom,0,512,156,238
+house_27,V2,1,bottom,0,512,184,183
+house_27,C2,2,bottom|bottom,0,512,184,183
+house_27,D0b,2,bottom|bottom,0,512,184,183
+house_27,CS,0,,0,512,184,183
