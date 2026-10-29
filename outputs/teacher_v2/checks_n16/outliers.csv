@@ -1,0 +1,44 @@
+class,image,method,paths,skel_px,short,off_mask,reason
+bird,bird_1312,V2,16,3317,0,0,"skel_px 3317 (class mean 1998, SD 509)"
+bird,bird_639,V2,16,4599,0,0,"skel_px 4599 (class mean 1998, SD 509)"
+bird,bird_1312,CS,16,2633,0,0,"skel_px 2633 (class mean 1656, SD 344)"
+bird,bird_175,CS,16,2637,0,1,"skel_px 2637 (class mean 1656, SD 344)"
+bird,bird_2024,CS,16,1661,1,0,short 1
+bird,bird_2345,CS,16,692,0,0,"skel_px 692 (class mean 1656, SD 344)"
+bird,bird_2770,CS,16,2550,0,0,"skel_px 2550 (class mean 1656, SD 344)"
+cat,cat_1356,V2,16,3521,0,0,"skel_px 3521 (class mean 2291, SD 426)"
+cat,cat_1720,V2,16,1216,0,0,"skel_px 1216 (class mean 2291, SD 426)"
+cat,cat_1188,CS,16,2618,0,0,"skel_px 2618 (class mean 1898, SD 286)"
+cat,cat_1192,CS,16,2722,0,0,"skel_px 2722 (class mean 1898, SD 286)"
+cat,cat_1269,CS,16,1974,1,0,short 1
+cat,cat_1514,CS,16,1513,1,0,short 1
+cat,cat_1892,CS,16,1649,1,0,short 1
+cat,cat_32,CS,16,1994,1,0,short 1
+cat,cat_544,CS,16,1871,1,0,short 1
+cat,cat_658,CS,16,1724,1,0,short 1
+cat,cat_775,CS,16,1923,1,0,short 1
+dog,dog_1258,V2,16,3713,0,0,"skel_px 3713 (class mean 2229, SD 408)"
+dog,dog_690,V2,16,3368,0,0,"skel_px 3368 (class mean 2229, SD 408)"
+dog,dog_1678,CS,16,2594,0,0,"skel_px 2594 (class mean 1858, SD 276)"
+dog,dog_169,CS,16,2566,0,0,"skel_px 2566 (class mean 1858, SD 276)"
+dog,dog_882,CS,16,2217,1,0,short 1
+lion,lion_3506,V2,16,4417,0,0,"skel_px 4417 (class mean 2925, SD 537)"
+lion,lion_3703,V2,16,5137,0,0,"skel_px 5137 (class mean 2925, SD 537)"
+lion,lion_921,V2,16,4767,0,0,"skel_px 4767 (class mean 2925, SD 537)"
+lion,lion_1977,CS,16,1154,0,0,"skel_px 1154 (class mean 1984, SD 292)"
+lion,lion_27,CS,16,1805,1,0,short 1
+lion,lion_3506,CS,16,2825,0,0,"skel_px 2825 (class mean 1984, SD 292)"
+lion,lion_3802,CS,16,1881,1,0,short 1
+elephant,elephant_1059,V2,16,5066,0,0,"skel_px 5066 (class mean 2995, SD 471)"
+elephant,elephant_1231,V2,16,4350,0,0,"skel_px 4350 (class mean 2995, SD 471)"
+elephant,elephant_181,V2,16,1801,0,0,"skel_px 1801 (class mean 2995, SD 471)"
+elephant,elephant_182,V2,16,1662,0,0,"skel_px 1662 (class mean 2995, SD 471)"
+elephant,elephant_417,V2,16,4182,0,0,"skel_px 4182 (class mean 2995, SD 471)"
+elephant,elephant_1185,CS,16,1449,1,0,short 1
+elephant,elephant_1231,CS,16,2404,1,0,short 1
+elephant,elephant_182,CS,16,1434,0,0,"skel_px 1434 (class mean 2201, SD 306)"
+elephant,elephant_417,CS,16,3107,0,0,"skel_px 3107 (class mean 2201, SD 306)"
+elephant,elephant_432,CS,16,3081,0,0,"skel_px 3081 (class mean 2201, SD 306)"
+elephant,elephant_810,CS,16,1908,0,2,off_mask 2
+fish,fish_2847,V2,16,4322,0,0,"skel_px 4322 (class mean 2664, SD 546)"
+fish,fish_300,V2,16,4613,0,0,"skel_px 4613 (class mean 2664, SD 546)"
