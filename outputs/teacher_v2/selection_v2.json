@@ -1,0 +1,49 @@
+{
+  "touch": 0.5,
+  "seed": 20261103,
+  "removed": 103,
+  "added": 103,
+  "per_class": {
+    "bird": {
+      "removed": 7,
+      "validation": 20,
+      "reference": 824,
+      "touching_of_1000": 43
+    },
+    "cat": {
+      "removed": 55,
+      "validation": 20,
+      "reference": 626,
+      "touching_of_1000": 260
+    },
+    "dog": {
+      "removed": 27,
+      "validation": 20,
+      "reference": 744,
+      "touching_of_1000": 124
+    },
+    "lion": {
+      "removed": 14,
+      "validation": 20,
+      "reference": 795,
+      "touching_of_1000": 70
+    },
+    "elephant": {
+      "removed": 0,
+      "validation": 20,
+      "reference": 860,
+      "touching_of_1000": 0
+    },
+    "fish": {
+      "removed": 0,
+      "validation": 20,
+      "reference": 859,
+      "touching_of_1000": 1
+    }
+  },
+  "rule": {
+    "added": "random.Random(f'{seed}-add-{class}').sample(sorted(remaining - selection - touching), k)",
+    "validation": "random.Random(f'{seed}-val-{class}').sample(sorted(remaining - selection_v2 - touching), 20)",
+    "reference": "remaining - validation - touching"
+  }
+}
