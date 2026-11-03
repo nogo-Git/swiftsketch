@@ -71,6 +71,8 @@ def scan(hosts):
 
 
 def alive(worker):
+    if not worker["pid"]:  # just started; the worker writes its pid itself
+        return time.time() - worker.get("t", 0) < 600
     text = ssh(worker["host"], f"ps -o cmd= -p {worker['pid']}")
     if text is None:
         return None  # unknown
@@ -118,14 +120,13 @@ def main():
             host = gpus[uuid][0]
             log = RUNS / cond / "worker.log"
             log.parent.mkdir(parents=True, exist_ok=True)
-            pid = ssh(host, f"cd {REPO} && CUDA_VISIBLE_DEVICES={uuid} setsid nohup {PY} tools/swiftsketch_pipeline.py "
-                            f"{cond} >> {log} 2>&1 < /dev/null & echo $!")
-            if not pid or not pid.strip().isdigit():
-                event(f"START_FAILED {cond} {host} {uuid}")
-                continue
-            worker = {"host": host, "gpu": uuid, "model": gpus[uuid][1], "pid": int(pid.strip()),
+            # a placeholder until the worker writes its own record (pid); a simple command in the
+            # background, so that nothing keeps the ssh channel open
+            worker = {"host": host, "gpu": uuid, "model": gpus[uuid][1], "pid": 0, "t": time.time(),
                       "start": time.strftime("%Y-%m-%d %H:%M:%S")}
             (RUNS / cond / "worker.json").write_text(json.dumps(worker))
+            ssh(host, f"cd {REPO}; CUDA_VISIBLE_DEVICES={uuid} setsid nohup {PY} tools/swiftsketch_pipeline.py "
+                      f"{cond} >> {log} 2>&1 < /dev/null &", timeout=30)
             running[cond] = worker
             streak[uuid] = 0
             event(f"WORKER_START {cond} {host} {uuid} {gpus[uuid][1]} (running {len(running)}/{MAX_WORKERS})")

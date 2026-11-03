@@ -105,6 +105,9 @@ def main():
     diff, refine, miles, stages = base / "diffusion", base / "refine", base / "milestones", base / "stages"
     for d in (diff, refine, miles, stages):
         d.mkdir(parents=True, exist_ok=True)
+    gpu = os.environ["CUDA_VISIBLE_DEVICES"]
+    (base / "worker.json").write_text(json.dumps({
+        "host": os.uname().nodename, "gpu": gpu, "pid": os.getpid(), "start": time.strftime("%Y-%m-%d %H:%M:%S")}))
 
     def done(stage):
         return (stages / f"{stage}.done").exists()
