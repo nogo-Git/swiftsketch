@@ -73,7 +73,7 @@ def scan(hosts):
 def alive(worker):
     if not worker["pid"]:  # just started; the worker writes its pid itself
         return time.time() - worker.get("t", 0) < 600
-    text = ssh(worker["host"], f"ps -o cmd= -p {worker['pid']}")
+    text = ssh(worker["host"], f"ps -o cmd= -p {worker['pid']}; true")  # ps exits 1 for a pid that is gone
     if text is None:
         return None  # unknown
     return "swiftsketch_pipeline" in text
