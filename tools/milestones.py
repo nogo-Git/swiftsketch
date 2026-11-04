@@ -10,9 +10,14 @@ and writes each milestone once (what was written: outputs/milestones.state.json)
     step, the refinement network, everything
     the comparison with the optimization: the 360 runs, everything (with failed attempts)
     ControlSketch timing on the Ada: 18 runs (mean seconds per n)
+    every condition validated at the phase cap (PHASE_CAP_REACHED of the training scheduler)
     abnormal: a scheduler (or after_replacement.py) gone before its end; in the appended
     lines of a worker log FAILED, TWO_FAILURES_IN_A_ROW, CODE_CHANGED, Traceback, "failed (",
     out of memory
+    waiting: training left (conditions waiting in the last line of sched.log) but no
+    training worker running for IDLE_HOURS (2) in a row, with the most pool GPUs free in
+    one scan meanwhile; a training worker the scheduler holds (worker.json) whose process
+    is gone on two looks in a row (or a placeholder older than 15 min)
 
 Usage: setsid nohup python tools/milestones.py >> outputs/milestones.out 2>&1 < /dev/null &
 """
@@ -40,6 +45,7 @@ CST = O / "opt_compare/cs_timing"
 READY = O / "swiftsketch_data/READY_selection_v2"
 KEYWORDS = ("FAILED", "TWO_FAILURES_IN_A_ROW", "CODE_CHANGED", "Traceback", "failed (", "out of memory")
 CHUNK = 1 << 20
+IDLE_HOURS = 2
 
 
 def all_conds_done():
@@ -57,7 +63,7 @@ SCHEDULERS = (
     ("差し替え後の確認・特徴", "after_replacement[.]py", lambda: READY.exists()
      or (O / "teacher_v2/checks_add/verify.json").exists() and not json.loads(
          (O / "teacher_v2/checks_add/verify.json").read_text())["ok"]),
-    ("学習のスケジューラ", "swiftsketch_train_sched[.]py", all_conds_done),
+    ("学習のスケジューラ", "swiftsketch_train_sched[.]py", lambda: all_conds_done() or (RUNS / "PHASE_CAP_REACHED").exists()),
     ("最適化との比較のスケジューラ", "run_opt_compare_sched[.]sh", lambda: (OPT / "marks/ALL_DONE").exists()),
     ("ControlSketch の時間のスケジューラ", "cs_timing[.]py sched", lambda: len(cs_rows()) >= 18),
 )
@@ -105,6 +111,60 @@ def f4(cond, step):
     return f"F4 平均 {st.mean(per.values()):.3f}（" + "・".join(f"n{n} {v:.3f}" for n, v in per.items()) + "）"
 
 
+def last_line(path):
+    if not path.exists():
+        return ""
+    with path.open("rb") as f:
+        f.seek(max(0, path.stat().st_size - 4096))
+        lines = f.read().decode(errors="replace").splitlines()
+    return lines[-1] if lines else ""
+
+
+def idle(state):
+    fields = dict(x.split("=", 1) for x in last_line(RUNS / "sched.log").split() if "=" in x)
+    s = state.setdefault("idle", {"since": None, "max_free": 0, "logged": False})
+    if fields.get("running", "-") != "-" or fields.get("waiting", "-") == "-":
+        s.update(since=None, max_free=0, logged=False)
+        return
+    s["since"] = s["since"] or time.time()
+    s["max_free"] = max(s["max_free"], int(fields.get("free_now", 0)))
+    if time.time() - s["since"] >= IDLE_HOURS * 3600 and not s["logged"]:
+        s["logged"] = True
+        start = time.strftime("%m-%d %H:%M", time.localtime(s["since"]))
+        write(state, f"idle_{int(s['since'])}", f"待ち：{start} から {IDLE_HOURS} 時間、学習のワーカーが 1 本もない"
+              f"（待っている条件 {fields.get('waiting')}、その間に 1 回のスキャンで空いていた GPU は最大 {s['max_free']} 台）")
+
+
+def phantom(state):
+    counts = state.setdefault("phantom", {})
+    for c in CONDS:
+        wfile = RUNS / c / "worker.json"
+        if not wfile.exists():
+            counts.pop(c, None)
+            continue
+        try:
+            w = json.loads(wfile.read_text())
+        except ValueError:
+            continue
+        if not w.get("pid"):
+            if time.time() - w.get("t", time.time()) > 900:
+                write(state, f"phantom_{c}_{int(w.get('t', 0))}", f"異常：{c} の起動待ちの記録が 15 分以上残っている（{w['host']} {w['gpu']}）")
+            continue
+        try:
+            out = subprocess.run(["ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", w["host"],
+                                  f"ps -o pid= -p {w['pid']}; true"], capture_output=True, text=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            continue
+        if out.returncode != 0:
+            continue  # unknown
+        key = f"{c}_{w['host']}_{w['pid']}"
+        counts[c] = [key, counts[c][1] + 1] if c in counts and counts[c][0] == key else [key, 1]
+        if out.stdout.strip():
+            counts[c] = [key, 0]
+        elif counts[c][1] >= 2:
+            write(state, f"phantom_{key}", f"異常：スケジューラが動いていると見なす {c} のワーカー（{w['host']} pid {w['pid']}）が存在しない")
+
+
 def look(state):
     verify = O / "teacher_v2/checks_add/verify.json"
     if verify.exists():
@@ -134,6 +194,11 @@ def look(state):
         if (OPT / "marks" / mark).exists():
             failed = len(list((OPT / "attempts").glob("*"))) if (OPT / "attempts").exists() else 0
             write(state, f"opt_{mark}", f"{text}、失敗した試行 {failed}")
+    if (RUNS / "PHASE_CAP_REACHED").exists():
+        cap = (RUNS / "PHASE_CAP_REACHED").read_text().split()[0]
+        write(state, f"cap_{cap}", f"全条件の {int(cap) // 1000}K の検証 完了（学習のスケジューラは終了、続けるかの判断待ち）")
+    idle(state)
+    phantom(state)
     rows = cs_rows()
     if len(rows) >= 18:
         per = {n: st.mean(float(r["seconds"]) for r in rows if r["n"] == str(n)) for n in (16, 24, 32)}

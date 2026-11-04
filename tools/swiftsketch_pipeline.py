@@ -25,11 +25,14 @@ Stages (a file stages/<stage>.done each):
     refine     ncond/train_refine_n.py from the public refinement network, 10,000 steps
                (lr 5e-6 as the public args, batch 32 as 16 x 2)
 
+With UNTIL (a milestone step), the worker stops after val_<UNTIL> (exit 0); the scheduler
+moves all conditions to 5K, then all to 10K, ... (UNTIL 20000 or none: to the end).
+
 A training stage that yields (another user on the GPU, or STOP) makes this worker exit
 with 3; before the other stages the GPU is checked as well. Run again, it continues with
 the first stage not done (training resumes from its latest checkpoint).
 
-Usage: CUDA_VISIBLE_DEVICES=<uuid> python tools/swiftsketch_pipeline.py COND
+Usage: CUDA_VISIBLE_DEVICES=<uuid> python tools/swiftsketch_pipeline.py COND [UNTIL]
 """
 
 import json
@@ -100,6 +103,7 @@ def check_gpu():
 
 def main():
     cond = sys.argv[1]
+    until = int(sys.argv[2]) if len(sys.argv) > 2 else MILESTONES[-1]
     cfg = CONDITIONS[cond]
     base = RUNS / cond
     diff, refine, miles, stages = base / "diffusion", base / "refine", base / "milestones", base / "stages"
@@ -117,6 +121,9 @@ def main():
         log(f"STAGE {stage} done")
 
     for step in MILESTONES:
+        if step > until:
+            log(f"UNTIL {until} reached")
+            return 0
         if not done(f"diff_{step}"):
             check_gpu()
             run([PY, "-m", "ncond.train_n", "--save_dir", diff, *common(cfg), "--lr", "2e-5",

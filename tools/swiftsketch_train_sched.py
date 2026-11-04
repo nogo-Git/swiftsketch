@@ -1,11 +1,18 @@
 """Scheduler of the SwiftSketch fine-tuning conditions (tools/swiftsketch_pipeline.py).
 
-Every INTERVAL s (300) it scans the GPUs of the 48 GB pool (outputs/swiftsketch_data/
-pool_48gb.txt, "host uuid" per line) over ssh: memory used and compute processes. A GPU
-counts as free after two scans in a row with no compute process of anyone and < 1 GiB
-used. For every condition not done whose prerequisite file exists and that has no live
-worker, it starts a worker (setsid nohup, CUDA_VISIBLE_DEVICES = the GPU) on a free GPU,
-RTX 6000 Ada first, at most MAX_WORKERS (4) at once. A worker records itself in
+Every INTERVAL s (300) it scans the GPUs of the pool (outputs/swiftsketch_data/
+pool_train.txt, "host uuid" per line: the RTX 6000 Ada, A6000 and A5000 of the passed
+GPUs) over ssh: memory used and compute processes. A GPU counts as free after two scans
+in a row with no compute process of anyone and < 1 GiB used.
+
+Phases: all conditions go to 5K and its validation, then all to 10K, ... up to MAX_PHASE
+(env, default 10000); the phase is the first milestone whose validation some condition
+lacks. For every condition (priority cond_iii, cond_ii, cond_i, cond_ref) without that
+validation whose prerequisite file exists and that has no live worker, it starts a worker
+(setsid nohup, CUDA_VISIBLE_DEVICES = the GPU, pipeline ... COND PHASE) on a free GPU,
+Ada first, then A6000, then A5000, at most MAX_WORKERS (4) at once. When every condition
+has the validation of MAX_PHASE (< 20000), it writes outputs/swiftsketch_runs/PHASE_CAP_REACHED
+and exits (going on is decided then: run again with MAX_PHASE=20000). A worker records itself in
 outputs/swiftsketch_runs/<cond>/worker.json; one whose process is gone is released, so
 a condition that yielded (exit 3) or stopped starts again on the next free GPU and
 continues where it was. Workers check the GPU themselves (every 50 training steps, and
@@ -15,7 +22,8 @@ process is ever touched.
 Prerequisites: cond_ref none; cond_i / ii / iii outputs/swiftsketch_data/READY_selection_v2
 (the 103 replacement images generated, checked and given features).
 
-Events go to outputs/swiftsketch_runs/sched.events; outputs/swiftsketch_runs/STOP stops
+Events go to outputs/swiftsketch_runs/sched.events, one line per scan to sched.log
+(running, done, phase, waiting conditions, GPUs of the pool free in this scan); outputs/swiftsketch_runs/STOP stops
 the scheduler (workers are not touched). The scheduler exits when every condition is done.
 
 Usage: setsid nohup python tools/swiftsketch_train_sched.py >> outputs/swiftsketch_runs/sched.out 2>&1 < /dev/null &
@@ -30,9 +38,12 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 RUNS = REPO / "outputs/swiftsketch_runs"
-POOL = REPO / "outputs/swiftsketch_data/pool_48gb.txt"
+POOL = REPO / "outputs/swiftsketch_data/pool_train.txt"
 PY = "/mnt/cggfs01disk/takei/miniconda3/envs/mysketch_env/bin/python"
-CONDS = ["cond_ref", "cond_i", "cond_ii", "cond_iii"]
+CONDS = ["cond_iii", "cond_ii", "cond_i", "cond_ref"]  # priority
+MILESTONES = (5000, 10000, 20000)
+MAX_PHASE = int(os.environ.get("MAX_PHASE", 10000))
+RANK = (("Ada", 0), ("A6000", 1), ("A5000", 2))  # nothing else is used
 PREREQ = {"cond_i": REPO / "outputs/swiftsketch_data/READY_selection_v2",
           "cond_ii": REPO / "outputs/swiftsketch_data/READY_selection_v2",
           "cond_iii": REPO / "outputs/swiftsketch_data/READY_selection_v2"}
@@ -105,13 +116,25 @@ def main():
         if len(done) == len(CONDS):
             event("ALL_DONE")
             return 0
+        phase = next((m for m in MILESTONES if m <= MAX_PHASE
+                      and not all((RUNS / c / f"stages/val_{m}.done").exists() for c in CONDS)), None)
+        if phase is None and MAX_PHASE < MILESTONES[-1] and not running:
+            (RUNS / "PHASE_CAP_REACHED").write_text(f"{MAX_PHASE} {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+            event(f"PHASE_CAP_REACHED every condition validated at {MAX_PHASE}; scheduler exits")
+            return 0
+        if phase is None:  # all validated up to MAX_PHASE: nothing waits (MAX_PHASE 20000: the stages after it)
+            phase = min(MAX_PHASE, MILESTONES[-1])
+        rank = {u: next((r for k, r in RANK if k in gpus[u][1]), None) for _, u in pool if u in gpus}
+        free_now = 0
         for _, u in pool:
             g = gpus.get(u)
-            free = g is not None and g[3] == 0 and g[2] < 1024
+            free = g is not None and g[3] == 0 and g[2] < 1024 and rank.get(u) is not None
+            free_now += free
             streak[u] = streak[u] + 1 if free else 0
         free = [u for _, u in pool if streak[u] >= 2 and u not in {w["gpu"] for w in running.values()}]
-        free.sort(key=lambda u: 0 if "Ada" in gpus[u][1] else 1)
+        free.sort(key=lambda u: rank[u])
         waiting = [c for c in CONDS if c not in done and c not in running
+                   and (phase == MILESTONES[-1] or not (RUNS / c / f"stages/val_{phase}.done").exists())
                    and (c not in PREREQ or PREREQ[c].exists())]
         for cond in waiting:
             if len(running) >= MAX_WORKERS or not free:
@@ -126,13 +149,15 @@ def main():
                       "start": time.strftime("%Y-%m-%d %H:%M:%S")}
             (RUNS / cond / "worker.json").write_text(json.dumps(worker))
             ssh(host, f"cd {REPO}; CUDA_VISIBLE_DEVICES={uuid} setsid nohup {PY} tools/swiftsketch_pipeline.py "
-                      f"{cond} >> {log} 2>&1 < /dev/null &", timeout=30)
+                      f"{cond} {phase} >> {log} 2>&1 < /dev/null &", timeout=30)
             running[cond] = worker
             streak[uuid] = 0
-            event(f"WORKER_START {cond} {host} {uuid} {gpus[uuid][1]} (running {len(running)}/{MAX_WORKERS})")
+            waiting = [c for c in waiting if c != cond]
+            event(f"WORKER_START {cond} until {phase} {host} {uuid} {gpus[uuid][1]} (running {len(running)}/{MAX_WORKERS})")
         with (RUNS / "sched.log").open("a") as f:
             f.write(f"{time.strftime('%m-%d %H:%M:%S')} running={','.join(sorted(running)) or '-'} "
-                    f"done={','.join(done) or '-'} free={len(free)}\n")
+                    f"done={','.join(done) or '-'} phase={phase} waiting={','.join(waiting) or '-'} "
+                    f"free={len(free)} free_now={free_now}\n")
         time.sleep(INTERVAL)
 
 
