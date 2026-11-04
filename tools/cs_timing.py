@@ -9,8 +9,11 @@
              OUT/inputs --output_dir OUT/runs --categories <class> --strokes <n>
              --rerun_existing (its defaults otherwise: 2,000 iterations, depth, conditioning
              0.15, guidance 100, seed 0, no object name, as the original outputs' config.npy),
-             one process per run; wall seconds -> OUT/times.csv. Another user's process on
-             the GPU before or after a run: the time is not kept, exit 3
+             one process per run; wall seconds -> OUT/times.csv. The GPU must hold no compute
+             process at all (of anyone, mine included) before a run, and during the run it is
+             looked at every 15 s: a process not of this run (another user, or another job
+             of mine) stops the run, its time is not kept, exit 3. (OUT/times_shared_gpu.csv:
+             the first measurement, which shared the GPU with a training worker of mine.)
     sched    (detached) waits for outputs/opt_compare/dist/marks/ALL_DONE, then every 300 s
              scans the Ada GPUs of outputs/swiftsketch_data/pool_48gb.txt and starts one worker
              on one free on two scans in a row (no process, < 1 GiB used); exits when the 18
@@ -30,8 +33,6 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "tools"))
-from draft_tables_sam3 import other_users_on  # noqa: E402
 
 OUT = REPO / "outputs/opt_compare/cs_timing"
 SELECTION = REPO / "outputs/opt_compare/selection.txt"
@@ -73,6 +74,23 @@ def select():
     return 0
 
 
+def gpu_pids(gpu):
+    rows = subprocess.run(["nvidia-smi", "--query-compute-apps=gpu_uuid,pid", "--format=csv,noheader"],
+                          capture_output=True, text=True, check=True).stdout.splitlines()
+    return {int(r.split(",")[1]) for r in rows if r.split(",")[0].strip() == gpu}
+
+
+def descends(pid, root):
+    while pid > 1:
+        if pid == root:
+            return True
+        try:
+            pid = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1])
+        except (OSError, IndexError, ValueError):
+            return False
+    return False
+
+
 def worker():
     gpu = os.environ["CUDA_VISIBLE_DEVICES"]
     model = subprocess.run(["nvidia-smi", "--query-gpu=uuid,name", "--format=csv,noheader"], capture_output=True,
@@ -84,21 +102,25 @@ def worker():
         for n in NS:
             if (cls, Path(name).stem, n) in done():
                 continue
-            if other_users_on(gpu):
-                log(f"YIELD other users on {gpu} before {cls}/{name} n={n}")
+            if gpu_pids(gpu):
+                log(f"YIELD the GPU {gpu} is not empty before {cls}/{name} n={n}")
                 return 3
             shutil.rmtree(OUT / "runs" / cls / Path(name).stem / f"{Path(name).stem}_{n}_strokes", ignore_errors=True)
             start, t0 = time.strftime("%Y-%m-%d %H:%M:%S"), time.time()
-            rc = subprocess.run([PY, "run_controlsketch_var_data.py", "--input_root", str(OUT / "inputs"),
-                                 "--output_dir", str(OUT / "runs"), "--categories", cls, "--strokes", str(n),
-                                 "--rerun_existing"], cwd=CS_REPO).returncode
+            proc = subprocess.Popen([PY, "run_controlsketch_var_data.py", "--input_root", str(OUT / "inputs"),
+                                     "--output_dir", str(OUT / "runs"), "--categories", cls, "--strokes", str(n),
+                                     "--rerun_existing"], cwd=CS_REPO, start_new_session=True)
+            while proc.poll() is None:
+                time.sleep(15)
+                foreign = [p for p in gpu_pids(gpu) if not descends(p, proc.pid)]
+                if foreign and proc.poll() is None:
+                    os.killpg(proc.pid, 15)
+                    proc.wait()
+                    log(f"YIELD another process on {gpu} during {cls}/{name} n={n} (pids {foreign}); run stopped, time not kept")
+                    return 3
             seconds = round(time.time() - t0, 1)
-            if rc:
-                raise SystemExit(f"failed ({rc}): {cls}/{name} n={n}")
-            others = other_users_on(gpu)
-            if others:
-                log(f"YIELD other users on {gpu} after {cls}/{name} n={n}: {','.join(others)}; time not kept")
-                return 3
+            if proc.returncode:
+                raise SystemExit(f"failed ({proc.returncode}): {cls}/{name} n={n}")
             path = OUT / "times.csv"
             new = not path.exists()
             with path.open("a", newline="") as f:
