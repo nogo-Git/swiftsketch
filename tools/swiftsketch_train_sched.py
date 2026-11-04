@@ -5,12 +5,12 @@ pool_train.txt, "host uuid" per line: the RTX 6000 Ada, A6000 and A5000 of the p
 GPUs) over ssh: memory used and compute processes. A GPU counts as free after two scans
 in a row with no compute process of anyone and < 1 GiB used.
 
-Phases: all conditions go to 5K and its validation, then all to 10K, ... up to MAX_PHASE
-(env, default 10000); the phase is the first milestone whose validation some condition
-lacks. For every condition (priority cond_iii, cond_ii, cond_i, cond_ref) without that
-validation whose prerequisite file exists and that has no live worker, it starts a worker
-(setsid nohup, CUDA_VISIBLE_DEVICES = the GPU, pipeline ... COND PHASE) on a free GPU,
-Ada first, then A6000, then A5000, at most MAX_WORKERS (4) at once. When every condition
+Stages: a worker takes its condition to the next milestone (5K, 10K, ...) and its
+validation, then stops (pipeline ... COND UNTIL), up to MAX_PHASE (env, default 10000).
+For the conditions whose prerequisite file exists, that are not at MAX_PHASE and have no
+live worker, it starts workers on free GPUs (Ada first, then A6000, then A5000), at most
+MAX_WORKERS (4) at once: the lagging conditions first (lowest next milestone), then by the
+priority cond_iii, cond_ii, cond_i, cond_ref; a condition ahead does not wait for the others. When every condition
 has the validation of MAX_PHASE (< 20000), it writes outputs/swiftsketch_runs/PHASE_CAP_REACHED
 and exits (going on is decided then: run again with MAX_PHASE=20000). A worker records itself in
 outputs/swiftsketch_runs/<cond>/worker.json; one whose process is gone is released, so
@@ -23,7 +23,7 @@ Prerequisites: cond_ref none; cond_i / ii / iii outputs/swiftsketch_data/READY_s
 (the 103 replacement images generated, checked and given features).
 
 Events go to outputs/swiftsketch_runs/sched.events, one line per scan to sched.log
-(running, done, phase, waiting conditions, GPUs of the pool free in this scan); outputs/swiftsketch_runs/STOP stops
+(running, done, the next milestone per condition, waiting conditions, GPUs of the pool free in this scan); outputs/swiftsketch_runs/STOP stops
 the scheduler (workers are not touched). The scheduler exits when every condition is done.
 
 Usage: setsid nohup python tools/swiftsketch_train_sched.py >> outputs/swiftsketch_runs/sched.out 2>&1 < /dev/null &
@@ -116,14 +116,15 @@ def main():
         if len(done) == len(CONDS):
             event("ALL_DONE")
             return 0
-        phase = next((m for m in MILESTONES if m <= MAX_PHASE
-                      and not all((RUNS / c / f"stages/val_{m}.done").exists() for c in CONDS)), None)
-        if phase is None and MAX_PHASE < MILESTONES[-1] and not running:
+        # the milestone each condition goes to next (None: at MAX_PHASE); 20000 also stands for
+        # the stages after it
+        target = {c: next((m for m in MILESTONES if m <= MAX_PHASE
+                           and not (RUNS / c / f"stages/val_{m}.done").exists()),
+                          None if MAX_PHASE < MILESTONES[-1] else MILESTONES[-1]) for c in CONDS if c not in done}
+        if all(t is None for t in target.values()) and not running:
             (RUNS / "PHASE_CAP_REACHED").write_text(f"{MAX_PHASE} {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
             event(f"PHASE_CAP_REACHED every condition validated at {MAX_PHASE}; scheduler exits")
             return 0
-        if phase is None:  # all validated up to MAX_PHASE: nothing waits (MAX_PHASE 20000: the stages after it)
-            phase = min(MAX_PHASE, MILESTONES[-1])
         rank = {u: next((r for k, r in RANK if k in gpus[u][1]), None) for _, u in pool if u in gpus}
         free_now = 0
         for _, u in pool:
@@ -133,9 +134,8 @@ def main():
             streak[u] = streak[u] + 1 if free else 0
         free = [u for _, u in pool if streak[u] >= 2 and u not in {w["gpu"] for w in running.values()}]
         free.sort(key=lambda u: rank[u])
-        waiting = [c for c in CONDS if c not in done and c not in running
-                   and (phase == MILESTONES[-1] or not (RUNS / c / f"stages/val_{phase}.done").exists())
-                   and (c not in PREREQ or PREREQ[c].exists())]
+        waiting = sorted((c for c in CONDS if c not in done and c not in running and target[c] is not None
+                          and (c not in PREREQ or PREREQ[c].exists())), key=lambda c: (target[c], CONDS.index(c)))
         for cond in waiting:
             if len(running) >= MAX_WORKERS or not free:
                 break
@@ -149,14 +149,14 @@ def main():
                       "start": time.strftime("%Y-%m-%d %H:%M:%S")}
             (RUNS / cond / "worker.json").write_text(json.dumps(worker))
             ssh(host, f"cd {REPO}; CUDA_VISIBLE_DEVICES={uuid} setsid nohup {PY} tools/swiftsketch_pipeline.py "
-                      f"{cond} {phase} >> {log} 2>&1 < /dev/null &", timeout=30)
+                      f"{cond} {target[cond]} >> {log} 2>&1 < /dev/null &", timeout=30)
             running[cond] = worker
             streak[uuid] = 0
             waiting = [c for c in waiting if c != cond]
-            event(f"WORKER_START {cond} until {phase} {host} {uuid} {gpus[uuid][1]} (running {len(running)}/{MAX_WORKERS})")
+            event(f"WORKER_START {cond} until {target[cond]} {host} {uuid} {gpus[uuid][1]} (running {len(running)}/{MAX_WORKERS})")
         with (RUNS / "sched.log").open("a") as f:
             f.write(f"{time.strftime('%m-%d %H:%M:%S')} running={','.join(sorted(running)) or '-'} "
-                    f"done={','.join(done) or '-'} phase={phase} waiting={','.join(waiting) or '-'} "
+                    f"done={','.join(done) or '-'} next={','.join(f'{c}:{t}' for c, t in target.items())} waiting={','.join(waiting) or '-'} "
                     f"free={len(free)} free_now={free_now}\n")
         time.sleep(INTERVAL)
 
