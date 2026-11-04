@@ -180,6 +180,12 @@ def look(state):
             if (stages / f"val_{step}.done").exists():
                 try:
                     text = f4(c, step)
+                    if step > 5000:  # the gain from the previous milestone (each condition against itself)
+                        prev = {5000: None, 10000: 5000, 20000: 10000}[step]
+                        now, before = (json.loads((RUNS / c / f"val/{m}/scores/summary.json").read_text())
+                                       for m in (step, prev))
+                        text += f"、{prev // 1000}K からの伸び " + "・".join(
+                            f"n{n} {now[f'n{n}_s0']['F4'] - before[f'n{n}_s0']['F4']:+.3f}" for n in (16, 24, 32))
                 except (OSError, KeyError, ValueError) as e:
                     text = f"（F4 を読めず：{e}）"
                 write(state, f"{c}_val_{step}", f"{c} {step // 1000}K の検証 完了：{text}")
