@@ -153,7 +153,7 @@ def main():
         args_path.write_text(json.dumps(vars(args), indent=4, sort_keys=True))
     else:
         saved = json.loads(args_path.read_text())
-        changed = {k for k in vars(args) if k != "num_steps" and saved.get(k) != vars(args)[k]}
+        changed = {k for k in vars(args) if k not in ("num_steps", "micro_batch") and saved.get(k) != vars(args)[k]}
         if changed:
             raise SystemExit(f"{args_path}: resume with other arguments {sorted(changed)}")
     dist_util.setup_dist(args.device)

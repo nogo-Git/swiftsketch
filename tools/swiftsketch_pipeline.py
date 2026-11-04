@@ -20,13 +20,18 @@ Stages (a file stages/<stage>.done each):
                guidance 2.5, the milestone with the public refinement network (the same
                for every condition and step), scored by tools/swiftsketch_eval.py
     choose     the step with the highest mean F4 over n = 16 / 24 / 32 (ties: the
-               earlier step) -> chosen.json
+               earlier step), or $FIXED_STEP when set -> chosen.json (the scores of every
+               milestone kept)
     points     the diffusion output of the chosen milestone for every training sample
     refine     ncond/train_refine_n.py from the public refinement network, 10,000 steps
                (lr 5e-6 as the public args, batch 32 as 16 x 2)
 
 With UNTIL (a milestone step), the worker stops after val_<UNTIL> (exit 0); the scheduler
 moves all conditions to 5K, then all to 10K, ... (UNTIL 20000 or none: to the end).
+
+$LAST_STEP (default 20000) drops the milestones above it (10000: 5K and 10K only). On an
+RTX A5000 (24 GB) the micro-batch is 8 (8 x 4 per update of 32; elsewhere 16 x 2): the
+update is the same, and a run may resume on the other kind of GPU.
 
 A training stage that yields (another user on the GPU, or STOP) makes this worker exit
 with 3; before the other stages the GPU is checked as well. Run again, it continues with
@@ -57,7 +62,9 @@ VAL_ROOT = DATA / "validation"
 VAL_REFS = REPO / "outputs/swiftsketch_eval/validation_refs"
 PUBLIC_DIFFUSION = SS / "save/sketch-diffusion/model000450000.pt"
 PUBLIC_REFINE = SS / "save/refinement-network/model000430000.pt"
-MILESTONES = (5000, 10000, 20000)
+LAST_STEP = int(os.environ.get("LAST_STEP", 20000))
+FIXED_STEP = int(os.environ.get("FIXED_STEP", 0))
+MILESTONES = tuple(m for m in (5000, 10000, 20000) if m <= LAST_STEP)
 REFINE_STEPS = 10000
 KEYS3 = ["svg_16s", "svg_24s", "svg_32s"]
 CONDITIONS = {
@@ -77,9 +84,16 @@ def log(msg):
     print(f"{time.strftime('%m-%d %H:%M:%S')} {msg}", flush=True)
 
 
+def micro_batch():
+    rows = subprocess.run(["nvidia-smi", "--query-gpu=uuid,name", "--format=csv,noheader"], capture_output=True,
+                          text=True, check=True).stdout.splitlines()
+    name = next(r.split(",", 1)[1] for r in rows if r.startswith(os.environ["CUDA_VISIBLE_DEVICES"]))
+    return "8" if "A5000" in name else "16"
+
+
 def common(cfg):
     args = ["--list", str(cfg["list"]), "--data_root", str(cfg["root"]), "--keys", *cfg["keys"],
-            "--sort_by", "contour_and_attn", "--micro_batch", "16", "--batch_size", "32",
+            "--sort_by", "contour_and_attn", "--micro_batch", micro_batch(), "--batch_size", "32",
             "--save_interval", "1000", "--keep_last", "2", "--yield_every", "50", "--loss_every", "50"]
     return args + (["--n_values", *map(str, cfg["n_values"])] if cfg["n_values"] else [])
 
@@ -148,9 +162,10 @@ def main():
         for step in MILESTONES:
             summary = json.loads((base / "val" / str(step) / "scores/summary.json").read_text())
             scores[step] = {"F4_mean": st.mean(summary[f"n{n}_s0"]["F4"] for n in (16, 24, 32)), **summary}
-        best = max(MILESTONES, key=lambda s: (round(scores[s]["F4_mean"], 6), -s))
+        best = FIXED_STEP or max(MILESTONES, key=lambda s: (round(scores[s]["F4_mean"], 6), -s))
         (base / "chosen.json").write_text(json.dumps({
-            "rule": "highest mean F4 over n = 16 / 24 / 32 on the validation images (ties: earlier step)",
+            "rule": f"fixed step {FIXED_STEP} for every condition" if FIXED_STEP else
+                    "highest mean F4 over n = 16 / 24 / 32 on the validation images (ties: earlier step)",
             "chosen_step": best, "scores": scores}, indent=2))
         mark("choose")
     best = json.loads((base / "chosen.json").read_text())["chosen_step"]

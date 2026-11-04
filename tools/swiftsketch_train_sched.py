@@ -12,7 +12,9 @@ live worker, it starts workers on free GPUs (Ada first, then A6000, then A5000),
 MAX_WORKERS (4) at once: the lagging conditions first (lowest next milestone), then by the
 priority cond_iii, cond_ii, cond_i, cond_ref; a condition ahead does not wait for the others. When every condition
 has the validation of MAX_PHASE (< 20000), it writes outputs/swiftsketch_runs/PHASE_CAP_REACHED
-and exits (going on is decided then: run again with MAX_PHASE=20000). A worker records itself in
+and exits (going on is decided then: run again with MAX_PHASE=20000). LAST_STEP=10000
+MAX_PHASE=10000 (FIXED_STEP=10000): after the validation of 10K the workers go on to the
+stages after it (choose, points, refine). A worker records itself in
 outputs/swiftsketch_runs/<cond>/worker.json; one whose process is gone is released, so
 a condition that yielded (exit 3) or stopped starts again on the next free GPU and
 continues where it was. Workers check the GPU themselves (every 50 training steps, and
@@ -41,7 +43,9 @@ RUNS = REPO / "outputs/swiftsketch_runs"
 POOL = REPO / "outputs/swiftsketch_data/pool_train.txt"
 PY = "/mnt/cggfs01disk/takei/miniconda3/envs/mysketch_env/bin/python"
 CONDS = ["cond_iii", "cond_ii", "cond_i", "cond_ref"]  # priority
-MILESTONES = (5000, 10000, 20000)
+LAST_STEP = int(os.environ.get("LAST_STEP", 20000))  # passed on to the workers, as FIXED_STEP
+FIXED_STEP = int(os.environ.get("FIXED_STEP", 0))
+MILESTONES = tuple(m for m in (5000, 10000, 20000) if m <= LAST_STEP)
 MAX_PHASE = int(os.environ.get("MAX_PHASE", 10000))
 RANK = (("Ada", 0), ("A6000", 1), ("A5000", 2))  # nothing else is used
 PREREQ = {"cond_i": REPO / "outputs/swiftsketch_data/READY_selection_v2",
@@ -148,7 +152,7 @@ def main():
             worker = {"host": host, "gpu": uuid, "model": gpus[uuid][1], "pid": 0, "t": time.time(),
                       "start": time.strftime("%Y-%m-%d %H:%M:%S")}
             (RUNS / cond / "worker.json").write_text(json.dumps(worker))
-            ssh(host, f"cd {REPO}; CUDA_VISIBLE_DEVICES={uuid} setsid nohup {PY} tools/swiftsketch_pipeline.py "
+            ssh(host, f"cd {REPO}; CUDA_VISIBLE_DEVICES={uuid} LAST_STEP={LAST_STEP} FIXED_STEP={FIXED_STEP} setsid nohup {PY} tools/swiftsketch_pipeline.py "
                       f"{cond} {target[cond]} >> {log} 2>&1 < /dev/null &", timeout=30)
             running[cond] = worker
             streak[uuid] = 0
