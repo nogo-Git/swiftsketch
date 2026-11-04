@@ -1,0 +1,13 @@
+# lion, V2 teacher n=16. Rule: sort by (a) straddle strokes at d=6 (revision 2, exclusive) desc,
+# then (a) at d=6 revision 1 desc, then (a) at d=4 + d=8 (revision 2) desc, then sample name; top 10.
+# sample  a_r2_d6  a_r1_d6  a_r2_d4+d8
+lion_2355 4 4 7
+lion_3693 4 4 6
+lion_431 3 3 7
+lion_1637 3 3 5
+lion_2306 3 3 5
+lion_3994 3 3 4
+lion_120 2 3 4
+lion_2600 2 3 3
+lion_1319 2 2 5
+lion_1696 2 2 5

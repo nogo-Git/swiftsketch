@@ -1,0 +1,8 @@
+elephant_972 (2, 0.125)
+elephant_945 (2, 0.125)
+elephant_931 (2, 0.125)
+elephant_889 (2, 0.125)
+elephant_82 (2, 0.125)
+elephant_813 (2, 0.125)
+elephant_74 (2, 0.125)
+elephant_628 (2, 0.125)
