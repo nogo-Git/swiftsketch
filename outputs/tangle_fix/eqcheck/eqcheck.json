@@ -1,0 +1,29 @@
+{
+ "initial_points_max_abs_diff": 0.0,
+ "initial_points_shape": [
+  16,
+  4,
+  2
+ ],
+ "pos_loss_rel_diff": 0.0,
+ "pos_loss": [
+  16.221494674682617,
+  16.221494674682617
+ ],
+ "cov_loss_rel_diff": 0.0,
+ "cov_loss": [
+  536.51513671875,
+  536.51513671875
+ ],
+ "geo_loss_total_rel_diff": 0.0,
+ "geo_loss_total": [
+  552.7366333007812,
+  552.7366333007812
+ ],
+ "sds_loss": [
+  -0.6109342575073242,
+  -0.6109342575073242
+ ],
+ "sds_abs_diff": 0.0,
+ "result": "PASS"
+}

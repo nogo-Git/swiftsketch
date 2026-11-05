@@ -1,0 +1,4 @@
+v2    30 pairs -> /home/takei/sketch/swiftsketch/outputs/tangle_fix/analysis/eval_inputs/v2.csv
+cov_inst  30 pairs -> /home/takei/sketch/swiftsketch/outputs/tangle_fix/analysis/eval_inputs/cov_inst.csv
+orient_init  30 pairs -> /home/takei/sketch/swiftsketch/outputs/tangle_fix/analysis/eval_inputs/orient_init.csv
+cov_orient  30 pairs -> /home/takei/sketch/swiftsketch/outputs/tangle_fix/analysis/eval_inputs/cov_orient.csv

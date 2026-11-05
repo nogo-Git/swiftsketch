@@ -1,0 +1,35 @@
+# outputs/tangle_fix: 30 images for task 6 (V2 teacher, selection_v2, n=16).
+# Rule: per class (lion, elephant, dog), sort by the task-5 reference (a') = (a) r2 d=6 AND turn >= 3.0
+# (count of such strokes in the n=16 teacher), then (a) r2 d=6 count, then sample name; top 10.
+# The TEED-based (a') of the request separated nothing (task5/grid.md), so the turn variant is used.
+# class sample a_turn a_r2
+lion lion_2355 3 4
+lion lion_3693 3 4
+lion lion_1637 3 3
+lion lion_2306 3 3
+lion lion_3994 2 3
+lion lion_431 2 3
+lion lion_1244 2 2
+lion lion_1319 2 2
+lion lion_1696 2 2
+lion lion_1795 2 2
+elephant elephant_730 4 5
+elephant elephant_961 4 4
+elephant elephant_386 3 4
+elephant elephant_69 3 3
+elephant elephant_706 3 3
+elephant elephant_709 3 3
+elephant elephant_749 3 3
+elephant elephant_959 3 3
+elephant elephant_1130 2 3
+elephant elephant_469 2 3
+dog dog_585 4 4
+dog dog_1605 3 4
+dog dog_39 3 3
+dog dog_84 3 3
+dog dog_1093 2 2
+dog dog_12 2 2
+dog dog_1241 2 2
+dog dog_1628 2 2
+dog dog_25 2 2
+dog dog_363 2 2

@@ -1,0 +1,12 @@
+lion_2355 legs#0 contour px 382: left side inside the instance 100.0%
+lion_2355 legs#1 contour px 429: left side inside the instance 100.0%
+lion_2355 legs#2 contour px 377: left side inside the instance 100.0%
+lion_2355 outline contour px 2221: left side inside the foreground 100.0%
+dog_44 legs#0 contour px 602: left side inside the instance 100.0%
+dog_44 legs#1 contour px 538: left side inside the instance 100.0%
+dog_44 outline contour px 1701: left side inside the foreground 99.4%
+elephant_730 legs#0 contour px 335: left side inside the instance 100.0%
+elephant_730 legs#1 contour px 73: left side inside the instance 98.6%
+elephant_730 legs#2 contour px 495: left side inside the instance 100.0%
+elephant_730 legs#3 contour px 447: left side inside the instance 100.0%
+elephant_730 outline contour px 1796: left side inside the foreground 100.0%
