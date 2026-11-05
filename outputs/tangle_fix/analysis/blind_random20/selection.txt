@@ -1,0 +1,23 @@
+# task 8: 5 images per class of cat, dog, elephant, lion from outputs/teacher_v2/selection_v2.txt,
+# excluding the 30 images of outputs/tangle_fix/selection.txt; numpy default_rng(20261108),
+# per class rng.choice over the sorted candidates (classes in this order), sorted picks.
+cat cat_1084
+cat cat_129
+cat cat_1626
+cat cat_1807
+cat cat_647
+dog dog_1270
+dog dog_1680
+dog dog_70
+dog dog_855
+dog dog_995
+elephant elephant_162
+elephant elephant_211
+elephant elephant_227
+elephant elephant_251
+elephant elephant_514
+lion lion_2104
+lion lion_2304
+lion lion_268
+lion lion_2991
+lion lion_4066
