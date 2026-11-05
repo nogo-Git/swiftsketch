@@ -15,9 +15,11 @@
              of mine) stops the run, its time is not kept, exit 3. (OUT/times_shared_gpu.csv:
              the first measurement, which shared the GPU with a training worker of mine.)
     sched    (detached) waits for outputs/opt_compare/dist/marks/ALL_DONE, then every 300 s
-             scans the Ada GPUs of outputs/swiftsketch_data/pool_48gb.txt and starts one worker
-             on one free on two scans in a row (no process, < 1 GiB used); exits when the 18
-             runs are done (or after two workers in a row without a new run)
+             scans the Ada GPUs of outputs/swiftsketch_data/pool_48gb.txt on hosts with ffmpeg
+             (object_sketching.py makes a video at the end; npalgpu09 has none) and starts one
+             worker on one free on two scans in a row (no process, < 1 GiB used); a worker
+             already running when it starts is taken as its own; exits when the 18 runs are
+             done (or after two workers in a row without a new run)
 
 Usage: python tools/cs_timing.py select | worker | sched
 """
@@ -145,8 +147,11 @@ def ssh(host, cmd, timeout=60):
 
 def sched():
     pool = [line.split() for line in POOL.read_text().splitlines() if line.strip()]
-    streak, current, stalled, last = {}, None, 0, len(done())
-    log("START")
+    hosts = {h for h, _ in pool if (ssh(h, "command -v ffmpeg") or "").strip()}
+    pool = [(h, u) for h, u in pool if h in hosts]
+    current = next(((h, "?") for h in sorted(hosts) if "cs_timing.py worker" in (ssh(h, "pgrep -af 'cs_timing[.]py worker'") or "")), None)
+    streak, stalled, last = {}, 0, len(done())
+    log(f"START hosts with ffmpeg {sorted(hosts)}, running worker {current}")
     while len(done()) < len(chosen()) * len(NS):
         if (OUT / "STOP").exists():
             log("STOP file")
