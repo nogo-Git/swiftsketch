@@ -113,7 +113,10 @@ def worker():
                                      "--output_dir", str(OUT / "runs"), "--categories", cls, "--strokes", str(n),
                                      "--rerun_existing"], cwd=CS_REPO, start_new_session=True)
             while proc.poll() is None:
-                time.sleep(15)
+                try:
+                    proc.wait(timeout=15)  # not sleep: the seconds would be rounded up to the next 15 s look
+                except subprocess.TimeoutExpired:
+                    pass
                 foreign = [p for p in gpu_pids(gpu) if not descends(p, proc.pid)]
                 if foreign and proc.poll() is None:
                     os.killpg(proc.pid, 15)
