@@ -1,0 +1,121 @@
+id,claude,d_id,method,cls,sample,stroke,r2,claude_note
+f001,T,d264,v2,lion,lion_4066,2,False,後脚の縁から腹へ斜めに橋渡し
+f002,T,d211,cs,cat,cat_1084,12,False,目から頬を回るループ
+f003,A,d001,cs,dog,dog_855,5,False,額の色の境界に沿う可能性・両耳の間を渡る
+f004,A,d425,v2,lion,lion_4066,4,False,後脚に沿う細いループ（脚の縁に近いが閉じる）
+f005,T,d363,v2,lion,lion_2304,3,False,脚の縁に沿い片側が脚の中を斜めに通る逆 V 字
+f006,T,d013,cs,elephant,elephant_514,10,False,鼻の右の縁で上って折り返す細い∧
+f007,T,d158,cs,lion,lion_4066,12,False,顔の上のS字のジグザグ
+f008,T,d247,v2,cat,cat_1807,11,False,目から鼻を横切る斜めの折り返し
+f009,T,d101,v2,lion,lion_268,10,False,左頬から目の上を横切ってたてがみへ
+f010,A,d050,cs,elephant,elephant_251,8,False,耳の下から前脚の付近を斜めに下りる
+f011,T,d419,v2,lion,lion_2104,9,False,たてがみの中の N 字
+f012,A,d444,cs,dog,dog_70,4,False,後ろ足先を囲むループ
+f013,A,d094,v2,lion,lion_2991,15,False,顎の線から折り返して胸を斜めに下りる
+f014,T,d585,cs,cat,cat_1626,13,False,目の下を W 字に横切る
+f015,T,d081,cs,lion,lion_268,6,False,耳のそばのたてがみの中のジグザグ
+f016,A,d205,v2,lion,lion_2304,2,True,前脚の縁から足先を回り脚の中を斜めに戻る
+f017,T,d382,v2,lion,lion_2304,15,False,あごの下を S 字に横切る
+f018,T,d175,v2,dog,dog_995,11,False,鼻を囲むループから口元へ抜ける
+f019,A,d513,cs,dog,dog_995,3,False,前足の縁に沿う細いループ
+f020,T,d148,cs,dog,dog_995,13,False,額から鼻を横切って口を回るループ
+f021,T,d623,v2,elephant,elephant_514,15,False,鼻の付け根を横切り折れて下る
+f022,L,d030,v2,elephant,elephant_162,12,False,鼻の左右の縁の∩字
+f023,A,d358,v2,elephant,elephant_211,11,False,牙の下の縁から耳の下の縁へ折れ曲がる
+f024,T,d594,v2,cat,cat_129,11,False,耳の縁から顔を斜めに横切る
+f025,T,d082,cs,lion,lion_268,9,False,顔の右の縁からたてがみへ折れ曲がるジグザグ
+f026,A,d096,cs,dog,dog_70,6,False,前脚と胸の境界で細く折り返すくさび形
+f027,T,d051,v2,lion,lion_2104,14,False,背中から後脚の間を斜めに横切る
+f028,T,d578,v2,elephant,elephant_227,10,False,耳の付け根でループし鼻を斜めに横切る
+f029,A,d214,cs,dog,dog_995,10,False,前脚と胸の境の細い折り返し
+f030,L,d338,v2,elephant,elephant_162,1,False,耳の上の輪郭
+f031,T,d587,cs,dog,dog_995,15,False,胸の中の S 字
+f032,A,d575,v2,elephant,elephant_162,4,False,鼻（長い鼻）の下端に沿う細いループ
+f033,L,d060,cs,cat,cat_1807,3,False,足先の輪郭
+f034,L,d464,cs,lion,lion_2991,2,False,たてがみの左の輪郭
+f035,T,d160,cs,dog,dog_1680,6,False,胸の下で細く折り返すU字
+f036,L,d139,v2,elephant,elephant_162,6,False,耳の下の縁
+f037,T,d514,v2,lion,lion_2304,5,False,後脚の縁に沿い片側が脚の中へ入る J 字
+f038,T,d426,cs,cat,cat_1084,13,False,頬の上の C 字
+f039,L,d112,v2,lion,lion_2991,3,False,前脚の間の股の線
+f040,T,d411,cs,cat,cat_129,11,False,額で大きくループし鼻の上で交差
+f041,A,d083,v2,dog,dog_1680,11,False,耳の付け根に沿ってから目の下で巻く
+f042,L,d164,v2,lion,lion_2104,3,False,後脚の縁と下の縁
+f043,L,d577,cs,lion,lion_2304,3,False,後脚の後ろの輪郭
+f044,T,d231,cs,dog,dog_1270,9,False,胸から脚へ斜めに走る細い折り返し
+f045,A,d532,v2,lion,lion_2104,13,False,たてがみの中を S 字に下り顔の縁へ
+f046,T,d515,v2,cat,cat_1084,12,False,口元から頬を横切る V 字
+f047,A,d106,v2,lion,lion_2104,12,False,口の線から折れてたてがみの中を斜めに下りる
+f048,L,d131,cs,dog,dog_1680,7,False,首輪
+f049,L,d307,v2,elephant,elephant_162,2,False,耳の下の縁
+f050,T,d024,v2,dog,dog_995,10,False,両耳の間を額の上で横に渡る・左に小さなループ
+f051,T,d580,cs,cat,cat_1807,10,False,目から鼻を V 字に横切る
+f052,T,d435,cs,dog,dog_855,11,False,脚の中の N 字
+f053,T,d157,v2,cat,cat_647,11,False,鼻の上で交差するループ
+f054,T,d564,cs,dog,dog_995,11,False,顔の中を回る J 字のループ
+f055,A,d596,v2,lion,lion_2304,12,False,あごの下の縁から顔の横を上がる N 字
+f056,A,d527,cs,cat,cat_647,14,False,縞模様に沿う短い線
+f057,L,d552,cs,dog,dog_1680,5,False,顔の右の輪郭
+f058,T,d586,v2,lion,lion_2991,11,False,顔の右の縁から口元を斜めに横切る
+f059,T,d217,v2,dog,dog_70,10,False,額から耳へ伸びる細いループ
+f060,T,d397,v2,lion,lion_268,5,False,前脚の縁に沿い片側が脚の外へ斜めに抜ける
+f061,A,d545,cs,elephant,elephant_211,12,False,牙の縁に沿う細いループ
+f062,T,d453,v2,lion,lion_2304,10,False,耳から額を横切る弧
+f063,T,d292,cs,elephant,elephant_251,14,False,頭の皺の上で細いループ
+f064,L,d316,cs,lion,lion_4066,11,False,たてがみと前脚の境
+f065,T,d039,v2,elephant,elephant_251,10,False,耳の付け根で上って折り返す細いループ
+f066,L,d176,cs,dog,dog_1680,0,False,顔の左の縁
+f067,L,d434,cs,elephant,elephant_514,5,False,頭頂から耳の縁
+f068,T,d614,cs,cat,cat_647,6,False,頬から顔の右の縁へ斜めに横切る
+f069,L,d347,v2,elephant,elephant_227,13,False,足元で二本の脚の縁を結ぶ U 字（別の脚）
+f070,T,d253,cs,dog,dog_995,12,False,目の間を横切りループして口元へ
+f071,T,d402,cs,dog,dog_1270,15,False,胸の中の小さな走り書き
+f072,L,d390,cs,lion,lion_4066,8,False,前脚の縁（たてがみの下）
+f073,A,d568,cs,lion,lion_268,10,False,背中の輪郭のやや内側の弧
+f074,T,d477,cs,cat,cat_647,13,False,胴の中の短い線
+f075,T,d381,cs,lion,lion_2991,10,False,鼻を囲むループから首へ下る
+f076,L,d285,cs,elephant,elephant_211,3,False,鼻（長い鼻）の縁と先端
+f077,L,d551,cs,lion,lion_2104,7,False,あごの下と顔の右の輪郭
+f078,T,d452,v2,dog,dog_1270,9,False,耳の縁から内側へ巻き込むループ
+f079,A,d625,v2,cat,cat_1626,8,False,首の毛の境に沿う細いループ
+f080,A,d057,v2,cat,cat_1626,12,False,目の上を横切ってから右頬の縁に沿う
+f081,L,d639,cs,lion,lion_4066,3,False,背中から腰の輪郭
+f082,T,d561,v2,cat,cat_1626,11,False,耳の付け根を横切り交差するループ
+f083,T,d219,cs,lion,lion_2991,13,False,たてがみの中の細いループ
+f084,T,d463,v2,cat,cat_1807,8,False,鼻から頬を斜めに横切る
+f085,L,d560,v2,dog,dog_995,7,False,耳から顔と体の右の輪郭
+f086,A,d492,cs,cat,cat_129,6,False,体の左の輪郭から胸を斜めに横切る
+f087,T,d441,v2,dog,dog_1270,11,False,目の上から顔を横切りループして口元へ
+f088,L,d446,v2,dog,dog_995,13,True,前脚の縁と腿の縁を結ぶ（別の部位）
+f089,T,d126,v2,lion,lion_4066,8,False,胸と前脚の上を折れ曲がって横切る
+f090,L,d483,cs,lion,lion_2304,4,False,たてがみの上の輪郭
+f091,T,d300,cs,lion,lion_2991,7,False,頭頂で折り返す V 字
+f092,A,d541,v2,dog,dog_995,5,False,前脚の縁から後ろ足先へ折れる V 字
+f093,T,d437,cs,dog,dog_995,14,False,口吻を囲み胸へ下るループ
+f094,T,d455,cs,dog,dog_1680,12,False,鼻の中の J 字
+f095,A,d272,v2,lion,lion_2304,9,False,顔の左の縁を下って折り返す細いループ
+f096,A,d581,v2,dog,dog_855,6,False,耳の下の縁付近で交差し頬を下る
+f097,T,d268,cs,elephant,elephant_251,13,False,鼻の付け根の小さな 8 の字
+f098,L,d359,v2,cat,cat_129,6,False,後脚の腿の輪郭
+f099,A,d600,cs,lion,lion_268,13,False,あごの下の縁から顔の横を上がる N 字
+f100,A,d376,cs,lion,lion_4066,9,False,たてがみの中を下り頬を横切る
+f101,L,d227,v2,lion,lion_268,0,False,たてがみの上の輪郭
+f102,A,d280,cs,dog,dog_1270,13,False,黒い毛の境から頬を横切り口元へ
+f103,A,d018,v2,lion,lion_2991,12,False,顔の縁から顎を回って鼻へ戻る
+f104,T,d059,cs,lion,lion_2104,13,False,目の上の額を横切る
+f105,T,d544,v2,lion,lion_268,15,False,たてがみの縁から顔を下り口元へ回り込む
+f106,A,d518,cs,dog,dog_1680,8,False,胸の毛色の境に沿う細い折り返し
+f107,T,d389,cs,dog,dog_70,12,False,胸の中の細いループ
+f108,A,d031,cs,lion,lion_2991,15,False,たてがみの中のV字・頬の境界の可能性
+f109,T,d128,cs,lion,lion_2991,14,False,たてがみの中の細いループ
+f110,L,d356,v2,elephant,elephant_162,13,False,下の縁と体の右の輪郭
+f111,T,d458,v2,elephant,elephant_211,15,False,鼻の付け根から目元でループ
+f112,L,d502,v2,dog,dog_1680,3,False,体の左の輪郭
+f113,L,d616,cs,dog,dog_1680,4,False,首輪の縁
+f114,T,d445,cs,elephant,elephant_514,9,False,鼻の縁を下る線で上端に小さなループ
+f115,L,d504,v2,elephant,elephant_211,13,False,脚の右の縁と足先
+f116,T,d631,v2,cat,cat_1626,9,False,あごの下でループして横に抜ける
+f117,T,d334,v2,lion,lion_2104,11,False,顔の上を回り鼻の位置で折り返す
+f118,L,d355,cs,cat,cat_647,2,False,尾の縁
+f119,T,d121,v2,lion,lion_2991,13,False,耳のまわりから顔を横切って目へ
+f120,L,d567,v2,cat,cat_1626,3,False,腰の下の輪郭
