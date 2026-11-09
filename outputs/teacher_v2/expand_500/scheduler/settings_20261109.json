@@ -1,0 +1,13 @@
+{
+  "replaces_pid": 2469704,
+  "pid": 3145522,
+  "host": "npalgpu03",
+  "pool": "/home/takei/sketch/swiftsketch/outputs/teacher_v2/expand_500/scheduler/pool_20261109.txt",
+  "pool_rule": "gpu_pool_20261026_v2.txt minus npalgpu01 GPU-1962d456 (Ada, v2_timing) and npalgpu09 GPU-4a4787ae (Ada, possible timing from 11/10 9:00)",
+  "max_gpus": 8,
+  "interval_seconds": 60,
+  "events": "/home/takei/sketch/swiftsketch/outputs/teacher_v2/expand_500/scheduler/events_20261109.log",
+  "removed_gpus": ["npalgpu03 GPU-ac1e4bab (A4000, failed 10/6)", "npalgpu08 GPU-2b87b0eb (A5000, unchecked 10/26)"],
+  "removal": "tools/expand_vacate_after_n32.py: vacate during the n=32 sketch of the current image",
+  "started": "2026-11-09"
+}
