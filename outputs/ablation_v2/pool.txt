@@ -1,0 +1,15 @@
+# gpu_pool_20261026_v2.txt (16 GPUs that passed the one-image check) less npalgpu01 GPU-1962d456 and npalgpu09 GPU-4a4787ae (Ada, kept for the V2 timing runs)
+npalgpu01 GPU-5f6db825-0153-9223-5455-95f53dff4be8
+npalgpu02 GPU-86a93892-0ccb-5c40-b0f1-86b997ef328a
+npalgpu02 GPU-0fff9bda-003d-9cc6-00e3-af73af92dee3
+npalgpu02 GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01
+npalgpu02 GPU-83066028-775f-4110-fdfe-c205d9b6b955
+npalgpu03 GPU-e56c86e4-a6f2-1a26-99f5-d533ee7c9ddd
+npalgpu03 GPU-a3bd4abd-f87f-a993-a043-146d26396dc3
+npalgpu07 GPU-e01a743a-b3f2-7282-66ef-bbcf69c433e0
+npalgpu07 GPU-9f120cb4-3941-dc84-ce93-582c3dcf1e8e
+npalgpu08 GPU-b9daad14-d158-3e6e-d57d-4fd60d060b17
+npalgpu08 GPU-0c891803-f5fb-05d6-d1a9-f5f0f0202593
+npalgpu09 GPU-9d90a5b8-0339-d796-28a3-d3d939cb9936
+npalgpu09 GPU-9badce25-677f-6e96-8c47-5cadd9fb330a
+npalgpu09 GPU-e22c0683-1d54-509c-509a-d5c5eb7a8bc5

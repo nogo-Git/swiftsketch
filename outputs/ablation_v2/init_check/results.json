@@ -1,0 +1,122 @@
+[
+  {
+    "class": "house",
+    "sample": "house_15",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/house/house_15/house_15_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/house/house_15/house_15_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": false,
+    "main_v2_gpu_model": "NVIDIA RTX 6000 Ada Generation"
+  },
+  {
+    "class": "airplane",
+    "sample": "airplane_0",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/airplane/airplane_0/airplane_0_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/airplane/airplane_0/airplane_0_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": false,
+    "main_v2_gpu_model": "NVIDIA RTX A4000"
+  },
+  {
+    "class": "bicycle",
+    "sample": "bicycle_1",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/bicycle/bicycle_1/bicycle_1_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/bicycle/bicycle_1/bicycle_1_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": true,
+    "main_v2_gpu_model": "NVIDIA RTX A6000"
+  },
+  {
+    "class": "elephant",
+    "sample": "elephant_0",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/elephant/elephant_0/elephant_0_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/elephant/elephant_0/elephant_0_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": true,
+    "main_v2_gpu_model": "NVIDIA RTX A6000"
+  },
+  {
+    "class": "fish",
+    "sample": "fish_10",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/fish/fish_10/fish_10_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/fish/fish_10/fish_10_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": true,
+    "main_v2_gpu_model": "NVIDIA RTX A6000"
+  },
+  {
+    "class": "flower",
+    "sample": "flower_0",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/flower/flower_0/flower_0_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/flower/flower_0/flower_0_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": true,
+    "main_v2_gpu_model": "NVIDIA RTX A6000"
+  },
+  {
+    "class": "guitar",
+    "sample": "guitar_0",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/guitar/guitar_0/guitar_0_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/guitar/guitar_0/guitar_0_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": false,
+    "main_v2_gpu_model": "NVIDIA RTX A6000"
+  },
+  {
+    "class": "horse",
+    "sample": "horse_10",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/horse/horse_10/horse_10_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/horse/horse_10/horse_10_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": true,
+    "main_v2_gpu_model": "NVIDIA RTX A6000"
+  },
+  {
+    "class": "rabbit",
+    "sample": "rabbit_0",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/rabbit/rabbit_0/rabbit_0_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/rabbit/rabbit_0/rabbit_0_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": false,
+    "main_v2_gpu_model": "NVIDIA RTX A4000"
+  },
+  {
+    "class": "teapot",
+    "sample": "teapot_0",
+    "gpu_model": "NVIDIA RTX A6000",
+    "V2_returncode": 0,
+    "V2_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/V2/teapot/teapot_0/teapot_0_16_strokes_V2_n16_s0",
+    "InitOnly_returncode": 0,
+    "InitOnly_run_dir": "/home/takei/sketch/swiftsketch/outputs/ablation_v2/init_check/InitOnly/teapot/teapot_0/teapot_0_16_strokes_InitOnlyV2_n16_s0",
+    "init_points_equal": true,
+    "v2_svg_iter0_equal_main_v2": false,
+    "main_v2_gpu_model": "NVIDIA RTX A6000"
+  }
+]
