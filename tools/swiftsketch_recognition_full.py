@@ -200,28 +200,45 @@ def report():
     top_rows = []
     for set_name, keep, methods in (("heldout", set(heldout), MODELS), ("opt120", set(opt120), NAMES)):
         md += [f"## p(正解) < 0.5 の画像で 1 位になったクラス：{'取り分け 600 枚' if set_name == 'heldout' else '120 枚'}", "",
-               "乱数 3 つをまとめて数えた割合（分母は p < 0.5 の画像）。〔狭〕〔広〕は近いクラスの組に入るもの、＊は正解クラス自体。", "",
-               "| n | 手法 | p<0.5 の数 | 狭い組に入る割合 | 広い組に入る割合 | 上位 10 |", "|---|---|---|---|---|---|"]
+               "乱数 3 つをまとめて数えた割合（分母は p < 0.5 の画像）。「正解が 1 位」は正解クラスが 1 位だが確率 0.5 未満のもの。"
+               "上位 10 は正解以外のクラスが 1 位になった組（1 位のクラス ← 正解クラス）、〔狭〕〔広〕はその正解クラスの近いクラスの組に入るもの。", "",
+               "| n | 手法 | p<0.5 の数 | 正解が 1 位 | 狭い組が 1 位 | 広い組が 1 位 | ほかのクラスが 1 位 | 上位 10（1 位 ← 正解） |",
+               "|---|---|---|---|---|---|---|---|"]
         for n in NS:
             for m in methods:
                 firsts = []
                 for s in ((0,) if m in OPT else SEEDS):
                     d = data[(m, s, n)]
                     firsts += [(c, f) for x, c, f, p in zip(d["sample"], d["cls"], d["first"], d["p"]) if x in keep and p < 0.5]
-                count = Counter(f for _, f in firsts)
-                total = len(firsts)
-                narrow = sum(f in NARROW[c] for c, f in firsts) / total if total else 0
-                broad = sum(f in BROAD[c] for c, f in firsts) / total if total else 0
+                total = len(firsts) or 1
+                right = sum(f == c for c, f in firsts) / total
+                narrow = sum(f in NARROW[c] for c, f in firsts) / total
+                broad = sum(f in BROAD[c] for c, f in firsts) / total
+                count = Counter((f, c) for c, f in firsts if f != c)
                 cells = []
-                for f, k in count.most_common(10):
-                    inn = [c for c, g in firsts if g == f]
-                    tag = "＊" if f in inn else ""
-                    tag += "〔狭〕" if any(f in NARROW[c] for c in inn) else ("〔広〕" if any(f in BROAD[c] for c in inn) else "")
-                    cells.append(f"{f}{tag} {k / total:.2f}")
-                    top_rows.append({"set": set_name, "n": n, "method": NAMES[m], "class": f, "count": k, "share": k / total,
-                                     "of_right_classes": " ".join(sorted(Counter(inn)))})
-                md.append(f"| {n} | {NAMES[m]} | {total} | {narrow:.2f} | {broad:.2f} | {', '.join(cells)} |")
+                for (f, c), k in count.most_common(10):
+                    tag = "〔狭〕" if f in NARROW[c] else ("〔広〕" if f in BROAD[c] else "")
+                    cells.append(f"{f}←{c}{tag} {k / total:.2f}")
+                    top_rows.append({"set": set_name, "n": n, "method": NAMES[m], "first": f, "right_class": c, "count": k,
+                                     "share": k / total, "group": tag.strip("〔〕")})
+                if not firsts:
+                    md.append(f"| {n} | {NAMES[m]} | 0 | - | - | - | - | - |")
+                    continue
+                md.append(f"| {n} | {NAMES[m]} | {len(firsts)} | {right:.2f} | {narrow:.2f} | {broad:.2f} | "
+                          f"{1 - right - broad:.2f} | {', '.join(cells)} |")
         md.append("")
+    # per class
+    classes = list(BROAD)
+    md += ["## クラスごと：取り分け 600 枚（各 100 枚）の Recognition と p(正解) < 0.5 の割合", "",
+           "乱数 3 つの平均。", "", "| n | 手法 | " + " | ".join(classes) + " |", "|---|---|" + "---|" * len(classes)]
+    for n in NS:
+        for m in MODELS:
+            cells = []
+            for c in classes:
+                p = np.concatenate([data[(m, s, n)]["p"][np.array(data[(m, s, n)]["cls"]) == c] for s in SEEDS])
+                cells.append(f"{p.mean():.2f} / {(p < 0.5).mean():.2f}")
+            md.append(f"| {n} | {NAMES[m]} | " + " | ".join(cells) + " |")
+    md.append("")
     # drops on the 120
     rng = np.random.default_rng(20261109)
     drop_rows = []
