@@ -111,7 +111,7 @@ def qualitative(runs):
     for k in v2:
         d_elem = v2[k]["R_elem"] - io_[k]["R_elem"]
         d_p4 = v2[k]["P4"] - io_[k]["P4"]
-        if d_elem != d_elem or d_p4 <= 0:
+        if d_elem != d_elem or d_elem <= 0 or d_p4 <= 0:
             continue
         cls = v2[k]["class"]
         if cls not in best or d_elem > best[cls][0]:
@@ -149,7 +149,7 @@ def qualitative(runs):
     html = ("<!doctype html><meta charset='utf-8'><title>初期配置のみの定性例</title>"
             "<style>body{font-family:sans-serif;background:#fff;color:#000}td,th{padding:4px;text-align:center;"
             "vertical-align:top}</style><h1>初期配置のみ（実験 1）で線が輪郭から離れ部位が欠ける例（1 クラス 1 枚）</h1>"
-            "<p>選び方：各クラスで、初期配置のみの P4 が V2 より低い画像のうち、R_elem（構成要素の再現率）の"
+            "<p>選び方：各クラスで、初期配置のみの P4・R_elem がともに V2 より低い画像のうち、R_elem（構成要素の再現率）の"
             "V2 − 初期配置のみ が最大の 1 枚。差の大きい順。n = 16、乱数 0。</p><table><tr><th></th>"
             + "".join(f"<th>{n}</th>" for n, _ in cols) + "</tr>" + "".join(html_rows) + "</table>")
     (S / "qualitative.html").write_text(html, encoding="utf-8")
@@ -225,7 +225,7 @@ def main():
     if all(x in runs for x in ("CS", "InitOnly", "+geo", "V2")):
         picks = qualitative(runs)
         lines += ["", "## 定性評価の候補（実験 1）", "",
-                  "各クラスで、初期配置のみの P4 が V2 より低い画像のうち R_elem の V2 − 初期配置のみ が最大の 1 枚"
+                  "各クラスで、初期配置のみの P4・R_elem がともに V2 より低い画像のうち R_elem の V2 − 初期配置のみ が最大の 1 枚"
                   "（差の大きい順）。列：入力・ControlSketch・初期配置のみ・＋幾何・V2。", "",
                   "| 画像 | R_elem 差（V2 − 初期配置のみ） | P4 差 |", "|---|---|---|"]
         lines += [f"| {k} | {d:+.3f} | {p:+.3f} |" for d, p, k in picks]
