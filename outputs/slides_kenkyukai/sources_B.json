@@ -1,0 +1,198 @@
+[
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_in.png",
+  "source": "outputs/opt_compare/runs/T16_s0/lion/lion_1964/lion_1964_16_strokes_T16_s0/input.png"
+ },
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_cs_n16.png",
+  "source": "outputs/opt_compare/inputs/lion/lion_1964.npz の svg_16s"
+ },
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_v2_n16.png",
+  "source": "outputs/opt_compare/runs/T16_s0/lion/lion_1964/lion_1964_16_strokes_T16_s0/final_svg.svg"
+ },
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_ssii_n16.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_ii/heldout/s0/lion/lion_1964/n16_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.20128250122070312
+ },
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_ssiii_n16.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/lion/lion_1964/n16_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.23035430908203125
+ },
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_cs_n32.png",
+  "source": "outputs/opt_compare/inputs/lion/lion_1964.npz の svg_32s"
+ },
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_v2_n32.png",
+  "source": "outputs/opt_compare/runs/T32_s0/lion/lion_1964/lion_1964_32_strokes_T32_s0/final_svg.svg"
+ },
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_ssii_n32.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_ii/heldout/s0/lion/lion_1964/n32_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.31316375732421875
+ },
+ {
+  "image": "lion_1964",
+  "file": "B/lion_1964_ssiii_n32.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/lion/lion_1964/n32_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.3013191223144531
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_in.png",
+  "source": "outputs/opt_compare/runs/T16_s0/lion/lion_1264/lion_1264_16_strokes_T16_s0/input.png"
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_cs_n16.png",
+  "source": "outputs/opt_compare/inputs/lion/lion_1264.npz の svg_16s"
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_v2_n16.png",
+  "source": "outputs/opt_compare/runs/T16_s0/lion/lion_1264/lion_1264_16_strokes_T16_s0/final_svg.svg"
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_ssii_n16.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_ii/heldout/s0/lion/lion_1264/n16_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.190399169921875
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_ssiii_n16.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/lion/lion_1264/n16_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.28491973876953125
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_cs_n32.png",
+  "source": "outputs/opt_compare/inputs/lion/lion_1264.npz の svg_32s"
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_v2_n32.png",
+  "source": "outputs/opt_compare/runs/T32_s0/lion/lion_1264/lion_1264_32_strokes_T32_s0/final_svg.svg"
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_ssii_n32.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_ii/heldout/s0/lion/lion_1264/n32_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.3310127258300781
+ },
+ {
+  "image": "lion_1264",
+  "file": "B/lion_1264_ssiii_n32.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/lion/lion_1264/n32_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.3621406555175781
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_in.png",
+  "source": "outputs/opt_compare/runs/T16_s0/bird/bird_1329/bird_1329_16_strokes_T16_s0/input.png"
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_cs_n16.png",
+  "source": "outputs/opt_compare/inputs/bird/bird_1329.npz の svg_16s"
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_v2_n16.png",
+  "source": "outputs/opt_compare/runs/T16_s0/bird/bird_1329/bird_1329_16_strokes_T16_s0/final_svg.svg"
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_ssii_n16.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_ii/heldout/s0/bird/bird_1329/n16_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.17504119873046875
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_ssiii_n16.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/bird/bird_1329/n16_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.16746139526367188
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_cs_n32.png",
+  "source": "outputs/opt_compare/inputs/bird/bird_1329.npz の svg_32s"
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_v2_n32.png",
+  "source": "outputs/opt_compare/runs/T32_s0/bird/bird_1329/bird_1329_32_strokes_T32_s0/final_svg.svg"
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_ssii_n32.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_ii/heldout/s0/bird/bird_1329/n32_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.2593116760253906
+ },
+ {
+  "image": "bird_1329",
+  "file": "B/bird_1329_ssiii_n32.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/bird/bird_1329/n32_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.2147369384765625
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_in.png",
+  "source": "outputs/opt_compare/runs/T16_s0/cat/cat_805/cat_805_16_strokes_T16_s0/input.png"
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_cs_n16.png",
+  "source": "outputs/opt_compare/inputs/cat/cat_805.npz の svg_16s"
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_v2_n16.png",
+  "source": "outputs/opt_compare/runs/T16_s0/cat/cat_805/cat_805_16_strokes_T16_s0/final_svg.svg"
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_ssii_n16.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_ii/heldout/s0/cat/cat_805/n16_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.2021026611328125
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_ssiii_n16.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/cat/cat_805/n16_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.19882965087890625
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_cs_n32.png",
+  "source": "outputs/opt_compare/inputs/cat/cat_805.npz の svg_32s"
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_v2_n32.png",
+  "source": "outputs/opt_compare/runs/T32_s0/cat/cat_805/cat_805_32_strokes_T32_s0/final_svg.svg"
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_ssii_n32.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_ii/heldout/s0/cat/cat_805/n32_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.305267333984375
+ },
+ {
+  "image": "cat_805",
+  "file": "B/cat_805_ssiii_n32.png",
+  "source": "outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/cat/cat_805/n32_s0.svg（512・太さ 5.0 に描き直し）",
+  "mean_abs_diff_vs_eval_w5": 0.29279327392578125
+ }
+]
