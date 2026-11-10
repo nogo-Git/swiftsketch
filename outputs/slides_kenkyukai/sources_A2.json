@@ -1,0 +1,102 @@
+[
+ {
+  "image": "horse_8",
+  "file": "horse_8_in.png",
+  "source": "outputs/main_v2/runs/V2_n16_s0/horse/horse_8/horse_8_16_strokes_V2_n16_s0/input.png"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_cs_n16.png",
+  "source": "ControlSketch/output_v2_kmeans/KM_n16_s0/horse/horse_8/horse_8_16_strokes_KM_n16_s0/final_svg.svg"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_cs_n24.png",
+  "source": "ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_8/horse_8_24_strokes_KM_n24_s0/final_svg.svg"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_cs_n32.png",
+  "source": "ControlSketch/output_v2_kmeans/KM_n32_s0/horse/horse_8/horse_8_32_strokes_KM_n32_s0/final_svg.svg"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_d0b_n16.png",
+  "source": "ControlSketch/output_stage1/D0b/horse/horse_8/horse_8_16_strokes_D0b/final_svg.svg"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_d0b_n24.png",
+  "source": "ControlSketch/output_rerun_stage3_n/D0b/horse/horse_8/horse_8_24_strokes_D0b/final_svg.svg"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_d0b_n32.png",
+  "source": "ControlSketch/output_rerun_stage4_n32/D0b/horse/horse_8/horse_8_32_strokes_D0b/final_svg.svg"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_v2_n16.png",
+  "source": "outputs/main_v2/runs/V2_n16_s0/horse/horse_8/horse_8_16_strokes_V2_n16_s0/final_svg.svg"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_v2_n24.png",
+  "source": "outputs/main_v2/runs/V2_n24_s0/horse/horse_8/horse_8_24_strokes_V2_n24_s0/final_svg.svg"
+ },
+ {
+  "image": "horse_8",
+  "file": "horse_8_v2_n32.png",
+  "source": "outputs/main_v2/runs/V2_n32_s0/horse/horse_8/horse_8_32_strokes_V2_n32_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_in.png",
+  "source": "outputs/main_v2/runs/V2_n16_s0/airplane/airplane_3/airplane_3_16_strokes_V2_n16_s0/input.png"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_cs_n16.png",
+  "source": "ControlSketch/output_v2_kmeans/KM_n16_s0/airplane/airplane_3/airplane_3_16_strokes_KM_n16_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_cs_n24.png",
+  "source": "ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_3/airplane_3_24_strokes_KM_n24_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_cs_n32.png",
+  "source": "ControlSketch/output_v2_kmeans/KM_n32_s0/airplane/airplane_3/airplane_3_32_strokes_KM_n32_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_d0b_n16.png",
+  "source": "ControlSketch/output_v2_d0b/D0b_n16_s0/airplane/airplane_3/airplane_3_16_strokes_D0b_n16_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_d0b_n24.png",
+  "source": "ControlSketch/output_v2_d0b/D0b_n24_s0/airplane/airplane_3/airplane_3_24_strokes_D0b_n24_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_d0b_n32.png",
+  "source": "ControlSketch/output_v2_d0b/D0b_n32_s0/airplane/airplane_3/airplane_3_32_strokes_D0b_n32_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_v2_n16.png",
+  "source": "outputs/main_v2/runs/V2_n16_s0/airplane/airplane_3/airplane_3_16_strokes_V2_n16_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_v2_n24.png",
+  "source": "outputs/main_v2/runs/V2_n24_s0/airplane/airplane_3/airplane_3_24_strokes_V2_n24_s0/final_svg.svg"
+ },
+ {
+  "image": "airplane_3",
+  "file": "airplane_3_v2_n32.png",
+  "source": "outputs/main_v2/runs/V2_n32_s0/airplane/airplane_3/airplane_3_32_strokes_V2_n32_s0/final_svg.svg"
+ }
+]

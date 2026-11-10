@@ -196,3 +196,44 @@
 | B/cat_805_ssiii_n32.png | outputs/swiftsketch_eval/final/gen/cond_iii/heldout/s0/cat/cat_805/n32_s0.svg（512・太さ 5.0 に描き直し） |
 
 同じ内容は `sources_A.json`・`sources_B.json` にもある。選んだ基準と値は `selection.json`。
+
+## 追加：スライドで使っている馬と飛行機（`A2/`、`compare_A2.png`）
+
+スライドの「既存手法の問題」「研究目的」「定性評価」の馬と飛行機は horse_14・airplane_0 ではなかったため、評価画像 50 枚の horse_*・airplane_* の入力を `candidates_horse_airplane.png` に並べて特定した。
+
+- 馬：**horse_8**（灰色のまだら模様、黒っぽいたてがみと脚、顔が左の横向き）
+- 飛行機：**airplane_3**（白い旅客機を向かって左前から見たもの。両翼のエンジンと前輪が見え、尾翼が左奥に立つ）
+- 既存の図の記録 `outputs/slides_figures/*_cells.json` も horse_8・airplane_3 を使っている。ただし horse_8 は **seed 1**（`slides_candidates/vs_controlsketch/horse_8_s1`）で、airplane_3 は seed 0。ここではすべて seed 0 で作った。
+- 描き方・元の run・ファイル名の規則は作業 A と同じ。作図は `make_slides_kenkyukai.make_a(['horse_8', 'airplane_3'], OUT / 'A2', 'compare_A2.png')`。
+
+### 目で見た所見（n = 16、seed 0）
+
+- horse_8：ControlSketch では頭（顔の輪郭）が欠けている。耳と頭頂からたてがみへの曲線、首の前の線はあるが、額から鼻先・顎の線がなく、顔が描かれていない。V2 では額・鼻先・顎の輪郭がつながり、頭の形が保たれている（D0b とほぼ同じ）。
+- airplane_3：ControlSketch では胴体の形が崩れている。機首の輪郭が閉じず、上に浮いた弧が 1 本あり、胴体の下側は翼の線と絡まっている。V2 では機首の丸い輪郭と胴体の上側の線が保たれている（D0b とほぼ同じ）。ただし胴体の下側は翼・エンジンの線と交差し、尾翼は 1 本の直線ではなく細いループになっている。
+
+### 各 PNG の元の SVG
+
+| ファイル | 元 |
+|---|---|
+| A2/horse_8_in.png | outputs/main_v2/runs/V2_n16_s0/horse/horse_8/horse_8_16_strokes_V2_n16_s0/input.png |
+| A2/horse_8_cs_n16.png | ControlSketch/output_v2_kmeans/KM_n16_s0/horse/horse_8/horse_8_16_strokes_KM_n16_s0/final_svg.svg |
+| A2/horse_8_cs_n24.png | ControlSketch/output_v2_kmeans/KM_n24_s0/horse/horse_8/horse_8_24_strokes_KM_n24_s0/final_svg.svg |
+| A2/horse_8_cs_n32.png | ControlSketch/output_v2_kmeans/KM_n32_s0/horse/horse_8/horse_8_32_strokes_KM_n32_s0/final_svg.svg |
+| A2/horse_8_d0b_n16.png | ControlSketch/output_stage1/D0b/horse/horse_8/horse_8_16_strokes_D0b/final_svg.svg |
+| A2/horse_8_d0b_n24.png | ControlSketch/output_rerun_stage3_n/D0b/horse/horse_8/horse_8_24_strokes_D0b/final_svg.svg |
+| A2/horse_8_d0b_n32.png | ControlSketch/output_rerun_stage4_n32/D0b/horse/horse_8/horse_8_32_strokes_D0b/final_svg.svg |
+| A2/horse_8_v2_n16.png | outputs/main_v2/runs/V2_n16_s0/horse/horse_8/horse_8_16_strokes_V2_n16_s0/final_svg.svg |
+| A2/horse_8_v2_n24.png | outputs/main_v2/runs/V2_n24_s0/horse/horse_8/horse_8_24_strokes_V2_n24_s0/final_svg.svg |
+| A2/horse_8_v2_n32.png | outputs/main_v2/runs/V2_n32_s0/horse/horse_8/horse_8_32_strokes_V2_n32_s0/final_svg.svg |
+| A2/airplane_3_in.png | outputs/main_v2/runs/V2_n16_s0/airplane/airplane_3/airplane_3_16_strokes_V2_n16_s0/input.png |
+| A2/airplane_3_cs_n16.png | ControlSketch/output_v2_kmeans/KM_n16_s0/airplane/airplane_3/airplane_3_16_strokes_KM_n16_s0/final_svg.svg |
+| A2/airplane_3_cs_n24.png | ControlSketch/output_v2_kmeans/KM_n24_s0/airplane/airplane_3/airplane_3_24_strokes_KM_n24_s0/final_svg.svg |
+| A2/airplane_3_cs_n32.png | ControlSketch/output_v2_kmeans/KM_n32_s0/airplane/airplane_3/airplane_3_32_strokes_KM_n32_s0/final_svg.svg |
+| A2/airplane_3_d0b_n16.png | ControlSketch/output_v2_d0b/D0b_n16_s0/airplane/airplane_3/airplane_3_16_strokes_D0b_n16_s0/final_svg.svg |
+| A2/airplane_3_d0b_n24.png | ControlSketch/output_v2_d0b/D0b_n24_s0/airplane/airplane_3/airplane_3_24_strokes_D0b_n24_s0/final_svg.svg |
+| A2/airplane_3_d0b_n32.png | ControlSketch/output_v2_d0b/D0b_n32_s0/airplane/airplane_3/airplane_3_32_strokes_D0b_n32_s0/final_svg.svg |
+| A2/airplane_3_v2_n16.png | outputs/main_v2/runs/V2_n16_s0/airplane/airplane_3/airplane_3_16_strokes_V2_n16_s0/final_svg.svg |
+| A2/airplane_3_v2_n24.png | outputs/main_v2/runs/V2_n24_s0/airplane/airplane_3/airplane_3_24_strokes_V2_n24_s0/final_svg.svg |
+| A2/airplane_3_v2_n32.png | outputs/main_v2/runs/V2_n32_s0/airplane/airplane_3/airplane_3_32_strokes_V2_n32_s0/final_svg.svg |
+
+同じ内容は `sources_A2.json`。追加分だけの zip は `slides_kenkyukai_2.zip`。
