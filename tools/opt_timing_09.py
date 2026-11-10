@@ -203,7 +203,8 @@ def sched():
             log("STOP file")
             return 0
         time.sleep(300)
-    if any((V2_01 / "logs").glob("*.log")):
+    # OPT09_FORCE=1: switch even though npalgpu01 started (its worker stopped after one SAM3 on 11-10)
+    if os.environ.get("OPT09_FORCE") != "1" and any((V2_01 / "logs").glob("*.log")):
         log("tools/v2_timing.py has started on npalgpu01; no switch, exits")
         return 0
     (V2_01 / "STOP").write_text(f"switched to {HOST} {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
