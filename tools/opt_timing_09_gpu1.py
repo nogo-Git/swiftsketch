@@ -117,6 +117,8 @@ def sched():
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "worker":  # V2 also calls ffmpeg for its video at the end, as ControlSketch does
+        os.environ["PATH"] = f"{OUT / 'bin'}:{os.environ['PATH']}"
     if cmd in ("sched", "worker", "report") and len(sys.argv) == 2:
         return {"sched": sched, "worker": base.worker, "report": base.report}[cmd]()
     raise SystemExit(__doc__)
