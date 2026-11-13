@@ -1,0 +1,14 @@
+{
+  "replaces_pid": 3145522,
+  "replaces_host": "npalgpu03",
+  "pid": 2452865,
+  "host": "npalgpu01",
+  "pool": "/home/takei/sketch/swiftsketch/outputs/teacher_v2/expand_500/scheduler/pool_20261113.txt",
+  "pool_rule": "pool_20261109.txt minus npalgpu03 (handed to another lab member) and the A4000s; order Ada -> A6000 -> A5000",
+  "max_gpus": 8,
+  "interval_seconds": 60,
+  "events": "/home/takei/sketch/swiftsketch/outputs/teacher_v2/expand_500/scheduler/events_20261113.log",
+  "npalgpu03": "vacate written for GPU-e56c86e4 / GPU-a3bd4abd, then on request the workers 2128822 / 2128951 and their children 2952004 / 2956559 were stopped by PID at 11:28; fish_1157 and fish_1167 (n=16 unfinished) are pending again",
+  "remake_waiter": "tools/teacher_v2_remake_wait_moved.py npalgpu01 2452865",
+  "started": "2026-11-13"
+}
