@@ -1,0 +1,11 @@
+# Remake pool, 2026-11-14 (second): gpu_pool_20261026_v2.txt minus npalgpu08 (slow ssh login),
+# npalgpu03 (handed to another lab member) and the A4000s; the two Ada kept free for the timing
+# (finished 11/11) are added. Order Ada -> A6000 -> A5000.
+npalgpu09 GPU-9badce25-677f-6e96-8c47-5cadd9fb330a
+npalgpu01 GPU-1962d456-2ae3-bf5e-36e3-af847867aa0b
+npalgpu09 GPU-4a4787ae-3842-0668-44a2-8a4d1b1e038f
+npalgpu01 GPU-5f6db825-0153-9223-5455-95f53dff4be8
+npalgpu02 GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01
+npalgpu02 GPU-83066028-775f-4110-fdfe-c205d9b6b955
+npalgpu07 GPU-e01a743a-b3f2-7282-66ef-bbcf69c433e0
+npalgpu09 GPU-e22c0683-1d54-509c-509a-d5c5eb7a8bc5
