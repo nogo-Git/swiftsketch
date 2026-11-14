@@ -1,0 +1,8 @@
+# pool_20261113.txt minus npalgpu08: on 2026-11-14 an ssh login there took 25-50 s, longer than the
+# scheduler's 40 s scan timeout, so no host scan completed and no worker could start. Order Ada -> A6000 -> A5000.
+npalgpu09 GPU-9badce25-677f-6e96-8c47-5cadd9fb330a
+npalgpu01 GPU-5f6db825-0153-9223-5455-95f53dff4be8
+npalgpu02 GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01
+npalgpu02 GPU-83066028-775f-4110-fdfe-c205d9b6b955
+npalgpu07 GPU-e01a743a-b3f2-7282-66ef-bbcf69c433e0
+npalgpu09 GPU-e22c0683-1d54-509c-509a-d5c5eb7a8bc5
