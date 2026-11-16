@@ -1,18 +1,27 @@
 """ncond/train_n.py with L_points weighted per control point.
 
 L_points (the L1 of the control points, coefficient l1_points_weight as before) becomes
-mean(w * |output - target|) over the batch, the strokes and the 8 coordinates, where w is 1 + alpha
-for a control point of the teacher within D px of an element contour, 1 otherwise (both
-coordinates of the point get its weight). The contours are those of tools/points_weight.py
-(the union per image, outputs/points_weight/contours_<NAME>.npz, the 512 frame of the teacher
-SVG); the position is the teacher's final control point (the sample's own points, after the
-stroke sorting of the data set, back in the 512 frame). With alpha 0 the loss is that of
-train_n.py. L_raster (LPIPS) and everything else are unchanged.
+mean(w * |output - target|) over the batch, the strokes and the 8 coordinates (both coordinates
+of a control point get its weight). The weights (tools/points_weight.py weights()):
+    stroke   a stroke (cubic Bezier) of the teacher with at least FRAC of its 16 points (equally
+             spaced along the curve, ends included) within D px of an element contour: 1 + alpha
+             on all its 4 control points; 1 otherwise
+    point    a control point of the teacher within D px of an element contour: 1 + alpha; 1 otherwise
+With --points_norm 1 the weights of each sample are divided by their mean (mean 1 per sample, so
+per batch too): the size of L_points stays, only its share between the strokes changes.
+The contours are those of tools/points_weight.py (the union per image,
+outputs/points_weight/contours_<NAME>.npz, the 512 frame of the teacher SVG); the positions are
+the teacher's final control points (the sample's own points, after the stroke sorting of the data
+set, back in the 512 frame). With alpha 0 the loss is that of train_n.py. L_raster (LPIPS) and
+everything else are unchanged.
 
 Options (on top of those of ncond/train_n.py):
     --points_contours NAME   outputs/points_weight/contours_NAME.npz (required when alpha > 0)
     --points_d D             px in the 512 frame (default 4)
     --points_alpha A         default 0 (the loss of train_n.py)
+    --points_mode M          stroke (default) or point
+    --points_frac F          the stroke mode's share of the curve points (default 0.5)
+    --points_norm 0|1        the mean of the weights 1 per sample (default 1)
 They are kept in SAVE_DIR/wpoints.json; a resume with other values stops.
 
 The batch's samples are known from the batch sampler (DataLoader without workers: the batch
@@ -51,6 +60,9 @@ def split_args(argv):
     parser.add_argument("--points_contours", default="")
     parser.add_argument("--points_d", type=float, default=4.0)
     parser.add_argument("--points_alpha", type=float, default=0.0)
+    parser.add_argument("--points_mode", choices=["stroke", "point"], default="stroke")
+    parser.add_argument("--points_frac", type=float, default=0.5)
+    parser.add_argument("--points_norm", type=int, choices=[0, 1], default=1)
     mine, rest = parser.parse_known_args(argv)
     if mine.points_alpha and not mine.points_contours:
         parser.error("--points_alpha > 0 needs --points_contours")
@@ -87,8 +99,8 @@ class RecordingSampler:
         return len(self.inner)
 
 
-def sample_weights(dataset, list_file, contours_name, d, alpha, scaling_factor):
-    """[(n, 8) float tensor] per sample of the data set"""
+def sample_weights(dataset, list_file, contours_name, d, alpha, scaling_factor, mode="stroke", frac=0.5, norm=True):
+    """[(n, 8) float tensor] per sample of the data set (norm: divided by its mean)"""
     rows = [line.split() for line in Path(list_file).read_text().splitlines() if line.strip()]
     contours = pw.load_contours(contours_name)
     missing = [f"{c}/{f}" for c, f in rows if f"{c}/{f}" not in contours]
@@ -101,7 +113,9 @@ def sample_weights(dataset, list_file, contours_name, d, alpha, scaling_factor):
             c, f = rows[k]
             dists = {k: pw.distance_map(contours[f"{c}/{f}"])}  # samples of a file are consecutive
         p512 = (points.numpy().astype(np.float64) / scaling_factor + 1) / 2 * pw.SIZE  # (n, 4, 2)
-        w = pw.point_weights(p512, dists[k], d, alpha)  # (n, 4)
+        w = pw.weights(p512, dists[k], d, alpha, mode, frac)  # (n, 4)
+        if norm:
+            w = w / w.mean()
         out.append(torch.tensor(np.repeat(w, 2, axis=1), dtype=torch.float32))  # (n, 8): x and y of each point
     return out
 
@@ -165,10 +179,12 @@ def main():
     weights = []
     if mine.points_alpha:
         weights = sample_weights(dataset, args.list, mine.points_contours, mine.points_d, mine.points_alpha,
-                                 args.scaling_factor)
-        share = sum(int((w > 1).sum()) for w in weights) / sum(w.numel() for w in weights)
-        print(f"weighted L_points: d {mine.points_d} px, alpha {mine.points_alpha}, {share:.1%} of the points weighted",
-              flush=True)
+                                 args.scaling_factor, mine.points_mode, mine.points_frac, bool(mine.points_norm))
+        mixed = sum(bool((w != w.flatten()[0]).any()) for w in weights) / len(weights)
+        mean = float(torch.cat([w.flatten() for w in weights]).mean())
+        print(f"weighted L_points: mode {mine.points_mode}, d {mine.points_d} px, frac {mine.points_frac}, "
+              f"alpha {mine.points_alpha}, norm {mine.points_norm}: {mixed:.1%} of the samples with unequal weights, "
+              f"mean weight {mean:.4f}", flush=True)
     sampler = RecordingSampler(BucketBatchSampler(dataset.n, args.batch_size, args.seed))
     data = DataLoader(dataset, batch_sampler=sampler, pin_memory=True)
 

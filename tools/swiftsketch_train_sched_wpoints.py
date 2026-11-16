@@ -1,0 +1,132 @@
+"""Scheduler of the weighted L_points runs (tools/swiftsketch_pipeline_wpoints.py), as
+tools/swiftsketch_train_sched_3000.py: every 300 s a scan over ssh of the 48 GB GPUs of the
+passed list (outputs/swiftsketch_data/pool_48gb.txt, not npalgpu03), a GPU is free after two
+scans in a row with no compute process of anyone and < 1 GiB used (Ada, then A6000), a worker
+takes its condition to 5K and its validation, then to 10K and the stages after it; a worker
+that yields (someone else on the GPU: it saves and exits 3) is started again on the next free GPU.
+
+Conditions: CONDS below (the (iii) teacher, d 4, stroke mode with frac 0.5, normalized; alpha 1
+and 3).
+
+GPUs: at most TOTAL (10) with my other jobs: the live workers of the 3,000-image runs
+(outputs/swiftsketch_runs_3000/<cond_ii|cond_iii>/worker.json), the evaluation of the 3,000-image runs (4 kept
+for it until outputs/swiftsketch_eval/final_3000/summary/report.md is there) and the
+evaluation of these runs (outputs/swiftsketch_eval/final_wpoints/workers).
+
+When every condition is done it starts the evaluation (tools/swiftsketch_final_eval_wpoints.py
+sched, detached, here) and exits. RUNS/STOP stops the scheduler (workers are not touched).
+Events: RUNS/sched.events; a line per scan: RUNS/sched.log.
+
+Usage: setsid nohup python tools/swiftsketch_train_sched_wpoints.py >> outputs/swiftsketch_runs_wpoints/sched.out 2>&1 < /dev/null &
+"""
+
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+os.environ.setdefault("LAST_STEP", "10000")
+os.environ.setdefault("FIXED_STEP", "10000")
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "tools"))
+import swiftsketch_train_sched_3000 as t3  # noqa: E402
+
+base = t3.base
+RUNS = REPO / "outputs/swiftsketch_runs_wpoints"
+base.RUNS = RUNS  # base.event writes there
+RUNS_3000 = t3.RUNS
+EV = REPO / "outputs/swiftsketch_eval"
+CONDS = ["cond_iii_a1_d4_stroke0.5_norm", "cond_iii_a3_d4_stroke0.5_norm"]
+TOTAL = 10
+EVAL_3000_RESERVE = 4
+EVAL = REPO / "tools/swiftsketch_final_eval_wpoints.py"
+MILESTONES = t3.MILESTONES
+event = base.event
+
+
+def other_gpus(mine):
+    """the GPUs of my other jobs (live or kept); mine: 'train' or 'eval' (the jobs of this
+    family not counted)"""
+    n = sum((RUNS_3000 / c / "worker.json").exists() for c in t3.CONDS)  # not the renamed old cond_iii
+    n += 0 if (EV / "final_3000/summary/report.md").exists() else EVAL_3000_RESERVE
+    if mine == "train":
+        n += len(list((EV / "final_wpoints/workers").glob("*.json")))
+    else:
+        n += len(list(RUNS.glob("*/worker.json")))
+    return n
+
+
+def main():
+    RUNS.mkdir(parents=True, exist_ok=True)
+    pool = [r for r in t3.rows_of(t3.POOL) if r[0] not in t3.EXCLUDED_HOSTS]
+    hosts = sorted({h for h, _ in pool})
+    streak = {u: 0 for _, u in pool}
+    event(f"START {CONDS} pool {len(pool)} GPUs, at most {TOTAL} with my other jobs")
+    while True:
+        if (RUNS / "STOP").exists():
+            event("STOP file; scheduler exits")
+            return 0
+        gpus = base.scan(hosts)
+        running = {}
+        for cond in CONDS:
+            wfile = RUNS / cond / "worker.json"
+            if wfile.exists():
+                worker = json.loads(wfile.read_text())
+                state = base.alive(worker)
+                if state is False:
+                    wfile.unlink()
+                    event(f"WORKER_GONE {cond} {worker['host']} {worker['gpu']}")
+                else:
+                    running[cond] = worker
+        done = [c for c in CONDS if (RUNS / c / "stages/all.done").exists()]
+        if len(done) == len(CONDS):
+            event("ALL_DONE")
+            if EVAL.exists():
+                out = EV / "final_wpoints"
+                out.mkdir(parents=True, exist_ok=True)
+                subprocess.run(f"cd {REPO}; setsid nohup {base.PY} {EVAL} sched >> {out}/sched.out 2>&1 < /dev/null &",
+                               shell=True)
+                event("EVAL_STARTED")
+            return 0
+        others = other_gpus("train")
+        cap = max(0, min(len(CONDS), TOTAL - others))
+        target = {c: next((m for m in MILESTONES if not (RUNS / c / f"stages/val_{m}.done").exists()), MILESTONES[-1])
+                  for c in CONDS if c not in done}
+        rank = {u: next((r for k, r in base.RANK if k in gpus[u][1]), None) for _, u in pool if u in gpus}
+        free_now = 0
+        for _, u in pool:
+            g = gpus.get(u)
+            free = g is not None and g[3] == 0 and g[2] < 1024 and rank.get(u) is not None
+            free_now += free
+            streak[u] = streak[u] + 1 if free else 0
+        free = [u for _, u in pool if streak[u] >= 2 and u not in {w["gpu"] for w in running.values()}]
+        free.sort(key=lambda u: rank[u])
+        waiting = [c for c in CONDS if c not in done and c not in running]
+        for cond in list(waiting):
+            if len(running) >= cap or not free:
+                break
+            uuid = free.pop(0)
+            host = gpus[uuid][0]
+            log = RUNS / cond / "worker.log"
+            log.parent.mkdir(parents=True, exist_ok=True)
+            worker = {"host": host, "gpu": uuid, "model": gpus[uuid][1], "pid": 0, "t": time.time(),
+                      "start": time.strftime("%Y-%m-%d %H:%M:%S")}
+            (RUNS / cond / "worker.json").write_text(json.dumps(worker))
+            t3.ssh(host, f"cd {REPO}; CUDA_VISIBLE_DEVICES={uuid} setsid nohup {base.PY} tools/swiftsketch_pipeline_wpoints.py "
+                         f"{cond} {target[cond]} >> {log} 2>&1 < /dev/null &", timeout=30)
+            running[cond] = worker
+            streak[uuid] = 0
+            waiting.remove(cond)
+            event(f"WORKER_START {cond} until {target[cond]} {host} {uuid} {gpus[uuid][1]} "
+                  f"(running {len(running)}/{cap}, my other GPUs {others})")
+        with (RUNS / "sched.log").open("a") as f:
+            f.write(f"{time.strftime('%m-%d %H:%M:%S')} running={','.join(sorted(running)) or '-'} "
+                    f"done={','.join(done) or '-'} next={','.join(f'{c}:{t}' for c, t in target.items())} "
+                    f"waiting={','.join(waiting) or '-'} others={others} cap={cap} free={len(free)} free_now={free_now}\n")
+        time.sleep(base.INTERVAL)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
