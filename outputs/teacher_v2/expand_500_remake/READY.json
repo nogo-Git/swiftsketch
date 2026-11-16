@@ -1,0 +1,5 @@
+{
+  "images": 162,
+  "training_list": "/home/takei/sketch/swiftsketch/outputs/swiftsketch_data/lists/v2_remake_162.txt",
+  "generation": "/home/takei/sketch/swiftsketch/outputs/teacher_v2/expand_500_remake/generation.json"
+}
