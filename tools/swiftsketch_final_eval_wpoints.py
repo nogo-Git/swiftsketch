@@ -49,6 +49,19 @@ OLD = base.EV / "final"
 SEEDS, NS, METRICS = e3.SEEDS, e3.NS, e3.METRICS
 LABEL = {c: f"α = {tw.CONDS[i].split('_a')[1].split('_')[0]}" for i, c in enumerate(tw.CONDS)}
 MAX_WORKERS = 4
+_DO = base.do
+
+
+def _do(ctx, job):
+    """base.do splits the job on "."; the condition names have "0.5" in them (stroke0.5), so a
+    gen job is read from the right: gen.<model>.<image set>.<seed>"""
+    if job.startswith("gen."):
+        model, image_set, seed = job[len("gen."):].rsplit(".", 2)
+        return base.gen(ctx, model, image_set, int(seed))
+    return _DO(ctx, job)
+
+
+base.do = _do  # base.work calls do() through the module
 
 
 def sched():
