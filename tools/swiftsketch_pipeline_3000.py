@@ -15,6 +15,9 @@ training), then checks every npz of the list against v2_teacher_3000_final/manif
 <cond>/MANIFEST_MISMATCH.txt and outputs/swiftsketch_runs_3000/STOP (the scheduler stops, no
 worker is started again) and exits 1.
 
+Whether a process on the GPU is someone else's is decided by UID (tools/gpu_owner.py), also inside
+the training (ncond/uid_check.py), so a failed user-name lookup does not make the worker leave.
+
 Usage: CUDA_VISIBLE_DEVICES=<uuid> python tools/swiftsketch_pipeline_3000.py COND [UNTIL]
 """
 
@@ -29,8 +32,25 @@ os.environ.setdefault("LAST_STEP", "10000")  # as the runs of 1,200 (read by the
 os.environ.setdefault("FIXED_STEP", "10000")
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
+import gpu_owner  # noqa: E402
 import swiftsketch_pipeline as base  # noqa: E402
 
+# the GPU check by UID (tools/gpu_owner.py): before every stage here, and every 50 training steps
+# in the training modules, run through ncond/uid_check.py
+base.other_users_on = gpu_owner.other_users_on
+UID_CHECKED = ("ncond.train_n", "ncond.train_refine_n", "ncond.train_n_wpoints")
+_base_run = base.run
+
+
+def _run_uid(cmd, cwd):
+    cmd = [str(c) for c in cmd]
+    if "-m" in cmd and cmd[cmd.index("-m") + 1] in UID_CHECKED:
+        i = cmd.index("-m") + 1
+        cmd[i:i + 1] = ["ncond.uid_check", cmd[i]]
+    return _base_run(cmd, cwd)
+
+
+base.run = _run_uid
 base.RUNS = REPO / "outputs/swiftsketch_runs_3000"
 V2_FINAL = base.DATA / "v2_teacher_3000_final"
 base.CONDITIONS = {

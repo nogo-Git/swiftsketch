@@ -40,8 +40,10 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
+import gpu_owner  # noqa: E402
 import swiftsketch_final_eval as base  # noqa: E402
 
+base.other_users_on = gpu_owner.other_users_on  # the GPU check by UID (base.check_gpu)
 base.RUNS = REPO / "outputs/swiftsketch_runs_3000"
 base.MODELS = ("cond_iii", "cond_ii")
 OLD = base.EV / "final"

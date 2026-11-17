@@ -9,7 +9,8 @@ and drawn again with stroke-width 5.0 (w5); the same lists). OUT = outputs/swift
               10 GPUs with my other jobs (tools/swiftsketch_train_sched_wpoints.other_gpus) and at
               most 4 workers; when every job is done and the summary of the 3,000-image
               evaluation is there: summary
-    summary   OUT/summary/: per_image.csv, main_table.csv (as the 3,000-image evaluation),
+    summary   OUT/summary/: report.md (1. R_elem per n and over n, 2. the 10 (class, element),
+              3. the other metrics, 4. unseen40, 5. opt120), per_image.csv, main_table.csv,
               compare.csv (hold-out 600, w5, the mean over the seeds per image; each weighted
               run minus (iii) 500 with SE and Wilcoxon p; (iii) 200 and (ii) 500 alongside),
               unseen40.csv, opt120.csv (seed 0, against V2 / ControlSketch), elements.csv (the 10
@@ -206,7 +207,6 @@ def summary():
                     d, se, p, _ = fs.compare(vals[m], vals["iii500"])
                     row[f"{names[m]} - (iii) 500"], row[f"se {names[m]}"], row[f"p {names[m]}"] = d, se, p
                 rows_out.append(row)
-    e3.write_csv(out / "compare.csv", comp)
     e3.write_csv(out / "unseen40.csv", unseen)
 
     opt_samples = gs["opt120"][1]
@@ -257,33 +257,55 @@ def summary():
     def cell(r, m):
         return f"{r[f'{names[m]} - (iii) 500']:+.3f} ± {r[f'se {names[m]}']:.3f} ({r[f'p {names[m]}']:.2g})"
 
+    # R_elem over n: the mean over n = 16 / 24 / 32 per image (seeds averaged)
+    held = gs["heldout"][1]
+    relem = {m: {s: st.mean(per_image(m, "heldout", SEEDS, n, [s], "R_elem")[s] for n in NS) for s in held} for m in shown}
+    rall = {"set": "heldout", "n": "all", "metric": "R_elem", "images": len(held),
+            **{names[m]: fs.mean_ok(relem[m].values()) for m in shown}}
+    for m in base.MODELS:
+        d, se, p, _ = fs.compare(relem[m], relem["iii500"])
+        rall[f"{names[m]} - (iii) 500"], rall[f"se {names[m]}"], rall[f"p {names[m]}"] = d, se, p
+    comp.append(rall)
+    e3.write_csv(out / "compare.csv", comp)
+
+    head = ("| | " + " | ".join(names[m] for m in shown) + " | "
+            + " | ".join(f"{names[m]} − (iii) 500 (p)" for m in base.MODELS) + " |")
+    sep = "|---|" + "---|" * (len(shown) + len(base.MODELS))
+
+    def line(label, r):
+        return (f"| {label} | " + " | ".join(f"{r[names[m]]:.3f}" for m in shown) + " | "
+                + " | ".join(cell(r, m) for m in base.MODELS) + " |")
+
     md = ["# 重み付き L_points（(iii)、d = 4、線単位 frac 0.5、割り直しあり）", "",
-          "取り分け 600 枚、太さ 5.0（w5）、乱数 3 つの平均。差は 1 枚ごと（乱数 3 つの平均）の「重み付き − (iii) 500」"
+          "取り分け 600 枚、太さ 5.0（w5）、乱数 3 つの平均。差は 1 枚ごと（乱数 3 つの平均）の「重み付き − (iii) 500（重みなし）」"
           "の平均 ± SE、p は Wilcoxon。(iii) 200 は outputs/swiftsketch_eval/final、(ii)・(iii) 500 は final_3000 の保存済みの値。"
-          "DreamSim は小さいほど良い。", ""]
+          "DreamSim は小さいほど良い。", "",
+          "## 1. 構成要素の再現率", "", head.replace("| |", "| n |", 1), sep]
     for n in NS:
-        md += [f"## n = {n}", "", "| 指標 | " + " | ".join(names[m] for m in shown) + " | "
-               + " | ".join(f"{names[m]} − (iii) 500 (p)" for m in base.MODELS) + " |",
-               "|---|" + "---|" * (len(shown) + len(base.MODELS))]
-        for metric in METRICS:
-            r = next(x for x in comp if x["n"] == n and x["metric"] == metric)
-            md.append(f"| {mnames[metric]} | " + " | ".join(f"{r[names[m]]:.3f}" for m in shown) + " | "
-                      + " | ".join(cell(r, m) for m in base.MODELS) + " |")
+        md.append(line(str(n), next(x for x in comp if x["n"] == n and x["metric"] == "R_elem")))
+    md += [line("全体（n 3 通りの平均）", rall), ""]
+    md += ["## 2. 構成要素：200 枚で (iii) − (ii) が大きく負だった 10 組（final_3000 と同じ組）", "",
+           "乱数 3 つの平均、p は「重み付き − (iii) 500」の Wilcoxon。", "",
+           "| クラス | 要素 | n | 枚数 | (ii) 500 | (iii) 500 | "
+           + " | ".join(f"{names[m]}（− (iii) 500、p）" for m in base.MODELS) + " |",
+           "|---|---|---|---|---|---|" + "---|" * len(base.MODELS)]
+    for r in el_rows:
+        md.append(f"| {r['class']} | {r['element']} | {r['n']} | {r['images']} | {r['(ii) 500']:.3f} | {r['(iii) 500']:.3f} | "
+                  + " | ".join(f"{r[names[m]]:.3f}（{r[f'{names[m]} - (iii) 500']:+.3f}、{r[f'p {names[m]}']:.2g}）"
+                               for m in base.MODELS) + " |")
+    md += ["", "## 3. そのほかの指標", ""]
+    for n in NS:
+        md += [f"### n = {n}", "", head.replace("| |", "| 指標 |", 1), sep]
+        for metric in ("F4", "R_out", "Recognition", "DreamSim", "MS-SSIM", "P4", "R4"):
+            md.append(line(mnames[metric], next(x for x in comp if x["n"] == n and x["metric"] == metric)))
         md.append("")
-    md += ["## unseen40（乱数 3 つの平均、w5）", "", "| n | 指標 | " + " | ".join(names[m] for m in shown) + " | "
+    md += ["## 4. unseen40（乱数 3 つの平均、w5）", "", "| n | 指標 | " + " | ".join(names[m] for m in shown) + " | "
            + " | ".join(f"{names[m]} − (iii) 500 (p)" for m in base.MODELS) + " |",
            "|---|---|" + "---|" * (len(shown) + len(base.MODELS))]
     for r in unseen:
         md.append(f"| {r['n']} | {mnames[r['metric']]} | " + " | ".join(f"{r[names[m]]:.3f}" for m in shown) + " | "
                   + " | ".join(cell(r, m) for m in base.MODELS) + " |")
-    md += ["", "## 構成要素：200 枚で (iii) − (ii) が大きく負だった 10 組（final_3000 と同じ組）", "",
-           "乱数 3 つの平均、p は「重み付き − (iii) 500」の Wilcoxon。", "",
-           "| クラス | 要素 | n | 枚数 | (ii) 500 | (iii) 500 | " + " | ".join(f"{names[m]} (p)" for m in base.MODELS) + " |",
-           "|---|---|---|---|---|---|" + "---|" * len(base.MODELS)]
-    for r in el_rows:
-        md.append(f"| {r['class']} | {r['element']} | {r['n']} | {r['images']} | {r['(ii) 500']:.3f} | {r['(iii) 500']:.3f} | "
-                  + " | ".join(f"{r[names[m]]:.3f} ({r[f'p {names[m]}']:.2g})" for m in base.MODELS) + " |")
-    md += ["", "## 最適化との比較の 120 枚（乱数 0、w5）", "",
+    md += ["", "## 5. 最適化との比較の 120 枚（乱数 0、w5）", "",
            "| n | 条件 | " + " | ".join(mnames[m] for m in METRICS) + " |", "|---|---|" + "---|" * len(METRICS)]
     for r in opt_rows:
         md.append(f"| {r['n']} | {r['model']} | " + " | ".join(f"{r[m]:.3f}" for m in METRICS) + " |")
