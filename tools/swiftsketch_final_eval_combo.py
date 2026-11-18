@@ -159,7 +159,10 @@ def sched():
             return 0
         workers = {}
         for path in (OUT / "workers").glob("*.json"):
-            record = json.loads(path.read_text())
+            try:  # a worker removes its own record when it exits
+                record = json.loads(path.read_text())
+            except (FileNotFoundError, json.JSONDecodeError):
+                continue
             if gone(record):
                 path.unlink(missing_ok=True)
                 event(f"WORKER_GONE {record['host']} {record['gpu']}")
@@ -167,7 +170,11 @@ def sched():
                 workers[record["gpu"]] = record
         for claim in (OUT / "claims").iterdir():
             who = claim / "who.json"
-            if who.exists() and gone(json.loads(who.read_text())):
+            try:
+                record = json.loads(who.read_text())
+            except (FileNotFoundError, json.JSONDecodeError):
+                continue
+            if gone(record):
                 shutil.rmtree(claim, ignore_errors=True)
                 event(f"CLAIM_RELEASED {claim.name}")
         launched = {u: t for u, t in launched.items() if u not in workers and time.time() - t < 600}

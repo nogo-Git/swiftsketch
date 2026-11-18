@@ -255,10 +255,13 @@ def main():
     ap.add_argument("--out", default=str(REPO / "outputs/catalog_1118"))
     ap.add_argument("--extra", action="append", default=[], help="KEY=LABEL=EVAL_DIR=METHOD (heldout, seed 0)")
     ap.add_argument("--no-render-check", action="store_true")
+    ap.add_argument("--name", default="swiftsketch_catalog", help="file stem of the HTML (and of <name>_check.txt "
+                    "when not the default)")
     opts = ap.parse_args()
     columns = list(COLUMNS)
     for e in opts.extra:
-        key, label, ev, method = e.split("=", 3)
+        key, rest = e.split("=", 1)
+        label, ev, method = rest.rsplit("=", 2)  # the label may contain "="
         columns.append((key, label, ev, method, "gen"))
     if len({c[0] for c in columns}) != len(columns):
         raise SystemExit("duplicate column keys")
@@ -275,17 +278,18 @@ def main():
             log.append(f"  {col[0]:7s} {col[2]}/opt/{col[3]} (optimization, 512 canvas)")
     data = build(columns, rows, not opts.no_render_check, log)
     whole = page(columns, rows, data)
-    target = out / "swiftsketch_catalog.html"
+    target = out / f"{opts.name}.html"
     if len(whole.encode()) <= MAX_BYTES:
         target.write_text(whole)
         log.append(f"{target}: {target.stat().st_size / 1e6:.2f} MB")
     else:
         for c in CLASSES:
             sub = [(cc, s) for cc, s in rows if cc == c]
-            p = out / f"swiftsketch_catalog_{c}.html"
+            p = out / f"{opts.name}_{c}.html"
             p.write_text(page(columns, sub, [d for d in data if d["c"] == c]))
             log.append(f"{p}: {p.stat().st_size / 1e6:.2f} MB")
-    (out / "check.txt").write_text("\n".join(log) + "\n")
+    check = "check.txt" if opts.name == "swiftsketch_catalog" else f"{opts.name}_check.txt"
+    (out / check).write_text("\n".join(log) + "\n")
     print("\n".join(log))
 
 
