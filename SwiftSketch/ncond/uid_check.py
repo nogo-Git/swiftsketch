@@ -1,6 +1,6 @@
 """Run a training module of ncond with the GPU check by UID (tools/gpu_owner.py).
 
-ncond/train_n.py (and train_refine_n.py, train_n_wpoints.py through it) checks the GPU every
+ncond/train_n.py (and train_refine_n.py, train_n_wpoints.py, train_refine_clip.py through it) checks the GPU every
 --yield_every steps with train_n.other_users, which compares user names; here it is replaced by
 gpu_owner.other_users_on (my own processes known by UID, so a failed name lookup does not make
 the worker leave; a process whose UID cannot be read still does), then MODULE.main() runs with
@@ -18,7 +18,7 @@ import gpu_owner  # noqa: E402
 
 from ncond import train_n  # noqa: E402
 
-MODULES = ("ncond.train_n", "ncond.train_refine_n", "ncond.train_n_wpoints")
+MODULES = ("ncond.train_n", "ncond.train_refine_n", "ncond.train_n_wpoints", "ncond.train_refine_clip")
 
 
 def main():
