@@ -148,15 +148,24 @@ def sched():
         return None if text is None else "swiftsketch_final_eval" not in text
 
     t3 = tw.t3
-    pool = [r for r in t3.rows_of(t3.POOL) if r[0] not in t3.EXCLUDED_HOSTS]
-    hosts = sorted({h for h, _ in pool})
-    streak = {u: 0 for _, u in pool}
+    pool_all = t3.rows_of(t3.POOL)
+    streak = {u: 0 for _, u in pool_all}
     launched = {}
-    event(f"START {list(base.MODELS)} pool {len(pool)} GPUs, max {MAX_WORKERS} workers, {tw.TOTAL} with my other jobs")
+    last = None
     while True:
         if (OUT / "STOP").exists():
             event("STOP file; scheduler exits")
             return 0
+        skip = tw.excluded_now()  # tw.EXCLUDE (outputs/swiftsketch_runs_dice/excluded_hosts.txt), read at every scan
+        pool = [r for r in pool_all if r[0] not in skip]
+        hosts = sorted({h for h, _ in pool})
+        if skip != last:
+            for h, u in pool_all:
+                if h in skip:
+                    streak[u] = 0
+            event(f"{'START ' + str(list(base.MODELS)) + ' ' if last is None else ''}pool {len(pool)} GPUs on {hosts} "
+                  f"(excluded hosts {sorted(skip)}), max {MAX_WORKERS} workers, {tw.TOTAL} with my other jobs")
+            last = skip
         workers = {}
         for path in (OUT / "workers").glob("*.json"):
             try:  # a worker removes its own record when it exits

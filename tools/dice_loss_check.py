@@ -394,6 +394,11 @@ def figure():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    for family in ("Noto Sans CJK JP", "IPAexGothic", "TakaoGothic"):
+        from matplotlib import font_manager
+        if any(x.name == family for x in font_manager.fontManager.ttflist):
+            plt.rcParams["font.family"] = family
+            break
     ctx = Ctx()
     model = ctx.model()
     diffusion = ctx.diffusion()
@@ -436,11 +441,6 @@ def figure():
             ax.axis("off")
     for j, name in enumerate(cols):
         axes[0, j].text(0.5, 1.18, name, transform=axes[0, j].transAxes, ha="center", fontsize=9)
-    for family in ("Noto Sans CJK JP", "IPAexGothic", "TakaoGothic"):
-        from matplotlib import font_manager
-        if any(x.name == family for x in font_manager.fontManager.ttflist):
-            plt.rcParams["font.family"] = family
-            break
     fig.tight_layout()
     fig.savefig(OUT / "figure_D.png", dpi=110)
     print(OUT / "figure_D.png")

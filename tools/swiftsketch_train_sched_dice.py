@@ -12,6 +12,8 @@ evaluation of these runs final_dice).
 
 When both are done it starts the evaluation (tools/swiftsketch_final_eval_dice.py sched, detached) and exits.
 RUNS/STOP stops the scheduler (workers are not touched). Events: RUNS/sched.events; a line per scan: RUNS/sched.log.
+Hosts listed in EXCLUDE (outputs/swiftsketch_runs_dice/excluded_hosts.txt, a host per line, "#" comments), read at
+every scan, are left out of the pool as well (no new worker on them; one running there is not touched).
 
 Usage (through ssh, so it runs in the ssh session's scope):
     ssh npalgpu01 "cd REPO; setsid nohup python tools/swiftsketch_train_sched_dice.py >> outputs/swiftsketch_runs_dice/sched.out 2>&1 < /dev/null &"
@@ -46,6 +48,16 @@ EVAL = REPO / "tools/swiftsketch_final_eval_dice.py"
 EVAL_OUT = EV / "final_dice"
 MILESTONES = t3.MILESTONES
 event = base.event
+EXCLUDE = RUNS / "excluded_hosts.txt"
+
+
+def excluded_now():
+    """the hosts of EXCLUDE (read at every scan) and t3.EXCLUDED_HOSTS"""
+    extra = set()
+    if EXCLUDE.exists():
+        extra = {line.split()[0] for line in EXCLUDE.read_text().splitlines()
+                 if line.strip() and not line.lstrip().startswith("#")}
+    return set(t3.EXCLUDED_HOSTS) | extra
 
 
 def other_gpus(mine):
@@ -68,14 +80,23 @@ def other_gpus(mine):
 
 def main():
     RUNS.mkdir(parents=True, exist_ok=True)
-    pool = [r for r in t3.rows_of(t3.POOL) if r[0] not in t3.EXCLUDED_HOSTS]
-    hosts = sorted({h for h, _ in pool})
-    streak = {u: 0 for _, u in pool}
-    event(f"START {CONDS} pool {len(pool)} GPUs, at most {TOTAL} with my other jobs")
+    pool_all = t3.rows_of(t3.POOL)
+    streak = {u: 0 for _, u in pool_all}
+    last = None
     while True:
         if (RUNS / "STOP").exists():
             event("STOP file; scheduler exits")
             return 0
+        skip = excluded_now()
+        pool = [r for r in pool_all if r[0] not in skip]
+        hosts = sorted({h for h, _ in pool})
+        if skip != last:
+            for h, u in pool_all:
+                if h in skip:
+                    streak[u] = 0
+            event(f"{'START ' + str(CONDS) + ' ' if last is None else ''}pool {len(pool)} GPUs on {hosts} "
+                  f"(excluded hosts {sorted(skip)}), at most {TOTAL} with my other jobs")
+            last = skip
         gpus = base.scan(hosts)
         running = {}
         for cond in CONDS:
