@@ -14,6 +14,8 @@ When both are done it starts the evaluation (tools/swiftsketch_final_eval_dice.p
 RUNS/STOP stops the scheduler (workers are not touched). Events: RUNS/sched.events; a line per scan: RUNS/sched.log.
 Hosts listed in EXCLUDE (outputs/swiftsketch_runs_dice/excluded_hosts.txt, a host per line, "#" comments), read at
 every scan, are left out of the pool as well (no new worker on them; one running there is not touched).
+Hosts listed in INCLUDE (outputs/swiftsketch_runs_dice/included_hosts.txt, same format, read at every scan) are taken
+back although in t3.EXCLUDED_HOSTS (npalgpu03 from 2026-11-20); only their GPUs of the passed list, and EXCLUDE wins.
 
 Usage (through ssh, so it runs in the ssh session's scope):
     ssh npalgpu01 "cd REPO; setsid nohup python tools/swiftsketch_train_sched_dice.py >> outputs/swiftsketch_runs_dice/sched.out 2>&1 < /dev/null &"
@@ -49,15 +51,19 @@ EVAL_OUT = EV / "final_dice"
 MILESTONES = t3.MILESTONES
 event = base.event
 EXCLUDE = RUNS / "excluded_hosts.txt"
+INCLUDE = RUNS / "included_hosts.txt"
+
+
+def hosts_in(path):
+    if not path.exists():
+        return set()
+    return {line.split()[0] for line in path.read_text().splitlines()
+            if line.strip() and not line.lstrip().startswith("#")}
 
 
 def excluded_now():
-    """the hosts of EXCLUDE (read at every scan) and t3.EXCLUDED_HOSTS"""
-    extra = set()
-    if EXCLUDE.exists():
-        extra = {line.split()[0] for line in EXCLUDE.read_text().splitlines()
-                 if line.strip() and not line.lstrip().startswith("#")}
-    return set(t3.EXCLUDED_HOSTS) | extra
+    """t3.EXCLUDED_HOSTS minus the hosts of INCLUDE, plus the hosts of EXCLUDE (both read at every scan)"""
+    return (set(t3.EXCLUDED_HOSTS) - hosts_in(INCLUDE)) | hosts_in(EXCLUDE)
 
 
 def other_gpus(mine):
