@@ -104,10 +104,15 @@ def near_ink(row):
 
 
 def turn_count(row, cls, sample):
-    run = Path(row["sketch_image"]).parent
-    meta = json.loads((run / "meta.json").read_text(encoding="utf-8"))
     fg = np.load(SAMPLES / cls / f"{sample}.npz", allow_pickle=True)["mask"]
-    path = MAIN / "runs/_semantic_cache" / meta["cache_hash"] / f"masks_{meta['segmentation_key']}.npz"
+    return a_turn_of(Path(row["sketch_image"]).parent, MAIN / "runs/_semantic_cache", fg)
+
+
+def a_turn_of(run, cache_root, fg):
+    """(a')_turn, (a) r2 and the stroke count of an optimization run (svg_logs/svg_iter2000.svg, the run's own
+    SAM 3 masks file in cache_root/<cache_hash>/masks_<segmentation_key>.npz, fg only for the minimum area)"""
+    meta = json.loads((run / "meta.json").read_text(encoding="utf-8"))
+    path = cache_root / meta["cache_hash"] / f"masks_{meta['segmentation_key']}.npz"
     if not path.exists():
         raise SystemExit(f"{path} missing")
     real = tangle_common.glob  # a cache may hold several masks files: the run's own (segmentation_key)
