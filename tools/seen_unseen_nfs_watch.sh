@@ -15,6 +15,8 @@
 #      check that it runs in a session-*.scope, Slack, exit 0.
 #      failed: write $W/FAILED, Slack, exit 1 (nothing is started).
 #   no free GPU: try again next round.
+#   the check's worker gave the GPU up to another user (VACATED, no run): not a failure; the check
+#   is done again at once on another free pool GPU (idle on two looks 20 s apart), or next round.
 # A file $W/STOP ends the watcher.
 #
 # Usage: ssh npalgpu01 "cd ~/sketch/swiftsketch && (setsid nohup tools/seen_unseen_nfs_watch.sh >> outputs/seen_unseen_large/nfs_watch/watch.out 2>&1 < /dev/null &)"
@@ -52,20 +54,26 @@ host_ok() {
     rssh "$1" 40 "timeout 10 stat -c %s $PY > /dev/null 2>&1 && timeout 10 stat -c %s $SAM3PY > /dev/null 2>&1 && echo OK" 2>/dev/null | grep -qx OK
 }
 
-free_gpu() {   # first pool GPU with no process and < 1 GiB used: "host uuid"
-    local h u row
+gpu_idle() {   # no process and < 1 GiB used on host $1 GPU $2
+    local row used apps
+    row=$(rssh "$1" 30 "nvidia-smi --query-gpu=uuid,memory.used --format=csv,noheader,nounits | grep '^$2, '; nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -c '$2'; true" 2>/dev/null) || return 1
+    used=$(echo "$row" | head -1 | awk -F', ' '{print $2}'); apps=$(echo "$row" | tail -1)
+    [[ "$used" =~ ^[0-9]+$ ]] && (( used < 1024 )) && [[ "$apps" == 0 ]]
+}
+
+free_gpu() {   # first pool GPU not in $tried, idle on two looks 20 s apart: "host uuid"
+    local h u
     while read -r h u _; do
-        [[ -z "$u" || "$h" == \#* ]] && continue
-        row=$(rssh "$h" 30 "nvidia-smi --query-gpu=uuid,memory.used --format=csv,noheader,nounits | grep '^$u, '; nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -c '$u'; true" 2>/dev/null) || continue
-        local used apps
-        used=$(echo "$row" | head -1 | awk -F', ' '{print $2}'); apps=$(echo "$row" | tail -1)
-        [[ "$used" =~ ^[0-9]+$ ]] && (( used < 1024 )) && [[ "$apps" == 0 ]] && { echo "$h $u"; return 0; }
+        [[ -z "$u" || "$h" == \#* || " $tried " == *" $u "* ]] && continue
+        gpu_idle "$h" "$u" || continue
+        sleep 20
+        gpu_idle "$h" "$u" && { echo "$h $u"; return 0; }
     done < "$pool"
     return 1
 }
 
 check() {
-    local h=$1 u=$2 dir="$W/check_$(date +%Y%m%d_%H%M)" out
+    local h=$1 u=$2 dir="$W/check_$(date +%Y%m%d_%H%M%S)" out
     mkdir -p "$dir/runs/_semantic_cache" "$dir/dist"
     log "CHECK on $h $u -> $dir"
     out=$(rssh "$h" 900 "cd $repo/ControlSketch && CUDA_VISIBLE_DEVICES=$u timeout 600 $PY -c 'import torch, pydiffvg; print(\"torch\", torch.__version__, \"cuda\", torch.cuda.is_available()); assert torch.cuda.is_available(); torch.zeros(1).cuda()'" 2>&1)
@@ -79,7 +87,15 @@ check() {
     out=$(rssh "$h" 2400 "cd $repo/ControlSketch && SUL_BASE=$dir SUL_EXTRA_ARGS='--num_iter 30' RUN_TIMEOUT=1800 $repo/tools/seen_unseen_v2_dist.sh worker $u" 2>&1)
     echo "$out" > "$dir/v2_worker.txt"
     local run; run=$(ls -d "$dir"/runs/T16_s0/bird/$test_sample/*/ 2>/dev/null | head -1)
-    [[ -n "$run" && -s "$run/final_svg.svg" ]] || { log "FAIL V2: no final_svg.svg ($(echo "$out" | tail -2 | tr '\n' ' '))"; return 1; }
+    if [[ -z "$run" || ! -s "$run/final_svg.svg" ]]; then
+        # the GPU given up to another user (the worker's VACATED, before or after the run): not a
+        # failure; the check is done again on another GPU. Anything else without final_svg.svg fails.
+        if echo "$out" | grep -q "^VACATED" && ! echo "$out" | grep -q "^FAILED\|^CLAIM"; then
+            log "RETRY V2: $h $u given up to another user ($(echo "$out" | grep '^VACATED' | head -1))"
+            return 2
+        fi
+        log "FAIL V2: no final_svg.svg ($(echo "$out" | tail -3 | tr '\n' ' '))"; return 1
+    fi
     grep -q '"cache_hit": true' "$run/meta.json" || { log "FAIL V2: SAM3 cache not hit (meta.json)"; return 1; }
     log "PASS imports + V2 one image ($(echo "$out" | grep -o 'DONE .*' | head -1))"
     return 0
@@ -112,17 +128,20 @@ while true; do
     log "SCAN$line"
     if (( all_pool )); then
         (( announced )) || { slack "/mnt/cggfs01disk が戻りました（$line）。確認（import と V2 1 枚）を始めます。"; announced=1; }
-        if hu=$(free_gpu); then
-            if check $hu; then
-                start_seen && exit 0
-                touch "$W/FAILED"; slack "確認には通りましたが、Seen の V2 のスケジューラを起動できませんでした。watch.log を見てください。"; exit 1
-            else
-                touch "$W/FAILED"
-                slack "NFS は戻りましたが、確認に失敗しました（$(tail -1 "$W/watch.log" | cut -c21-)）。Seen の V2 は始めていません。"
-                exit 1
-            fi
+        tried=""; rc=2
+        while (( rc == 2 )) && hu=$(free_gpu); do
+            check $hu; rc=$?
+            tried+=" ${hu#* }"
+        done
+        if (( rc == 0 )); then
+            start_seen && exit 0
+            touch "$W/FAILED"; slack "確認には通りましたが、Seen の V2 のスケジューラを起動できませんでした。watch.log を見てください。"; exit 1
+        elif (( rc == 1 )); then
+            touch "$W/FAILED"
+            slack "NFS は戻りましたが、確認に失敗しました（$(tail -1 "$W/watch.log" | cut -c21-)）。Seen の V2 は始めていません。"
+            exit 1
         else
-            log "no free pool GPU for the check; next round"
+            log "no free pool GPU for the check (tried:${tried:- none}); next round"
         fi
     fi
     sleep "$interval"

@@ -107,6 +107,7 @@ worker() {
     local model; model=$(gpu_model "$uuid")
     local index; index=$(gpu_index "$uuid")
     echo "WORKER host=$host gpu=$uuid model=$model pid=$$ start=$(stamp)"
+    mkdir -p "$dist/claims"
     while true; do
         [[ -e "$dist/STOP" ]] && { echo "STOP file $(stamp)"; break; }
         [[ -e "$dist/vacate/$uuid" ]] && { echo "VACATED: vacate file $(stamp)"; break; }
