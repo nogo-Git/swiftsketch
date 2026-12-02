@@ -99,7 +99,7 @@ while true; do
     done
 
     # free-streak of every pool GPU without a worker or evaluation of mine
-    while read -r h u; do
+    while read -r h u _; do
         [[ -z "$u" || "$h" == \#* ]] && continue
         row=$(echo "$scan" | awk -v u="$u" '$1=="GPU" && $3==u')
         used=$(echo "$row" | awk '{print $4}'); users=$(echo "$row" | awk '{print $5}'); users=${users#*|}
@@ -112,7 +112,7 @@ while true; do
         # a vacated GPU may be used again once it has been free twice
         (( ${streak[$u]} >= 2 )) && [[ -e "$dist/vacate/$u" ]] && rm -f "$dist/vacate/$u" "$dist/drain/$u"
     done < "$pool"
-    free_gpus=$(while read -r h u; do
+    free_gpus=$(while read -r h u _; do
                     [[ -n "$u" && "$h" != \#* ]] && (( ${streak[$u]:-0} >= 2 )) \
                         && [[ ! -e "$dist/vacate/$u" ]] && echo "$h $u"
                 done < "$pool")
@@ -122,7 +122,7 @@ while true; do
     # 4. new workers
     left=$(unclaimed)
     if (( ! stop && left > 0 )) && exec 9>>"$lock" && flock -w 60 9; then
-        while read -r h u; do
+        while read -r h u _; do
             [[ -z "$u" ]] && continue
             (( n_in_use >= max_gpus )) && break
             timeout 30 ssh -o BatchMode=yes -o ConnectTimeout=10 "$h" "cd $cs && SUL_BASE=$base REQUIRE_SAM3=${REQUIRE_SAM3:-0} setsid nohup $main_repo/tools/seen_unseen_v2_dist.sh worker $u \
