@@ -207,6 +207,32 @@ def scan(hosts):
     return gpus
 
 
+def recent_v2_start(uuid, minutes=15):
+    """True if the V2 scheduler started a worker on this GPU in the last minutes (v2_seen/dist/sched.events)."""
+    limit = time.time() - minutes * 60
+    year = time.strftime("%Y")
+    try:
+        lines = (BASE / "v2_seen/dist/sched.events").read_text().splitlines()[-200:]
+    except OSError:
+        return True
+    for line in lines:
+        if "WORKER_START" in line and uuid in line:
+            t = time.mktime(time.strptime(f"{year}-{line[:14]}", "%Y-%m-%d %H:%M:%S"))
+            if t >= limit:
+                return True
+    return False
+
+
+def still_free(host, uuid):
+    """A fresh look at one GPU: under 1 GiB and no compute process of anyone (me included)."""
+    out = ssh(host, f"nvidia-smi -i {uuid} --query-gpu=memory.used --format=csv,noheader,nounits; "
+                    f"nvidia-smi -i {uuid} --query-compute-apps=pid --format=csv,noheader")
+    if not out:
+        return False
+    lines = [x.strip() for x in out.splitlines() if x.strip()]
+    return lines[0].isdigit() and int(lines[0]) < 1024 and len(lines) == 1
+
+
 def sched():
     import fcntl
 
@@ -234,6 +260,7 @@ def sched():
             else:
                 event(f"WORKER_END {host} pid={pid}")
                 state.unlink()
+                (RESERVE / uuid).unlink(missing_ok=True)   # the GPU goes back to the V2 runs
                 for c in (OUT / "claims").glob("*"):   # a worker that is gone leaves its claim
                     shutil.rmtree(c, ignore_errors=True)
         if not left and not alive:
@@ -251,8 +278,16 @@ def sched():
                 for h, u, *_ in pool:
                     if streak.get(u, 0) < STREAK:
                         continue
+                    # 12/4: the scan above is from before the lock; the V2 scheduler may have just started a
+                    # worker here (its python takes a while to show on the GPU). Look again under the lock.
+                    if recent_v2_start(u) or not still_free(h, u):
+                        streak[u] = 0
+                        continue
+                    (RESERVE / u).touch()   # the V2 scheduler leaves a reserved GPU alone
                     log = OUT / "logs" / f"{h}_{u[4:12]}_{int(time.time())}.log"
-                    pid = (ssh(h, f"cd {REPO} && CUDA_VISIBLE_DEVICES={u} HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 "
+                    # 12/4: "cd X && A & echo" put the whole list in the background, so ssh waited for the
+                    # worker and timed out (LAUNCH_ERROR '' while the worker ran); cd first, then the job.
+                    pid = (ssh(h, f"cd {REPO} || exit 1; CUDA_VISIBLE_DEVICES={u} HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 "
                                   f"MAX_JOBS={MAX_JOBS} setsid nohup {PY} tools/seen_unseen_swift.py worker "
                                   f">> {log} 2>&1 < /dev/null & echo $!") or "").strip()
                     if pid.isdigit():
@@ -260,6 +295,7 @@ def sched():
                         event(f"START {h} {u} pid={pid} (my GPUs {len(mine) + 1}/{MAX_TOTAL}, jobs left {len(left)})")
                         streak[u] = 0
                     else:
+                        (RESERVE / u).unlink(missing_ok=True)
                         event(f"LAUNCH_ERROR {h} {u} {pid!r}")
                     break
         done = sum(1 for j in jobs() if (marks / f"{j}.done").exists())
