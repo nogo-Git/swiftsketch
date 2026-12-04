@@ -17,6 +17,7 @@ Numbers (all from outputs/seen_unseen_large/):
 Usage: python3 tools/seen_unseen_status_report.py once [--dry]   |   loop   (setsid nohup, npalgpu01)
 """
 import datetime as dt
+import json
 import re
 import subprocess
 import sys
@@ -32,6 +33,12 @@ VAULT = Path.home() / "research-vault"
 NOTE = VAULT / "00_現状.md"
 DEADLINE = dt.datetime(2026, 12, 10, 9, 0)
 SEEN_TOTAL, UNSEEN_TOTAL, UNSEEN_N16 = 1440, 4800, 1600
+UNSEEN_RUNS = BASE / "v2_unseen/runs"
+# 12/4 (the user's request): the result of the two-runs-per-GPU trial (request 4 of 12/3), measured by hand
+TWO_SLOT = ("1 台で 2 本の試し（12/4 01:07〜、npalgpu02 の A6000、Seen n = 24 ×4・n = 16 ×1・CS n = 16 ×2）："
+            "1 時間あたりの回数は 1 本ずつの 1.10〜1.13 倍（1 本 約 785・804・502 秒 → 2 本 1,417〜1,448・1,421・873〜920 秒）で"
+            " 1.4 倍に届かず見送り（slots48 = 1）。GPU は 1 本 約 9.5 GB・使用率 100 %、CPU は 1 本 1 コア。config.npy は 120 枚と一致")
+TWO_SLOT_SLACK_UNTIL = dt.datetime(2026, 12, 4, 21, 30)
 SLOW = 1.4
 START, END = "<!-- seen_unseen_status:start", "<!-- seen_unseen_status:end -->"
 
@@ -67,6 +74,20 @@ def last_field(path, name):
     return int(m.group(1)) if m else None
 
 
+def unseen_sam3_check():
+    """(T runs of the Unseen images that read the SAM 3 cache, that computed it on the spot, without a meta.json)"""
+    hit = miss = none = 0
+    for d in UNSEEN_RUNS.glob("T*/*/*/*_strokes_*"):
+        try:
+            v = json.loads((d / "meta.json").read_text()).get("cache_hit")
+        except (OSError, ValueError):
+            none += 1
+            continue
+        hit += v is True
+        miss += v is not True
+    return hit, miss, none
+
+
 def status(now):
     job_map = jobs()
     rows = done_times(job_map)
@@ -84,23 +105,36 @@ def status(now):
     except (OSError, IndexError):
         pass
     sam3_done = sum(int(m.group(1)) for m in re.finditer(r"\d+/(\d+)", sam3))
+    sam3_cls = "・".join(f"{c} {k}" for c, _g, k in re.findall(r"(\w+) (\d+)/(\d+)", sam3))
+    hit, miss, nometa = unseen_sam3_check()
+    unseen_by_n = {n: sum(1 for (p, nn), _t in rows if p == "unseen" and nn == n) for n in (16, 24, 32)}
     hours = max(0.0, (DEADLINE - now).total_seconds() / 3600)
 
     def project(rate):
+        # 12/4: the queue alternates one Seen run (n = 24 / 32, SLOW) with one Unseen n = 16 run, then the
+        # rest of whichever is left, then the Unseen n = 24 / 32 runs (SLOW); before, the Unseen n = 24 / 32
+        # runs were left out of the projection
         cap = rate * hours                  # runs in n = 16 time
-        seen_left = SEEN_TOTAL - seen_done  # all n = 24 / 32 by now
-        seen_cost = seen_left * SLOW
-        unseen_n16_left = UNSEEN_N16 - unseen_done
-        share = cap / 2
-        seen_get = min(seen_cost, share)
-        unseen_get = min(unseen_n16_left, cap - seen_get)
-        seen_get = min(seen_cost, cap - unseen_get)
-        return seen_done + int(seen_get / SLOW), unseen_done + int(unseen_get)
+        seen_left = SEEN_TOTAL - seen_done
+        u16_left = UNSEEN_N16 - unseen_by_n[16]
+        u2432_left = UNSEEN_TOTAL - UNSEEN_N16 - unseen_by_n[24] - unseen_by_n[32]
+        pairs = min(seen_left, u16_left, cap / (SLOW + 1))
+        s_get, u_get = pairs, pairs
+        cap -= pairs * (SLOW + 1)
+        extra = min(seen_left - pairs, cap / SLOW)
+        s_get += extra
+        cap -= extra * SLOW
+        extra = min(u16_left - pairs, cap)
+        u_get += extra
+        cap -= extra
+        u_get += min(u2432_left, cap / SLOW)
+        return seen_done + int(s_get), unseen_done + int(u_get)
 
     (s_lo, u_lo), (s_hi, u_hi) = project(lo), project(hi)
     return dict(now=now, seen_done=seen_done, seen_by_n=seen_by_n, unseen_done=unseen_done,
                 unseen_in_queue=unseen_in_queue, rates=rates, lo=lo, hi=hi, v2_workers=v2_workers,
-                gen_workers=gen_workers, sam3=sam3, sam3_done=sam3_done, hours=hours,
+                gen_workers=gen_workers, sam3=sam3, sam3_done=sam3_done, hours=hours, sam3_cls=sam3_cls,
+                hit=hit, miss=miss, nometa=nometa, unseen_by_n=unseen_by_n,
                 s_lo=s_lo, s_hi=s_hi, u_lo=u_lo, u_hi=u_hi)
 
 
@@ -109,7 +143,10 @@ def slack_text(s):
             f"（n16 {s['seen_by_n'][16]}・n24 {s['seen_by_n'][24]}・n32 {s['seen_by_n'][32]}）、"
             f"Unseen V2・CS {s['unseen_done']}/{UNSEEN_TOTAL}（SAM 3 {s['sam3_done']}/800）\n"
             f"速さ {s['lo']:.1f}〜{s['hi']:.1f} 回/時（直近 3・12・24 時間）、GPU {s['v2_workers'] + s['gen_workers']} 台\n"
-            f"12/10 09:00 までの見込み：Seen {s['s_lo']}〜{s['s_hi']}、Unseen {s['u_lo']}〜{s['u_hi']}（目安）")
+            f"12/10 09:00 までの見込み：Seen {s['s_lo']}〜{s['s_hi']}、Unseen {s['u_lo']}〜{s['u_hi']}（目安、n24・32 を含む）\n"
+            f"Unseen の SAM 3：{s['sam3_cls']}。Unseen の V2 は SAM 3 が済んだ画像だけ：キャッシュを読んだ run {s['hit']}、"
+            f"その場で計算した run {s['miss']}" + (f"、実行中（meta.json がまだない） {s['nometa']}" if s['nometa'] else "")
+            + (f"\n{TWO_SLOT}" if s['now'] <= TWO_SLOT_SLACK_UNTIL else ""))
 
 
 def vault_block(s):
@@ -117,8 +154,10 @@ def vault_block(s):
 - Seen / Unseen の大規模評価（[[SwiftSketch/Seen_Unseen大規模評価]]、`outputs/seen_unseen_large/`、担当は Claude Code の session0）：{s['now']:%m/%d %H:%M} 時点
   - Seen の V2：{SEEN_TOTAL:,} 回中 {s['seen_done']} 回が完了（n = 16 は {s['seen_by_n'][16]}、n = 24 は {s['seen_by_n'][24]}、n = 32 は {s['seen_by_n'][32]}）
   - Unseen：画像 800 枚は生成済み。SAM 3 は 800 枚中 {s['sam3_done']} 枚（{s['sam3']}）。V2・ControlSketch は {UNSEEN_TOTAL:,} 回中 {s['unseen_done']} 回が完了（列に入っているのは {s['unseen_in_queue']} 回）
+  - Unseen の SAM 3（クラスごとの済んだ枚数）：{s['sam3_cls']}。Unseen の V2・CS（n = 16 {s['unseen_by_n'][16]}・n = 24 {s['unseen_by_n'][24]}・n = 32 {s['unseen_by_n'][32]}）のうち V2 は SAM 3 が済んだ画像だけを走らせる（`tools/seen_unseen_v2_dist_b.sh` の sam3_ready）。SAM 3 のキャッシュを読んだ run は {s['hit']}、その場で計算した run は {s['miss']}、実行中は {s['nometa']}（ControlSketch の run は SAM 3 を使わない。`v2_unseen/runs/T*/**/meta.json` の cache_hit）。キャッシュは Seen と同じコード（コミット 67e8d749267 の teacher_v2.sam3_list）で作り、config.npy で違うのは cache_dir の場所だけ
+  - {TWO_SLOT}
   - 速さ：{s['lo']:.1f}〜{s['hi']:.1f} 回/時（直近 3・12・24 時間の範囲、`v2_seen/dist/claims/*/done`）。使えている GPU は {s['v2_workers'] + s['gen_workers']} 台（V2 {s['v2_workers']}、生成・SAM 3 {s['gen_workers']}）
-  - 締め切り（12/10 09:00、残り {s['hours']:.0f} 時間）までの見込み（目安。n = 24・32 は n = 16 の {SLOW} 倍の時間、Unseen が列に入った後は Seen と 1：1）：Seen の V2 は {s['s_lo']}〜{s['s_hi']} 回、Unseen の V2・CS は {s['u_lo']}〜{s['u_hi']} 回（n = 16 から）
+  - 締め切り（12/10 09:00、残り {s['hours']:.0f} 時間）までの見込み（目安。n = 24・32 は n = 16 の {SLOW} 倍の時間、Unseen が列に入った後は Seen と 1：1）：Seen の V2 は {s['s_lo']}〜{s['s_hi']} 回、Unseen の V2・CS は {s['u_lo']}〜{s['u_hi']} 回（n = 16 から、n = 24・32 を含む）
   - 12/3 の経緯：06:50〜09:14 に /home の停止とみられる原因で全 worker が止まった（`outputs/seen_unseen_large/stall_20261203.md`）。版の更新のために worker を止めて 7 台中 5 台を失った（[[決定と方針/作業の約束事]]）
   - 訂正（12/2 14:30）：NFS の見張りは 14:02 に止めた。確認の失敗 2 回は、見張りのスクリプトの判定の誤りとバグが原因だった（環境は正常）
 {END}"""
