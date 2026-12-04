@@ -207,6 +207,17 @@ def scan(hosts):
     return gpus
 
 
+BORROW = OUT / "borrow"   # 12/4: one GPU taken from the V2 runs (dist/reserve/<uuid>, the V2 worker
+                          # exits after its run); the jobs here use it until all are done
+
+
+def borrowed():
+    try:
+        return BORROW.read_text().split()[0]
+    except (OSError, IndexError):
+        return ""
+
+
 def recent_v2_start(uuid, minutes=15):
     """True if the V2 scheduler started a worker on this GPU in the last minutes (v2_seen/dist/sched.events)."""
     limit = time.time() - minutes * 60
@@ -260,23 +271,29 @@ def sched():
             else:
                 event(f"WORKER_END {host} pid={pid}")
                 state.unlink()
-                (RESERVE / uuid).unlink(missing_ok=True)   # the GPU goes back to the V2 runs
+                if uuid != borrowed() or not left:
+                    (RESERVE / uuid).unlink(missing_ok=True)   # the GPU goes back to the V2 runs
                 for c in (OUT / "claims").glob("*"):   # a worker that is gone leaves its claim
                     shutil.rmtree(c, ignore_errors=True)
         if not left and not alive:
+            if borrowed():
+                (RESERVE / borrowed()).unlink(missing_ok=True)
+                event(f"BORROW end: {borrowed()} back to the V2 runs")
+                BORROW.unlink(missing_ok=True)
             event("ALL DONE" if not any((OUT / "failed").glob("*")) else
                   f"ALL DONE except failed: {' '.join(p.name for p in (OUT / 'failed').glob('*'))}")
             return
         for h, u, *_ in pool:
             used, owners = gpus.get(u, [None, {"?"}])
-            free = used is not None and used < 1024 and not owners and not (RESERVE / u).exists()
+            free = (used is not None and used < 1024 and not owners
+                    and (u == borrowed() or not (RESERVE / u).exists()))
             streak[u] = streak.get(u, 0) + 1 if free else 0
         mine = {u for u, (_m, o) in gpus.items() if ME in o} | {p.name for p in RESERVE.glob("GPU-*")}
         if not alive and left and len(mine) < MAX_TOTAL:
             with open(LOCK, "a") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
-                for h, u, *_ in pool:
-                    if streak.get(u, 0) < STREAK:
+                for h, u, *_ in sorted(pool, key=lambda r: r[1] != borrowed()):
+                    if streak.get(u, 0) < (1 if u == borrowed() else STREAK):
                         continue
                     # 12/4: the scan above is from before the lock; the V2 scheduler may have just started a
                     # worker here (its python takes a while to show on the GPU). Look again under the lock.
