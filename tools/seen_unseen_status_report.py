@@ -109,6 +109,12 @@ def status(now):
     hit, miss, nometa = unseen_sam3_check()
     unseen_by_n = {n: sum(1 for (p, nn), _t in rows if p == "unseen" and nn == n) for n in (16, 24, 32)}
     hours = max(0.0, (DEADLINE - now).total_seconds() / 3600)
+    try:
+        w = dict(x.split("=", 1) for x in (BASE / "report_wait.pid").read_text().split() if "=" in x)
+        waiter = (f"12/10 09:00 の集計の待機プロセス：{w['host']} の PID {w['pid']}（`tools/seen_unseen_report.py wait`、"
+                  f"setsid ＋ nohup、{w['started']} 起動）。09:00 に集計して `outputs/seen_unseen_large/report.md` を書き、Slack に知らせる")
+    except (OSError, KeyError):
+        waiter = "12/10 09:00 の集計の待機プロセス：なし（`outputs/seen_unseen_large/report_wait.pid` がない）"
 
     def project(rate):
         # 12/4: the queue alternates one Seen run (n = 24 / 32, SLOW) with one Unseen n = 16 run, then the
@@ -134,7 +140,7 @@ def status(now):
     return dict(now=now, seen_done=seen_done, seen_by_n=seen_by_n, unseen_done=unseen_done,
                 unseen_in_queue=unseen_in_queue, rates=rates, lo=lo, hi=hi, v2_workers=v2_workers,
                 gen_workers=gen_workers, sam3=sam3, sam3_done=sam3_done, hours=hours, sam3_cls=sam3_cls,
-                hit=hit, miss=miss, nometa=nometa, unseen_by_n=unseen_by_n,
+                hit=hit, miss=miss, nometa=nometa, unseen_by_n=unseen_by_n, waiter=waiter,
                 s_lo=s_lo, s_hi=s_hi, u_lo=u_lo, u_hi=u_hi)
 
 
@@ -156,6 +162,7 @@ def vault_block(s):
   - Unseen：画像 800 枚は生成済み。SAM 3 は 800 枚中 {s['sam3_done']} 枚（{s['sam3']}）。V2・ControlSketch は {UNSEEN_TOTAL:,} 回中 {s['unseen_done']} 回が完了（列に入っているのは {s['unseen_in_queue']} 回）
   - Unseen の SAM 3（クラスごとの済んだ枚数）：{s['sam3_cls']}。Unseen の V2・CS（n = 16 {s['unseen_by_n'][16]}・n = 24 {s['unseen_by_n'][24]}・n = 32 {s['unseen_by_n'][32]}）のうち V2 は SAM 3 が済んだ画像だけを走らせる（`tools/seen_unseen_v2_dist_b.sh` の sam3_ready）。SAM 3 のキャッシュを読んだ run は {s['hit']}、その場で計算した run は {s['miss']}、実行中は {s['nometa']}（ControlSketch の run は SAM 3 を使わない。`v2_unseen/runs/T*/**/meta.json` の cache_hit）。キャッシュは Seen と同じコード（コミット 67e8d749267 の teacher_v2.sam3_list）で作り、config.npy で違うのは cache_dir の場所だけ
   - {TWO_SLOT}
+  - {s['waiter']}
   - 速さ：{s['lo']:.1f}〜{s['hi']:.1f} 回/時（直近 3・12・24 時間の範囲、`v2_seen/dist/claims/*/done`）。使えている GPU は {s['v2_workers'] + s['gen_workers']} 台（V2 {s['v2_workers']}、生成・SAM 3 {s['gen_workers']}）
   - 締め切り（12/10 09:00、残り {s['hours']:.0f} 時間）までの見込み（目安。n = 24・32 は n = 16 の {SLOW} 倍の時間、Unseen が列に入った後は Seen と 1：1）：Seen の V2 は {s['s_lo']}〜{s['s_hi']} 回、Unseen の V2・CS は {s['u_lo']}〜{s['u_hi']} 回（n = 16 から、n = 24・32 を含む）
   - 12/3 の経緯：06:50〜09:14 に /home の停止とみられる原因で全 worker が止まった（`outputs/seen_unseen_large/stall_20261203.md`）。版の更新のために worker を止めて 7 台中 5 台を失った（[[決定と方針/作業の約束事]]）
