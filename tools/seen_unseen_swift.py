@@ -244,12 +244,46 @@ def still_free(host, uuid):
     return lines[0].isdigit() and int(lines[0]) < 1024 and len(lines) == 1
 
 
+BIG = ("A6000", "RTX6000Ada", "A5000")
+
+
+def move_borrow(pool, gpus, alive, left, last):
+    """12/4: the borrowed GPU was taken by another user 3 times (15:09, 15:29, 16:10), each time found only
+    at the 3-hourly check. If another user is on it while no worker of mine runs there, borrow another GPU
+    that a V2 worker of mine uses (A6000 first; reserve, so the V2 worker exits after its current run).
+    Returns the GPU it last could not replace (to log that only once)."""
+    b = borrowed()
+    if not b or alive or not left:
+        return None
+    others = gpus.get(b, [0, set()])[1] - {ME}
+    if not others:
+        return None
+    vacate = BASE / "v2_seen/dist/vacate"
+    cands = [(h, u, m) for h, u, m, *_ in pool if m in BIG and u != b and gpus.get(u, [0, set()])[1] == {ME}
+             and not (RESERVE / u).exists() and not (vacate / u).exists()]
+    if not cands:
+        if last != b:
+            event(f"BORROW_WAIT {b} has {','.join(sorted(others))}; no GPU of my V2 runs to borrow instead")
+        return b
+    h, u, m = sorted(cands, key=lambda r: BIG.index(r[2]))[0]
+    (RESERVE / u).touch()
+    BORROW.write_text(u + "\n")
+    (RESERVE / b).unlink(missing_ok=True)
+    msg = (f"BORROW moved: {b} ({','.join(sorted(others))}) -> {u} ({h} {m}); the V2 worker there exits after its run")
+    event(msg)
+    with open(BASE / "v2_seen/dist/sched.events", "a") as f:
+        f.write(f"{now()} RESERVE {u} for the SwiftSketch Unseen jobs (moved automatically from {b}, "
+                f"now used by another user; its reserve removed)\n")
+    return None
+
+
 def sched():
     import fcntl
 
     pool = [line.split() for line in POOL.read_text().splitlines() if line.strip() and not line.startswith("#")]
     hosts = sorted({h for h, *_ in pool})
     streak = {}
+    moved = None
     state = OUT / "worker.run"
     (OUT / "logs").mkdir(parents=True, exist_ok=True)
     event(f"SCHEDULER start pid={os.getpid()} streak={STREAK} max_jobs={MAX_JOBS}")
@@ -275,6 +309,7 @@ def sched():
                     (RESERVE / uuid).unlink(missing_ok=True)   # the GPU goes back to the V2 runs
                 for c in (OUT / "claims").glob("*"):   # a worker that is gone leaves its claim
                     shutil.rmtree(c, ignore_errors=True)
+        moved = move_borrow(pool, gpus, alive, left, moved)
         if not left and not alive:
             if borrowed():
                 (RESERVE / borrowed()).unlink(missing_ok=True)
