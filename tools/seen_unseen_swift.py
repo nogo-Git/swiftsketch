@@ -319,7 +319,10 @@ def sched():
         with open(OUT / "STATUS", "w") as f:
             f.write(f"{now()} done={done}/{len(jobs())} worker={'yes' if state.exists() else 'no'} "
                     f"failed={len(list((OUT / 'failed').glob('*')))}\n")
-        time.sleep(INTERVAL)
+        # 12/4: a borrowed GPU is free only for the moment between the V2 worker leaving and someone else coming
+        # (twice taken by another user within the 5 minutes); while waiting for it, look every 20 s
+        waiting = borrowed() and not state.exists() and left
+        time.sleep(20 if waiting else INTERVAL)
 
 
 if __name__ == "__main__":
