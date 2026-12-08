@@ -846,12 +846,15 @@ def run(trial=False, reuse=None, only=None, max_hours=6.0, device="auto"):
     tail = ["## 生成時間（決まり 2：npalgpu09 の RTX 6000 Ada で測った値、1 台で 2 本を試した run は使わない）", "",
             "出典：`outputs/swiftsketch_eval/final/summary/timing.csv`（最終評価、この評価の run の時間は使っていない）", "",
             "V2・ControlSketch は npalgpu09 の Ada の値。npalgpu09 の値がない手法は npalgpu01 の Ada の値を注記つきで載せる。"
-            "SwiftSketch は RTX 6000 Ada の値（timing.csv の gpu の欄）", "",
+            "SwiftSketch は RTX 6000 Ada の値（timing.csv の gpu の欄。cond_ii・cond_iii が (ii) 500・(iii) 500。F1・A・C2 は同じネットワークで、別には測っていない）", "",
             "| 手法 | 測り方 | GPU | n | 秒 | 件数 |", "|---|---|---|---|---|---|"]
     opt09 = {r["method"] for r in timing if "npalgpu09" in r["gpu"]}
     for r in timing:
-        if "Ada" not in r["gpu"]:
+        # 12/8: only the methods of the tables (cond_ii / cond_iii of timing.csv are (ii) 500 / (iii) 500; F1・A・C2
+        # have the same networks and were not timed apart)
+        if "Ada" not in r["gpu"] or r["method"] not in ("V2", "CS", "public", "cond_ii", "cond_iii"):
             continue
+        r = dict(r, method={"cond_ii": "ii500", "cond_iii": "iii500"}.get(r["method"], r["method"]))
         if r["method"] in ("V2", "CS"):
             if "npalgpu09" not in r["gpu"] and r["method"] in opt09:
                 continue
