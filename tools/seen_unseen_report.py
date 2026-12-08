@@ -27,7 +27,8 @@ pool GPU is free first; another user on it -> the GPU part stops after the curre
 
 Commands
   wait               (npalgpu01, setsid nohup, ~/venvs/sul_cpu python) sleep until DEADLINE, then run
-  run [--trial]      plan -> GPU scoring -> tables -> report.md, Slack at the start, at the end and on failure
+  run [--trial] [--only seen] [--max-hours H]
+                     plan -> GPU scoring -> tables -> report.md, Slack at the start, at the end and on failure
                      (--trial: 4 images per class and unit, R = report_trial/, report_trial.md, no Slack)
   swift              (CPU) the SwiftSketch-only tables, Seen 600 / Unseen 800 -> swift/summary.md
   gpuwork R          (on the GPU host, mysketch_env python) render + score the units of R/plan.json
@@ -131,11 +132,13 @@ def run_svg(runs, tag, n, cls, stem):
     return p if p.is_file() else None
 
 
-def plan(R, cut, trial=False):
+def plan(R, cut, trial=False, only=None):
     done = done_keys(cut)
     opt120 = {Path(f).stem for _c, f in rows_of(OPT / "selection.txt")}
     units = {}
     for s, cfg in SETS.items():
+        if only and s != only:
+            continue
         rows = [(c, Path(f).stem) for c, f in rows_of(cfg["list"])]
         if trial:
             per = defaultdict(list)
@@ -252,7 +255,7 @@ def my_v2_gpus():
     return out
 
 
-def gpu_part(R, logf, max_hours=6):
+def gpu_part(R, logf, max_hours=6.0):
     """score the units on a GPU; returns the GPU used (host uuid) or raises"""
     pool = {u: (h, model) for h, u, model, *_ in pool_rows()}
     reserved = None
@@ -572,6 +575,9 @@ def tables(rows, methods_by_set, total_of, title, with_seeds=True):
                     pairs += [(m, b) for b in ("V2", "CS") if b in methods]
             if not pairs and len(methods) > 1:
                 pairs = [(a, "public") for a in methods if a != "public" and "public" in methods]
+            # 12/8: the tests of the request of 12/2 (F1 - public, F1 - (ii) 500, (iii) 500 - (ii) 500)
+            pairs += [(a, b) for a, b in (("F1", "public"), ("F1", "ii500"), ("iii500", "ii500"))
+                      if a in methods and b in methods and (a, b) not in pairs]
             if pairs:
                 lines += ["差（A − B、乱数 0、画像ごとの対応あり。平均、標準誤差、両側の Wilcoxon の符号順位検定の p）：", "",
                           "| A − B | " + " | ".join(METRICS) + " |", "|---|" + "---|" * len(METRICS)]
@@ -645,10 +651,12 @@ def failures():
     return out
 
 
-def run(trial=False, reuse=None):
+def run(trial=False, reuse=None, only=None, max_hours=6.0):
+    """only="seen": the provisional Seen table (the request of 12/2, (c)) -> report_seen_<stamp>/, report_seen.md"""
     cut = now()
     stamp = f"{cut:%Y%m%d_%H%M}"
-    R = Path(reuse) if reuse else BASE / (f"report_trial_{stamp}" if trial else f"report_{stamp}")
+    kind = "trial" if trial else (only or "")
+    R = Path(reuse) if reuse else BASE / ("_".join(x for x in ("report", kind, stamp) if x))
     R.mkdir(parents=True, exist_ok=True)
     logf = R / "run.log"
     log(f"START cut={cut} trial={trial} R={R} reuse={bool(reuse)}", logf)
@@ -657,10 +665,10 @@ def run(trial=False, reuse=None):
                  if (R / "marks" / f"{k}.done").exists()}
         gpu = "（前の回の採点を使った）"
     else:
-        units = plan(R, cut, trial)
+        units = plan(R, cut, trial, only)
         log("PLAN " + ", ".join(f"{k} {len(u['items'])}" for k, u in units.items()), logf)
         try:
-            gpu = gpu_part(R, logf)
+            gpu = gpu_part(R, logf, max_hours)
         except Exception as e:  # noqa: BLE001 - write what can be written; the failure goes into the report
             log(f"GPU PART FAILED: {e!r}", logf)
             units = {k: u for k, u in units.items() if (R / "marks" / f"{k}.done").exists()}
@@ -676,13 +684,17 @@ def run(trial=False, reuse=None):
     if trial:
         trial_samples = {s: {stem for u in units.values() if u["set"] == s for _c, stem, _p in u["items"]} for s in SETS}
     sj, missing = swift_jobs(trial_samples)
+    if only:
+        sj = [j for j in sj if j[3] == only]
+        missing = [x for x in missing if x.split()[1] == only]
     rows = collect(jobs + sj)
     write_csv(R / "per_image.csv", rows)
     log(f"ROWS {len(rows)}", logf)
-    total_of = {s: (len(trial_samples[s]) if trial else SETS[s]["total"]) for s in SETS}
-    methods = {s: ["V2", "CS"] + [m for m in MODELS if any(r["method"] == m and r["set"] == s for r in rows)] for s in SETS}
+    sets = [s for s in SETS if not only or s == only]
+    total_of = {s: (len(trial_samples[s]) if trial else SETS[s]["total"]) for s in sets}
+    methods = {s: ["V2", "CS"] + [m for m in MODELS if any(r["method"] == m and r["set"] == s for r in rows)] for s in sets}
     body, common_by = tables(rows, methods, total_of, "")
-    k, problems = check_unseen_reframe()
+    k, problems = check_unseen_reframe() if "unseen" in sets else (0, [])
     checked, mism = check_opt120(rows) if not trial else check_opt120_images(rows)
     # done counts (all runs by the cut)
     done = done_keys(cut)
@@ -692,8 +704,8 @@ def run(trial=False, reuse=None):
         return sum(1 for x in keys if x in done), len(keys)
     timing = [r for r in csv.DictReader((FINAL / "summary/timing.csv").open())]
     head = [
-        f"# Seen / Unseen 大規模評価の集計（{cut:%Y-%m-%d %H:%M} 時点{'、試し' if trial else ''}）", "",
-        f"`tools/seen_unseen_report.py run`（{'試し：クラスごと 4 枚' if trial else '12/10 09:00 の締め切り'}）。"
+        f"# Seen / Unseen 大規模評価の集計（{cut:%Y-%m-%d %H:%M} 時点{'、試し' if trial else ''}{'、' + SETS[only]['name'] + ' だけの暫定' if only else ''}）", "",
+        f"`tools/seen_unseen_report.py run`（{'試し：クラスごと 4 枚' if trial else (SETS[only]['name'] + ' の V2 がそろった時点の暫定の表（12/2 の依頼の (c)）' if only else '12/10 09:00 の締め切り')}）。"
         f"出力：`{R.relative_to(REPO)}/`（画像ごとの値は per_image.csv）。決まりは `outputs/seen_unseen_large/report_rules.md`。", "",
         "## 出典と選び方", "",
         f"- 締め切りの時点（{cut:%m/%d %H:%M}）までに済んだ run だけを使う（`v2_seen/dist/claims/<key>/done` の end）。その後に済んだ run は入れない",
@@ -718,6 +730,8 @@ def run(trial=False, reuse=None):
              "| 対象 | 済み / 全部 |", "|---|---|"]
     for label, prefix, root in (("Seen V2（480 枚 × n 3 つ、opt_compare の 120 枚は別）", "T", "runs"),
                                 ("Unseen V2", "T", "../v2_unseen"), ("Unseen ControlSketch（k-means）", "KM", "../v2_unseen")):
+        if only and (root == "runs") != (only == "seen"):
+            continue
         d, t = cnt(prefix, root)
         head.append(f"| {label} | {d}/{t} |")
     head.append(f"| SwiftSketch 系（モデル × 乱数 × n） | 欠け {len(missing)} 件{('：' + '、'.join(missing[:12])) if missing else ''} |")
@@ -742,7 +756,7 @@ def run(trial=False, reuse=None):
                     f"{float(r['seconds']):.3g} | {r['count']} |")
     text = "\n".join(head + body + tail) + "\n"
     (R / "report.md").write_text(text)
-    target = BASE / ("report_trial.md" if trial else "report.md")
+    target = BASE / ("report_trial.md" if trial else (f"report_{only}.md" if only else "report.md"))
     if target.exists():
         target = target.with_name(f"{target.stem}_{stamp}.md")
     target.write_text(text)
@@ -795,7 +809,9 @@ if __name__ == "__main__":
         wait()
     elif cmd == "run":
         run(trial="--trial" in sys.argv,
-            reuse=sys.argv[sys.argv.index("--reuse") + 1] if "--reuse" in sys.argv else None)
+            reuse=sys.argv[sys.argv.index("--reuse") + 1] if "--reuse" in sys.argv else None,
+            only=sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None,
+            max_hours=float(sys.argv[sys.argv.index("--max-hours") + 1]) if "--max-hours" in sys.argv else 6.0)
     elif cmd == "swift":
         swift_only()
     elif cmd == "gpuwork":
