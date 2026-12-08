@@ -807,7 +807,7 @@ def run(trial=False, reuse=None, only=None, max_hours=6.0, device="auto"):
     timing = [r for r in csv.DictReader((FINAL / "summary/timing.csv").open())]
     head = [
         f"# Seen / Unseen 大規模評価の集計（{cut:%Y-%m-%d %H:%M} 時点{'、試し' if trial else ''}{'、' + SETS[only]['name'] + ' だけの暫定' if only else ''}）", "",
-        f"`tools/seen_unseen_report.py run`（{'試し：クラスごと 4 枚' if trial else (SETS[only]['name'] + ' の V2 がそろった時点の暫定の表（12/2 の依頼の (c)）' if only else '12/10 09:00 の締め切り')}）。"
+        f"`tools/seen_unseen_report.py run`（{'試し：クラスごと 4 枚' if trial else (SETS[only]['name'] + ' だけの暫定の表（12/2 の依頼の (c)、12/8 の依頼）' if only else '12/10 09:00 の締め切り')}）。"
         f"出力：`{R.relative_to(REPO)}/`（画像ごとの値は per_image.csv）。決まりは `outputs/seen_unseen_large/report_rules.md`。", "",
         "## 出典と選び方", "",
         f"- 締め切りの時点（{cut:%m/%d %H:%M}）までに済んだ run だけを使う（`v2_seen/dist/claims/<key>/done` の end）。その後に済んだ run は入れない",
@@ -816,8 +816,9 @@ def run(trial=False, reuse=None, only=None, max_hours=6.0, device="auto"):
         "Seen の ControlSketch は npz の svg_<n>s、Unseen の ControlSketch は k-means 版（`v2_unseen/runs/KM<n>_s0`）",
         "- SwiftSketch 系は乱数 0 を主表、乱数 0・1・2 の平均を別表。Seen は既存の採点済みの出力（"
         + "、".join(f"{NAMES[m]} `{SEEN_GEN[m].relative_to(REPO)}`" for m in MODELS) + "）、Unseen は `swift/gen/<model>/unseen800`",
-        "- どの手法も stroke-width 5.0・512 px で描いた PNG を、同じ `tools/swiftsketch_eval.py score` で採点（参照も同じ）。"
-        f"V2・ControlSketch の採点に使った GPU：{gpu}",
+        "- どの手法も stroke-width 5.0・512 px で描いた PNG を、`tools/swiftsketch_eval.py score` と同じ手順・同じ参照で採点"
+        "（CPU のときは同じ手順を device = cpu で行う `tools/seen_unseen_score_cpu.py`）。"
+        f"V2・ControlSketch の採点に使った機器：{gpu}",
         "- R_out・R_elem：Seen は V2 の表の SAM 3（HeldoutReference）、Unseen は `v2_unseen/sam3` とそのキャッシュ（UnseenReference）。"
         f"Unseen の拡大の計算を V2 の run の config.npy と {k} 件突き合わせた：{'すべて一致' if not problems else '不一致 ' + str(len(problems)) + ' 件'}",
     ]
@@ -825,13 +826,12 @@ def run(trial=False, reuse=None, only=None, max_hours=6.0, device="auto"):
         head.append(f"- 確かめ（試し）：Seen の試しの画像（120 枚のうち）の V2・ControlSketch の画像ごとの値を既存の "
                     f"`outputs/swiftsketch_eval/final/summary/per_image.csv` と {checked} 項目比べた："
                     f"{'すべて一致' if not mism else '不一致 ' + str(len(mism)) + ' 件（' + '; '.join(mism[:5]) + '）'}")
-    else:
+    elif not only or only == "seen":
         head.append(f"- 確かめ：Seen の 120 枚（opt_compare）の V2・ControlSketch の平均を既存の `outputs/swiftsketch_eval/final/summary/opt120.csv` "
                     f"と {checked} 項目比べた：{'すべて一致' if not mism else '不一致 ' + str(len(mism)) + ' 件（' + '; '.join(mism[:5]) + '）'}")
-        if not only or only == "seen":
-            c2, m2 = check_opt120_images(rows)
-            head.append(f"- 確かめ：同じ 120 枚の画像ごとの値を既存の `outputs/swiftsketch_eval/final/summary/per_image.csv`（GPU で採点）と "
-                        f"{c2} 項目比べた（差 1e-4 未満を一致とする）：{'すべて一致' if not m2 else '不一致 ' + str(len(m2)) + ' 件（' + '; '.join(m2[:5]) + '）'}")
+        c2, m2 = check_opt120_images(rows)
+        head.append(f"- 確かめ：同じ 120 枚の画像ごとの値を既存の `outputs/swiftsketch_eval/final/summary/per_image.csv`（GPU で採点）と "
+                    f"{c2} 項目比べた（差 1e-4 未満を一致とする）：{'すべて一致' if not m2 else '不一致 ' + str(len(m2)) + ' 件（' + '; '.join(m2[:5]) + '）'}")
     head += ["", "## 終わっていない件数（締め切りの時点）", "",
              "| 対象 | 済み / 全部 |", "|---|---|"]
     for label, prefix, root in (("Seen V2（480 枚 × n 3 つ、opt_compare の 120 枚は別）", "T", "runs"),
