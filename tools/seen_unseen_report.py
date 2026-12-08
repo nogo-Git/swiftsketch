@@ -27,7 +27,8 @@ pool GPU is free first; another user on it -> the GPU part stops after the curre
 
 Commands
   wait               (npalgpu01, setsid nohup, ~/venvs/sul_cpu python) sleep until DEADLINE, then run
-  run [--trial] [--only seen] [--max-hours H]
+  run [--trial] [--only seen|unseen] [--max-hours H] [--device auto|cpu|gpu]
+                     (12/8: auto = the GPU only if one is free right now, else the CPU (cpuwork, nice 10))
                      plan -> GPU scoring -> tables -> report.md, Slack at the start, at the end and on failure
                      (--trial: 4 images per class and unit, R = report_trial/, report_trial.md, no Slack)
   swift              (CPU) the SwiftSketch-only tables, Seen 600 / Unseen 800 -> swift/summary.md
@@ -171,9 +172,6 @@ def plan(R, cut, trial=False, only=None):
 
 # ------------------------------------------------------------------ GPU part (on the GPU host)
 def gpuwork(R):
-    import cairosvg
-    import numpy as np
-
     sys.path.insert(0, str(REPO / "tools"))
     from draft_tables_sam3 import other_users_on
 
@@ -182,36 +180,13 @@ def gpuwork(R):
     marks = R / "marks"
     marks.mkdir(exist_ok=True)
     for name, u in info["units"].items():
-        if (marks / f"{name}.done").exists():
+        if (marks / f"{name}.done").exists() or reuse_unit(R, name, u):
             continue
         others = other_users_on(uuid)
         if others:
             log(f"YIELD other users on {uuid}: {','.join(sorted(others))} (before {name})")
             return YIELD
-        gen = R / "opt" / u["method"] / u["set"] / f"n{u['n']}"
-        tag = f"n{u['n']}_s0_w5"
-        for c, stem, src in u["items"]:
-            png = gen / c / stem / f"{tag}.png"
-            if png.exists():
-                continue
-            if src.startswith("npz:"):
-                _, path, key = src.split(":")
-                with np.load(path, allow_pickle=True) as d:
-                    text = str(d[key])
-            else:
-                text = Path(src).read_text()
-            if 'width="512"' not in text or not re.search(r'stroke-width="5\.0"', text) or \
-                    re.search(r'stroke-width="(?!5\.0")', text):
-                raise SystemExit(f"{src}: not a 512 canvas with stroke-width 5.0")
-            png.parent.mkdir(parents=True, exist_ok=True)
-            (png.parent / f"n{u['n']}_s0.svg").write_text(text)
-            tmp = png.with_suffix(".tmp")
-            tmp.write_bytes(cairosvg.svg2png(bytestring=text.encode(), output_width=512, output_height=512,
-                                             background_color="white"))
-            tmp.replace(png)
-        lst = R / "lists" / f"{name}.txt"
-        lst.parent.mkdir(exist_ok=True)
-        lst.write_text("".join(f"{c} {stem}.npz\n" for c, stem, _ in u["items"]))
+        gen, tag, lst = render_unit(R, name, u)
         log(f"SCORE {name} ({len(u['items'])} images) on {uuid}")
         rc = subprocess.run([PY, "tools/swiftsketch_eval.py", "score", str(gen), str(lst), str(SETS[u["set"]]["refs"]),
                              "--tags", tag], cwd=REPO).returncode
@@ -220,6 +195,120 @@ def gpuwork(R):
         (marks / f"{name}.done").write_text(f"{now()} {os.uname().nodename} {uuid}\n")
     log("GPU part done")
     return 0
+
+
+def render_unit(R, name, u):
+    """the PNGs (cairosvg, 512, white) and the list of a unit; (gen, tag, list)"""
+    import cairosvg
+    import numpy as np
+
+    gen = R / "opt" / u["method"] / u["set"] / f"n{u['n']}"
+    tag = f"n{u['n']}_s0_w5"
+    for c, stem, src in u["items"]:
+        png = gen / c / stem / f"{tag}.png"
+        if png.exists():
+            continue
+        if src.startswith("npz:"):
+            _, path, key = src.split(":")
+            with np.load(path, allow_pickle=True) as d:
+                text = str(d[key])
+        else:
+            text = Path(src).read_text()
+        if 'width="512"' not in text or not re.search(r'stroke-width="5\.0"', text) or \
+                re.search(r'stroke-width="(?!5\.0")', text):
+            raise SystemExit(f"{src}: not a 512 canvas with stroke-width 5.0")
+        png.parent.mkdir(parents=True, exist_ok=True)
+        (png.parent / f"n{u['n']}_s0.svg").write_text(text)
+        tmp = png.with_suffix(".tmp")
+        tmp.write_bytes(cairosvg.svg2png(bytestring=text.encode(), output_width=512, output_height=512,
+                                         background_color="white"))
+        tmp.replace(png)
+    lst = R / "lists" / f"{name}.txt"
+    lst.parent.mkdir(exist_ok=True)
+    lst.write_text("".join(f"{c} {stem}.npz\n" for c, stem, _ in u["items"]))
+    return gen, tag, lst
+
+
+def reuse_unit(R, name, u):
+    """12/8: a unit with the same sketches scored in an earlier report directory (its marks/<unit>.done, the same
+    list and the same source SVGs) is copied instead of scored again; True if copied"""
+    want = [list(x) for x in u["items"]]
+    for old in sorted(BASE.glob("report_*/plan.json"), reverse=True):
+        Ro = old.parent
+        if Ro == R or "trial" in Ro.name or not (Ro / "marks" / f"{name}.done").exists():
+            continue
+        try:
+            ou = json.loads(old.read_text())["units"].get(name)
+        except (OSError, ValueError):
+            continue
+        if not ou or [list(x) for x in ou["items"]] != want:
+            continue
+        src = Ro / "opt" / u["method"] / u["set"] / f"n{u['n']}"
+        dst = R / "opt" / u["method"] / u["set"] / f"n{u['n']}"
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst)
+        (R / "lists").mkdir(exist_ok=True)
+        shutil.copy(Ro / "lists" / f"{name}.txt", R / "lists" / f"{name}.txt")
+        (R / "marks").mkdir(exist_ok=True)
+        (R / "marks" / f"{name}.done").write_text(f"{now()} copied from {Ro.name} "
+                                                  f"({(Ro / 'marks' / f'{name}.done').read_text().strip()})\n")
+        return True
+    return False
+
+
+CPU_THREADS, CPU_PROCS = 4, 2
+
+
+def _cpu_unit(args):
+    R, name, u = args
+    if reuse_unit(R, name, u):
+        log(f"REUSED {name}")
+        return name, 0
+    gen, tag, lst = render_unit(R, name, u)
+    log(f"SCORE {name} ({len(u['items'])} images) on the CPU ({os.uname().nodename}, nice 10, {CPU_THREADS} threads)")
+    rc = subprocess.run(["nice", "-n", "10", PY, "tools/seen_unseen_score_cpu.py", "score", str(gen), str(lst),
+                         str(SETS[u["set"]]["refs"]), "--tags", tag, "--threads", str(CPU_THREADS)], cwd=REPO).returncode
+    if rc == 0:
+        (R / "marks" / f"{name}.done").write_text(f"{now()} {os.uname().nodename} cpu\n")
+    return name, rc
+
+
+def cpuwork(R):
+    """(mysketch_env python, any host) render + score on the CPU the units of R/plan.json not done yet"""
+    from multiprocessing import Pool
+    info = json.loads((R / "plan.json").read_text())
+    (R / "marks").mkdir(exist_ok=True)
+    todo = [(R, k, u) for k, u in info["units"].items() if not (R / "marks" / f"{k}.done").exists()]
+    with Pool(CPU_PROCS) as pool:
+        bad = [(k, rc) for k, rc in pool.imap_unordered(_cpu_unit, todo) if rc]
+    if bad:
+        raise SystemExit(f"cpu scoring failed: {bad}")
+    log("CPU part done")
+    return 0
+
+
+def cpu_part(R, logf):
+    log(f"CPU part: {PY} tools/seen_unseen_report.py cpuwork (nice 10, {CPU_PROCS} units at a time, "
+        f"{CPU_THREADS} threads each) on {os.uname().nodename}", logf)
+    with open(R / "cpuwork.log", "a") as f:
+        rc = subprocess.run(["nice", "-n", "10", PY, str(Path(__file__).resolve()), "cpuwork", str(R)], cwd=REPO,
+                            stdout=f, stderr=f).returncode
+    left = [k for k in json.loads((R / "plan.json").read_text())["units"] if not (R / "marks" / f"{k}.done").exists()]
+    if rc or left:
+        raise RuntimeError(f"the CPU part ended with rc {rc}, {len(left)} units left (log {R / 'cpuwork.log'})")
+    return f"CPU（{os.uname().nodename}、nice 10、tools/seen_unseen_score_cpu.py。12/8 に既存の 120 枚のうち 24 枚 × n 3 つ × V2・ControlSketch の 144 件（試し）で GPU の値と比べ、差は最大 2.9e-6（Recognition）、F4・P4・R4・R_out・R_elem は差 0、CLIP の順位も一致）"
+
+
+def free_big_gpu():
+    """one look: a pool GPU of 24 GB+ that nobody uses and that is not reserved / vacated"""
+    pool = {u: (h, model) for h, u, model, *_ in pool_rows()}
+    for h in sorted({h for h, _m in pool.values()}):
+        for u, (mem, procs) in scan(h).items():
+            if u in pool and pool[u][1] in BIG and mem < 1024 and procs == 0 and \
+                    not (DIST / "reserve" / u).exists() and not (DIST / "vacate" / u).exists():
+                return u
+    return None
 
 
 def pool_rows():
@@ -638,7 +727,8 @@ def check_opt120_images(rows):
         for k in fs.METRICS:
             checked += 1
             a, b = float(r[k]), float(old[key][k])
-            if not (a == b or (a != a and b != b) or abs(a - b) < 1e-6):   # DreamSim / MS-SSIM on the GPU differ by ~3e-8
+            # DreamSim / MS-SSIM on the GPU differ by ~3e-8; CPU vs GPU (12/8) up to ~3e-6: the user's bound is 1e-4
+            if not (a == b or (a != a and b != b) or abs(a - b) < 1e-4):
                 mism.append(f"{key} {k}: {a} vs {b}")
     return checked, mism
 
@@ -651,7 +741,7 @@ def failures():
     return out
 
 
-def run(trial=False, reuse=None, only=None, max_hours=6.0):
+def run(trial=False, reuse=None, only=None, max_hours=6.0, device="auto"):
     """only="seen": the provisional Seen table (the request of 12/2, (c)) -> report_seen_<stamp>/, report_seen.md"""
     cut = now()
     stamp = f"{cut:%Y%m%d_%H%M}"
@@ -668,7 +758,19 @@ def run(trial=False, reuse=None, only=None, max_hours=6.0):
         units = plan(R, cut, trial, only)
         log("PLAN " + ", ".join(f"{k} {len(u['items'])}" for k, u in units.items()), logf)
         try:
-            gpu = gpu_part(R, logf, max_hours)
+            # 12/8 (the user): score on the CPU when no GPU is free; auto = a GPU only if one is free right now
+            # (at most 1 h on it, then the units left go to the CPU)
+            gpu = None
+            if device == "gpu" or (device == "auto" and free_big_gpu()):
+                try:
+                    gpu = gpu_part(R, logf, max_hours if device == "gpu" else 1.0)
+                except Exception as e:  # noqa: BLE001
+                    if device == "gpu":
+                        raise
+                    log(f"GPU part stopped ({e!r}); the units left go to the CPU", logf)
+            if gpu is None:
+                cpu = cpu_part(R, logf)
+                gpu = cpu
         except Exception as e:  # noqa: BLE001 - write what can be written; the failure goes into the report
             log(f"GPU PART FAILED: {e!r}", logf)
             units = {k: u for k, u in units.items() if (R / "marks" / f"{k}.done").exists()}
@@ -726,6 +828,10 @@ def run(trial=False, reuse=None, only=None, max_hours=6.0):
     else:
         head.append(f"- 確かめ：Seen の 120 枚（opt_compare）の V2・ControlSketch の平均を既存の `outputs/swiftsketch_eval/final/summary/opt120.csv` "
                     f"と {checked} 項目比べた：{'すべて一致' if not mism else '不一致 ' + str(len(mism)) + ' 件（' + '; '.join(mism[:5]) + '）'}")
+        if not only or only == "seen":
+            c2, m2 = check_opt120_images(rows)
+            head.append(f"- 確かめ：同じ 120 枚の画像ごとの値を既存の `outputs/swiftsketch_eval/final/summary/per_image.csv`（GPU で採点）と "
+                        f"{c2} 項目比べた（差 1e-4 未満を一致とする）：{'すべて一致' if not m2 else '不一致 ' + str(len(m2)) + ' 件（' + '; '.join(m2[:5]) + '）'}")
     head += ["", "## 終わっていない件数（締め切りの時点）", "",
              "| 対象 | 済み / 全部 |", "|---|---|"]
     for label, prefix, root in (("Seen V2（480 枚 × n 3 つ、opt_compare の 120 枚は別）", "T", "runs"),
@@ -811,9 +917,12 @@ if __name__ == "__main__":
         run(trial="--trial" in sys.argv,
             reuse=sys.argv[sys.argv.index("--reuse") + 1] if "--reuse" in sys.argv else None,
             only=sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None,
-            max_hours=float(sys.argv[sys.argv.index("--max-hours") + 1]) if "--max-hours" in sys.argv else 6.0)
+            max_hours=float(sys.argv[sys.argv.index("--max-hours") + 1]) if "--max-hours" in sys.argv else 6.0,
+            device=sys.argv[sys.argv.index("--device") + 1] if "--device" in sys.argv else "auto")
     elif cmd == "swift":
         swift_only()
+    elif cmd == "cpuwork":
+        sys.exit(cpuwork(Path(sys.argv[2])))
     elif cmd == "gpuwork":
         sys.exit(gpuwork(Path(sys.argv[2])))
     else:
