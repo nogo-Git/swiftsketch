@@ -4,7 +4,9 @@ The user's request of 12/10: to compare the teachers with the improvement on bot
 (ii) 500 exactly as F1 (= E3 10K of the auto-improvement loop, outputs/auto_improve/runs/it06_P_E3_10k) was trained
 on top of (iii) 500, and evaluate it on Seen 600 and Unseen 800 as the 12/10 aggregation.
 
-Training (one job, GPU, 48 GB: micro-batch 16 as F1 on the RTX 6000 Ada)
+Training (one job, GPU: an A5000, micro-batch 8 x 4 = batch 32; the user's answer of 12/10: the refinement network
+has no batch-statistics layer, so the same training as F1 (micro-batch 16 x 2 on the RTX 6000 Ada); as the 11/5
+refinement trained on an A5000 with 8 x 4. Not moved to another model during the training, even if a 48 GB GPU frees)
     the command of F1 (outputs/auto_improve/jobs/done/45_it06_P_E3_10k.json through
     tools/auto_improve/train_job.sh, both read, not changed), with the teacher-side inputs of (ii) 500
     (outputs/swiftsketch_runs_3000/cond_ii/refine/args.json):
@@ -14,6 +16,7 @@ Training (one job, GPU, 48 GB: micro-batch 16 as F1 on the RTX 6000 Ada)
         cache       outputs/swiftsketch_runs_3000/cond_ii/diffusion          (F1: cond_iii/diffusion)
         points      outputs/swiftsketch_runs_3000/cond_ii/refine/diffusion_points.pt   (F1: cond_iii/...)
         init        outputs/swiftsketch_runs_3000/cond_ii/refine/model000010000.pt     (F1: cond_iii/...)
+        allowed     micro_batch 8 (F1: 16) and so 4 accumulations instead of 2 (the user, 12/10)
         the same    --lr 5e-6 --chamfer 0.5 --chamfer_elem v2_3000_final --chamfer_tau 0.15, 10,000 steps,
                     batch 32, keys 16/24/32, contour_and_attn, seed 20 (default), LPIPS 0.2, save every 1,000;
                     the element contours (SAM 3 masks of the same 3,000 images, looked up by class/file)
@@ -24,7 +27,9 @@ Evaluation (GPU): ncond.generate_n with the diffusion of (ii) 500 (cond_ii/miles
         seen     the hold-out 600 (outputs/swiftsketch_eval/final/lists/heldout.txt, features
                  outputs/swiftsketch_data/heldout, references outputs/swiftsketch_eval/refs/heldout)
         unseen   the Unseen 800 (outputs/seen_unseen_large/swift/{lists/unseen800.txt, data_unseen800, refs/unseen800})
-    n 16 / 24 / 32 x seeds 0 / 1 / 2.  Output OUT/gen/<set>/s<seed>/<class>/<sample>/n<n>_s<seed>{.svg,_w5.png}
+    n 16 / 24 / 32 x seeds 0 / 1 / 2; seed 0, n = 16 of both sets first (the user, 12/10: a provisional n = 16 table
+    before the seminar of 12/11; ncond.generate_n seeds every (seed, n) by itself, so the order changes nothing).
+    Output OUT/gen/<set>/s<seed>/<class>/<sample>/n<n>_s<seed>{.svg,_w5.png}
 Report (CPU): rows of F1cs by tools/seen_unseen_report.py's functions (R_out, R_elem, Top-1 / Top-3), the other
     methods from the 12/10 aggregation (outputs/seen_unseen_large/report_20261210_0900/per_image.csv), the tables of
     report.md and the differences F1cs - (ii) 500 and F1 - F1cs -> OUT/report.md
@@ -69,11 +74,12 @@ GEN_DIR = {"seen": "heldout", "unseen": "unseen800"}
 NS, SEEDS = (16, 24, 32), (0, 1, 2)
 YIELD = 3
 BIG = ("A6000", "RTX6000Ada", "A5000")
-TRAIN_GPUS = ("A6000", "RTX6000Ada")          # 48 GB: micro-batch 16 as F1
+TRAIN_GPUS = ("A5000",)                       # the user, 12/10: the A5000 (micro-batch 8), the same model to the end
 
 
 def jobs():
-    return ["train"] + [f"gen.{s}.{seed}" for seed in SEEDS for s in ("seen", "unseen")]
+    return (["train", "gen.seen.0.16", "gen.unseen.0.16", "gen.seen.0.24-32", "gen.unseen.0.24-32"]
+            + [f"gen.{s}.{seed}.16-24-32" for seed in SEEDS[1:] for s in ("seen", "unseen")])
 
 
 def train_cmd(micro):
@@ -90,6 +96,7 @@ def train_cmd(micro):
 
 EXPECTED_DIFF = {  # keys that differ from F1 by the request (the teacher side) or by the output place
     "save_dir", "list", "data_root", "cache_path_dir", "points", "init_checkpoint"}
+ALLOWED_DIFF = {"micro_batch"}  # the user, 12/10: the A5000 (8 x 4 instead of 16 x 2)
 
 
 def args_check():
@@ -100,10 +107,12 @@ def args_check():
     unexpected = []
     for k in sorted(set(mine) | set(f1)):
         if mine.get(k) != f1.get(k):
-            ok = k in EXPECTED_DIFF
+            ok = k in EXPECTED_DIFF or k in ALLOWED_DIFF
             if not ok:
                 unexpected.append(k)
-            lines.append(f"| {k} | {f1.get(k)} | {mine.get(k)} | {'はい（教師の側・出力先）' if ok else '**いいえ**'} |")
+            why = ("はい（教師の側・出力先）" if k in EXPECTED_DIFF else
+                   "はい（許可した違い：A5000 で 8 × 4 回、12/10 のユーザーの返事）" if k in ALLOWED_DIFF else "**いいえ**")
+            lines.append(f"| {k} | {f1.get(k)} | {mine.get(k)} | {why} |")
     same = sum(1 for k in set(mine) & set(f1) if mine[k] == f1[k])
     lines += ["", f"同じ値の項目：{same} 個。", "",
               f"依頼にない違い：{', '.join(unexpected) if unexpected else 'なし'}"]
@@ -113,8 +122,8 @@ def args_check():
 
 def train(base):
     name = base.gpu_name()
-    if not any(x in name.replace(" ", "") for x in ("A6000", "6000AdaGeneration")):
-        raise SystemExit(f"the training needs a 48 GB GPU (micro-batch 16 as F1), not {name}")
+    if "A5000" not in name:
+        raise SystemExit(f"the training runs on an A5000 to the end (the user, 12/10), not {name}")
     SAVE.mkdir(parents=True, exist_ok=True)
     code = {p: subprocess.run(["sha256sum", str(REPO / p)], capture_output=True, text=True).stdout.split()[0]
             for p in ("SwiftSketch/autoimp/train_refine_chamfer.py", "SwiftSketch/ncond/train_refine_n.py",
@@ -122,7 +131,7 @@ def train(base):
     with open(OUT / "train_sessions.jsonl", "a") as f:
         f.write(json.dumps({"start": time.strftime("%Y-%m-%d %H:%M:%S"), "host": os.uname().nodename,
                             "gpu": os.environ["CUDA_VISIBLE_DEVICES"], "model": name, "code_sha256": code}) + "\n")
-    base.run(train_cmd(16), base.SS)
+    base.run(train_cmd(8), base.SS)
     if not (SAVE / f"model{STEPS:09d}.pt").exists():
         raise SystemExit(f"no model{STEPS:09d}.pt after the training")
     (OUT / "final.json").write_text(json.dumps(SPEC, indent=2) + "\n")
@@ -135,7 +144,7 @@ def rows(path):
     return [line.split() for line in Path(path).read_text().splitlines() if line.strip()]
 
 
-def gen(base, set_name, seed):
+def gen(base, set_name, seed, ns=NS):
     s = SETS[set_name]
     out = OUT / "gen" / GEN_DIR[set_name] / f"s{seed}"
     out.mkdir(parents=True, exist_ok=True)
@@ -143,13 +152,13 @@ def gen(base, set_name, seed):
     before = len(json.loads(rec.read_text())["batches"]) if rec.exists() else 0
     base.run([PY, "-m", "ncond.generate_n", "--model", SPEC["diffusion"], "--refine", SPEC["refine"],
               "--cut_from", SPEC["cut_from"], "--list", s["list"], "--data_root", s["data"],
-              "--n", *NS, "--seeds", seed, "--batch", 24, "--out", out], base.SS)
+              "--n", *ns, "--seeds", seed, "--batch", 24, "--out", out], base.SS)
     record = json.loads(rec.read_text())
     if len(record["batches"]) > before:
         record.setdefault("gpus", []).append({"batches_from": before, "host": os.uname().nodename,
                                               "gpu": os.environ["CUDA_VISIBLE_DEVICES"], "model": base.gpu_name()})
         rec.write_text(json.dumps(record, indent=1))
-    tags = [f"n{n}_s{seed}" for n in NS]
+    tags = [f"n{n}_s{seed}" for n in ns]
     for tag in tags:
         base.redraw(out, rows(s["list"]), tag)
     base.run([PY, "tools/swiftsketch_eval.py", "score", out, s["list"], s["refs"],
@@ -182,8 +191,8 @@ def worker():
             if job == "train":
                 train(base)
             else:
-                _, set_name, seed = job.split(".")
-                gen(base, set_name, int(seed))
+                _, set_name, seed, ns = job.split(".")
+                gen(base, set_name, int(seed), tuple(int(n) for n in ns.split("-")))
             (marks / f"{job}.done").write_text(time.strftime("%Y-%m-%d %H:%M:%S\n"))
             base.log(f"DONE {job}")
         except SystemExit as e:
@@ -203,6 +212,7 @@ RESERVE = BASE / "v2_seen/dist/reserve"
 LOCK = BASE / "gpu.lock"
 INTERVAL, STREAK, MAX_TOTAL, STALL = 300, 2, 11, 90 * 60
 ME = os.environ.get("USER", "takei")
+CPU_PY = str(Path.home() / "venvs/sul_cpu/bin/python")
 
 
 def now():
@@ -214,7 +224,7 @@ def event(msg):
     print(line, flush=True)
     with open(OUT / "events.txt", "a") as f:
         f.write(line + "\n")
-    if any(msg.startswith(k) for k in ("START", "WORKER_END", "STALL", "ALL DONE", "SHARED", "LAUNCH_ERROR")):
+    if any(msg.startswith(k) for k in ("START", "WORKER_END", "STALL", "ALL DONE", "SHARED", "LAUNCH_ERROR", "REPORT", "FAILED")):
         try:
             subprocess.run([str(REPO / "tools/notify_slack.sh"), f"[F1cs] {msg}"], timeout=60,
                            capture_output=True)
@@ -295,6 +305,13 @@ def sched():
                         (RESERVE / u).unlink(missing_ok=True)
                         event(f"LAUNCH_ERROR {h} {u} {pid!r}")
                     break
+        if (all((marks / f"gen.{s}.0.16.done").exists() for s in ("seen", "unseen"))
+                and not (OUT / "report_n16.started").exists()):
+            (OUT / "report_n16.started").write_text(now() + "\n")
+            subprocess.Popen(["nice", "-n", "10", CPU_PY, str(Path(__file__).resolve()), "provisional"],
+                             cwd=REPO, stdout=open(OUT / "report_n16.log", "a"), stderr=subprocess.STDOUT,
+                             env=dict(os.environ, OMP_NUM_THREADS="1"))
+            event("REPORT_N16 started (seed 0, n = 16 of Seen and Unseen are scored)")
         done = sum(1 for j in jobs() if (marks / f"{j}.done").exists())
         (OUT / "STATUS").write_text(f"{now()} done={done}/{len(jobs())} worker={'yes' if state.exists() else 'no'} "
                                     f"next={left[0] if left else '-'}\n")
@@ -302,10 +319,13 @@ def sched():
 
 
 # ---------------------------------------------------------------- report (CPU)
-def report():
+def report(provisional=False):
     sys.path.insert(0, str(REPO / "tools"))
     import csv
     import seen_unseen_report as rp
+
+    if provisional:
+        rp.NS = (16,)
 
     rp.MODELS = (*rp.MODELS, "F1cs")
     rp.NAMES["F1cs"] = "F1cs"
@@ -317,13 +337,15 @@ def report():
     jobs_ = [(str(OUT / "gen" / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5", dict(method="F1cs", seed=seed, n=n), s, None)
              for s in ("seen", "unseen") for seed in SEEDS for n in NS
              if (OUT / "gen" / GEN_DIR[s] / f"s{seed}" / "scores" / f"n{n}_s{seed}_w5_perceptual.json").exists()]
+    if provisional:
+        jobs_ = [j for j in jobs_ if j[2]["n"] == 16]
     new = rp.collect(jobs_, procs=4)
-    rp.write_csv(OUT / "per_image_F1cs.csv", new)
+    rp.write_csv(OUT / ("per_image_F1cs_n16.csv" if provisional else "per_image_F1cs.csv"), new)
     rows_ = old + new
     methods = {"seen": ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"],
                "unseen": ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"]}
     total = {"seen": 600, "unseen": 800}
-    head = ["# F1cs（ControlSketch 教師に F1 の精製の改良をかけた条件）の評価", "",
+    head = ["# F1cs（ControlSketch 教師に F1 の精製の改良をかけた条件）の評価" + ("：n = 16 だけの暫定の表" if provisional else ""), "",
             f"`tools/cs_f1_cond.py report`（{time.strftime('%Y-%m-%d %H:%M')}）。F1cs の画像ごとの値：`outputs/cs_f1/per_image_F1cs.csv`。"
             "ほかの手法は 12/10 09:00 の集計の値（`outputs/seen_unseen_large/report_20261210_0900/per_image.csv`、"
             "Unseen の V2・ControlSketch は締め切りまでに済んだ分）。採点の手順は同じ（`tools/swiftsketch_eval.py score`、"
@@ -337,8 +359,9 @@ def report():
     lines2, _ = rp.tables(rows_, sw_methods, total, "")
     lines2 = [x.replace("## Seen 600", "## SwiftSketch 系だけ：Seen 600").replace("## Unseen 800", "## SwiftSketch 系だけ：Unseen 800")
               for x in lines2]
-    (OUT / "report.md").write_text("\n".join(head + ["# 全手法", ""] + lines1 + ["# SwiftSketch 系だけ", ""] + lines2) + "\n")
-    print(OUT / "report.md")
+    target = OUT / ("report_n16.md" if provisional else "report.md")
+    target.write_text("\n".join(head + ["# 全手法", ""] + lines1 + ["# SwiftSketch 系だけ", ""] + lines2) + "\n")
+    print(target)
 
 
 if __name__ == "__main__":
@@ -353,6 +376,8 @@ if __name__ == "__main__":
     elif cmd == "report":
         report()
     elif cmd == "train-cmd":
-        print(" ".join(train_cmd(16)))
+        print(" ".join(train_cmd(8)))
+    elif cmd == "provisional":
+        report(provisional=True)
     else:
         raise SystemExit(__doc__)
