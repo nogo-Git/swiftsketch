@@ -407,7 +407,7 @@ def gpu_unseen16():
     return ""
 
 
-def fallback():
+def fallback(now_=False):
     """the user's request of 12/10 evening: at 21:00, if the Unseen n = 16, seed 0 generation has not started on a GPU,
     generate it on the CPU of this host (npalgpu01; nice 10 by the caller, 4 threads, batch 24) into OUT/gen_cpu, score
     it on the CPU and write the provisional n = 16 table marked as CPU-generated (report_n16_cpu_unseen.md). The GPU
@@ -423,10 +423,11 @@ def fallback():
             pass
 
     at = time.mktime(time.strptime(FALLBACK_AT, "%Y-%m-%d %H:%M"))
-    event(f"FALLBACK_WAIT pid={os.getpid()} until {FALLBACK_AT}")
-    while time.time() < at:
+    if not now_:
+        event(f"FALLBACK_WAIT pid={os.getpid()} until {FALLBACK_AT}")
+    while not now_ and time.time() < at:
         time.sleep(min(60, max(1, at - time.time())))
-    state = gpu_unseen16()
+    state = "" if now_ else gpu_unseen16()
     if state:
         note(f"21:00 の保険：Unseen n = 16・乱数 0 の生成は GPU で{'済み' if state == 'done' else '実行中'}なので CPU には"
              f"切り替えない。暫定の表（Seen と Unseen）は GPU の生成と CPU の採点（約 35 分）のあと "
@@ -436,7 +437,8 @@ def fallback():
     out = OUT / "gen_cpu" / GEN_DIR["unseen"] / "s0"
     out.mkdir(parents=True, exist_ok=True)
     eta = time.strftime("%H:%M", time.localtime(time.time() + 70 * 60))
-    note(f"21:00 の保険：Unseen n = 16・乱数 0 の生成が GPU で始まっていないので、npalgpu01 の CPU で生成を始める"
+    note(("ユーザーの依頼（12/10 18 時）で、21:00 を待たずに Unseen n = 16・乱数 0 を npalgpu01 の CPU で生成を始める" if now_ else
+          "21:00 の保険：Unseen n = 16・乱数 0 の生成が GPU で始まっていないので、npalgpu01 の CPU で生成を始める") +
          f"（nice 10、4 スレッド、batch 24、outputs/cs_f1/gen_cpu/）。見込み：生成 約 20 分、CPU の採点 約 35 分、"
          f"暫定の表（F1cs の Unseen は CPU で生成した値）{eta} ごろ。GPU が空けば GPU の生成も並行して進め、本番は GPU の値")
     env = dict(os.environ, CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="4", MKL_NUM_THREADS="4",
@@ -499,10 +501,10 @@ def report(provisional=False, sets=("seen", "unseen"), cpu_unseen=False):
             "R_out・R_elem・Top-1・Top-3 は `tools/seen_unseen_report.py` の関数）", "",
             "- F1cs：(ii) 500 の拡散モデル ＋ (ii) 500 の精製から F1 と同じ設定で 10K 追加学習した精製"
             "（`outputs/cs_f1/runs/F1cs`、引数の F1 との比較は `outputs/cs_f1/args_check.md`）",
-            *(["- **F1cs の Unseen は CPU で生成した暫定の値**（21:00 までに GPU の生成が始まらなかったための保険、"
-                "`outputs/cs_f1/gen_cpu/unseen800/s0`、`tools/cs_f1_cpu_gen.py`。CPU は同じ乱数でも GPU と違う雑音を引く。"
+            *(["- **Unseen の F1cs は CPU で生成した暫定の値**（"
+                "`outputs/cs_f1/gen_cpu/unseen800/s0`、`tools/cs_f1_cpu_gen.py`、ユーザーの 12/10 夕方の依頼で GPU の空きを待たずに。CPU は同じ乱数でも GPU と違う雑音を引く。"
                 "GPU の値が出たら `outputs/cs_f1/report_n16.md` が本番）"] if cpu_unseen else []),
-            "- F1cs の採点は CPU（`tools/seen_unseen_score_cpu.py`、12/8 と同じ。手順・モデル・参照は同じで device = cpu）",
+            "- **F1cs の採点は CPU**（`tools/seen_unseen_score_cpu.py`、12/8 と同じ。手順・モデル・参照は同じで device = cpu）",
             "- 1 つ目の表の組：全手法（V2・ControlSketch を含む）がそろった画像。2 つ目の組：SwiftSketch 系だけがそろった画像"
             "（Unseen の n = 32 も 800 枚）", ""]
     lines1, _ = rp.tables(rows_, methods, total, "")
@@ -532,7 +534,7 @@ if __name__ == "__main__":
     elif cmd == "provisional-cpu":
         report(provisional=True, cpu_unseen=True)
     elif cmd == "fallback":
-        sys.exit(fallback())
+        sys.exit(fallback(now_=sys.argv[2:3] == ["now"]))
     elif cmd == "provisional":
         report(provisional=True, sets=tuple(sys.argv[2:]) or ("seen", "unseen"))
     else:
