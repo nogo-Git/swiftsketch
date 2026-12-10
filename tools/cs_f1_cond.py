@@ -393,8 +393,78 @@ def sched():
         time.sleep(INTERVAL)
 
 
+# ---------------------------------------------------------------- the 21:00 insurance (CPU generation)
+FALLBACK_AT = "2026-12-10 21:00"
+
+
+def gpu_unseen16():
+    """'done' / 'running' / '' for the GPU generation of g.unseen.0.16"""
+    if (OUT / "marks/g.unseen.0.16.done").exists():
+        return "done"
+    if (OUT / "worker.run").exists() and (OUT / "current_job").exists() \
+            and (OUT / "current_job").read_text().strip() == "g.unseen.0.16":
+        return "running"
+    return ""
+
+
+def fallback():
+    """the user's request of 12/10 evening: at 21:00, if the Unseen n = 16, seed 0 generation has not started on a GPU,
+    generate it on the CPU of this host (npalgpu01; nice 10 by the caller, 4 threads, batch 24) into OUT/gen_cpu, score
+    it on the CPU and write the provisional n = 16 table marked as CPU-generated (report_n16_cpu_unseen.md). The GPU
+    route goes on in parallel (the scheduler); its report_n16.md is the real one. Slack at 21:00 either way."""
+    sys.path.insert(0, str(REPO / "tools"))
+    import swiftsketch_final_eval as base
+
+    def note(msg):
+        event(msg)
+        try:
+            subprocess.run([str(REPO / "tools/notify_slack.sh"), f"[F1cs] {msg}"], timeout=60, capture_output=True)
+        except Exception:
+            pass
+
+    at = time.mktime(time.strptime(FALLBACK_AT, "%Y-%m-%d %H:%M"))
+    event(f"FALLBACK_WAIT pid={os.getpid()} until {FALLBACK_AT}")
+    while time.time() < at:
+        time.sleep(min(60, max(1, at - time.time())))
+    state = gpu_unseen16()
+    if state:
+        note(f"21:00 の保険：Unseen n = 16・乱数 0 の生成は GPU で{'済み' if state == 'done' else '実行中'}なので CPU には"
+             f"切り替えない。暫定の表（Seen と Unseen）は GPU の生成と CPU の採点（約 35 分）のあと "
+             f"outputs/cs_f1/report_n16.md")
+        return 0
+    s = SETS["unseen"]
+    out = OUT / "gen_cpu" / GEN_DIR["unseen"] / "s0"
+    out.mkdir(parents=True, exist_ok=True)
+    eta = time.strftime("%H:%M", time.localtime(time.time() + 70 * 60))
+    note(f"21:00 の保険：Unseen n = 16・乱数 0 の生成が GPU で始まっていないので、npalgpu01 の CPU で生成を始める"
+         f"（nice 10、4 スレッド、batch 24、outputs/cs_f1/gen_cpu/）。見込み：生成 約 20 分、CPU の採点 約 35 分、"
+         f"暫定の表（F1cs の Unseen は CPU で生成した値）{eta} ごろ。GPU が空けば GPU の生成も並行して進め、本番は GPU の値")
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="4", MKL_NUM_THREADS="4",
+               HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    log = open(OUT / "cpu" / "gen_cpu.unseen.0.16.log", "a")
+    rc = subprocess.run([PY, str(REPO / "tools/cs_f1_cpu_gen.py"), "--threads", "4", "--model", SPEC["diffusion"],
+                         "--refine", SPEC["refine"], "--cut_from", "0", "--list", str(s["list"]), "--data_root",
+                         str(s["data"]), "--n", "16", "--seeds", "0", "--batch", "24", "--out", str(out)],
+                        cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
+    if rc:
+        note(f"FALLBACK FAILED gen_cpu.unseen.0.16 rc={rc} (outputs/cs_f1/cpu/gen_cpu.unseen.0.16.log)")
+        return 1
+    base.redraw(out, rows(s["list"]), "n16_s0")
+    event("FALLBACK generation done (CPU, 800 images); CPU scoring")
+    rc = subprocess.run(["python3", str(REPO / "tools/seen_unseen_score_cpu.py"), "score", str(out), str(s["list"]),
+                         str(s["refs"]), "--tags", "n16_s0_w5", "--threads", "4"], cwd=REPO, stdout=log,
+                        stderr=subprocess.STDOUT).returncode
+    if rc:
+        note(f"FALLBACK FAILED score of gen_cpu.unseen.0.16 rc={rc} (outputs/cs_f1/cpu/gen_cpu.unseen.0.16.log)")
+        return 1
+    rc = subprocess.run([CPU_PY, str(Path(__file__).resolve()), "provisional-cpu"], cwd=REPO, stdout=log,
+                        stderr=subprocess.STDOUT, env=dict(os.environ, OMP_NUM_THREADS="1")).returncode
+    note(f"FALLBACK REPORT_N16 (F1cs の Unseen は CPU で生成した暫定の値) -> outputs/cs_f1/report_n16_cpu_unseen.md rc={rc}")
+    return rc
+
+
 # ---------------------------------------------------------------- report (CPU)
-def report(provisional=False, sets=("seen", "unseen")):
+def report(provisional=False, sets=("seen", "unseen"), cpu_unseen=False):
     sys.path.insert(0, str(REPO / "tools"))
     import csv
     import seen_unseen_report as rp
@@ -409,13 +479,15 @@ def report(provisional=False, sets=("seen", "unseen")):
     for r in old:
         for k in rp.METRICS:
             r[k] = float(r[k]) if r[k] not in ("", "nan") else float("nan")
-    jobs_ = [(str(OUT / "gen" / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5", dict(method="F1cs", seed=seed, n=n), s, None)
+    root = {s: OUT / ("gen_cpu" if cpu_unseen and s == "unseen" else "gen") for s in sets}
+    jobs_ = [(str(root[s] / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5", dict(method="F1cs", seed=seed, n=n), s, None)
              for s in sets for seed in SEEDS for n in NS
-             if (OUT / "gen" / GEN_DIR[s] / f"s{seed}" / "scores" / f"n{n}_s{seed}_w5_perceptual.json").exists()]
+             if (root[s] / GEN_DIR[s] / f"s{seed}" / "scores" / f"n{n}_s{seed}_w5_perceptual.json").exists()]
     if provisional:
         jobs_ = [j for j in jobs_ if j[2]["n"] == 16]
     new = rp.collect(jobs_, procs=4)
-    csv_name = ("per_image_F1cs_n16.csv" if len(sets) == 2 else "per_image_F1cs_n16_seen.csv") if provisional else "per_image_F1cs.csv"
+    csv_name = (("per_image_F1cs_n16_cpu_unseen.csv" if cpu_unseen else "per_image_F1cs_n16.csv") if len(sets) == 2
+                else "per_image_F1cs_n16_seen.csv") if provisional else "per_image_F1cs.csv"
     rp.write_csv(OUT / csv_name, new)
     rows_ = old + new
     methods = {s: ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"] for s in sets}
@@ -427,6 +499,10 @@ def report(provisional=False, sets=("seen", "unseen")):
             "R_out・R_elem・Top-1・Top-3 は `tools/seen_unseen_report.py` の関数）", "",
             "- F1cs：(ii) 500 の拡散モデル ＋ (ii) 500 の精製から F1 と同じ設定で 10K 追加学習した精製"
             "（`outputs/cs_f1/runs/F1cs`、引数の F1 との比較は `outputs/cs_f1/args_check.md`）",
+            *(["- **F1cs の Unseen は CPU で生成した暫定の値**（21:00 までに GPU の生成が始まらなかったための保険、"
+                "`outputs/cs_f1/gen_cpu/unseen800/s0`、`tools/cs_f1_cpu_gen.py`。CPU は同じ乱数でも GPU と違う雑音を引く。"
+                "GPU の値が出たら `outputs/cs_f1/report_n16.md` が本番）"] if cpu_unseen else []),
+            "- F1cs の採点は CPU（`tools/seen_unseen_score_cpu.py`、12/8 と同じ。手順・モデル・参照は同じで device = cpu）",
             "- 1 つ目の表の組：全手法（V2・ControlSketch を含む）がそろった画像。2 つ目の組：SwiftSketch 系だけがそろった画像"
             "（Unseen の n = 32 も 800 枚）", ""]
     lines1, _ = rp.tables(rows_, methods, total, "")
@@ -434,7 +510,8 @@ def report(provisional=False, sets=("seen", "unseen")):
     lines2, _ = rp.tables(rows_, sw_methods, total, "")
     lines2 = [x.replace("## Seen 600", "## SwiftSketch 系だけ：Seen 600").replace("## Unseen 800", "## SwiftSketch 系だけ：Unseen 800")
               for x in lines2]
-    target = OUT / (("report_n16.md" if len(sets) == 2 else "report_n16_seen.md") if provisional else "report.md")
+    target = OUT / ((("report_n16_cpu_unseen.md" if cpu_unseen else "report_n16.md") if len(sets) == 2
+                     else "report_n16_seen.md") if provisional else "report.md")
     target.write_text("\n".join(head + ["# 全手法", ""] + lines1 + ["# SwiftSketch 系だけ", ""] + lines2) + "\n")
     print(target)
 
@@ -452,6 +529,10 @@ if __name__ == "__main__":
         report()
     elif cmd == "train-cmd":
         print(" ".join(train_cmd(8)))
+    elif cmd == "provisional-cpu":
+        report(provisional=True, cpu_unseen=True)
+    elif cmd == "fallback":
+        sys.exit(fallback())
     elif cmd == "provisional":
         report(provisional=True, sets=tuple(sys.argv[2:]) or ("seen", "unseen"))
     else:
