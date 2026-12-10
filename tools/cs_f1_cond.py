@@ -346,7 +346,7 @@ def report(provisional=False):
                "unseen": ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"]}
     total = {"seen": 600, "unseen": 800}
     head = ["# F1cs（ControlSketch 教師に F1 の精製の改良をかけた条件）の評価" + ("：n = 16 だけの暫定の表" if provisional else ""), "",
-            f"`tools/cs_f1_cond.py report`（{time.strftime('%Y-%m-%d %H:%M')}）。F1cs の画像ごとの値：`outputs/cs_f1/per_image_F1cs.csv`。"
+            f"`tools/cs_f1_cond.py report`（{time.strftime('%Y-%m-%d %H:%M')}）。F1cs の画像ごとの値：`outputs/cs_f1/" + ("per_image_F1cs_n16.csv" if provisional else "per_image_F1cs.csv") + "`。"
             "ほかの手法は 12/10 09:00 の集計の値（`outputs/seen_unseen_large/report_20261210_0900/per_image.csv`、"
             "Unseen の V2・ControlSketch は締め切りまでに済んだ分）。採点の手順は同じ（`tools/swiftsketch_eval.py score`、"
             "R_out・R_elem・Top-1・Top-3 は `tools/seen_unseen_report.py` の関数）", "",
