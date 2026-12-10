@@ -607,7 +607,7 @@ def report(provisional=False, sets=("seen", "unseen"), cpu_unseen=False, mixed=N
         root = {s: OUT / ("gen_cpu" if cpu_unseen and s == "unseen" else "gen") for s in sets}
         jobs_ = [(str(root[s] / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5", dict(method="F1cs", seed=seed, n=n), s, None)
                  for s in sets for seed in SEEDS for n in NS if scored(root[s], s, seed, n)]
-    if provisional:
+    if provisional and not mixed:
         jobs_ = [j for j in jobs_ if j[2]["n"] == 16]
     new = rp.collect(jobs_, procs=4)
     csv_name = f"per_image_F1cs_{mixed}.csv" if mixed else (("per_image_F1cs_n16_cpu_unseen.csv" if cpu_unseen else "per_image_F1cs_n16.csv") if len(sets) == 2
