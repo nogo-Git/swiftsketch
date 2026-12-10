@@ -1,0 +1,358 @@
+"""F1cs: the refinement improvement of F1 (the element-split chamfer) on the ControlSketch teacher.
+
+The user's request of 12/10: to compare the teachers with the improvement on both sides, train the refinement of
+(ii) 500 exactly as F1 (= E3 10K of the auto-improvement loop, outputs/auto_improve/runs/it06_P_E3_10k) was trained
+on top of (iii) 500, and evaluate it on Seen 600 and Unseen 800 as the 12/10 aggregation.
+
+Training (one job, GPU, 48 GB: micro-batch 16 as F1 on the RTX 6000 Ada)
+    the command of F1 (outputs/auto_improve/jobs/done/45_it06_P_E3_10k.json through
+    tools/auto_improve/train_job.sh, both read, not changed), with the teacher-side inputs of (ii) 500
+    (outputs/swiftsketch_runs_3000/cond_ii/refine/args.json):
+        module      autoimp.train_refine_chamfer (unchanged; the code is older than the F1 training)
+        list        outputs/swiftsketch_data/lists/cs_3000_same_as_v2.txt   (F1: v2_3000_final.txt, the same rows)
+        data_root   outputs/swiftsketch_data/cs_teacher                     (F1: v2_teacher_3000_final)
+        cache       outputs/swiftsketch_runs_3000/cond_ii/diffusion          (F1: cond_iii/diffusion)
+        points      outputs/swiftsketch_runs_3000/cond_ii/refine/diffusion_points.pt   (F1: cond_iii/...)
+        init        outputs/swiftsketch_runs_3000/cond_ii/refine/model000010000.pt     (F1: cond_iii/...)
+        the same    --lr 5e-6 --chamfer 0.5 --chamfer_elem v2_3000_final --chamfer_tau 0.15, 10,000 steps,
+                    batch 32, keys 16/24/32, contour_and_attn, seed 20 (default), LPIPS 0.2, save every 1,000;
+                    the element contours (SAM 3 masks of the same 3,000 images, looked up by class/file)
+    after the training: OUT/args_check.md, every key of args.json against F1's
+Evaluation (GPU): ncond.generate_n with the diffusion of (ii) 500 (cond_ii/milestones/model000010000.pt) and the new
+    refinement, as tools/swiftsketch_final_eval.py gen (guidance 2.5 default, batch 24, the 224 canvas, every sketch
+    drawn again with stroke-width 5.0 at 512, scored with tools/swiftsketch_eval.py score):
+        seen     the hold-out 600 (outputs/swiftsketch_eval/final/lists/heldout.txt, features
+                 outputs/swiftsketch_data/heldout, references outputs/swiftsketch_eval/refs/heldout)
+        unseen   the Unseen 800 (outputs/seen_unseen_large/swift/{lists/unseen800.txt, data_unseen800, refs/unseen800})
+    n 16 / 24 / 32 x seeds 0 / 1 / 2.  Output OUT/gen/<set>/s<seed>/<class>/<sample>/n<n>_s<seed>{.svg,_w5.png}
+Report (CPU): rows of F1cs by tools/seen_unseen_report.py's functions (R_out, R_elem, Top-1 / Top-3), the other
+    methods from the 12/10 aggregation (outputs/seen_unseen_large/report_20261210_0900/per_image.csv), the tables of
+    report.md and the differences F1cs - (ii) 500 and F1 - F1cs -> OUT/report.md
+
+GPU rules (12/10): one GPU for this; together with the V2 runs at most 11 GPUs of mine (dist/reserve counts); only
+the pool of the one-image check; a scan every 5 min; another user on the GPU: the job yields after its current step /
+batch (exit 3) and goes back to the queue; a job with no progress in its log for 90 min is killed (its recorded pid)
+and goes back to the queue. Training resumes from its checkpoints, generation from its finished batches.
+
+    python3 tools/cs_f1_cond.py sched            (npalgpu01, ssh + setsid nohup)
+    CUDA_VISIBLE_DEVICES=<uuid> python tools/cs_f1_cond.py worker
+    python3 tools/cs_f1_cond.py jobs | report
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+OUT = REPO / "outputs/cs_f1"
+BASE = REPO / "outputs/seen_unseen_large"
+PY = "/mnt/cggfs01disk/takei/miniconda3/envs/mysketch_env/bin/python"
+D = REPO / "outputs/swiftsketch_data"
+R3 = REPO / "outputs/swiftsketch_runs_3000"
+F1_RUN = REPO / "outputs/auto_improve/runs/it06_P_E3_10k"
+SAVE = OUT / "runs/F1cs"
+SPEC = {"diffusion": str(R3 / "cond_ii/milestones/model000010000.pt"), "refine": str(SAVE / "model000010000.pt"),
+        "cut_from": 0, "note": "F1cs: (ii) 500 diffusion + refine (ii) 10K + chamfer 0.5 elem tau 0.15, 10K more steps "
+                               "(as F1 = E3 10K on the (iii) side; SAM 3 element contours in training)"}
+STEPS = 10000
+SETS = {
+    "seen": dict(list=REPO / "outputs/swiftsketch_eval/final/lists/heldout.txt", data=D / "heldout",
+                 refs=REPO / "outputs/swiftsketch_eval/refs/heldout"),
+    "unseen": dict(list=BASE / "swift/lists/unseen800.txt", data=BASE / "swift/data_unseen800",
+                   refs=BASE / "swift/refs/unseen800"),
+}
+GEN_DIR = {"seen": "heldout", "unseen": "unseen800"}
+NS, SEEDS = (16, 24, 32), (0, 1, 2)
+YIELD = 3
+BIG = ("A6000", "RTX6000Ada", "A5000")
+TRAIN_GPUS = ("A6000", "RTX6000Ada")          # 48 GB: micro-batch 16 as F1
+
+
+def jobs():
+    return ["train"] + [f"gen.{s}.{seed}" for seed in SEEDS for s in ("seen", "unseen")]
+
+
+def train_cmd(micro):
+    return [PY, "-m", "autoimp.train_refine_chamfer", "--save_dir", str(SAVE),
+            "--list", str(D / "lists/cs_3000_same_as_v2.txt"), "--data_root", str(D / "cs_teacher"),
+            "--keys", "svg_16s", "svg_24s", "svg_32s", "--n_values", "16", "24", "32", "--sort_by", "contour_and_attn",
+            "--micro_batch", str(micro), "--batch_size", "32", "--save_interval", "1000", "--keep_last", "2",
+            "--yield_every", "50", "--loss_every", "50", "--lr", "2e-5",
+            "--cache_path_dir", str(R3 / "cond_ii/diffusion"),
+            "--init_checkpoint", str(R3 / "cond_ii/refine/model000010000.pt"), "--num_steps", str(STEPS),
+            "--points", str(R3 / "cond_ii/refine/diffusion_points.pt"), "--lr", "5e-6", "--chamfer", "0.5",
+            "--chamfer_elem", "v2_3000_final", "--chamfer_tau", "0.15"]
+
+
+EXPECTED_DIFF = {  # keys that differ from F1 by the request (the teacher side) or by the output place
+    "save_dir", "list", "data_root", "cache_path_dir", "points", "init_checkpoint"}
+
+
+def args_check():
+    mine, f1 = json.loads((SAVE / "args.json").read_text()), json.loads((F1_RUN / "args.json").read_text())
+    lines = ["# F1cs の学習の引数と F1（E3 10K）の比較", "",
+             f"`{SAVE / 'args.json'}` と `{F1_RUN / 'args.json'}`（{time.strftime('%Y-%m-%d %H:%M')}）", "",
+             "| 項目 | F1 | F1cs | 依頼どおりの違いか |", "|---|---|---|---|"]
+    unexpected = []
+    for k in sorted(set(mine) | set(f1)):
+        if mine.get(k) != f1.get(k):
+            ok = k in EXPECTED_DIFF
+            if not ok:
+                unexpected.append(k)
+            lines.append(f"| {k} | {f1.get(k)} | {mine.get(k)} | {'はい（教師の側・出力先）' if ok else '**いいえ**'} |")
+    same = sum(1 for k in set(mine) & set(f1) if mine[k] == f1[k])
+    lines += ["", f"同じ値の項目：{same} 個。", "",
+              f"依頼にない違い：{', '.join(unexpected) if unexpected else 'なし'}"]
+    (OUT / "args_check.md").write_text("\n".join(lines) + "\n")
+    return unexpected
+
+
+def train(base):
+    name = base.gpu_name()
+    if not any(x in name.replace(" ", "") for x in ("A6000", "6000AdaGeneration")):
+        raise SystemExit(f"the training needs a 48 GB GPU (micro-batch 16 as F1), not {name}")
+    SAVE.mkdir(parents=True, exist_ok=True)
+    code = {p: subprocess.run(["sha256sum", str(REPO / p)], capture_output=True, text=True).stdout.split()[0]
+            for p in ("SwiftSketch/autoimp/train_refine_chamfer.py", "SwiftSketch/ncond/train_refine_n.py",
+                      "SwiftSketch/ncond/train_n.py", "tools/points_weight.py")}
+    with open(OUT / "train_sessions.jsonl", "a") as f:
+        f.write(json.dumps({"start": time.strftime("%Y-%m-%d %H:%M:%S"), "host": os.uname().nodename,
+                            "gpu": os.environ["CUDA_VISIBLE_DEVICES"], "model": name, "code_sha256": code}) + "\n")
+    base.run(train_cmd(16), base.SS)
+    if not (SAVE / f"model{STEPS:09d}.pt").exists():
+        raise SystemExit(f"no model{STEPS:09d}.pt after the training")
+    (OUT / "final.json").write_text(json.dumps(SPEC, indent=2) + "\n")
+    unexpected = args_check()
+    if unexpected:
+        raise SystemExit(f"args.json differs from F1 beyond the request: {unexpected} (OUT/args_check.md)")
+
+
+def rows(path):
+    return [line.split() for line in Path(path).read_text().splitlines() if line.strip()]
+
+
+def gen(base, set_name, seed):
+    s = SETS[set_name]
+    out = OUT / "gen" / GEN_DIR[set_name] / f"s{seed}"
+    out.mkdir(parents=True, exist_ok=True)
+    rec = out / "generation.json"
+    before = len(json.loads(rec.read_text())["batches"]) if rec.exists() else 0
+    base.run([PY, "-m", "ncond.generate_n", "--model", SPEC["diffusion"], "--refine", SPEC["refine"],
+              "--cut_from", SPEC["cut_from"], "--list", s["list"], "--data_root", s["data"],
+              "--n", *NS, "--seeds", seed, "--batch", 24, "--out", out], base.SS)
+    record = json.loads(rec.read_text())
+    if len(record["batches"]) > before:
+        record.setdefault("gpus", []).append({"batches_from": before, "host": os.uname().nodename,
+                                              "gpu": os.environ["CUDA_VISIBLE_DEVICES"], "model": base.gpu_name()})
+        rec.write_text(json.dumps(record, indent=1))
+    tags = [f"n{n}_s{seed}" for n in NS]
+    for tag in tags:
+        base.redraw(out, rows(s["list"]), tag)
+    base.run([PY, "tools/swiftsketch_eval.py", "score", out, s["list"], s["refs"],
+              "--tags", *tags, *[t + "_w5" for t in tags]])
+
+
+def worker():
+    sys.path.insert(0, str(REPO / "tools"))
+    import swiftsketch_final_eval as base
+
+    marks, failed = OUT / "marks", OUT / "failed"
+    for d in (marks, failed):
+        d.mkdir(parents=True, exist_ok=True)
+    while True:
+        if (OUT / "STOP").exists():
+            base.log("STOP file")
+            return 0
+        todo = [j for j in jobs() if not (marks / f"{j}.done").exists() and not (failed / j).exists()]
+        if not todo:
+            base.log("ALL DONE")
+            return 0
+        job = todo[0]
+        if job != "train" and not (marks / "train.done").exists():
+            base.log("the training is not done")
+            return 0
+        base.log(f"JOB {job}")
+        (OUT / "current_job").write_text(job + "\n")
+        try:
+            base.check_gpu()
+            if job == "train":
+                train(base)
+            else:
+                _, set_name, seed = job.split(".")
+                gen(base, set_name, int(seed))
+            (marks / f"{job}.done").write_text(time.strftime("%Y-%m-%d %H:%M:%S\n"))
+            base.log(f"DONE {job}")
+        except SystemExit as e:
+            if e.code != YIELD:
+                (failed / job).write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {e.code}\n")
+                base.log(f"FAILED {job}: {e.code}")
+            raise
+        except Exception as e:
+            (failed / job).write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {e!r}\n")
+            base.log(f"FAILED {job}: {e!r}")
+            raise
+
+
+# ---------------------------------------------------------------- scheduler (system python, npalgpu01)
+POOL = REPO / "ControlSketch/output_v2_logs/dist/hostcheck_pass_20261026_v3.txt"
+RESERVE = BASE / "v2_seen/dist/reserve"
+LOCK = BASE / "gpu.lock"
+INTERVAL, STREAK, MAX_TOTAL, STALL = 300, 2, 11, 90 * 60
+ME = os.environ.get("USER", "takei")
+
+
+def now():
+    return time.strftime("%m-%d %H:%M:%S")
+
+
+def event(msg):
+    line = f"{now()} {msg}"
+    print(line, flush=True)
+    with open(OUT / "events.txt", "a") as f:
+        f.write(line + "\n")
+    if any(msg.startswith(k) for k in ("START", "WORKER_END", "STALL", "ALL DONE", "SHARED", "LAUNCH_ERROR")):
+        try:
+            subprocess.run([str(REPO / "tools/notify_slack.sh"), f"[F1cs] {msg}"], timeout=60,
+                           capture_output=True)
+        except Exception:
+            pass
+
+
+def sched():
+    import fcntl
+
+    sys.path.insert(0, str(REPO / "tools"))
+    import seen_unseen_swift as sw
+
+    pool = [line.split() for line in POOL.read_text().splitlines() if line.strip() and not line.startswith("#")]
+    hosts = sorted({h for h, *_ in pool})
+    streak = {}
+    state = OUT / "worker.run"
+    (OUT / "logs").mkdir(parents=True, exist_ok=True)
+    event(f"SCHEDULER start pid={os.getpid()} max_total={MAX_TOTAL} streak={STREAK}")
+    while True:
+        if (OUT / "STOP").exists():
+            event("STOP file; scheduler exits (a running worker finishes its job)")
+            return
+        marks = OUT / "marks"
+        left = [j for j in jobs() if not (marks / f"{j}.done").exists() and not (OUT / "failed" / j).exists()]
+        gpus = sw.scan(hosts)
+        alive = False
+        if state.exists():
+            host, pid, uuid, log = state.read_text().split()[:4]
+            alive = (sw.ssh(host, f"ps -o user= -p {pid}") or "").strip() == ME
+            if alive:
+                others = gpus.get(uuid, [0, set()])[1] - {ME}
+                if others:
+                    event(f"SHARED {host} {uuid} {','.join(sorted(others))} (the worker yields after its current step)")
+                try:
+                    idle = time.time() - Path(log).stat().st_mtime
+                except OSError:
+                    idle = 0
+                if idle > STALL:
+                    sw.ssh(host, f"kill {pid}")
+                    event(f"STALL {host} pid={pid}: no output for {idle / 60:.0f} min; killed, back to the queue")
+            else:
+                event(f"WORKER_END {host} pid={pid} ({(OUT / 'current_job').read_text().strip() if (OUT / 'current_job').exists() else '?'})")
+                state.unlink()
+                (RESERVE / uuid).unlink(missing_ok=True)
+        if (OUT / "failed").is_dir() and any((OUT / "failed").glob("*")):
+            event("FAILED: " + " ".join(p.name for p in (OUT / "failed").glob("*")) + "; scheduler exits")
+            return
+        if not left and not alive:
+            event("ALL DONE")
+            return
+        for h, u, *_ in pool:
+            used, owners = gpus.get(u, [None, {"?"}])
+            free = used is not None and used < 1024 and not owners and not (RESERVE / u).exists()
+            streak[u] = streak.get(u, 0) + 1 if free else 0
+        mine = {u for u, (_m, o) in gpus.items() if ME in o} | {p.name for p in RESERVE.glob("GPU-*")}
+        if not alive and left and len(mine) < MAX_TOTAL:
+            want = TRAIN_GPUS if left[0] == "train" else BIG
+            with open(LOCK, "a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                for h, u, m, *_ in sorted(pool, key=lambda r: (r[2] not in TRAIN_GPUS, r[0])):
+                    if m not in want or streak.get(u, 0) < STREAK:
+                        continue
+                    if sw.recent_v2_start(u) or not sw.still_free(h, u):
+                        streak[u] = 0
+                        continue
+                    (RESERVE / u).touch()   # the V2 scheduler leaves a reserved GPU alone (and counts it as mine)
+                    log = OUT / "logs" / f"{h}_{u[4:12]}_{int(time.time())}.log"
+                    pid = (sw.ssh(h, f"cd {REPO} || exit 1; CUDA_VISIBLE_DEVICES={u} HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 "
+                                     f"setsid nohup {PY} tools/cs_f1_cond.py worker "
+                                     f">> {log} 2>&1 < /dev/null & echo $!") or "").strip()
+                    if pid.isdigit():
+                        state.write_text(f"{h} {pid} {u} {log}\n")
+                        event(f"START {h} {u} {m} pid={pid} (my GPUs {len(mine) + 1}/{MAX_TOTAL}, next {left[0]}, "
+                              f"jobs left {len(left)})")
+                        streak[u] = 0
+                    else:
+                        (RESERVE / u).unlink(missing_ok=True)
+                        event(f"LAUNCH_ERROR {h} {u} {pid!r}")
+                    break
+        done = sum(1 for j in jobs() if (marks / f"{j}.done").exists())
+        (OUT / "STATUS").write_text(f"{now()} done={done}/{len(jobs())} worker={'yes' if state.exists() else 'no'} "
+                                    f"next={left[0] if left else '-'}\n")
+        time.sleep(INTERVAL)
+
+
+# ---------------------------------------------------------------- report (CPU)
+def report():
+    sys.path.insert(0, str(REPO / "tools"))
+    import csv
+    import seen_unseen_report as rp
+
+    rp.MODELS = (*rp.MODELS, "F1cs")
+    rp.NAMES["F1cs"] = "F1cs"
+    rp.EXTRA_PAIRS = [("F1cs", "ii500"), ("F1", "F1cs")]
+    old = list(csv.DictReader(open(BASE / "report_20261210_0900/per_image.csv", newline="")))
+    for r in old:
+        for k in rp.METRICS:
+            r[k] = float(r[k]) if r[k] not in ("", "nan") else float("nan")
+    jobs_ = [(str(OUT / "gen" / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5", dict(method="F1cs", seed=seed, n=n), s, None)
+             for s in ("seen", "unseen") for seed in SEEDS for n in NS
+             if (OUT / "gen" / GEN_DIR[s] / f"s{seed}" / "scores" / f"n{n}_s{seed}_w5_perceptual.json").exists()]
+    new = rp.collect(jobs_, procs=4)
+    rp.write_csv(OUT / "per_image_F1cs.csv", new)
+    rows_ = old + new
+    methods = {"seen": ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"],
+               "unseen": ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"]}
+    total = {"seen": 600, "unseen": 800}
+    head = ["# F1cs（ControlSketch 教師に F1 の精製の改良をかけた条件）の評価", "",
+            f"`tools/cs_f1_cond.py report`（{time.strftime('%Y-%m-%d %H:%M')}）。F1cs の画像ごとの値：`outputs/cs_f1/per_image_F1cs.csv`。"
+            "ほかの手法は 12/10 09:00 の集計の値（`outputs/seen_unseen_large/report_20261210_0900/per_image.csv`、"
+            "Unseen の V2・ControlSketch は締め切りまでに済んだ分）。採点の手順は同じ（`tools/swiftsketch_eval.py score`、"
+            "R_out・R_elem・Top-1・Top-3 は `tools/seen_unseen_report.py` の関数）", "",
+            "- F1cs：(ii) 500 の拡散モデル ＋ (ii) 500 の精製から F1 と同じ設定で 10K 追加学習した精製"
+            "（`outputs/cs_f1/runs/F1cs`、引数の F1 との比較は `outputs/cs_f1/args_check.md`）",
+            "- 1 つ目の表の組：全手法（V2・ControlSketch を含む）がそろった画像。2 つ目の組：SwiftSketch 系だけがそろった画像"
+            "（Unseen の n = 32 も 800 枚）", ""]
+    lines1, _ = rp.tables(rows_, methods, total, "")
+    sw_methods = {s: ["public", "ii500", "iii500", "F1", "A", "C2", "F1cs"] for s in ("seen", "unseen")}
+    lines2, _ = rp.tables(rows_, sw_methods, total, "")
+    lines2 = [x.replace("## Seen 600", "## SwiftSketch 系だけ：Seen 600").replace("## Unseen 800", "## SwiftSketch 系だけ：Unseen 800")
+              for x in lines2]
+    (OUT / "report.md").write_text("\n".join(head + ["# 全手法", ""] + lines1 + ["# SwiftSketch 系だけ", ""] + lines2) + "\n")
+    print(OUT / "report.md")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "worker":
+        sys.exit(worker())
+    elif cmd == "sched":
+        OUT.mkdir(parents=True, exist_ok=True)
+        sched()
+    elif cmd == "jobs":
+        print("\n".join(jobs()))
+    elif cmd == "report":
+        report()
+    elif cmd == "train-cmd":
+        print(" ".join(train_cmd(16)))
+    else:
+        raise SystemExit(__doc__)

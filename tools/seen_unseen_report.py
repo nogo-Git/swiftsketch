@@ -85,6 +85,7 @@ METRICS = ("F4", "P4", "R4", "Recognition", "Top1", "Top3", "DreamSim", "MS-SSIM
 LOWER = {"DreamSim"}                               # lower is better
 YIELD = 3
 GPU_FAILED = []
+EXTRA_PAIRS = []                                   # 12/10: pairs added by tools/cs_f1_cond.py report
 
 
 def now():
@@ -667,6 +668,7 @@ def tables(rows, methods_by_set, total_of, title, with_seeds=True):
             # 12/8: the tests of the request of 12/2 (F1 - public, F1 - (ii) 500, (iii) 500 - (ii) 500)
             pairs += [(a, b) for a, b in (("F1", "public"), ("F1", "ii500"), ("iii500", "ii500"))
                       if a in methods and b in methods and (a, b) not in pairs]
+            pairs += [(a, b) for a, b in EXTRA_PAIRS if a in methods and b in methods and (a, b) not in pairs]
             if pairs:
                 lines += ["差（A − B、乱数 0、画像ごとの対応あり。平均、標準誤差、両側の Wilcoxon の符号順位検定の p）：", "",
                           "| A − B | " + " | ".join(METRICS) + " |", "|---|" + "---|" * len(METRICS)]
