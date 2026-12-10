@@ -78,8 +78,26 @@ TRAIN_GPUS = ("A5000",)                       # the user, 12/10: the A5000 (micr
 
 
 def jobs():
-    return (["train", "gen.seen.0.16", "gen.unseen.0.16", "gen.seen.0.24-32", "gen.unseen.0.24-32"]
-            + [f"gen.{s}.{seed}.16-24-32" for seed in SEEDS[1:] for s in ("seen", "unseen")])
+    """GPU jobs: the training, then generation only (g.<set>.<seed>.<ns>); the scoring is CPU (score_jobs)."""
+    return (["train", "g.seen.0.16", "g.unseen.0.16", "g.seen.0.24-32", "g.unseen.0.24-32"]
+            + [f"g.{s}.{seed}.16-24-32" for seed in SEEDS[1:] for s in ("seen", "unseen")])
+
+
+def score_jobs():
+    """CPU scoring units s.<set>.<seed>.<n> (the user's request of 12/10 evening: score on the CPU with
+    tools/seen_unseen_score_cpu.py, as 12/8), each after its generation job"""
+    out = []
+    for j in jobs()[1:]:
+        _, set_name, seed, ns = j.split(".")
+        out += [(f"s.{set_name}.{seed}.{n}", j) for n in ns.split("-")]
+    return out
+
+
+def score_paths(name):
+    _, set_name, seed, n = name.split(".")
+    gen_dir = OUT / "gen" / GEN_DIR[set_name] / f"s{seed}"
+    tag = f"n{n}_s{seed}_w5"
+    return gen_dir, tag, gen_dir / "scores" / f"{tag}_perceptual.json"
 
 
 def train_cmd(micro):
@@ -158,11 +176,9 @@ def gen(base, set_name, seed, ns=NS):
         record.setdefault("gpus", []).append({"batches_from": before, "host": os.uname().nodename,
                                               "gpu": os.environ["CUDA_VISIBLE_DEVICES"], "model": base.gpu_name()})
         rec.write_text(json.dumps(record, indent=1))
-    tags = [f"n{n}_s{seed}" for n in ns]
-    for tag in tags:
+    for tag in [f"n{n}_s{seed}" for n in ns]:
         base.redraw(out, rows(s["list"]), tag)
-    base.run([PY, "tools/swiftsketch_eval.py", "score", out, s["list"], s["refs"],
-              "--tags", *tags, *[t + "_w5" for t in tags]])
+    # the scoring: on the CPU by the scheduler (score_jobs), the user's request of 12/10 evening
 
 
 def worker():
@@ -192,6 +208,8 @@ def worker():
                 train(base)
             else:
                 _, set_name, seed, ns = job.split(".")
+                base.log(f"GPU {base.gpu_name()} batch 24 (unchanged: ncond.generate_n draws the noise of a batch "
+                         "from one stream per (seed, n), so another batch size would give other noise per image)")
                 gen(base, set_name, int(seed), tuple(int(n) for n in ns.split("-")))
             (marks / f"{job}.done").write_text(time.strftime("%Y-%m-%d %H:%M:%S\n"))
             base.log(f"DONE {job}")
@@ -211,6 +229,7 @@ POOL = REPO / "ControlSketch/output_v2_logs/dist/hostcheck_pass_20261026_v3.txt"
 RESERVE = BASE / "v2_seen/dist/reserve"
 LOCK = BASE / "gpu.lock"
 INTERVAL, STREAK, MAX_TOTAL, STALL = 300, 2, 11, 90 * 60
+CPU_SLOTS, CPU_THREADS = 2, 4                 # as 12/8: two units at a time, 4 threads, nice 10
 ME = os.environ.get("USER", "takei")
 CPU_PY = str(Path.home() / "venvs/sul_cpu/bin/python")
 
@@ -224,12 +243,42 @@ def event(msg):
     print(line, flush=True)
     with open(OUT / "events.txt", "a") as f:
         f.write(line + "\n")
-    if any(msg.startswith(k) for k in ("START", "WORKER_END", "STALL", "ALL DONE", "SHARED", "LAUNCH_ERROR", "REPORT", "FAILED")):
+    if any(msg.startswith(k) for k in ("START", "WORKER_END", "STALL", "ALL DONE", "SHARED", "LAUNCH_ERROR", "REPORT",
+                                       "FAILED", "CPU_SCORE", "OOM")):
         try:
             subprocess.run([str(REPO / "tools/notify_slack.sh"), f"[F1cs] {msg}"], timeout=60,
                            capture_output=True)
         except Exception:
             pass
+
+
+def cpu_scores():
+    """the running CPU scoring units {name: pid} (OUT/cpu/<name>.pid, on this host); a finished one without its
+    perceptual file is a failure"""
+    running = {}
+    (OUT / "cpu").mkdir(parents=True, exist_ok=True)
+    for f in sorted((OUT / "cpu").glob("s.*.pid")):
+        nm, pid = f.name[:-4], int(f.read_text().split()[0])
+        try:
+            os.waitpid(pid, os.WNOHANG)          # reap our own child
+        except ChildProcessError:
+            pass
+        try:
+            alive = Path(f"/proc/{pid}/cmdline").read_bytes().find(b"seen_unseen_score_cpu") >= 0
+        except OSError:
+            alive = False
+        if alive:
+            running[nm] = pid
+            continue
+        f.unlink()
+        if score_paths(nm)[2].exists():
+            event(f"CPU_SCORE done {nm} pid={pid}")
+        else:
+            (OUT / "failed").mkdir(parents=True, exist_ok=True)
+            (OUT / "failed" / nm).write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')} CPU scoring pid {pid} ended "
+                                             f"without {score_paths(nm)[2].name} (log outputs/cs_f1/cpu/{nm}.log)\n")
+            event(f"FAILED {nm} (CPU scoring pid {pid})")
+    return running
 
 
 def sched():
@@ -240,8 +289,9 @@ def sched():
 
     pool = [line.split() for line in POOL.read_text().splitlines() if line.strip() and not line.startswith("#")]
     hosts = sorted({h for h, *_ in pool})
-    streak = {}
+    streak, peak = {}, {}
     state = OUT / "worker.run"
+    models = dict((u, m) for _h, u, m, *_ in pool)
     (OUT / "logs").mkdir(parents=True, exist_ok=True)
     event(f"SCHEDULER start pid={os.getpid()} max_total={MAX_TOTAL} streak={STREAK}")
     while True:
@@ -267,13 +317,20 @@ def sched():
                     sw.ssh(host, f"kill {pid}")
                     event(f"STALL {host} pid={pid}: no output for {idle / 60:.0f} min; killed, back to the queue")
             else:
-                event(f"WORKER_END {host} pid={pid} ({(OUT / 'current_job').read_text().strip() if (OUT / 'current_job').exists() else '?'})")
+                event(f"WORKER_END {host} pid={pid} ({(OUT / 'current_job').read_text().strip() if (OUT / 'current_job').exists() else '?'}; "
+                      f"GPU memory peak seen by the scans {peak.pop(uuid, 0)} MiB)")
                 state.unlink()
                 (RESERVE / uuid).unlink(missing_ok=True)
         if (OUT / "failed").is_dir() and any((OUT / "failed").glob("*")):
             event("FAILED: " + " ".join(p.name for p in (OUT / "failed").glob("*")) + "; scheduler exits")
             return
-        if not left and not alive:
+        cpu_running = cpu_scores()
+        if alive:
+            used = gpus.get(uuid, [0, set()])[0] or 0
+            if used > peak.get(uuid, 0):
+                peak[uuid] = used
+        scores_left = [nm for nm, _g in score_jobs() if not score_paths(nm)[2].exists()]
+        if not left and not alive and not scores_left and not cpu_running:
             event("ALL DONE")
             return
         for h, u, *_ in pool:
@@ -282,10 +339,10 @@ def sched():
             streak[u] = streak.get(u, 0) + 1 if free else 0
         mine = {u for u, (_m, o) in gpus.items() if ME in o} | {p.name for p in RESERVE.glob("GPU-*")}
         if not alive and left and len(mine) < MAX_TOTAL:
-            want = TRAIN_GPUS if left[0] == "train" else BIG
+            want = TRAIN_GPUS if left[0] == "train" else BIG + ("A4000",)  # 12/10 evening: any passing GPU
             with open(LOCK, "a") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
-                for h, u, m, *_ in sorted(pool, key=lambda r: (r[2] not in TRAIN_GPUS, r[0])):
+                for h, u, m, *_ in sorted(pool, key=lambda r: (r[2] == "A4000", r[2] not in TRAIN_GPUS, r[0])):
                     if m not in want or streak.get(u, 0) < STREAK:
                         continue
                     if sw.recent_v2_start(u) or not sw.still_free(h, u):
@@ -305,21 +362,39 @@ def sched():
                         (RESERVE / u).unlink(missing_ok=True)
                         event(f"LAUNCH_ERROR {h} {u} {pid!r}")
                     break
-        if (all((marks / f"gen.{s}.0.16.done").exists() for s in ("seen", "unseen"))
-                and not (OUT / "report_n16.started").exists()):
-            (OUT / "report_n16.started").write_text(now() + "\n")
-            subprocess.Popen(["nice", "-n", "10", CPU_PY, str(Path(__file__).resolve()), "provisional"],
-                             cwd=REPO, stdout=open(OUT / "report_n16.log", "a"), stderr=subprocess.STDOUT,
-                             env=dict(os.environ, OMP_NUM_THREADS="1"))
-            event("REPORT_N16 started (seed 0, n = 16 of Seen and Unseen are scored)")
+        # CPU scoring of the generated units (two at a time)
+        for nm, g in score_jobs():
+            if len(cpu_running) >= CPU_SLOTS:
+                break
+            gen_dir, tag, done_file = score_paths(nm)
+            if (marks / f"{g}.done").exists() and not done_file.exists() and nm not in cpu_running \
+                    and not (OUT / "failed" / nm).exists():
+                set_name = nm.split(".")[1]
+                s = SETS[set_name]
+                cmd = ["nice", "-n", "10", "python3", str(REPO / "tools/seen_unseen_score_cpu.py"), "score", str(gen_dir),
+                       str(s["list"]), str(s["refs"]), "--tags", tag, "--threads", str(CPU_THREADS)]
+                proc = subprocess.Popen(cmd, cwd=REPO, stdout=open(OUT / "cpu" / f"{nm}.log", "a"),
+                                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+                (OUT / "cpu" / f"{nm}.pid").write_text(f"{proc.pid}\n")
+                cpu_running[nm] = proc.pid
+                event(f"CPU_SCORE start {nm} pid={proc.pid} (nice 10, {CPU_THREADS} threads, tag {tag})")
+        for name, sets_ in (("report_n16_seen", ("seen",)), ("report_n16", ("seen", "unseen"))):
+            if all(score_paths(f"s.{x}.0.16")[2].exists() for x in sets_) and not (OUT / f"{name}.started").exists():
+                (OUT / f"{name}.started").write_text(now() + "\n")
+                subprocess.Popen(["nice", "-n", "10", CPU_PY, str(Path(__file__).resolve()), "provisional", *sets_],
+                                 cwd=REPO, stdout=open(OUT / f"{name}.log", "a"), stderr=subprocess.STDOUT,
+                                 env=dict(os.environ, OMP_NUM_THREADS="1"), start_new_session=True)
+                event(f"REPORT_N16 started ({' and '.join(sets_)}, seed 0, n = 16) -> outputs/cs_f1/{name}.md")
         done = sum(1 for j in jobs() if (marks / f"{j}.done").exists())
-        (OUT / "STATUS").write_text(f"{now()} done={done}/{len(jobs())} worker={'yes' if state.exists() else 'no'} "
-                                    f"next={left[0] if left else '-'}\n")
+        sdone = sum(1 for nm, _g in score_jobs() if score_paths(nm)[2].exists())
+        (OUT / "STATUS").write_text(f"{now()} gpu_jobs={done}/{len(jobs())} worker={'yes' if state.exists() else 'no'} "
+                                    f"next={left[0] if left else '-'} cpu_scores={sdone}/{len(score_jobs())} "
+                                    f"cpu_running={','.join(cpu_running) or '-'}\n")
         time.sleep(INTERVAL)
 
 
 # ---------------------------------------------------------------- report (CPU)
-def report(provisional=False):
+def report(provisional=False, sets=("seen", "unseen")):
     sys.path.insert(0, str(REPO / "tools"))
     import csv
     import seen_unseen_report as rp
@@ -335,18 +410,18 @@ def report(provisional=False):
         for k in rp.METRICS:
             r[k] = float(r[k]) if r[k] not in ("", "nan") else float("nan")
     jobs_ = [(str(OUT / "gen" / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5", dict(method="F1cs", seed=seed, n=n), s, None)
-             for s in ("seen", "unseen") for seed in SEEDS for n in NS
+             for s in sets for seed in SEEDS for n in NS
              if (OUT / "gen" / GEN_DIR[s] / f"s{seed}" / "scores" / f"n{n}_s{seed}_w5_perceptual.json").exists()]
     if provisional:
         jobs_ = [j for j in jobs_ if j[2]["n"] == 16]
     new = rp.collect(jobs_, procs=4)
-    rp.write_csv(OUT / ("per_image_F1cs_n16.csv" if provisional else "per_image_F1cs.csv"), new)
+    csv_name = ("per_image_F1cs_n16.csv" if len(sets) == 2 else "per_image_F1cs_n16_seen.csv") if provisional else "per_image_F1cs.csv"
+    rp.write_csv(OUT / csv_name, new)
     rows_ = old + new
-    methods = {"seen": ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"],
-               "unseen": ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"]}
+    methods = {s: ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"] for s in sets}
     total = {"seen": 600, "unseen": 800}
     head = ["# F1cs（ControlSketch 教師に F1 の精製の改良をかけた条件）の評価" + ("：n = 16 だけの暫定の表" if provisional else ""), "",
-            f"`tools/cs_f1_cond.py report`（{time.strftime('%Y-%m-%d %H:%M')}）。F1cs の画像ごとの値：`outputs/cs_f1/" + ("per_image_F1cs_n16.csv" if provisional else "per_image_F1cs.csv") + "`。"
+            f"`tools/cs_f1_cond.py report`（{time.strftime('%Y-%m-%d %H:%M')}）。F1cs の画像ごとの値：`outputs/cs_f1/" + csv_name + "`。"
             "ほかの手法は 12/10 09:00 の集計の値（`outputs/seen_unseen_large/report_20261210_0900/per_image.csv`、"
             "Unseen の V2・ControlSketch は締め切りまでに済んだ分）。採点の手順は同じ（`tools/swiftsketch_eval.py score`、"
             "R_out・R_elem・Top-1・Top-3 は `tools/seen_unseen_report.py` の関数）", "",
@@ -355,11 +430,11 @@ def report(provisional=False):
             "- 1 つ目の表の組：全手法（V2・ControlSketch を含む）がそろった画像。2 つ目の組：SwiftSketch 系だけがそろった画像"
             "（Unseen の n = 32 も 800 枚）", ""]
     lines1, _ = rp.tables(rows_, methods, total, "")
-    sw_methods = {s: ["public", "ii500", "iii500", "F1", "A", "C2", "F1cs"] for s in ("seen", "unseen")}
+    sw_methods = {s: ["public", "ii500", "iii500", "F1", "A", "C2", "F1cs"] for s in sets}
     lines2, _ = rp.tables(rows_, sw_methods, total, "")
     lines2 = [x.replace("## Seen 600", "## SwiftSketch 系だけ：Seen 600").replace("## Unseen 800", "## SwiftSketch 系だけ：Unseen 800")
               for x in lines2]
-    target = OUT / ("report_n16.md" if provisional else "report.md")
+    target = OUT / (("report_n16.md" if len(sets) == 2 else "report_n16_seen.md") if provisional else "report.md")
     target.write_text("\n".join(head + ["# 全手法", ""] + lines1 + ["# SwiftSketch 系だけ", ""] + lines2) + "\n")
     print(target)
 
@@ -378,6 +453,6 @@ if __name__ == "__main__":
     elif cmd == "train-cmd":
         print(" ".join(train_cmd(8)))
     elif cmd == "provisional":
-        report(provisional=True)
+        report(provisional=True, sets=tuple(sys.argv[2:]) or ("seen", "unseen"))
     else:
         raise SystemExit(__doc__)
