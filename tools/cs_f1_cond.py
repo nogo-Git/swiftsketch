@@ -465,8 +465,114 @@ def fallback(now_=False):
     return rc
 
 
+# ---------------------------------------------------------------- the rest on the CPU (the user, 12/10 22:40)
+SETS_NAME = {"seen": "Seen", "unseen": "Unseen"}
+CPU_ORDER = ([(s, 0, n) for n in (24, 32) for s in ("seen", "unseen")]
+             + [(s, seed, 16) for seed in (1, 2) for s in ("seen", "unseen")]
+             + [(s, seed, n) for seed in (1, 2) for n in (24, 32) for s in ("seen", "unseen")])
+SLACK_AT = "2026-12-11 08:00"
+
+
+def cpu_chain():
+    """the user's request of 12/10 22:40: the rest of F1cs on the CPU of npalgpu01 (nice 10 by the caller, 4 threads,
+    batch 24) into OUT/gen_cpu, one unit (set, seed, n) after another in CPU_ORDER; the scoring of a unit runs while
+    the next one is generated. After seed 0's n = 24 and 32 (both sets): report_cpu_n16_24_32.md; at the end
+    report_cpu_all.md; at 8:00 of 12/11 a short Slack of what is done. A unit already scored from the GPU generation is
+    skipped. The GPU scheduler goes on; its values are the real ones."""
+    import threading
+    sys.path.insert(0, str(REPO / "tools"))
+    import swiftsketch_final_eval as base
+
+    def slack(msg):
+        event(msg)
+        try:
+            subprocess.run([str(REPO / "tools/notify_slack.sh"), f"[F1cs] {msg}"], timeout=60, capture_output=True)
+        except Exception:
+            pass
+
+    done_units = []
+
+    def morning():
+        at = time.mktime(time.strptime(SLACK_AT, "%Y-%m-%d %H:%M"))
+        while time.time() < at:
+            time.sleep(min(60, max(1, at - time.time())))
+        left = [u for u in CPU_ORDER if f"{u[0]}.{u[1]}.{u[2]}" not in done_units]
+        reps = [x.name for x in sorted(OUT.glob("report_*.md"))]
+        slack(f"8:00：CPU の残り {len(CPU_ORDER)} 単位のうち {len(CPU_ORDER) - len(left)} 単位が済み"
+              f"（{', '.join(done_units) or 'なし'}）。残り {', '.join(f'{a}.{b}.{c}' for a, b, c in left) or 'なし'}。"
+              f"表：{', '.join(reps)}（outputs/cs_f1/）。GPU：{(OUT / 'STATUS').read_text().strip()}")
+
+    threading.Thread(target=morning, daemon=False).start()
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="4", MKL_NUM_THREADS="4",
+               HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    event(f"CPU_CHAIN start pid={os.getpid()} units {len(CPU_ORDER)}: " + " ".join(f"{a}.{b}.{c}" for a, b, c in CPU_ORDER))
+    scoring = None   # (unit name, Popen)
+
+    def finish_scoring():
+        nonlocal scoring
+        if scoring is None:
+            return True
+        nm, proc = scoring
+        rc = proc.wait()
+        scoring = None
+        if rc:
+            slack(f"CPU_CHAIN FAILED score {nm} rc={rc} (outputs/cs_f1/cpu/cpu.{nm}.log)")
+            return False
+        done_units.append(nm)
+        event(f"CPU_CHAIN scored {nm}")
+        if all(u in done_units or gpu_scored(*u.split(".")) for u in ("seen.0.24", "seen.0.32", "unseen.0.24", "unseen.0.32")) \
+                and not (OUT / "report_cpu_n16_24_32.md").exists():
+            rc = subprocess.run([CPU_PY, str(Path(__file__).resolve()), "report-mixed", "cpu_n16_24_32"], cwd=REPO,
+                                stdout=open(OUT / "cpu" / "report_cpu_n16_24_32.log", "a"), stderr=subprocess.STDOUT,
+                                env=dict(os.environ, OMP_NUM_THREADS="1")).returncode
+            slack(f"REPORT n = 16・24・32 の暫定の表（乱数 0、CPU で生成した値を含む）-> outputs/cs_f1/report_cpu_n16_24_32.md rc={rc}")
+        return True
+
+    for set_name, seed, n in CPU_ORDER:
+        nm = f"{set_name}.{seed}.{n}"
+        s = SETS[set_name]
+        out = OUT / "gen_cpu" / GEN_DIR[set_name] / f"s{seed}"
+        tag = f"n{n}_s{seed}"
+        if gpu_scored(set_name, seed, n) or (out / "scores" / f"{tag}_w5_perceptual.json").exists():
+            event(f"CPU_CHAIN skip {nm} (already scored)")
+            done_units.append(nm)
+            continue
+        if (OUT / "STOP_CPU").exists():
+            event("CPU_CHAIN STOP_CPU file")
+            break
+        out.mkdir(parents=True, exist_ok=True)
+        log = open(OUT / "cpu" / f"cpu.{nm}.log", "a")
+        t0 = time.time()
+        rc = subprocess.run([PY, str(REPO / "tools/cs_f1_cpu_gen.py"), "--threads", "4", "--model", SPEC["diffusion"],
+                             "--refine", SPEC["refine"], "--cut_from", "0", "--list", str(s["list"]), "--data_root",
+                             str(s["data"]), "--n", str(n), "--seeds", str(seed), "--batch", "24", "--out", str(out)],
+                            cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
+        if rc:
+            slack(f"CPU_CHAIN FAILED gen {nm} rc={rc} (outputs/cs_f1/cpu/cpu.{nm}.log)")
+            return 1
+        base.redraw(out, rows(s["list"]), tag)
+        event(f"CPU_CHAIN generated {nm} ({time.time() - t0:.0f} s)")
+        if not finish_scoring():
+            return 1
+        scoring = (nm, subprocess.Popen(["python3", str(REPO / "tools/seen_unseen_score_cpu.py"), "score", str(out),
+                                         str(s["list"]), str(s["refs"]), "--tags", f"{tag}_w5", "--threads", "4"],
+                                        cwd=REPO, stdout=log, stderr=subprocess.STDOUT))
+    if not finish_scoring():
+        return 1
+    rc = subprocess.run([CPU_PY, str(Path(__file__).resolve()), "report-mixed", "cpu_all"], cwd=REPO,
+                        stdout=open(OUT / "cpu" / "report_cpu_all.log", "a"), stderr=subprocess.STDOUT,
+                        env=dict(os.environ, OMP_NUM_THREADS="1")).returncode
+    slack(f"CPU_CHAIN done; 全部の暫定の表（CPU で生成した値を含む）-> outputs/cs_f1/report_cpu_all.md rc={rc}")
+    return 0
+
+
+def gpu_scored(set_name, seed, n):
+    seed, n = int(seed), int(n)
+    return (OUT / "gen" / GEN_DIR[set_name] / f"s{seed}" / "scores" / f"n{n}_s{seed}_w5_perceptual.json").exists()
+
+
 # ---------------------------------------------------------------- report (CPU)
-def report(provisional=False, sets=("seen", "unseen"), cpu_unseen=False):
+def report(provisional=False, sets=("seen", "unseen"), cpu_unseen=False, mixed=None):
     sys.path.insert(0, str(REPO / "tools"))
     import csv
     import seen_unseen_report as rp
@@ -481,26 +587,46 @@ def report(provisional=False, sets=("seen", "unseen"), cpu_unseen=False):
     for r in old:
         for k in rp.METRICS:
             r[k] = float(r[k]) if r[k] not in ("", "nan") else float("nan")
-    root = {s: OUT / ("gen_cpu" if cpu_unseen and s == "unseen" else "gen") for s in sets}
-    jobs_ = [(str(root[s] / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5", dict(method="F1cs", seed=seed, n=n), s, None)
-             for s in sets for seed in SEEDS for n in NS
-             if (root[s] / GEN_DIR[s] / f"s{seed}" / "scores" / f"n{n}_s{seed}_w5_perceptual.json").exists()]
+    def scored(r, s, seed, n):
+        return (r / GEN_DIR[s] / f"s{seed}" / "scores" / f"n{n}_s{seed}_w5_perceptual.json").exists()
+
+    cpu_units = []
+    if mixed:   # every unit: the GPU generation if scored, else the CPU one (the user, 12/10 22:40)
+        rp.NS = NS
+        jobs_ = []
+        for s in sets:
+            for seed in SEEDS:
+                for n in NS:
+                    r = OUT / "gen" if scored(OUT / "gen", s, seed, n) else OUT / "gen_cpu"
+                    if scored(r, s, seed, n):
+                        jobs_.append((str(r / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5",
+                                      dict(method="F1cs", seed=seed, n=n), s, None))
+                        if r.name == "gen_cpu":
+                            cpu_units.append(f"{SETS_NAME[s]} 乱数 {seed} n = {n}")
+    else:
+        root = {s: OUT / ("gen_cpu" if cpu_unseen and s == "unseen" else "gen") for s in sets}
+        jobs_ = [(str(root[s] / GEN_DIR[s] / f"s{seed}"), f"n{n}_s{seed}_w5", dict(method="F1cs", seed=seed, n=n), s, None)
+                 for s in sets for seed in SEEDS for n in NS if scored(root[s], s, seed, n)]
     if provisional:
         jobs_ = [j for j in jobs_ if j[2]["n"] == 16]
     new = rp.collect(jobs_, procs=4)
-    csv_name = (("per_image_F1cs_n16_cpu_unseen.csv" if cpu_unseen else "per_image_F1cs_n16.csv") if len(sets) == 2
+    csv_name = f"per_image_F1cs_{mixed}.csv" if mixed else (("per_image_F1cs_n16_cpu_unseen.csv" if cpu_unseen else "per_image_F1cs_n16.csv") if len(sets) == 2
                 else "per_image_F1cs_n16_seen.csv") if provisional else "per_image_F1cs.csv"
     rp.write_csv(OUT / csv_name, new)
     rows_ = old + new
     methods = {s: ["V2", "CS", "public", "ii500", "iii500", "F1", "A", "C2", "F1cs"] for s in sets}
     total = {"seen": 600, "unseen": 800}
-    head = ["# F1cs（ControlSketch 教師に F1 の精製の改良をかけた条件）の評価" + ("：n = 16 だけの暫定の表" if provisional else ""), "",
+    head = ["# F1cs（ControlSketch 教師に F1 の精製の改良をかけた条件）の評価" + (
+                "：暫定の表（CPU で生成した値を含む）" if mixed and cpu_units else "：n = 16 だけの暫定の表" if provisional else ""), "",
             f"`tools/cs_f1_cond.py report`（{time.strftime('%Y-%m-%d %H:%M')}）。F1cs の画像ごとの値：`outputs/cs_f1/" + csv_name + "`。"
             "ほかの手法は 12/10 09:00 の集計の値（`outputs/seen_unseen_large/report_20261210_0900/per_image.csv`、"
             "Unseen の V2・ControlSketch は締め切りまでに済んだ分）。採点の手順は同じ（`tools/swiftsketch_eval.py score`、"
             "R_out・R_elem・Top-1・Top-3 は `tools/seen_unseen_report.py` の関数）", "",
             "- F1cs：(ii) 500 の拡散モデル ＋ (ii) 500 の精製から F1 と同じ設定で 10K 追加学習した精製"
             "（`outputs/cs_f1/runs/F1cs`、引数の F1 との比較は `outputs/cs_f1/args_check.md`）",
+            *([f"- **CPU で生成した F1cs の値（暫定）**：{'、'.join(cpu_units) if cpu_units else 'なし'}。ほかの F1cs の値は GPU で生成"
+               "（`outputs/cs_f1/gen_cpu/`、`tools/cs_f1_cpu_gen.py`、nice 10・4 スレッド・batch 24。CPU は同じ乱数でも GPU と違う雑音を"
+               "引く。本番は GPU の値で、GPU の生成が済んだ単位から GPU の値に置き換わる）"] if mixed else []),
             *(["- **Unseen の F1cs は CPU で生成した暫定の値**（"
                 "`outputs/cs_f1/gen_cpu/unseen800/s0`、`tools/cs_f1_cpu_gen.py`、ユーザーの 12/10 夕方の依頼で GPU の空きを待たずに。CPU は同じ乱数でも GPU と違う雑音を引く。"
                 "GPU の値が出たら `outputs/cs_f1/report_n16.md` が本番）"] if cpu_unseen else []),
@@ -512,7 +638,7 @@ def report(provisional=False, sets=("seen", "unseen"), cpu_unseen=False):
     lines2, _ = rp.tables(rows_, sw_methods, total, "")
     lines2 = [x.replace("## Seen 600", "## SwiftSketch 系だけ：Seen 600").replace("## Unseen 800", "## SwiftSketch 系だけ：Unseen 800")
               for x in lines2]
-    target = OUT / ((("report_n16_cpu_unseen.md" if cpu_unseen else "report_n16.md") if len(sets) == 2
+    target = OUT / f"report_{mixed}.md" if mixed else OUT / ((("report_n16_cpu_unseen.md" if cpu_unseen else "report_n16.md") if len(sets) == 2
                      else "report_n16_seen.md") if provisional else "report.md")
     target.write_text("\n".join(head + ["# 全手法", ""] + lines1 + ["# SwiftSketch 系だけ", ""] + lines2) + "\n")
     print(target)
@@ -531,6 +657,10 @@ if __name__ == "__main__":
         report()
     elif cmd == "train-cmd":
         print(" ".join(train_cmd(8)))
+    elif cmd == "report-mixed":
+        report(provisional=True, mixed=sys.argv[2])
+    elif cmd == "cpu-chain":
+        sys.exit(cpu_chain())
     elif cmd == "provisional-cpu":
         report(provisional=True, cpu_unseen=True)
     elif cmd == "fallback":
