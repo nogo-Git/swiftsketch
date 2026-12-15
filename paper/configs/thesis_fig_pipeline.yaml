@@ -1,0 +1,43 @@
+# 卒論 3.2 節の提案手法（V2）の流れ図（tools/make_thesis_fig_pipeline.py）
+# 主表（コミット 13fc15f、outputs/main_v2/）の V2・n = 16・乱数 0 の run。すべて既存の出力を読むだけ
+# rabbit_1 は再配置していない（config.npy に scale_w がない）ので、マスク・輪郭・svg_iter0・final_svg は同じ座標系
+
+root: /home/takei/sketch/swiftsketch
+run: "{root}/outputs/main_v2/runs/V2_n16_s0/rabbit/rabbit_1/rabbit_1_16_strokes_V2_n16_s0"
+cache: "{root}/outputs/main_v2/runs/_semantic_cache"
+table: "{root}/configs/element_weights_v2/rabbit.json"   # 表 v2（include が true の要素を、表の並びで載せる）
+class_name: rabbit
+
+# 初期配置の再現（object_sketching_table_v2.py の V2 の設定。--zero_order interior）
+min_perimeter: 8.0
+outline_overlap_tolerance: 4.0   # 外形から 4 px 以内の区間は初期配置から除く
+outline_budget_ratio: 0.5
+
+# 構成要素の色（図の中だけの色。外形は黒）
+colors:
+  head: "#4e79a7"
+  ears: "#59a14f"
+  eyes: "#e15759"
+  nose: "#f28e2b"
+  mouth: "#b07aa1"
+  body: "#d4a017"
+  legs: "#9c755f"
+  tail: "#76b7b2"
+  paws: "#17becf"
+undetected_color: "#b0b0b0"
+
+canvas: 512
+crop_margin_px: 14            # 前景マスクの外接矩形に足す余白（正方形に広げる）
+panel_mm: 27.0
+arrow_mm: 4.6
+opt_block_mm: 50.0
+row_gap_mm: 4.0
+font_family: "Noto Sans CJK JP"
+math_font: "Liberation Serif"
+font_size_pt: 7.0
+small_font_pt: 6.5
+contour_width_px: 3.5
+underlay_opacity: 0.3
+png_dpi: 200
+
+output: outputs/thesis_figs/fig_pipeline.pdf
