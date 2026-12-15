@@ -346,7 +346,7 @@ def tloss_report():
                 continue
             steps = sorted(recs)
             lines += [f"## {cond}、lr {'2e-5' if old else LR}", "",
-                      "| t | " + " | ".join(f"{s // 1000}K" if s else "0" for s in steps) + " | 10K ÷ 0 |",
+                      "| t | " + " | ".join(f"{s // 1000}K" if s else "0" for s in steps) + f" | {steps[-1] // 1000}K ÷ 0 |",
                       "|---|" + "---|" * (len(steps) + 1)]
             per = {s: {int(t): v["loss"] for t, v in recs[s]["t"].items()} for s in steps}
             for t in T_SHOW:
