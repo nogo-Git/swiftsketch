@@ -1,0 +1,37 @@
+# 卒論 3.2 節の提案手法（V2）の流れ図の v2（tools/make_thesis_fig_pipeline.py）。
+# thesis_fig_pipeline.yaml（rabbit_1 の版）と同じ設定で，画像と n を --image・--n で選べるようにしたもの。
+# 再配置した run は，マスク・輪郭・初期配置・深度画像を元の座標系へ変換して描く（第 4 章の図 2 と同じ変換）
+# 主表（コミット 13fc15f、outputs/main_v2/）の V2・乱数 0 の run
+
+root: /home/takei/sketch/swiftsketch
+image: horse_8
+class_name: horse
+n: 16
+run: "{root}/outputs/main_v2/runs/V2_n{n}_s0/{cls}/{image}/{image}_{n}_strokes_V2_n{n}_s0"
+cache: "{root}/outputs/main_v2/runs/_semantic_cache"
+table: "{root}/configs/element_weights_v2/{cls}.json"   # 表 v2（include が true の要素を、表の並びで載せる）
+
+min_perimeter: 8.0
+outline_overlap_tolerance: 4.0
+outline_budget_ratio: 0.5
+
+# 構成要素の色（図の中だけの色。外形は黒）。表の並びで順に割り当てる
+palette: ["#4e79a7", "#59a14f", "#e15759", "#f28e2b", "#b07aa1", "#d4a017",
+          "#9c755f", "#76b7b2", "#17becf", "#ff9da7", "#1b9e77", "#6a3d9a"]
+undetected_color: "#b0b0b0"
+
+canvas: 512
+crop_margin_px: 14
+panel_mm: 27.0
+arrow_mm: 4.6
+opt_block_mm: 50.0
+row_gap_mm: 4.0
+font_family: "Noto Sans CJK JP"
+math_font: "Liberation Serif"
+font_size_pt: 7.0
+small_font_pt: 6.5
+contour_width_px: 3.5
+underlay_opacity: 0.3
+png_dpi: 200
+
+output: "outputs/thesis_figs/fig_pipeline_{image}.pdf"

@@ -121,6 +121,23 @@ def _runs(c: np.ndarray, flag: np.ndarray) -> list[np.ndarray]:
     return out
 
 
+def _near_share(contours: dict, edge: np.ndarray, tol: float, canvas: int) -> float:
+    """輪郭の点のうち，edge（2 値の画像）から tol px 以内にある割合。"""
+    from scipy.ndimage import distance_transform_edt
+    d = distance_transform_edt(~edge)
+    pts = np.vstack([c for cs in contours.values() for c in cs])
+    r = np.clip(np.round(pts).astype(int), 0, canvas - 1)
+    return float((d[r[:, 1], r[:, 0]] <= tol).mean())
+
+
+def _warp(im: np.ndarray, ax: float, bx: float, ay: float, by: float, canvas: int, interp: str) -> np.ndarray:
+    """ラスタを x' = ax x + bx，y' = ay y + by で写す（画素の中心が整数の座標。輪郭の点と同じ）。"""
+    import cv2
+    m = np.array([[ax, 0.0, bx], [0.0, ay, by]], dtype=np.float64)
+    flag = cv2.INTER_NEAREST if interp == "nearest" else cv2.INTER_LINEAR
+    return cv2.warpAffine(np.ascontiguousarray(im), m, (canvas, canvas), flags=flag, borderValue=0)
+
+
 def data_uri(im: Image.Image) -> str:
     buf = io.BytesIO()
     im.save(buf, format="PNG", optimize=True)
@@ -197,38 +214,77 @@ def stroke_path(p: np.ndarray, color: str) -> str:
 # ---------------------------------------------------------------- figure
 def build(cfg: dict) -> tuple[str, list[str]]:
     root = cfg["root"]
-    run = Path(cfg["run"].format(root=root))
+    fmt = dict(root=root, image=cfg.get("image", ""), cls=cfg.get("class_name", ""), n=cfg.get("n", 16))
+    run = Path(cfg["run"].format(**fmt))
     meta = json.loads((run / "meta.json").read_text())
     conf = load_config(run)
     data = reproduce(cfg, run, meta)
     canvas = cfg["canvas"]
-    colors = cfg["colors"]
     log: list[str] = [f"run\t{run}"]
 
-    # 初期配置（第 4 章の図 2 と同じ扱い）と，始点の対応の確認
+    # ---- 照合（最適化の座標系。マスク・キャッシュ・svg_iter0 はこの座標系で保存されている）
+    n = meta["n"]
     p0_opt = paths_of(run / "svg_logs" / "svg_iter0.svg")
-    if len(p0_opt) != meta["n"]:
+    if len(p0_opt) != n:
         raise ValueError("svg_iter0 の線の数が n と違う")
     starts = np.array([p[0] for p in p0_opt])
     gap = np.linalg.norm(starts - data["points"][: len(starts)], axis=1)
     if gap.max() > 1.2:
         raise ValueError(f"svg_iter0 の始点が再現した始点と合わない（最大 {gap.max():.2f} px）")
-    p0 = to_original(p0_opt, conf, canvas)
-    log.append(f"svg_iter0 の始点と再現した始点のずれ: 最大 {gap.max():.3f} px（16 本，番号順に対応）")
-    reframed = "scale_w" in conf
-    if reframed:
-        raise NotImplementedError("再配置した run はマスク・輪郭の変換が要る。この図では再配置していない画像を使う")
-
-    # 参照輪郭とキャッシュの参照の重なり
+    log.append(f"[最適化の座標系] svg_iter0 の始点と再現した始点のずれ: 最大 {gap.max():.3f} px"
+               f"（{n} 本，番号順に対応）")
     cache = Path(cfg["cache"].format(root=root)) / meta["cache_hash"]
     with np.load(cache / f"reference_{meta['reference_key']}.npz", allow_pickle=True) as a:
         edge = a["edge_mask"].astype(bool)
     from scipy.ndimage import distance_transform_edt
-    d_edge = distance_transform_edt(~edge)
-    allpts = np.vstack([c for cs in data["full"].values() for c in cs])
-    r = np.clip(np.round(allpts).astype(int), 0, canvas - 1)
-    share = float((d_edge[r[:, 1], r[:, 0]] <= 1.5).mean())
-    log.append(f"参照輪郭（除く前の輪郭）の点のうち，キャッシュの参照 edge_mask から 1.5 px 以内: {share:.3f}")
+    share = _near_share(data["full"], edge, 1.5, canvas)
+    log.append(f"[最適化の座標系] 参照輪郭（除く前の輪郭）の点のうち，キャッシュの参照 edge_mask から 1.5 px 以内: {share:.3f}")
+
+    # ---- 元の座標系へ（第 4 章の図 2 と同じ変換。再配置していない run はそのまま）
+    reframed = "scale_w" in conf
+    p0 = to_original(p0_opt, conf, canvas)
+    depth = Image.open(run / "depth_condition.png").convert("RGB")
+    if reframed:
+        ax, ay = 1.0 / conf["scale_w"], 1.0 / conf["scale_h"]
+        bx = conf["original_center_x"] * canvas - canvas / 2 * ax
+        by = conf["original_center_y"] * canvas - canvas / 2 * ay
+        log.append(f"再配置あり: x' = {ax:.5f} x + {bx:.3f}，y' = {ay:.5f} y + {by:.3f}"
+                   f"（config.npy の scale_w・scale_h・original_center_x・original_center_y）")
+        pt = lambda c: np.column_stack([c[:, 0] * ax + bx, c[:, 1] * ay + by]).astype(np.float32)  # noqa: E731
+        warp = lambda im, interp: _warp(im, ax, bx, ay, by, canvas, interp)  # noqa: E731
+        data["full"] = {k: [pt(c) for c in v] for k, v in data["full"].items()}
+        data["excluded"] = {k: [pt(c) for c in v] for k, v in data["excluded"].items()}
+        data["kept"] = {k: [{**it, "points": pt(it["points"])} for it in v] for k, v in data["kept"].items()}
+        data["points"] = pt(np.asarray(data["points"]))
+        data["masks"] = {k: warp(v, "nearest") for k, v in data["masks"].items()}
+        fg_opt = data["fg"]
+        data["fg"] = warp(fg_opt, "nearest")
+        depth = Image.fromarray(warp(np.asarray(depth), "linear"))
+        edge_orig = warp(edge.astype(np.uint8), "nearest") > 0
+        # 照合（元の座標系）
+        starts_o = np.array([p[0] for p in p0])
+        gap_o = np.linalg.norm(starts_o - data["points"][: len(starts_o)], axis=1)
+        if gap_o.max() > 1.2 * max(ax, ay):
+            raise ValueError(f"変換後の始点が合わない（最大 {gap_o.max():.2f} px）")
+        log.append(f"[元の座標系] 変換した svg_iter0 の始点と変換した再現の始点のずれ: 最大 {gap_o.max():.3f} px"
+                   f"（拡大率 {max(ax, ay):.3f} 倍の 1 回目の更新ぶん）")
+        share_o = _near_share(data["full"], edge_orig, 1.5 * max(ax, ay) + 0.5, canvas)
+        log.append(f"[元の座標系] 変換した参照輪郭の点のうち，変換した edge_mask から {1.5 * max(ax, ay) + 0.5:.2f} px 以内: {share_o:.3f}")
+        cls = meta["class"]
+        orig = np.load(Path(root) / "SDXL_samples" / cls / f"{meta['image_id']}.npz", allow_pickle=True)["mask"] > 0
+        if orig.shape == data["fg"].shape:
+            iou = float((orig & (data["fg"] > 0)).sum() / (orig | (data["fg"] > 0)).sum())
+            iou0 = float((orig & (fg_opt > 0)).sum() / (orig | (fg_opt > 0)).sum())
+            log.append(f"[元の座標系] 変換した前景マスクと元画像の前景マスク（SDXL_samples の npz）の IoU: {iou:.3f}"
+                       f"（変換する前は {iou0:.3f}）")
+    else:
+        log.append("再配置なし（config.npy に scale_w がない）: 座標の変換はしない")
+    p1 = to_original(paths_of(run / "svg_logs" / f"svg_iter{meta['num_iter']}.svg"), conf, canvas)
+    final = paths_of(run / "final_svg.svg")
+    err = max(min((np.abs(a - b).max() if a.shape == b.shape else np.inf) for b in final) for a in p1)
+    if len(p1) != len(final) or err > 0.01:
+        raise ValueError(f"svg_iter{meta['num_iter']} を変換しても final_svg と一致しない（{err}）")
+    log.append(f"[元の座標系] 変換した svg_iter{meta['num_iter']} と final_svg.svg の制御点のずれ: 最大 {err:.5f} px")
 
     # 切り出し（前景の外接矩形を正方形に広げる）
     ys, xs = np.nonzero(data["fg"])
@@ -246,20 +302,43 @@ def build(cfg: dict) -> tuple[str, list[str]]:
     log.append(f"入力画像\t{run / 'input.png'}")
 
     # 表 v2
-    table = json.loads(Path(cfg["table"].format(root=root)).read_text())
+    table = json.loads(Path(cfg["table"].format(**fmt)).read_text())
     table_names = [nm for nm, e in table["elements"].items() if e.get("include")]
     detected = set(data["names"])
     undetected = [nm for nm in table_names if nm not in detected]
     if set(data["names"]) - set(table_names):
         raise ValueError("表にない要素が run にある")
-    log.append(f"表 v2 の要素（include）: {table_names}；SAM 3 で検出されず: {undetected}"
-               f"（meta.json の sam_dropped_parts: {meta['sam_dropped_parts']}）")
+    # 色：config の colors にあればそれ，なければ palette を表の並びで割り当てる
+    palette = cfg.get("palette") or []
+    colors = dict(cfg.get("colors") or {})
+    for i, nm in enumerate(nm for nm in table_names if nm not in colors):
+        colors[nm] = palette[i % len(palette)]
+    # 表にあって run にない要素の理由：SAM 3 で検出されない（sam_dropped_parts）か，
+    # マスクが別の要素と重なって重複として除かれた（duplicates_removed）か
+    dup = {d["removed"]: d["kept"] for d in meta.get("duplicates_removed", [])}
+    not_found = [nm for nm in undetected if nm in meta["sam_dropped_parts"]]
+    duplicated = [nm for nm in undetected if nm in dup]
+    if set(undetected) != set(not_found) | set(duplicated):
+        raise ValueError(f"run にない要素の理由が分からない: {undetected}")
+    log.append(f"表 v2 の要素（include）: {table_names}；SAM 3 で検出されず: {not_found}"
+               f"（meta.json の sam_dropped_parts: {meta['sam_dropped_parts']}）；重複として除かれた: "
+               f"{[(nm, dup[nm]) for nm in duplicated]}（meta.json の duplicates_removed）")
+    notes3 = []
+    if not_found:
+        if len(not_found) > 2:
+            notes3.append("・".join(not_found[:2]) + "・\n" + "・".join(not_found[2:]) + " は検出されず")
+        elif len(not_found) == 2:
+            notes3.append("・".join(not_found) + " は\n検出されず")
+        else:
+            notes3.append(f"{not_found[0]} は検出されず")
+    if duplicated:
+        notes3.append("・".join(f"{nm} は {dup[nm]} と重複" for nm in duplicated))
 
     # ---- レイアウト
     f = Fig(cfg)
     P, A, B = cfg["panel_mm"] * MM, cfg["arrow_mm"] * MM, cfg["opt_block_mm"] * MM
     fs, sfs = cfg["font_size_pt"], cfg["small_font_pt"]
-    L = fs * 1.35 + sfs * 1.35 + 2.0  # 見出し 2 行
+    L = fs * 1.35 + sfs * 1.35 * 2 + 2.0  # 見出し（1 行 ＋ 小さい字で 2 行まで）
     row1_w = 4 * P + 3 * A
     row2_w = 3 * P + B + 3 * A
     W = max(row1_w, row2_w)
@@ -272,8 +351,9 @@ def build(cfg: dict) -> tuple[str, list[str]]:
 
     def label(x, w, y, line1, line2=None, color2="black"):
         f.text(x + w / 2, y + P + fs * 1.2, line1)
-        if line2:
-            f.text(x + w / 2, y + P + fs * 1.2 + sfs * 1.35, line2, size=sfs, color=color2)
+        for k, ln in enumerate((line2 or "").split("\n")[:2]):
+            if ln:
+                f.text(x + w / 2, y + P + fs * 1.2 + sfs * 1.35 * (k + 1), ln, size=sfs, color=color2)
 
     xs1 = [r1x + i * (P + A) for i in range(4)]
     # 1 入力画像
@@ -285,11 +365,11 @@ def build(cfg: dict) -> tuple[str, list[str]]:
     f.rect(x + 0.15, y1 + 0.15, P - 0.3, P - 0.3)
     f.text(x + P / 2, y1 + fs * 1.45, f"{cfg['class_name']} の表", size=fs)
     col = [table_names[: (len(table_names) + 1) // 2], table_names[(len(table_names) + 1) // 2:]]
-    lh = sfs * 1.55
+    lh = min(sfs * 1.55, (P - fs * 1.45 - 9.0) / max(len(col[0]), 1))
     for ci, names in enumerate(col):
         for ri, nm in enumerate(names):
             tx = x + 4.0 + ci * (P / 2)
-            ty = y1 + fs * 1.45 + 6.0 + ri * lh + lh * 0.6
+            ty = y1 + fs * 1.45 + 5.0 + ri * lh + lh * 0.6
             f.rect(tx, ty - sfs * 0.72, sfs * 0.8, sfs * 0.8, stroke="none", sw=0, fill=colors[nm])
             f.text(tx + sfs * 1.15, ty, nm, size=sfs, anchor="start")
     label(x, P, y1, "2　構成要素の名称", "クラスごとの表から")
@@ -305,8 +385,7 @@ def build(cfg: dict) -> tuple[str, list[str]]:
     seg = Image.fromarray(rgb.clip(0, 255).astype(np.uint8))
     f.canvas(xs1[2], y1, P, f'<image x="0" y="0" width="{canvas}" height="{canvas}" '
              f'xlink:href="{data_uri(seg)}" preserveAspectRatio="none"/>', vb)
-    label(xs1[2], P, y1, "3　SAM 3 による領域",
-          ("・".join(undetected) + " は検出されず") if undetected else None)
+    label(xs1[2], P, y1, "3　SAM 3 による領域", "\n".join(notes3) if notes3 else None)
     for nm in data["names"]:
         log.append(f"領域\t{nm}\t{int(data['masks'][nm].sum())} 画素（前景と掛けた後）")
 
@@ -356,7 +435,7 @@ def build(cfg: dict) -> tuple[str, list[str]]:
     f.text(x + P - 4.0, ty, f"{counts['outline']} 本", size=sfs, anchor="end")
     items = data["names"] + undetected
     half = (len(items) + 1) // 2
-    lh = sfs * 1.32
+    lh = min(sfs * 1.32, (y2 + P - 3.0 - (ty + 2.0)) / max(half, 1))
     for i, nm in enumerate(items):
         cx_ = x + 3.0 + (i // half) * (P / 2 - 0.5)
         cy_ = ty + 2.0 + (i % half + 1) * lh
@@ -396,7 +475,6 @@ def build(cfg: dict) -> tuple[str, list[str]]:
         f.rect(x + pad, by, B - 2 * pad, bh, stroke="#606060", sw=0.4, rx=1.2)
         tx, ty0 = x + pad + 1.6 + th + 3.0, by + fs * 1.15
         if i == 0:
-            depth = Image.open(run / "depth_condition.png").convert("RGB")
             f.canvas(x + pad + 1.6, by + 1.6, th, f'<image x="0" y="0" width="{canvas}" height="{canvas}" '
                      f'xlink:href="{data_uri(depth)}" preserveAspectRatio="none"/>', vb, border=False)
             f.text(tx, ty0, "SDS 損失", anchor="start")
@@ -416,6 +494,8 @@ def build(cfg: dict) -> tuple[str, list[str]]:
     log.append(f"深度画像\t{run / 'depth_condition.png'}")
     log.append(f"キャプション（config.npy）\t{caption}")
     log.append(f"最適化の回数（meta.json）: {meta['num_iter']}")
+    if meta["class"] != cfg["class_name"]:
+        raise ValueError("class_name が run と違う")
 
     # 8 最適化後
     body, _ = load_sketch_svg(run / "final_svg.svg", "fin_")
@@ -436,8 +516,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("config")
     ap.add_argument("--out", help="config の output を上書き（試し描き用）")
+    ap.add_argument("--image", help="画像名（例 horse_8）。config の image を上書き")
+    ap.add_argument("--n", type=int, help="ストローク数。config の n を上書き")
     args = ap.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    if args.image:
+        cfg["image"] = args.image
+        cfg["class_name"] = args.image.rsplit("_", 1)[0]
+    if args.n:
+        cfg["n"] = args.n
+    if "{" in cfg["output"]:
+        cfg["output"] = cfg["output"].format(image=cfg.get("image", ""), n=cfg.get("n", 16))
     svg, log = build(cfg)
     out = Path(args.out or cfg["output"])
     if out.exists():
