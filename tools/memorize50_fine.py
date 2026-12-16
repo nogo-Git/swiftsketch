@@ -65,6 +65,8 @@ INIT = m.R3 / "cond_iii/milestones/model000010000.pt"
 CONDS = {"A1_layer2": {"root": OUT / "data/A1_layer2", "teacher": "teacher_V2", "index": 2, "shape": (512, 28, 28)},
          "A0_layer4": {"root": OUT / "data/A0_layer4", "teacher": "teacher_V2", "index": 3, "shape": (1024, 14, 14)}}
 m.OUT = OUT
+if "iii500" in m.CONDS:  # score's alphas_cumprod reads (iii) 500's args.json: cache it before CONDS changes
+    m.alphas_cumprod()
 m.CONDS = CONDS
 m.STEPS = (0, 1000, 2000, 3000, 5000, 10000)
 m.G1_STEPS = (0, 10000)
