@@ -18,6 +18,9 @@ Training  ncond.train_n with memorize50's flags (50 images, n 16 24 32, batch 32
           (iii) 500's milestones/model000010000.pt, new optimizer); AdamW in two groups: the branch (fine_*) 1e-4,
           the rest 2e-5. The npz of the 50 images are copied to OUT/data/<cond>/<class>/<file> with the packed
           features under CLIPMiddle_layer4_features.
+Saving    train_n saves into LOCAL/runs/<cond> on the training host's disk (/tmp; the user's request of 12/16,
+          /home was slow); the driver copies the planned save points' model, args.json and (every 5 min) loss.csv
+          to OUT/runs/<cond>, puts OUT's STOP into the local dir, and on a move rsyncs the local dir host to host.
 Step 0    the FineN with the branch at 0, saved as OUT/runs/<cond>/init/model000000000.pt (outside the save dir:
           train_n would resume from it)
 Per save point (0, 1K, 2K, 3K, 5K, 10K): memorize50's evalstep (gen guidance 2.5, at 0 and 10K also 1.0;
@@ -313,10 +316,72 @@ def train(cond, argv):
     return train_n.main()
 
 
-def data_flags(cond):
-    return ["--save_dir", str(OUT / "runs" / cond), "--list", str(OUT / "lists/mem50.txt"),
+def data_flags(cond, local=False):
+    """train_n's flags; local: the save dir on this host's disk (LOCAL), the data cache read from OUT"""
+    save = local_dir(cond) if local else OUT / "runs" / cond
+    extra = ["--cache_path_dir", str(OUT / "runs" / cond)] if local else []
+    return ["--save_dir", str(save), "--list", str(OUT / "lists/mem50.txt"),
             "--data_root", str(CONDS[cond]["root"]), *FLAGS, "--init_checkpoint", str(INIT),
-            "--num_steps", str(m.TOTAL)]
+            "--num_steps", str(m.TOTAL), *extra]
+
+
+# ---------------------------------------------------------------- the local save dir (the user's request of 12/16:
+# /home was slow; only the planned save points go to /home)
+
+LOCAL = Path(os.environ.get("MEM_FINE_LOCAL", "/tmp/takei_memorize50_fine"))
+
+
+def local_dir(cond):
+    return LOCAL / "runs" / cond
+
+
+def ckpt_steps(d):
+    return sorted(int(p.stem[5:]) for p in Path(d).glob("model*.pt") if p.stem[5:].isdigit())
+
+
+def seed_local(cond):
+    """an empty local save dir gets the latest checkpoint pair of OUT/runs/<cond> (to resume from)"""
+    loc, home = local_dir(cond), OUT / "runs" / cond
+    loc.mkdir(parents=True, exist_ok=True)
+    if ckpt_steps(loc):
+        return None
+    steps = [s for s in ckpt_steps(home) if (home / f"opt{s:09d}.pt").exists()]
+    if not steps:
+        return None
+    s = steps[-1]
+    for prefix in ("model", "opt"):
+        shutil.copy2(home / f"{prefix}{s:09d}.pt", loc / f"{prefix}{s:09d}.pt")
+    return s
+
+
+def copy_atomic(src, dst):
+    tmp = dst.with_name(dst.name + ".tmp")
+    shutil.copy2(src, tmp)
+    tmp.replace(dst)
+
+
+def sync_home(cond, last_loss=[0.0], every=300):
+    """the planned save points' model (not opt) and args.json to OUT/runs/<cond>; loss.csv every 5 min; STOP of
+    OUT/runs/<cond> into the local dir. A checkpoint is copied once its opt file is there and both are 30 s old."""
+    loc, home = local_dir(cond), OUT / "runs" / cond
+    copied = []
+    if (loc / "args.json").exists() and not (home / "args.json").exists():
+        copy_atomic(loc / "args.json", home / "args.json")
+    now = time.time()
+    for s in m.STEPS:
+        if not s:
+            continue
+        src, opt, dst = loc / f"model{s:09d}.pt", loc / f"opt{s:09d}.pt", home / f"model{s:09d}.pt"
+        if src.exists() and opt.exists() and not dst.exists() and \
+                now - max(src.stat().st_mtime, opt.stat().st_mtime) > 30:
+            copy_atomic(src, dst)
+            copied.append(s)
+    if (loc / "loss.csv").exists() and now - last_loss[0] > every:
+        copy_atomic(loc / "loss.csv", home / "loss.csv")
+        last_loss[0] = now
+    if stop_file(cond).exists() and not (loc / "STOP").exists():
+        shutil.copy2(stop_file(cond), loc / "STOP")
+    return copied
 
 
 # ---------------------------------------------------------------- check (GPU)
@@ -442,11 +507,16 @@ def drive(cond, uuid):
         subprocess.run([m.trs.PY, "-m", "ncond.data_build_n", *data_flags(cond)], cwd=m.SS, env=env, check=True)
     if not model_path(cond, 0).exists():
         subprocess.run(py + ["init", cond], cwd=m.REPO, env=env, check=True)
-    train = subprocess.Popen(py + ["train", cond, *data_flags(cond)], cwd=m.SS, env=env)
-    log(f"train pid {train.pid}")
+    seeded = seed_local(cond)
+    if seeded is not None:
+        log(f"local save dir {local_dir(cond)} seeded with step {seeded} of {OUT / 'runs' / cond}")
+    train = subprocess.Popen(py + ["train", cond, *data_flags(cond, local=True)], cwd=m.SS, env=env)
+    log(f"train pid {train.pid}, saving to {local_dir(cond)}")
     evaluating = current = None
     while True:
         code = train.poll()
+        for step in sync_home(cond):
+            log(f"model {step} copied to {OUT / 'runs' / cond}")
         if evaluating is not None and evaluating.poll() is not None:
             if evaluating.returncode:
                 log(f"{current} exited {evaluating.returncode}")
@@ -461,6 +531,13 @@ def drive(cond, uuid):
                 log(f"{current[0]} {current[1]}")
                 evaluating = subprocess.Popen(py + [current[0], cond, str(current[1])], cwd=m.REPO, env=env)
         if code is not None and evaluating is None and not jobs(cond):
+            if (local_dir(cond) / "loss.csv").exists():
+                copy_atomic(local_dir(cond) / "loss.csv", OUT / "runs" / cond / "loss.csv")
+            pending = [s for s in m.STEPS if s and (local_dir(cond) / f"model{s:09d}.pt").exists()
+                       and not model_path(cond, s).exists()]
+            if pending:  # saved within the last 30 s: copy and evaluate them first
+                time.sleep(30)
+                continue
             reason = OUT / f"stopped_{cond}.txt"
             if stop_file(cond).exists():
                 log(f"stopped by STOP ({reason.read_text().strip() if reason.exists() else ''})")
@@ -476,6 +553,12 @@ def drive(cond, uuid):
                 while True:
                     free = m.free_gpus(exclude=m.running_gpus() | {uuid})
                     if free:
+                        host = free[0][0]
+                        if host != os.uname().nodename:  # the local save dir goes host to host, not via /home
+                            subprocess.run(["ssh", "-n", host, f"mkdir -p {local_dir(cond)}"], check=True, timeout=60)
+                            subprocess.run(["rsync", "-a", f"{local_dir(cond)}/", f"{host}:{local_dir(cond)}/"],
+                                           check=True, timeout=3600)
+                            log(f"local save dir copied to {host}")
                         start_driver(cond, *free[0])
                         return 0
                     log("no free passed A6000; retry in 5 min")

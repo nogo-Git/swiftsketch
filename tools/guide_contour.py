@@ -581,7 +581,7 @@ def report():
     choice = json.loads((OUT / "choice.json").read_text())["chosen"]
     configs = ["base", choice, f"{choice}_swap"]
     lines = ["# 仕上げの段階で構成要素の輪郭に寄せるガイダンス：取り分けの 120 枚（opt120）", "",
-             f"tools/guide_contour.py。学習画像 60 枚で選んだ {choice}（{OUT.relative_to(REPO)}/report_tune.md）。"
+             f"tools/guide_contour.py。学習画像 60 枚で選んだ {choice}（report_tune.md）。"
              "swap は同じクラスの別の画像（リストで次の画像）の輪郭で寄せた対照。R_out・R_elem は教師 V2 に対する"
              "保持率、F4・Recognition は平均。括弧は base との差。", ""]
     for n in NS:

@@ -111,6 +111,60 @@ class TestModel(Patched):
         self.assertGreater(mf.branch_norms(fine)[0], 0.0)
 
 
+class TestLocalSaves(Patched):
+    def setUp(self):
+        super().setUp()
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.saved = (mf.OUT, mf.LOCAL)
+        mf.OUT, mf.LOCAL = self.tmp / "home", self.tmp / "local"
+        self.addCleanup(self.restore)
+
+    def restore(self):
+        import shutil
+        mf.OUT, mf.LOCAL = self.saved
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def touch(self, path, age=60):
+        import time
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(path.name)
+        t = time.time() - age
+        os.utime(path, (t, t))
+
+    def test_flags(self):
+        f = mf.data_flags("A1_layer2", local=True)
+        self.assertEqual(f[f.index("--save_dir") + 1], str(mf.LOCAL / "runs/A1_layer2"))
+        self.assertEqual(f[f.index("--cache_path_dir") + 1], str(mf.OUT / "runs/A1_layer2"))
+        self.assertNotIn("--cache_path_dir", mf.data_flags("A1_layer2"))
+
+    def test_seed_local(self):
+        home = mf.OUT / "runs/A1_layer2"
+        for name in ("model000000050.pt", "opt000000050.pt", "model000001000.pt"):
+            self.touch(home / name)
+        self.assertEqual(mf.seed_local("A1_layer2"), 50)  # model 1000 has no opt: not a resume point
+        self.assertTrue((mf.local_dir("A1_layer2") / "opt000000050.pt").exists())
+        self.assertIsNone(mf.seed_local("A1_layer2"))  # not again once the local dir has one
+
+    def test_sync_home(self):
+        loc, home = mf.local_dir("A0_layer4"), mf.OUT / "runs/A0_layer4"
+        home.mkdir(parents=True)
+        for name in ("model000001000.pt", "opt000001000.pt", "model000004000.pt", "opt000004000.pt",
+                     "args.json", "loss.csv"):
+            self.touch(loc / name)
+        self.touch(loc / "model000002000.pt", age=0)
+        self.touch(loc / "opt000002000.pt", age=0)  # just saved: not yet
+        (home / "STOP").write_text("why\n")
+        copied = mf.sync_home("A0_layer4", last_loss=[0.0])
+        self.assertEqual(copied, [1000])
+        self.assertTrue((home / "model000001000.pt").exists())
+        self.assertFalse((home / "opt000001000.pt").exists())
+        self.assertFalse((home / "model000004000.pt").exists())  # not a planned save point
+        self.assertTrue((home / "args.json").exists() and (home / "loss.csv").exists())
+        self.assertTrue((loc / "STOP").exists())
+        self.assertEqual(mf.sync_home("A0_layer4", last_loss=[0.0]), [])
+
+
 class TestStopRules(unittest.TestCase):
     def test_outline_drop_is_memorize50_lr(self):
         import memorize50_lr as ml
