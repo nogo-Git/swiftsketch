@@ -31,7 +31,9 @@ score     memorize50.score + tloss report + the comparison with the fine-tuned 2
           R_elem, R_out, eyes, nose retention of gen (guidance 2.5)
 
     prepare COND | init COND | check | launch COND... | queue COND... [--exclude UUID...] | drive COND --gpu UUID
-    | train COND ARGS | evalstep COND STEP | tloss COND STEP | watch | score
+    | train COND ARGS | evalstep COND STEP | tloss COND STEP | watch | score [HOST...]
+Evaluations (12/16 15:45 on): their images on the host's disk (EVAL_LOCAL, tools/local_eval.py); score HOST...
+pulls them from the training hosts into this host's EVAL_LOCAL, scores there and rsyncs the results to OUT.
 OUT = outputs/swiftsketch_eval/memorize50_fine (MEM_FINE_OUT to change it).
 """
 
@@ -50,6 +52,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import memorize50 as m  # noqa: E402
 import memorize50_lr as ml  # noqa: E402  (its import points m.OUT at its own run; set again below)
+import local_eval as le  # noqa: E402
 
 OUT = Path(os.environ.get("MEM_FINE_OUT", m.trs.EV / "memorize50_fine"))
 os.environ["MEM_OUT"] = str(OUT)
@@ -329,6 +332,7 @@ def data_flags(cond, local=False):
 # /home was slow; only the planned save points go to /home)
 
 LOCAL = Path(os.environ.get("MEM_FINE_LOCAL", "/tmp/takei_memorize50_fine"))
+EVAL_LOCAL = LOCAL / "eval"
 
 
 def local_dir(cond):
@@ -570,9 +574,24 @@ def drive(cond, uuid):
 
 # ---------------------------------------------------------------- GPU measurements
 
+def watch_path(cond, step):
+    return OUT / "watch" / f"{cond}_s{step}.json"
+
+
 def evalstep(cond, step):
+    """memorize50.evalstep with its images on this host's disk (EVAL_LOCAL, the user's request of 12/16); the done
+    marker and the outline retention (for watch) go to OUT"""
     patch_loading()
-    return m.evalstep(cond, step)
+    home = OUT
+    local = le.mirror(home, EVAL_LOCAL)
+    m.OUT = local
+    m.done_path = lambda c, s: home / "done" / f"{c}_s{s}.json"
+    code = m.evalstep(cond, step)
+    ret = r_out_retention(cond, step, gen_root=local / "gen")
+    watch_path(cond, step).parent.mkdir(parents=True, exist_ok=True)
+    watch_path(cond, step).write_text(json.dumps({"R_out_retention": ret, "host": os.uname().nodename,
+                                                  "gen": str(local / "gen")}) + "\n")
+    return code
 
 
 def tloss(cond, step):
@@ -620,8 +639,9 @@ def tloss(cond, step):
 
 # ---------------------------------------------------------------- watch (CPU)
 
-def r_out_retention(cond, step, cache={}):
+def r_out_retention(cond, step, cache={}, gen_root=None):
     tss = __import__("teacher_stroke_spread")
+    gen_root = gen_root or OUT / "gen"
     if "masks" not in cache:
         cache["masks"], cache["ref"] = tss.Masks(), {}
     out = {}
@@ -632,7 +652,7 @@ def r_out_retention(cond, step, cache={}):
             if (c, stem) not in cache["ref"]:
                 cache["ref"][(c, stem)] = cache["masks"](c, stem)
             outline = {"outline": cache["ref"][(c, stem)]["outline"]}
-            png = OUT / "gen" / cond / f"s{step}_g2.5" / c / stem / f"n{n}_s{m.SEED}_w5.png"
+            png = gen_root / cond / f"s{step}_g2.5" / c / stem / f"n{n}_s{m.SEED}_w5.png"
             key = ("t", c, stem, n)
             if key not in cache:
                 tpng = m.trs.gen_dir("train", "teacher_V2") / c / stem / f"n{n}_s0_w5.png"
@@ -660,8 +680,13 @@ def watch():
             for step in m.STEPS:
                 if reason or (cond, step) in seen or not m.done_path(cond, step).exists():
                     continue
+                if watch_path(cond, step).exists():  # written by evalstep (its images are local to its host)
+                    ret = {int(k): v for k, v in json.loads(watch_path(cond, step).read_text())["R_out_retention"].items()}
+                elif (OUT / "gen" / cond / f"s{step}_g2.5").exists():  # evaluated before 12/16 15:45, on /home
+                    ret = r_out_retention(cond, step)
+                else:
+                    continue
                 seen.add((cond, step))
-                ret = r_out_retention(cond, step)
                 if step == 0:
                     ret0[cond] = ret
                 log(f"{cond} {step}: R_out retention {ret}")
@@ -764,12 +789,26 @@ def tloss_report():
     print(OUT / "report_tloss.md")
 
 
-def score():
-    m.score()
-    tloss_report()
-    text = (OUT / "report.md").read_text()
-    (OUT / "report.md").write_text(text + "\n" + "\n".join(comparison()) + "\n")
-    print(OUT / "report.md")
+def score(hosts=()):
+    """on one host: the other hosts' local evaluations pulled into EVAL_LOCAL, the /home outputs linked, the score
+    written there, then rsynced to OUT without the links"""
+    global OUT
+    home = OUT
+    for host in hosts:
+        le.pull(host, EVAL_LOCAL)
+    local = le.mirror(home, EVAL_LOCAL)
+    for sub in ("gen", "onestep", "done", "tloss", "watch"):
+        le.link_missing(home, local, sub)
+    OUT = m.OUT = local
+    try:
+        m.score()
+        tloss_report()
+        text = (OUT / "report.md").read_text()
+        (OUT / "report.md").write_text(text + "\n" + "\n".join(comparison()) + "\n")
+    finally:
+        OUT = m.OUT = home
+    le.publish(local, home)
+    print(home / "report.md")
     return 0
 
 
@@ -798,7 +837,7 @@ def main():
     if cmd == "watch":
         return watch()
     if cmd == "score":
-        return score()
+        return score(args)
     raise SystemExit(__doc__)
 
 
