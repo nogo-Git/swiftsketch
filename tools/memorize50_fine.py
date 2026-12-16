@@ -18,6 +18,8 @@ Training  ncond.train_n with memorize50's flags (50 images, n 16 24 32, batch 32
           (iii) 500's milestones/model000010000.pt, new optimizer); AdamW in two groups: the branch (fine_*) 1e-4,
           the rest 2e-5. The npz of the 50 images are copied to OUT/data/<cond>/<class>/<file> with the packed
           features under CLIPMiddle_layer4_features.
+Lock      drive takes OUT/locks/<cond>.lock (run, host, pid; tools/run_lock.py) and stops (4) if a live driver
+          holds it; train runs only under that driver; a move releases it just before the next driver starts.
 Saving    train_n saves into LOCAL/runs/<cond> on the training host's disk (/tmp; the user's request of 12/16,
           /home was slow); the driver copies the planned save points' model, args.json and (every 5 min) loss.csv
           to OUT/runs/<cond>, puts OUT's STOP into the local dir, and on a move rsyncs the local dir host to host.
@@ -53,6 +55,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import memorize50 as m  # noqa: E402
 import memorize50_lr as ml  # noqa: E402  (its import points m.OUT at its own run; set again below)
 import local_eval as le  # noqa: E402
+import run_lock  # noqa: E402
 
 OUT = Path(os.environ.get("MEM_FINE_OUT", m.trs.EV / "memorize50_fine"))
 os.environ["MEM_OUT"] = str(OUT)
@@ -281,7 +284,11 @@ def init(cond):
 
 
 def train(cond, argv):
-    """ncond.train_n with FineN, the branch in its own AdamW group (BRANCH_LR)"""
+    """ncond.train_n with FineN, the branch in its own AdamW group (BRANCH_LR); only under the driver holding the
+    run's lock"""
+    if not run_lock.held_by(locks(), cond, os.getppid()):
+        raise SystemExit(f"train {cond}: not started by the driver holding {run_lock.path(locks(), cond)} "
+                         f"({run_lock.read(locks(), cond)}); start it with launch / queue (start_driver -> drive)")
     patch_loading()
     import train.training_loop as tl
     from ncond import train_n
@@ -498,7 +505,26 @@ def jobs(cond):
     return [j for j in out if not failed(cond, *j).exists()]
 
 
+def locks():
+    return OUT / "locks"
+
+
 def drive(cond, uuid):
+    """the one entry of a run's training (launch, queue, a move, by hand: all through start_driver -> drive): takes
+    the run's lock (tools/run_lock.py) or stops (4) when a live driver holds it"""
+    ok, lock = run_lock.acquire(locks(), cond, f"drive {cond}")
+    if not ok:
+        log(f"{cond}: not started on {os.uname().nodename} {uuid}: the lock is held by {lock}")
+        return 4
+    log(f"{cond}: lock taken ({lock['host']} pid {lock['pid']})")
+    try:
+        return _drive(cond, uuid)
+    finally:
+        if run_lock.release(locks(), cond):
+            log(f"{cond}: lock released")
+
+
+def _drive(cond, uuid):
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": uuid, "OMP_NUM_THREADS": "4", "MEM_FINE_OUT": str(OUT)}
     log(f"{cond} on {uuid} ({os.uname().nodename}), lr {LR}, branch {BRANCH_LR}")
     if stop_file(cond).exists():
@@ -563,6 +589,7 @@ def drive(cond, uuid):
                             subprocess.run(["rsync", "-a", f"{local_dir(cond)}/", f"{host}:{local_dir(cond)}/"],
                                            check=True, timeout=3600)
                             log(f"local save dir copied to {host}")
+                        run_lock.release(locks(), cond)  # for the driver started next
                         start_driver(cond, *free[0])
                         return 0
                     log("no free passed A6000; retry in 5 min")
