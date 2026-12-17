@@ -11,8 +11,9 @@ v2_3000_final.txt, 500 per class), equal per class, each holding the smaller one
 Training (as memorize50: ncond.train_n, (iii) 500's milestones/model000010000.pt with a new optimizer, lr 2e-5,
 batch 32 (micro 16), svg_16s / 24s / 32s, sort_by contour_and_attn, yield to other users every 50 steps)
     B<size>   10,000 steps
-    A<size>   the passes per image of 50 x 10K: 10K x size / 50 steps (A200 40K; A800 160K and A3000 600K are
-              not started: the user decides the cap)
+    A<size>   the passes per image of 50 x 10K: 10K x size / 50 steps for A200 (40K); A800 and A3000 capped at
+              40K (the user's decision of 12/17). With a constant lr and the same seed, A up to 10K is B: the B
+              runs are not started (NOT_STARTED)
     saves every 1,000 on the host's disk (LOCAL, keep the last 2); the planned save points (EVAL_STEPS) are
     copied to OUT/runs/<run>/, loss.csv every 5 min; a yield moves the local dir to the next host (rsync)
 Evaluation at the save points (evalstep, on the run's GPU, then its CPU) and of
@@ -69,8 +70,12 @@ CLASSES = trs.CLASSES
 FLAGS = [f for f in m.TRAIN_FLAGS]
 FLAGS[FLAGS.index("--keep_last") + 1] = "2"
 assert FLAGS[FLAGS.index("--lr") + 1] == "2e-5"
-RUNS = {"B200": (200, 10000), "B800": (800, 10000), "B3000": (3000, 10000), "A200": (200, 40000)}
-NOT_STARTED = {"A800": (800, 160000), "A3000": (3000, 600000)}
+RUNS = {"B200": (200, 10000), "B800": (800, 10000), "B3000": (3000, 10000), "A200": (200, 40000),
+        "A800": (800, 40000), "A3000": (3000, 40000)}
+# the user's decision of 12/17: A800 and A3000 stop at 40K (not the 160K / 600K of the same passes per image);
+# the learning rate is constant (lr_anneal_steps 0) and the batch order depends on the seed only, so the A runs up
+# to 10K are the B runs: B200, B800 and B3000 are not started
+NOT_STARTED = {"B200": "A200 to 10K", "B800": "A800 to 10K", "B3000": "A3000 to 10K"}
 EVAL_STEPS = {"B": (2000, 5000, 10000), "A": (5000, 10000, 20000, 40000)}
 EVAL_ONLY = {"base": (0,), "n50": (2000, 5000, 10000)}
 NS = (16, 24, 32)
@@ -134,7 +139,7 @@ def select():
 # ---------------------------------------------------------------- runs
 
 def size_of(run):
-    return 50 if run == "n50" else (RUNS.get(run) or NOT_STARTED.get(run) or (None, None))[0]
+    return 50 if run == "n50" else RUNS[run][0]
 
 
 def steps_of(run):
@@ -501,6 +506,7 @@ def teacher(workers=8):
 # ---------------------------------------------------------------- report
 
 METRICS = ("R_elem_4", "R_elem_12", "eyes", "nose")
+TEACHER_SET = {"mem50": "train120"}  # mem50 is part of train120, whose teacher rows teacher.csv has
 
 
 def fnum(x):
@@ -510,7 +516,8 @@ def fnum(x):
 def summarize_rows(student, teacher, samples):
     """{metric: value} of student rows against teacher rows {(set, sample, n): row} on the given samples"""
     out = {}
-    pairs = [(s, teacher[(s["set"], s["sample"], int(s["n"]))]) for s in student if s["sample"] in samples]
+    pairs = [(s, teacher[(TEACHER_SET.get(s["set"], s["set"]), s["sample"], int(s["n"]))])
+             for s in student if s["sample"] in samples]
     for mtr in METRICS:
         ok = [(fnum(s[mtr]), fnum(t[mtr])) for s, t in pairs if not np.isnan(fnum(s[mtr])) and not np.isnan(fnum(t[mtr]))]
         out[mtr] = float(np.mean([a for a, _ in ok]) / np.mean([b for _, b in ok])) if ok else float("nan")
