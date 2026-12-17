@@ -36,7 +36,7 @@ import data_scale as ds  # noqa: E402
 m, trs = ds.m, ds.trs
 OUT = trs.EV / "guide_interval"
 LOCAL = Path(os.environ.get("GI_LOCAL", "/tmp/takei_guide_interval"))
-CONFIGS = {"g2.5": 50, "g1.0": 0, "early25": 25, "early10": 10}  # the number of noisy steps without guidance
+CONFIGS = {"g2.5": 0, "g1.0": 50, "early25": 25, "early10": 10}  # the number of noisy steps without guidance
 FINAL = ("raw", "iii500", "F1")
 RECORD = (49, 45, 40, 30, 20, 10, 0)
 NS = (16, 24, 32)
