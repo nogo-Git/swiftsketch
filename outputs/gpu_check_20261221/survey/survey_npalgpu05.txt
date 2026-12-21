@@ -1,0 +1,12 @@
+### HOST npalgpu05 2026-12-21 12:30:42
+### GPU
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], uuid, pci.bus_id, driver_version, compute_cap
+0, Quadro RTX 6000, 24576 MiB, 1 MiB, 0 %, GPU-aea05017-947c-796b-addc-7de01cf68dcc, 00000000:01:00.0, 570.211.01, 7.5
+1, Quadro RTX 6000, 24576 MiB, 1 MiB, 0 %, GPU-1ef4982b-911b-b64c-90bb-243a3c91d0ce, 00000000:41:00.0, 570.211.01, 7.5
+2, Quadro RTX 6000, 24576 MiB, 1 MiB, 0 %, GPU-0c7b5f8c-964c-852e-6b2c-e92a63214b33, 00000000:81:00.0, 570.211.01, 7.5
+3, Quadro RTX 6000, 24576 MiB, 1 MiB, 0 %, GPU-afc6801e-6f98-2c08-d335-c86f3d4a0ccb, 00000000:C1:00.0, 570.211.01, 7.5
+### APPS
+### SMI_HEAD
+| NVIDIA-SMI 570.211.01             Driver Version: 570.211.01     CUDA Version: 12.8     |
+### CONDA
+lrwxrwxrwx 1 takei takei 9 Apr 22  2026 /mnt/cggfs01disk/takei/miniconda3/envs/m

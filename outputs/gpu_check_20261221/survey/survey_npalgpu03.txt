@@ -1,0 +1,14 @@
+### HOST npalgpu03 2026-12-21 12:30:42
+### GPU
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], uuid, pci.bus_id, driver_version, compute_cap
+0, NVIDIA RTX A4000, 16376 MiB, 1 MiB, 0 %, GPU-ac1e4bab-0c04-767c-6641-6dc5f79cf1fd, 00000000:19:00.0, 580.178.04, 8.6
+1, NVIDIA RTX A6000, 49140 MiB, 32982 MiB, 94 %, GPU-e56c86e4-a6f2-1a26-99f5-d533ee7c9ddd, 00000000:1A:00.0, 580.178.04, 8.6
+2, NVIDIA RTX A6000, 49140 MiB, 32998 MiB, 30 %, GPU-a3bd4abd-f87f-a993-a043-146d26396dc3, 00000000:67:00.0, 580.178.04, 8.6
+3, NVIDIA RTX A5000, 24564 MiB, 1 MiB, 0 %, GPU-23ec533d-39da-7b52-0275-6e34f3fb53ce, 00000000:68:00.0, 580.178.04, 8.6
+### APPS
+GPU-e56c86e4-a6f2-1a26-99f5-d533ee7c9ddd,1826779, 32972 MiB,uwe
+GPU-a3bd4abd-f87f-a993-a043-146d26396dc3,1827979, 32988 MiB,uwe
+### SMI_HEAD
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
+### CONDA
+lrwxrwxrwx 1 takei takei 9 Apr 22  2026 /mnt/cggfs01disk/takei/miniconda3/envs/m

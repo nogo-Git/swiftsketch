@@ -1,0 +1,63 @@
+## npalgpu01
+  old: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  new: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  0 RTX PRO 6000 Blackwell Max-Q Workstation Edition  97887 MiB used=  121 MiB util=  0 % GPU-0da3606f-f779-3c0c-0fbf-6aee6f5e14b3 users=-
+  1 RTX 6000 Ada Generation                        49140 MiB used=   15 MiB util=  0 % GPU-1962d456-2ae3-bf5e-36e3-af847867aa0b users=-
+  2 RTX PRO 6000 Blackwell Max-Q Workstation Edition  97887 MiB used= 1353 MiB util=  0 % GPU-3d873382-0cfa-90c0-c232-f7574cd5813d users=hakam
+  3 RTX PRO 6000 Blackwell Max-Q Workstation Edition  97887 MiB used= 1353 MiB util=  0 % GPU-182ed67e-b513-a555-7786-32adccae4f67 users=hakam
+## npalgpu02
+  old: NVIDIA-SMI 570.211.01 Driver Version: 570.211.01 CUDA Version: 12.8
+  new: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  0 RTX A4000                                      16376 MiB used=    9 MiB util=  0 % GPU-86a93892-0ccb-5c40-b0f1-86b997ef328a users=-
+  1 RTX A4000                                      16376 MiB used=    1 MiB util=  0 % GPU-0fff9bda-003d-9cc6-00e3-af73af92dee3 users=-
+  2 RTX A6000                                      49140 MiB used=32668 MiB util= 43 % GPU-c36a89ce-393c-5c0f-0ffb-3d83def19b01 users=uwe
+  3 RTX A6000                                      49140 MiB used=32542 MiB util= 63 % GPU-83066028-775f-4110-fdfe-c205d9b6b955 users=uwe
+## npalgpu03
+  old: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  new: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  0 RTX A4000                                      16376 MiB used=    1 MiB util=  0 % GPU-ac1e4bab-0c04-767c-6641-6dc5f79cf1fd users=-
+  1 RTX A6000                                      49140 MiB used=32982 MiB util= 94 % GPU-e56c86e4-a6f2-1a26-99f5-d533ee7c9ddd users=uwe
+  2 RTX A6000                                      49140 MiB used=32998 MiB util= 30 % GPU-a3bd4abd-f87f-a993-a043-146d26396dc3 users=uwe
+  3 RTX A5000                                      24564 MiB used=    1 MiB util=  0 % GPU-23ec533d-39da-7b52-0275-6e34f3fb53ce users=-
+## npalgpu04
+  old: 
+  new: 
+## npalgpu05
+  old: NVIDIA-SMI 570.211.01 Driver Version: 570.211.01 CUDA Version: 12.8
+  new: NVIDIA-SMI 570.211.01 Driver Version: 570.211.01 CUDA Version: 12.8
+  0 Quadro RTX 6000                                24576 MiB used=    1 MiB util=  0 % GPU-aea05017-947c-796b-addc-7de01cf68dcc users=-
+  1 Quadro RTX 6000                                24576 MiB used=    1 MiB util=  0 % GPU-1ef4982b-911b-b64c-90bb-243a3c91d0ce users=-
+  2 Quadro RTX 6000                                24576 MiB used=    1 MiB util=  0 % GPU-0c7b5f8c-964c-852e-6b2c-e92a63214b33 users=-
+  3 Quadro RTX 6000                                24576 MiB used=    1 MiB util=  0 % GPU-afc6801e-6f98-2c08-d335-c86f3d4a0ccb users=-
+## npalgpu06
+  old: NVIDIA-SMI 570.195.03 Driver Version: 570.195.03 CUDA Version: 12.8
+  new: NVIDIA-SMI 570.195.03 Driver Version: 570.195.03 CUDA Version: 12.8
+  0 GeForce RTX 2080 Ti                            11264 MiB used=    6 MiB util=  0 % GPU-bd3b4f18-3b18-e586-dd84-258765c46892 users=-
+  1 RTX A6000                                      49140 MiB used=   11 MiB util=  0 % GPU-5f6db825-0153-9223-5455-95f53dff4be8 users=-
+  2 Quadro RTX 8000                                49152 MiB used=32937 MiB util=100 % GPU-08055e96-2f7a-63f7-3972-46d5aad167a9 users=uwe
+  3 Quadro RTX 8000                                49152 MiB used=   16 MiB util=  0 % GPU-f921110d-23e3-d926-1cd6-2534a6e93f0e users=-
+## npalgpu07
+  old: NVIDIA-SMI 570.211.01 Driver Version: 570.211.01 CUDA Version: 12.8
+  new: NVIDIA-SMI 570.211.01 Driver Version: 570.211.01 CUDA Version: 12.8
+  0 RTX A5000                                      24564 MiB used=    1 MiB util=  0 % GPU-a3e6b0c3-69fc-0df5-9e0c-7b53787ba5a1 users=-
+  1 RTX A5000                                      24564 MiB used=    1 MiB util=  0 % GPU-e01a743a-b3f2-7282-66ef-bbcf69c433e0 users=-
+  2 RTX A5000                                      24564 MiB used=    1 MiB util=  0 % GPU-eabd64b2-f545-4ff9-ddc9-d588f4f25d8e users=-
+  3 RTX A4000                                      16376 MiB used=    1 MiB util=  0 % GPU-9f120cb4-3941-dc84-ce93-582c3dcf1e8e users=-
+## npalgpu08
+  old: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  new: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  0 RTX A6000                                      49140 MiB used=32584 MiB util= 63 % GPU-b9daad14-d158-3e6e-d57d-4fd60d060b17 users=uwe
+  1 RTX A5000                                      24564 MiB used=    1 MiB util=  0 % GPU-2b87b0eb-64cb-e307-fc1e-e31872e28bb8 users=-
+  2 RTX A6000                                      49140 MiB used=32592 MiB util= 62 % GPU-0c891803-f5fb-05d6-d1a9-f5f0f0202593 users=uwe
+## npalgpu09
+  old: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  new: NVIDIA-SMI 580.178.04 Driver Version: 580.178.04 CUDA Version: 13.0
+  0 RTX A4000                                      16376 MiB used=    5 MiB util=  0 % GPU-9d90a5b8-0339-d796-28a3-d3d939cb9936 users=-
+  1 RTX 6000 Ada Generation                        49140 MiB used=32776 MiB util= 54 % GPU-4a4787ae-3842-0668-44a2-8a4d1b1e038f users=uwe
+  2 RTX 6000 Ada Generation                        49140 MiB used=32710 MiB util= 17 % GPU-9badce25-677f-6e96-8c47-5cadd9fb330a users=uwe
+  3 RTX A5000                                      24564 MiB used=    9 MiB util=  0 % GPU-e22c0683-1d54-509c-509a-d5c5eb7a8bc5 users=-
+## changes
+  GPU-0da3606f-f779-3c0c-0fbf-6aee6f5e14b3 None -> ('npalgpu01', '0', 'RTX PRO 6000 Blackwell Max-Q Workstation Edition')
+  GPU-1962d456-2ae3-bf5e-36e3-af847867aa0b ('npalgpu01', '0', 'RTX 6000 Ada Generation') -> ('npalgpu01', '1', 'RTX 6000 Ada Generation')
+  GPU-5f6db825-0153-9223-5455-95f53dff4be8 ('npalgpu01', '1', 'RTX A6000') -> ('npalgpu06', '1', 'RTX A6000')
+  GPU-ea830016-bdf5-511c-f9d0-c82f520e48a4 ('npalgpu06', '1', 'GeForce RTX 2080 Ti') -> None

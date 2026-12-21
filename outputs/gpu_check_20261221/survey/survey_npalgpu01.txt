@@ -1,0 +1,14 @@
+### HOST npalgpu01 2026-12-21 12:30:42
+### GPU
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], uuid, pci.bus_id, driver_version, compute_cap
+0, NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 121 MiB, 0 %, GPU-0da3606f-f779-3c0c-0fbf-6aee6f5e14b3, 00000000:16:00.0, 580.178.04, 12.0
+1, NVIDIA RTX 6000 Ada Generation, 49140 MiB, 15 MiB, 0 %, GPU-1962d456-2ae3-bf5e-36e3-af847867aa0b, 00000000:34:00.0, 580.178.04, 8.9
+2, NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 1353 MiB, 0 %, GPU-3d873382-0cfa-90c0-c232-f7574cd5813d, 00000000:52:00.0, 580.178.04, 12.0
+3, NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 97887 MiB, 1353 MiB, 0 %, GPU-182ed67e-b513-a555-7786-32adccae4f67, 00000000:70:00.0, 580.178.04, 12.0
+### APPS
+GPU-3d873382-0cfa-90c0-c232-f7574cd5813d,598226, 1330 MiB,hakam
+GPU-182ed67e-b513-a555-7786-32adccae4f67,598227, 1330 MiB,hakam
+### SMI_HEAD
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
+### CONDA
+lrwxrwxrwx 1 takei takei 9 Apr 22  2026 /mnt/cggfs01disk/takei/miniconda3/envs/m

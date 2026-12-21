@@ -1,0 +1,5 @@
+key	result	failed	result_no_margin	stage1	sds0	seconds	pos	geo	sds
+npalgpu01_gpu1_RTX6000Ada_1962d456	合格		合格	一致	-0.5956	647	0.080	0.079	0.134
+npalgpu06_gpu0_RTX2080Ti_bd3b4f18	実行中								
+npalgpu06_gpu1_A6000_5f6db825	実行中								
+npalgpu06_gpu3_RTX8000_f921110d	実行中								
