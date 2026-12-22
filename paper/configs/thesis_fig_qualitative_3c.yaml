@@ -1,0 +1,47 @@
+# 色の役割を 3 つに絞った版（12/22 ユーザーの指示）：黒・灰＝外形・下地・比較手法、青 #4c72b0＝構成要素・提案手法、オレンジ #dd8452＝注目箇所
+# 卒論 4.3.1 節の定性比較の図（tools/make_thesis_fig_qualitative.py）
+# 主表（コミット 13fc15f、outputs/main_v2/）の乱数 0 の run。座標は元の座標系（input.png・final_svg.svg、512^2）
+# パスのプレースホルダ: {root} {image} {cls} {n} {seed}
+
+root: /home/takei/sketch/swiftsketch
+
+input_image: "{root}/outputs/main_v2/runs/V2_n16_s0/{cls}/{image}/{image}_16_strokes_V2_n16_s0/input.png"
+
+methods:
+  # ControlSketch: 主表と同じ run（tools/summarize_main_v2.py の CS = output_v2_kmeans の KM_n*_s*）
+  - key: controlsketch
+    label: ControlSketch
+    svg: "{root}/ControlSketch/output_v2_kmeans/KM_n{n}_s{seed}/{cls}/{image}/{image}_{n}_strokes_KM_n{n}_s{seed}/final_svg.svg"
+    seed: 0
+  # 提案手法: V2（表 v2・一様・VLM なし・--zero_order interior）
+  - key: ours
+    label: 提案手法
+    svg: "{root}/outputs/main_v2/runs/V2_n{n}_s{seed}/{cls}/{image}/{image}_{n}_strokes_V2_n{n}_s{seed}/final_svg.svg"
+    seed: 0
+
+n_list: [32, 24, 16]
+
+images: [airplane_0, teapot_0, elephant_3, horse_10, house_7]
+
+# 拡大の枠（512^2 のキャンバス座標、正方形）。枠を付けた行のすぐ下に、同じ列の拡大を 1 行置く
+zooms:
+  # 耳と額（入力画像で耳は x 275〜340・y 35〜70 付近）。V2 の n = 16 は ears に 0 本（meta.json の effective_parts）
+  horse_10: {x: 240, y: 16, size: 128}
+  # 左下の角（前景マスクが下端に 512 画素接する。outputs/main_v2/checks/house_border.csv）。
+  # 画像の端に沿う線が見えるように，枠を画像の外へ 16 px 広げる（拡大の行で画像の外は灰色）
+  house_7: {x: -16, y: 304, size: 224}
+
+canvas: 512
+cell_mm: 21.0
+gap_mm: 0.8
+group_gap_mm: 2.5
+row_gap_mm: 0.8
+zoom_gap_mm: 0.5
+font_family: "Noto Sans CJK JP"
+font_size_pt: 8
+math_font: "Liberation Serif"
+input_label: 入力画像
+zoom_style: {color: "#dd8452", width_pt: 0.6}
+png_dpi: 200
+
+output: outputs/thesis_figs/fig_qualitative_3c.pdf

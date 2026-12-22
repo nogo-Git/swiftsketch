@@ -1,0 +1,35 @@
+# 色の役割を 3 つに絞った版（12/22 ユーザーの指示）：黒・灰＝外形・下地・比較手法、青 #4c72b0＝構成要素・提案手法、オレンジ #dd8452＝注目箇所
+# 卒論 4.5 節の初期配置の比較の図（tools/make_thesis_fig_init.py）
+# 主表（コミット 13fc15f、outputs/main_v2/）の乱数 0・n = 16 の run。座標は元の座標系（input.png・final_svg.svg、512^2）
+# 「初期配置」は svg_logs/svg_iter0.svg（1 回目の更新の直後に保存。学習率 0.8 なので点の移動は 1 px 程度）を、
+# 最適化の座標系から元の座標系へ変換したもの（object_sketching.py の increase_object_size と同じ式）。
+# 「最適化後」は final_svg.svg。点のような線（曲線の長さ < 5 px、tools/check_main_v2.py と同じ測り方）は
+# svg_iter2000.svg で番号を取り、同じ番号の線を初期配置でも赤で描く
+
+root: /home/takei/sketch/swiftsketch
+run: "{root}/outputs/main_v2/runs/{tag}_n16_s0/{cls}/{image}/{image}_16_strokes_{tag}_n16_s0"
+
+methods:
+  - {tag: KMgeoV2, label: ＋幾何, mark: true}     # kmeans の初期配置 ＋ 幾何損失（--geo_reference elements）
+  - {tag: V2, label: 提案手法, mark: false}
+
+# ＋幾何で点のような線が出た 18 枚（outputs/main_v2/checks/short_strokes.csv）から
+images: [teapot_2, flower_5, rabbit_4]
+
+short_px: 5.0
+# 初期配置のセルに入力画像を薄く敷く（線が輪郭の上か内側かを見せるため）。null なら敷かない
+init_underlay_opacity: 0.3
+mark_style: {color: "#dd8452", circle_pad_px: 16, circle_width_pt: 0.5, dash_pt: [1.2, 0.8]}
+
+canvas: 512
+cell_mm: 26.0
+gap_mm: 0.8
+group_gap_mm: 2.5
+row_gap_mm: 0.8
+font_family: "Noto Sans CJK JP"
+font_size_pt: 8
+input_label: 入力画像
+stage_labels: [初期配置, 最適化後]
+png_dpi: 200
+
+output: outputs/thesis_figs/fig_init_3c.pdf

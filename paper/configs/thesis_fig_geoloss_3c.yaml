@@ -1,0 +1,49 @@
+# 色の役割を 3 つに絞った版（12/22 ユーザーの指示）：黒・灰＝外形・下地・比較手法、青 #4c72b0＝構成要素・提案手法、オレンジ #dd8452＝注目箇所
+# 卒論の図：幾何損失（位置項と被覆項）の模式図（tools/make_thesis_fig_geoloss.py）
+# 画像：rabbit_5（3.2 節の流れ図と同じ画像）。外形は評価画像の前景マスク，目は主表の V2・n = 16・乱数 0 の run の
+# SAM 3 のマスク（意味のキャッシュ，コミット 13fc15f）。ストロークは模式のためのもの（切り出しの中の外形にだけ沿う 4 本）
+
+root: /home/takei/sketch/swiftsketch
+image: rabbit_5
+class_name: rabbit
+element: eyes
+run: "{root}/outputs/main_v2/runs/V2_n16_s0/{cls}/{image}/{image}_16_strokes_V2_n16_s0"
+cache: "{root}/outputs/main_v2/runs/_semantic_cache"
+foreground: "{root}/SDXL_samples/{cls}/{image}.npz"
+
+# 外形の輪郭（cv2.findContours の最も長い輪郭を 1 px ごとに取り直したもの）の弧長の範囲 [始め, 終わり]（px）
+arcs: [[120, 262], [955, 1140], [1150, 1292], [1488, 1548]]
+offset_px: 6.0          # ストロークを外形から内側へずらす量
+pos_step_px: 22         # 位置項の矢印を出すストロークの点の間隔
+cov_eye_step_px: 16     # 被覆項の矢印を出す目の輪郭の点の間隔
+cov_outline_step_px: 26 # 被覆項の矢印を出す外形の点の間隔（切り出しの中だけ）
+
+crop: {x: 196, y: 138, size: 236}   # 元の座標系 512^2 の正方形
+panel_mm: 62.0
+gap_mm: 4.0
+underlay_opacity: 0.22
+contour_pt: 0.9
+stroke_pt: 2.0
+colors:
+  outline: "#8c8c8c"
+  eye: "#4c72b0"
+  stroke: "#000000"
+  pos: "#dd8452"
+  cov_eye: "#dd8452"
+  cov_outline: "#dd8452"
+labels:
+  - ["(a) 位置項：小さい", "ストロークの点 → 最も近い参照輪郭の点"]
+  - ["(b) 被覆項：目の輪郭からの距離で大きい", "参照輪郭の点 → 最も近いストロークの点"]
+legend:
+  outline: 外形
+  eye: 目の輪郭
+  stroke: ストローク
+  pos: 最も近い点までの距離
+  cov_eye: 最も近い点までの距離
+  cov_outline: 最も近い点までの距離
+font_family: "Noto Sans CJK JP"
+font_size_pt: 8
+small_font_pt: 7
+png_dpi: 200
+
+output: outputs/thesis_figs/fig_geoloss_3c.pdf

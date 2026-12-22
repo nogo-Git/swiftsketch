@@ -1,0 +1,48 @@
+# 色の役割を 3 つに絞った版（12/22 ユーザーの指示）：黒・灰＝外形・下地・比較手法、青 #4c72b0＝構成要素・提案手法、オレンジ #dd8452＝注目箇所
+# 卒論のグラフ（tools/make_thesis_fig_charts.py）
+
+font_family: "Noto Sans CJK JP"
+math_font: "Liberation Serif"
+font_size_pt: 8
+small_font_pt: 7
+png_dpi: 200
+
+recog:
+  # Seen の大規模評価（乱数 0、各クラス 100 枚、画像ごとの対応あり）。最終集計の per_image.csv から計算した表
+  source: outputs/seen_unseen_large/seen_recognition_v2_cs_n16_24_32.md
+  section: "## 12/12 21:47 の per_image.csv"
+  n_list: [16, 24, 32]
+  groups:
+    - label: 公開版 SwiftSketch の学習クラス
+      shade: "#f0f0f0"
+      classes: [[cat, ネコ], [dog, イヌ], [fish, 魚]]
+    - label: 学習クラスでないクラス
+      classes: [[bird, 鳥], [elephant, ゾウ], [lion, ライオン]]
+  group_gap: 0.25
+  colors: ["#c9d5ea", "#8fa8d4", "#4c72b0"]
+  alpha: 0.05
+  legend_star: "*：p < 0.05（両側 Wilcoxon）　ひげ：±標準誤差"
+  y_label: Recognition の差（提案手法 − ControlSketch）
+  y_min: -0.42
+  y_max: 0.06
+  y_step: 0.1
+  width_mm: 145
+  height_mm: 62
+  output: outputs/thesis_figs/fig_recog_class_3c.pdf
+
+metrics:
+  # 主表（評価画像 50 枚、乱数 3 つの平均 ± 標本標準偏差、コミット 13fc15f の集計）
+  source: outputs/main_v2/summary/main_table.csv
+  n_list: [16, 24, 32]
+  methods:
+    - {key: CS, label: ControlSketch, color: "#8c8c8c", marker: circle, dash: "2.5 1.5"}
+    - {key: V2, label: 提案手法, color: "#4c72b0", marker: square}
+  panels:
+    - {metric: F4, label: F4, y_min: 0.4, y_max: 0.7, y_step: 0.1}
+    - {metric: R_out, label: 外形の再現率, y_min: 0.2, y_max: 1.0, y_step: 0.2}
+    - {metric: R_elem, label: 構成要素の再現率, y_min: 0.2, y_max: 1.0, y_step: 0.2}
+    - {metric: Recognition, label: Recognition, y_min: 0.7, y_max: 0.9, y_step: 0.05}
+  note: "評価画像 50 枚、乱数 3 つの平均（ひげ：標準偏差）"
+  width_mm: 150
+  height_mm: 50
+  output: outputs/thesis_figs/fig_metrics_n_3c.pdf

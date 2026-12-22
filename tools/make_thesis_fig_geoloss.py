@@ -190,6 +190,8 @@ def build(cfg: dict) -> tuple[str, list[str], dict]:
     items = [("line", col["outline"], cfg["legend"]["outline"]), ("line", col["eye"], cfg["legend"]["eye"]),
              ("thick", col["stroke"], cfg["legend"]["stroke"]), ("arrow", col["pos"], cfg["legend"]["pos"]),
              ("arrow", col["cov_eye"], cfg["legend"]["cov_eye"]), ("arrow", col["cov_outline"], cfg["legend"]["cov_outline"])]
+    seen = set()  # 同じ色・同じ文の項目は 1 つにまとめる（設定で文をそろえたとき）
+    items = [it for it in items if not (it in seen or seen.add(it))]
     xx = 0.0
     sw = 1.8 * sfs
     for kind, c, text in items:

@@ -381,10 +381,16 @@ def build(cfg: dict) -> tuple[str, list[str]]:
     order = sorted(data["names"], key=lambda nm: -int(data["masks"][nm].sum()))
     for nm in order:
         mk = data["masks"][nm] > 0
-        rgb[mk] = rgb[mk] * 0.35 + np.array(hex_rgb(colors[nm]), np.float32) * 0.65
+        ra = float(cfg.get("region_alpha", 0.65))  # 領域の色の濃さ（既定は従来の 0.65）
+        rgb[mk] = rgb[mk] * (1 - ra) + np.array(hex_rgb(colors[nm]), np.float32) * ra
     seg = Image.fromarray(rgb.clip(0, 255).astype(np.uint8))
-    f.canvas(xs1[2], y1, P, f'<image x="0" y="0" width="{canvas}" height="{canvas}" '
-             f'xlink:href="{data_uri(seg)}" preserveAspectRatio="none"/>', vb)
+    inner3 = (f'<image x="0" y="0" width="{canvas}" height="{canvas}" '
+              f'xlink:href="{data_uri(seg)}" preserveAspectRatio="none"/>')
+    if cfg.get("region_edge_color"):  # 領域の境界線（同じ色で塗るときに領域を区別する。既定はなし）
+        for nm in data["names"]:
+            for c in data["full"][nm]:
+                inner3 += polyline(c, cfg["region_edge_color"], cfg["contour_width_px"] * 0.6, closed=True)
+    f.canvas(xs1[2], y1, P, inner3, vb)
     label(xs1[2], P, y1, "3　SAM 3 による領域", "\n".join(notes3) if notes3 else None)
     for nm in data["names"]:
         log.append(f"領域\t{nm}\t{int(data['masks'][nm].sum())} 画素（前景と掛けた後）")
@@ -446,7 +452,7 @@ def build(cfg: dict) -> tuple[str, list[str]]:
         zero = (not gone) and counts[nm] == 0
         f.text(cx_ + sfs * 1.05, cy_, nm, size=sfs * 0.9, anchor="start", color="#888888" if gone else "black")
         f.text(cx_ + P / 2 - 4.0, cy_, val, size=sfs * 0.9, anchor="end",
-               color="#888888" if gone else ("#d62728" if zero else "black"), weight="bold" if zero else None)
+               color="#888888" if gone else (cfg.get("zero_color", "#d62728") if zero else "black"), weight="bold" if zero else None)
     zero_names = [nm for nm in data["names"] if counts[nm] == 0]
     note = f"外形 {counts['outline']} 本・構成要素 {n - counts['outline']} 本"
     label(x, P, y2, "5　本数の配分", note)
