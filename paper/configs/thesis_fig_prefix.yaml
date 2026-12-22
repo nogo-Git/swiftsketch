@@ -1,0 +1,35 @@
+# 卒論の図：先頭から取り出す方式との違い（tools/make_thesis_fig_prefix.py）
+# 主表（コミット 13fc15f、outputs/main_v2/）の提案手法（V2）・乱数 0 の run。座標は元の座標系（512^2）
+# 画像：先頭 16 本で外形が途切れる例（teapot_3：注ぎ口・取っ手・底の外形が切れる、horse_9：頭と前脚が消える）。
+#   第 4 章の図・3.2 節の流れ図・図 1.1 と重ならない画像から，目視で選んだ
+# パスのプレースホルダ: {root} {image} {cls} {n} {seed}
+
+root: /home/takei/sketch/swiftsketch
+input_image: "{root}/outputs/main_v2/runs/V2_n16_s0/{cls}/{image}/{image}_16_strokes_V2_n16_s0/input.png"
+svg: "{root}/outputs/main_v2/runs/V2_n{n}_s{seed}/{cls}/{image}/{image}_{n}_strokes_V2_n{n}_s{seed}/final_svg.svg"
+seed: 0
+n_full: 32
+n_short: 16
+prefix: 16
+
+images: [teapot_3, horse_9]
+
+method_label: 提案手法
+prefix_label: の先頭 16 本
+short_label: で最適化
+dropped_color: "#d4d4d4"
+dropped_label: 灰色：取り除かれる 17〜32 本目
+input_label: 入力画像
+
+canvas: 512
+cell_mm: 33.0
+gap_mm: 0.8
+group_gap_mm: 2.5
+row_gap_mm: 0.8
+font_family: "Noto Sans CJK JP"
+math_font: "Liberation Serif"
+font_size_pt: 8
+small_font_pt: 7
+png_dpi: 200
+
+output: outputs/thesis_figs/fig_prefix.pdf

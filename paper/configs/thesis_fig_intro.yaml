@@ -1,0 +1,38 @@
+# 卒論 図 1.1（第 1 章）：少ない本数（n = 16）での ControlSketch と提案手法の比較（tools/make_thesis_fig_qualitative.py）
+# 主表（コミット 13fc15f、outputs/main_v2/）の乱数 0 の run。座標は元の座標系（input.png・final_svg.svg、512^2）
+# 画像は第 4 章の図（fig_qualitative・fig_init）と 3.2 節の流れ図に使っていないものから選んだ
+#   teapot_1・flower_1・house_21：ControlSketch の n = 16 で外形が途切れ、提案手法で外形と構成要素が残る
+#   （outputs/main_v2/summary/per_image.csv の R_out・R_elem、乱数 0・n = 16）
+# パスのプレースホルダ: {root} {image} {cls} {n} {seed}
+
+root: /home/takei/sketch/swiftsketch
+
+input_image: "{root}/outputs/main_v2/runs/V2_n16_s0/{cls}/{image}/{image}_16_strokes_V2_n16_s0/input.png"
+
+methods:
+  - key: controlsketch
+    label: ControlSketch
+    svg: "{root}/ControlSketch/output_v2_kmeans/KM_n{n}_s{seed}/{cls}/{image}/{image}_{n}_strokes_KM_n{n}_s{seed}/final_svg.svg"
+    seed: 0
+  - key: ours
+    label: 提案手法
+    svg: "{root}/outputs/main_v2/runs/V2_n{n}_s{seed}/{cls}/{image}/{image}_{n}_strokes_V2_n{n}_s{seed}/final_svg.svg"
+    seed: 0
+
+n_list: [16]
+
+images: [teapot_1, flower_1, house_21]
+
+canvas: 512
+cell_mm: 30.0
+gap_mm: 0.8
+group_gap_mm: 2.5
+row_gap_mm: 0.8
+zoom_gap_mm: 0.5
+font_family: "Noto Sans CJK JP"
+font_size_pt: 8
+math_font: "Liberation Serif"
+input_label: 入力画像
+png_dpi: 200
+
+output: outputs/thesis_figs/fig_intro.pdf

@@ -1,0 +1,41 @@
+# 卒論 第 5 章：蒸留のネットワーク図（tools/make_thesis_fig_distill.py）
+# {n}・{t} は斜体の欧文で描く。根拠はスクリプトの先頭のコメント
+
+width_mm: 150
+font_family: "Noto Sans CJK JP"
+math_font: "Liberation Serif"
+font_size_pt: 7.5
+small_font_pt: 6.5
+png_dpi: 200
+colors:
+  data: "#eef4fb"
+  model: "#dbe9f6"
+  cond: "#ffffff"
+  n: "#fde9d2"
+  loss: "#fbeaea"
+
+labels:
+  train: 学習時
+  gen: 生成時
+  teacher: ["教師スケッチ", "（提案手法、{n} 本ごと）"]
+  noise: ["ノイズを加える", "（時刻 {t}）"]
+  diffusion: ["拡散モデル", "（Transformer デコーダ）"]
+  loss_diff: ["損失：制御点の L1 ＋ LPIPS", "（教師スケッチとの差）"]
+  teacher_to_loss: 正解
+  image_feat: ["画像特徴", "（CLIP の中間層、196 パッチ）"]
+  t_emb: ["拡散時刻 {t}", "の埋め込み"]
+  n_emb: ["本数 {n}", "の埋め込み"]
+  kv: クロスアテンションの K・V
+  cond_note: 時刻と本数の埋め込みの和を各画像パッチの特徴に足し、K・V にする（線のトークンには入らない）
+  refine_in: ["拡散モデルの生成", "（学習画像、{n} 本）"]
+  refine: ["精製ネットワーク", "（同じ構造、{t} = 0）"]
+  refine_out: ["出力", "（{n} 本）"]
+  loss_refine: ["損失：LPIPS ＋ Chamfer 距離", "（教師スケッチとの差）", "Chamfer は構成要素の輪郭の", "近くの点を分けて平均"]
+  refine_cond: 画像特徴と本数 {n} を拡散モデルと同じ方法で入れる
+  gen_noise: ["ガウスノイズ", "（{n} 本ぶん）"]
+  gen_diffusion: ["拡散モデル", "（50 段で復元）"]
+  gen_refine: ["精製ネットワーク", ""]
+  gen_out: ["スケッチ", "（{n} 本）"]
+  gen_cond: ["入力画像の画像特徴と、指定した本数 {n}"]
+
+output: outputs/thesis_figs/fig_distill.pdf
