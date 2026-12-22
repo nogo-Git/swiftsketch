@@ -1,0 +1,80 @@
+# 卒論 第 5 章：蒸留のネットワーク図の v3（tools/make_thesis_fig_distill_v3.py）。v2 を 12/22 のユーザーの指示で直した版。根拠はスクリプトの先頭のコメント
+# 色は 3 つの役割（黒・灰／青＝提案手法・構成要素／オレンジ＝見てほしい所、thesis_fig_*_3c.yaml と同じ）
+# 絵の例：Seen の取り分けの画像 cat_1695（opt120）、n = 16、乱数 0。
+#   精製の前・後は同じ拡散の出力から作ったもの（outputs/swiftsketch_eval/train_refine_stages、CPU で生成、12/13〜14）
+
+root: /home/takei/sketch/swiftsketch
+image: cat_1695
+cls: cat
+n: 16
+sources:
+  input: "{root}/outputs/opt_compare/runs/T16_s0/{cls}/{image}/{image}_16_strokes_T16_s0/input.png"
+  teacher: "{root}/outputs/swiftsketch_eval/train_refine_stages/gen/heldout/teacher_V2/{cls}/{image}/n16_s0.svg"
+  raw: "{root}/outputs/swiftsketch_eval/train_refine_stages/gen/heldout/raw_iii500/{cls}/{image}/n16_s0.svg"
+  refined: "{root}/outputs/swiftsketch_eval/train_refine_stages/gen/heldout/F1/{cls}/{image}/n16_s0.svg"
+  diffusion_args: "{root}/SwiftSketch/save/sketch-diffusion/args.json"
+  refine_args: "{root}/outputs/auto_improve/runs/it06_P_E3_10k/args.json"
+diffusion_steps: 50
+t_show: 10          # 時刻 t の状態の絵（0 始まり）
+noise_seed: 0
+
+width_mm: 150
+train_h_mm: 95
+gen_h_mm: 33
+thumb_mm: 14
+font_family: "Noto Sans CJK JP"
+math_font: "Liberation Serif"
+font_size_pt: 7.5
+small_font_pt: 6.5
+png_dpi: 200
+colors:
+  model: "#dbe3f0"
+  frozen: "#eeeeee"
+  n: "#f8e1d2"
+  loss: "#ffffff"
+
+labels:
+  train: 学習時
+  train_a: (a) 拡散モデルの学習
+  train_b: (b) 精製ネットワークの学習
+  teacher: ["教師スケッチ", "（提案手法、{n} 本）"]
+  add_noise: ["ノイズ"]
+  noisy: ["時刻 {t} の状態"]
+  tokens: ["{n} 個のトークン"]
+  token_note: ["1 個 = 1 本", "（制御点 4 個の座標）"]
+  decoder: 拡散モデル（Transformer デコーダ）
+  self_attn: ["Self-", "Attention", "（ストローク", "どうし）"]
+  cross_attn: ["Cross-", "Attention", "（画像", "パッチへ）"]
+  ffn: ["FFN"]
+  layers: "×\u00a0{L}\u00a0層"   # 空白は NBSP（普通の空白は詰められる）
+  pred: ["予測した", "{n} 本"]
+  loss_diff: ["損失", "制御点の L1 ＋ LPIPS"]
+  gt: 正解
+  input: ["入力画像"]
+  clip: ["CLIP"]
+  clip_note: ["画像エンコーダ", "（中間層、固定）"]
+  cnn: ["CNN"]
+  cnn_note: ["軽い CNN"]
+  patches: ["14 × 14 = 196", "の画像パッチ"]
+  kv: K・V
+  t_emb: ["時刻 {t}", "の埋め込み"]
+  n_emb: ["本数 {n}", "の埋め込み"]
+  cond_note: ["和を各画像パッチに足す", "（ストロークのトークンには入らない）"]
+  frozen_diff: ["拡散モデル", "（学習済み・固定）", "学習画像から生成"]
+  raw: ["拡散モデルの生成"]
+  refine: ["精製ネットワーク", "（同じ構造、{t} = 0）"]
+  refine_cond: ["画像特徴と {n} を", "同じ方法で入れる"]
+  refined: ["精製の後"]
+  loss_refine: ["損失：LPIPS ＋ Chamfer 距離", "（教師スケッチとの差）"]
+  gen: 生成時
+  gen_noise: ["ガウスノイズ", "（{n} 本）"]
+  gen_diffusion: ["拡散モデル"]
+  gen_steps: 50 段くり返して復元
+  gen_raw: ["生成", "（精製の前）"]
+  gen_refine: ["精製", "ネットワーク"]
+  gen_out: ["スケッチ", "（{n} 本）"]
+  gen_input: ["入力画像"]
+  gen_n: ["本数 {n}"]
+  gen_cond: 画像特徴と本数 {n} を入れる
+
+output: outputs/thesis_figs/fig_distill_v3.pdf
